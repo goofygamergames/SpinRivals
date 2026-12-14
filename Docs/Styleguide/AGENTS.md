@@ -1,0 +1,20 @@
+---
+title: Agent Instructions
+hidden: true
+---
+
+# Agent Instructions: Style Guide
+**Updated:** 2026-12-14
+
+Rules for any AI agent that reads this style guide.
+
+- The `.md` files in this folder are the source of truth. Read them; don't invent style wording.
+- Most sections are still drafts (`status: draft`). Where a section is empty, say so and ask
+  instead of guessing the style.
+- **Originality:** never borrow characters, names, silhouettes, colour schemes or logos from any
+  existing game (see `Docs/GameDesign/GDD.md` → Art direction). Never name a reference game in an
+  image prompt.
+- When a decision is made in conversation, write it into the matching section and remove its
+  `status: draft` line once the section is complete.
+- Tested prompts go in `prompt-library.md` with a results log; picked images go in `images/` and
+  are registered in `reference-images.md`.
