@@ -13,7 +13,7 @@ namespace SpinRivals.Core
         [SerializeField] private Slider progressBar;
         [SerializeField] private string sceneToLoad = "Main";
         [Tooltip("Keep the splash screen up for at least this many seconds.")]
-        [SerializeField] private float minimumDisplayTime = 0.5f;
+        [SerializeField] private float minimumDisplayTime = 3f;
 
         private void Start()
         {
@@ -35,16 +35,21 @@ namespace SpinRivals.Core
             operation.allowSceneActivation = false;
 
             // Unity stops reporting progress at 0.9 until the scene is allowed to activate.
-            while (operation.progress < 0.9f)
+            // The bar follows whichever is slower: the real loading or the minimum display time,
+            // so it fills smoothly instead of jumping to full and then waiting.
+            while (true)
             {
-                SetProgress(Mathf.Clamp01(operation.progress / 0.9f));
-                yield return null;
-            }
+                float loadProgress = Mathf.Clamp01(operation.progress / 0.9f);
+                float elapsed = Time.unscaledTime - startTime;
+                float timeProgress = minimumDisplayTime > 0f ? Mathf.Clamp01(elapsed / minimumDisplayTime) : 1f;
 
-            SetProgress(1f);
+                SetProgress(Mathf.Min(loadProgress, timeProgress));
 
-            while (Time.unscaledTime - startTime < minimumDisplayTime)
-            {
+                if (loadProgress >= 1f && timeProgress >= 1f)
+                {
+                    break;
+                }
+
                 yield return null;
             }
 
