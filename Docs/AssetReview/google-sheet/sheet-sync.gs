@@ -1,7 +1,8 @@
 // Spin Rivals Asset Review -> Google Sheet.
 // Receives reviews from Docs/AssetReview (serve.py on every review, review.py sheet-sync for everything) and
 // keeps two tabs:
-//   Reviews  one row per generation (key = asset/generation), updated in place
+//   Reviews  one row per generation (key = asset/generation), updated in place. Verdicts: approved, rejected
+//            (the design is turned down), failed (the generation broke), pending, superseded.
 //   History  one row per review decision, appended, never changed
 // Setup: Docs/AssetReview/google-sheet/README.md. Every call needs the TOKEN script property (setup() makes one).
 //
@@ -12,17 +13,19 @@
 const REVIEWS = 'Reviews';
 const HISTORY = 'History';
 const COLS = [
-  ['key', 'Key'], ['asset_name', 'Asset'], ['asset_type', 'Type'], ['generation', 'Generation'],
-  ['verdict', 'Verdict'], ['approved_take', 'Approved take'], ['issues', 'Issues'], ['notes', 'Review notes'],
-  ['reviewer', 'Reviewer'], ['reviewed', 'Reviewed'], ['creator_type', 'Made by'], ['creator_name', 'Creator'],
-  ['agent_model', 'Agent model'], ['requested_by', 'Requested by'], ['tool', 'Tool'],
-  ['prompt_version', 'Prompt version'], ['created', 'Created'], ['feedback', 'Style guide feedback'],
-  ['file', 'File'], ['asset', 'Asset id'], ['updated', 'Last update'],
+  ['key', 'Key'], ['asset_name', 'Asset'], ['asset_type', 'Type'], ['stage', 'Stage'], ['kind', 'Kind'],
+  ['generation', 'Generation'], ['verdict', 'Verdict'], ['issues', 'Why the design is rejected'],
+  ['failure', 'Why it failed'], ['notes', 'Review notes'], ['reviewer', 'Reviewer'], ['reviewed', 'Reviewed'],
+  ['creator_type', 'Made by'], ['creator_name', 'Creator'], ['agent_model', 'Agent model'],
+  ['requested_by', 'Requested by'], ['tool', 'Tool'], ['prompt_version', 'Prompt version'],
+  ['based_on', 'Made from'], ['created', 'Created'], ['feedback', 'Style guide feedback'], ['file', 'File'],
+  ['asset', 'Asset id'], ['updated', 'Last update'],
 ];
 const HIST = [
-  ['updated', 'Time'], ['key', 'Key'], ['asset_name', 'Asset'], ['asset_type', 'Type'], ['generation', 'Generation'],
-  ['verdict', 'Verdict'], ['issues', 'Issues'], ['notes', 'Review notes'], ['reviewer', 'Reviewer'],
-  ['creator_type', 'Made by'], ['creator_name', 'Creator'],
+  ['updated', 'Time'], ['key', 'Key'], ['asset_name', 'Asset'], ['asset_type', 'Type'], ['stage', 'Stage'],
+  ['kind', 'Kind'], ['generation', 'Generation'], ['verdict', 'Verdict'], ['issues', 'Why the design is rejected'],
+  ['failure', 'Why it failed'], ['notes', 'Review notes'], ['reviewer', 'Reviewer'], ['creator_type', 'Made by'],
+  ['creator_name', 'Creator'],
 ];
 // Same colours as the review page (review.py TYPES).
 const TYPE_COLORS = {
@@ -31,7 +34,7 @@ const TYPE_COLORS = {
 };
 const VERDICT_COLORS = {
   approved: ['#e8f6ec', '#1a7f37'], rejected: ['#fdecee', '#d70015'],
-  pending: ['#fff4e5', '#bf4800'], superseded: ['#ececf0', '#6e6e73'],
+  failed: ['#1d1d1f', '#ffffff'], pending: ['#fff4e5', '#bf4800'], superseded: ['#ececf0', '#6e6e73'],
 };
 const MAX_ROWS = 500;
 const MAX_TEXT = 5000;

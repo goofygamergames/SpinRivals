@@ -45,7 +45,9 @@
   .st-approved { background: var(--green-bg); color: var(--green); }
   .st-rejected, .st-needs-work { background: var(--red-bg); color: var(--red); }
   .st-pending, .st-in-review { background: var(--orange-bg); color: var(--orange); }
-  .st-waiting, .st-superseded, .st-retired, .st-example { background: var(--grey-bg); color: var(--muted); }
+  .st-waiting, .st-superseded, .st-retired, .st-example, .st-not-started { background: var(--grey-bg); color: var(--muted); }
+  .st-failed { background: #1d1d1f; color: #fff; }
+  .st-in-progress { background: #e8f1ff; color: #0058b9; }
   .st-open { background: var(--orange-bg); color: var(--orange); }
   .st-applied { background: var(--green-bg); color: var(--green); }
 
@@ -137,11 +139,43 @@
   .gen .by { padding: 0 14px 12px; margin-top: -4px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .gen:hover { transform: scale(1.02); }
   .gen.v-approved { border-color: var(--green); }
-  .gen.v-superseded, .gen.v-rejected { opacity: .72; }
+  .gen.v-superseded, .gen.v-rejected, .gen.v-failed { opacity: .72; }
   .gen .thumb { aspect-ratio: 1; }
   .gen .gl { padding: 10px 14px 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
   .gen .gl b { color: var(--text); font-family: var(--mono); font-weight: 500; }
   .gen .gl .status { margin-left: auto; }
+
+  /* ---------- Pipeline stages ---------- */
+  .mini-stages { display: flex; gap: 4px; margin-top: 12px; }
+  .mini-stages span { flex: 1; font-size: 10px; font-weight: 600; text-align: center; padding: 4px 0; border-radius: 6px; background: var(--grey-bg); color: var(--faint); }
+  .mini-stages .s-approved { background: var(--green-bg); color: var(--green); }
+  .mini-stages .s-in-review { background: var(--orange-bg); color: var(--orange); }
+  .mini-stages .s-needs-work { background: var(--red-bg); color: var(--red); }
+  .pipeline { display: flex; align-items: center; justify-content: center; gap: 0; margin: 28px auto 0; max-width: 760px; }
+  .pipeline a { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text); min-width: 110px; }
+  .pipeline a:hover { text-decoration: none; }
+  .pipeline .ring { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; background: var(--grey-bg); color: var(--faint); border: 2px solid transparent; }
+  .pipeline .s-approved .ring { background: var(--green); color: #fff; }
+  .pipeline .s-in-review .ring { background: var(--orange-bg); color: var(--orange); border-color: var(--orange); }
+  .pipeline .s-needs-work .ring { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+  .pipeline .current .ring { box-shadow: 0 0 0 4px rgba(0,113,227,.18); }
+  .pipeline .lbl { font-size: 14px; font-weight: 600; }
+  .pipeline .st { font-size: 12px; color: var(--muted); }
+  .pipeline .line { flex: 1; height: 2px; background: var(--line); margin-bottom: 40px; min-width: 24px; }
+  .stage-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .stage-head h2 { font-size: clamp(32px, 4vw, 44px); font-weight: 700; letter-spacing: -0.005em; }
+  .stage-head .d { color: var(--muted); font-size: 17px; flex-basis: 100%; margin-top: -4px; }
+  .kind-h { font-size: 21px; font-weight: 600; margin: 36px 0 2px; display: flex; gap: 10px; align-items: center; }
+  .stage-empty { margin-top: 24px; background: rgba(0,0,0,.03); border: 1px dashed var(--line); border-radius: 18px; padding: 28px; text-align: center; color: var(--muted); font-size: 15px; }
+  .band.alt .gen, .band.alt .stage-empty { background: #fff; }
+  .gen .from { padding: 0 14px 10px; font-size: 11px; color: var(--muted); }
+  .gen .warn-chip { display: block; margin: 0 10px 10px; padding: 5px 8px; border-radius: 8px; background: var(--red-bg); color: var(--red); font-size: 11px; font-weight: 600; }
+  .gen.v-failed .thumb { filter: grayscale(.7); }
+  .thumb video, .sheet .img video { width: 100%; height: 100%; object-fit: contain; }
+  .verdicts.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .verdicts .fail.on { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
+  .chip.fail.on { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
+  .side .warn-box { background: var(--red-bg); color: var(--red); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
 
   /* ---------- Review sheet ---------- */
   #sheet { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: none; align-items: stretch; justify-content: center; padding: 3vh 2vw; }
@@ -254,12 +288,20 @@
 
   const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const STATUS_LABEL = { approved: 'Approved', 'in-review': 'Awaiting review', 'needs-work': 'Needs work', waiting: 'Waiting for art', retired: 'Retired',
-    pending: 'Awaiting review', rejected: 'Rejected', superseded: 'Replaced', open: 'Open', applied: 'Applied' };
+    pending: 'Awaiting review', rejected: 'Design rejected', failed: 'Failed', superseded: 'Replaced', open: 'Open', applied: 'Applied',
+    'in-progress': 'In progress', 'not-started': 'Not started' };
+  const STAGE_LABEL = { approved: 'Approved', 'in-review': 'In review', 'needs-work': 'Needs work', 'not-started': 'Not started' };
   const pillHtml = s => '<span class="status st-' + s + '">' + (STATUS_LABEL[s] || s) + '</span>';
   const typeOf = k => (data.types[k] || { label: k, color: '#8b8d98' });
   const typePill = k => { const t = typeOf(k); return '<span class="tpill" style="color:' + t.color + ';background:' + t.color + '1f">' + esc(t.label) + '</span>'; };
   const whoChip = g => g.creatorType ? '<span class="who ' + esc(g.creatorType) + '">' + (g.creatorType === 'agent' ? '🤖' : '👤') + ' ' + esc(g.creatorName || g.creatorType) + '</span>' : '';
   const imgUrl = (a, g) => 'assets/' + encodeURIComponent(a.id) + '/' + g.file.split('/').map(encodeURIComponent).join('/');
+  const media = (a, g, lazy) => /\.(mp4|webm)$/i.test(g.file)
+    ? '<video src="' + imgUrl(a, g) + '" muted loop autoplay playsinline></video>'
+    : '<img src="' + imgUrl(a, g) + '" alt=""' + (lazy ? ' loading="lazy"' : '') + '>';
+  const stageLabel = k => (data.stages[k] || { label: k }).label;
+  const kindLabel = k => data.kinds[k] || k;
+  const slotOf = g => g.stage + '/' + g.kind;
 
   function toast(msg) {
     const t = document.getElementById('toast');
@@ -304,12 +346,12 @@
   /* ================= Overview ================= */
 
   function thumbOf(a) {
-    const g = a.generations.find(x => x.id === a.approvedGeneration) || a.generations[a.generations.length - 1];
-    return g ? '<img src="' + imgUrl(a, g) + '" alt="" loading="lazy">' : '<span class="none">🖼️</span>';
+    const g = a.generations.find(x => x.id === a.cover);
+    return g ? media(a, g, true) : '<span class="none">🖼️</span>';
   }
 
   function counts(a) {
-    const c = { approved: 0, rejected: 0, pending: 0 };
+    const c = { approved: 0, rejected: 0, failed: 0, pending: 0 };
     a.generations.forEach(g => { if (c[g.verdict] !== undefined) c[g.verdict]++; });
     return c;
   }
@@ -319,6 +361,7 @@
     const gens = as.reduce((n, a) => n + a.generations.length, 0);
     const pend = as.reduce((n, a) => n + counts(a).pending, 0);
     const appr = as.filter(a => a.status === 'approved').length;
+    const failed = as.reduce((n, a) => n + counts(a).failed, 0);
     const typeOpts = Object.entries(data.types).map(([k, v]) => '<option value="' + k + '"' + (ui.type === k ? ' selected' : '') + '>' + esc(v.label) + '</option>').join('');
     const nType = k => as.filter(a => a.type === k).length;
     const allGens = as.flatMap(a => a.generations);
@@ -328,7 +371,7 @@
         esc(t.label) + ' <span class="n">' + nType(k) + '</span></button>').join('') +
       '<span class="sep"></span><span class="who agent">🤖 Agent <span class="n">' + nWho('agent') + ' takes</span></span>' +
       '<span class="who human">👤 Human <span class="n">' + nWho('human') + ' takes</span></span></div>';
-    const segs = [['all', 'All'], ['in-review', 'Awaiting review'], ['needs-work', 'Needs work'], ['approved', 'Approved'], ['waiting', 'Waiting']];
+    const segs = [['all', 'All'], ['in-review', 'Awaiting review'], ['needs-work', 'Needs work'], ['in-progress', 'In progress'], ['approved', 'Approved'], ['waiting', 'Waiting']];
 
     main.innerHTML =
       '<header class="hero"><div class="eyebrow">Spin Rivals</div><h1>Asset Review</h1>' +
@@ -338,7 +381,8 @@
         '<div class="stat"><div class="n">' + as.length + '</div><div class="l">Assets</div></div>' +
         '<div class="stat"><div class="n">' + gens + '</div><div class="l">Generations</div></div>' +
         '<div class="stat' + (pend ? ' warn' : '') + '"><div class="n">' + pend + '</div><div class="l">Awaiting review</div></div>' +
-        '<div class="stat good"><div class="n">' + appr + '</div><div class="l">Approved assets</div></div>' +
+        '<div class="stat good"><div class="n">' + appr + '</div><div class="l">Fully approved assets</div></div>' +
+        '<div class="stat"><div class="n">' + failed + '</div><div class="l">Failed generations</div></div>' +
         '<div class="stat' + (data.openLessons ? ' warn' : '') + '"><div class="n">' + data.openLessons + '</div><div class="l">Lessons for the style guide</div></div>' +
       '</div></header>' +
 
@@ -346,7 +390,7 @@
       '<div class="loop">' +
         step('🎨', '1 · Generate', 'Make art from the style guide', 'An engineer or agent runs a prompt from the <a href="' + STYLEGUIDE_URL + '" target="_blank" rel="noopener">style guide</a>.') +
         step('📥', '2 · Register', 'File every take', 'Each take is an image plus a <code>.md</code> saying who made it and how: <code>review.py add</code>.') +
-        step('✅', '3 · Review', 'Approve one, explain the rest', 'Pick the keeper, reject the others with issue tags and a note on what went wrong.') +
+        step('✅', '3 · Review', 'Approve, reject or fail', 'Stage by stage: Design, 3D, Rig, Unity. Reject a design that is wrong, fail a generation that broke, approve the keeper.') +
         step('🔁', '4 · Feed back', 'Make the guide clearer', 'Run <code>/asset-feedback</code>: open lessons become style guide changes.') +
       '</div></div></section>' +
 
@@ -369,7 +413,7 @@
 
   function fillGrid() {
     const q = ui.q.trim().toLowerCase();
-    const order = { 'in-review': 0, 'needs-work': 1, waiting: 2, approved: 3, retired: 4 };
+    const order = { 'in-review': 0, 'needs-work': 1, 'in-progress': 2, waiting: 3, approved: 4, retired: 5 };
     const list = data.assets
       .filter(a => ui.status === 'all' || a.status === ui.status)
       .filter(a => ui.type === 'all' || a.type === ui.type)
@@ -387,8 +431,10 @@
         '<h3>' + esc(a.name) + '</h3><div class="type" style="margin-top:8px">' + typePill(a.type) + '</div>' +
         '<div class="meta">' + pillHtml(a.status) + (a.example ? '<span class="status st-example">Example</span>' : '') +
         '<span class="counts"><span title="approved"><span class="dot" style="background:var(--green)"></span>' + c.approved + '</span>' +
-        '<span title="rejected"><span class="dot" style="background:var(--red)"></span>' + c.rejected + '</span>' +
-        '<span title="awaiting review"><span class="dot" style="background:var(--orange)"></span>' + c.pending + '</span></span></div></div></a>';
+        '<span title="design rejected"><span class="dot" style="background:var(--red)"></span>' + c.rejected + '</span>' +
+        '<span title="failed"><span class="dot" style="background:#1d1d1f"></span>' + c.failed + '</span>' +
+        '<span title="awaiting review"><span class="dot" style="background:var(--orange)"></span>' + c.pending + '</span></span></div>' +
+        '<div class="mini-stages">' + a.stages.filter(x => x.inPipeline).map(x => '<span class="s-' + x.status + '" title="' + esc(x.label + ': ' + (STAGE_LABEL[x.status] || x.status)) + '">' + esc(x.label) + '</span>').join('') + '</div></div></a>';
     }).join('');
   }
 
@@ -400,22 +446,58 @@
     return '<a href="' + STYLEGUIDE_URL + '/#' + esc(file.replace(/\.md$/, '')) + '" target="_blank" rel="noopener">Style guide: ' + esc(sg) + ' ↗</a>';
   }
 
+  // Display order: pipeline stage, then kind (in the stage's order), newest take first.
   function orderedGens(a) {
-    // newest prompt version first, newest take first inside a version
-    return a.generations.slice().reverse();
+    const sOrder = a.stages.map(x => x.stage);
+    const kOrder = g => (data.stages[g.stage]?.kinds || []).indexOf(g.kind);
+    return a.generations.slice().sort((x, y) =>
+      sOrder.indexOf(x.stage) - sOrder.indexOf(y.stage) || kOrder(x) - kOrder(y) || a.generations.indexOf(y) - a.generations.indexOf(x));
+  }
+
+  function genTile(a, g) {
+    const warn = (g.basedOnVerdict === 'rejected' || g.basedOnVerdict === 'failed')
+      ? '<span class="warn-chip">⚠ Built on ' + esc(g.basedOn) + ', which was ' + (g.basedOnVerdict === 'failed' ? 'a failed take' : 'rejected') + '</span>' : '';
+    return '<div class="gen v-' + g.verdict + '" data-g="' + g.id + '"><div class="thumb">' + media(a, g, true) + '</div>' +
+      '<div class="gl"><b>' + g.id + '</b><span>' + esc(g.promptVersion || '') + '</span>' + pillHtml(g.verdict) + '</div>' +
+      '<div class="by">' + (g.creatorType === 'agent' ? '🤖 ' : g.creatorType === 'human' ? '👤 ' : '') + esc(g.creatorName || '—') + ' · ' + esc(g.created || '') + '</div>' +
+      (g.basedOn ? '<div class="from">From ' + esc(g.basedOn) + '</div>' : '') + warn + '</div>';
   }
 
   function renderAsset(id, openGen) {
     const a = data.assets.find(x => x.id === id);
     if (!a) { main.innerHTML = '<div class="notice"><h2>No asset “' + esc(id) + '”.</h2><p><a href="#/">Back to all assets</a></p></div>'; return; }
-    const approved = a.generations.find(g => g.id === a.approvedGeneration);
-    const groups = [];
-    orderedGens(a).forEach(g => {
-      const v = g.promptVersion || 'unversioned';
-      let grp = groups.find(x => x.v === v);
-      if (!grp) groups.push(grp = { v, gens: [] });
-      grp.gens.push(g);
-    });
+    const cover = a.generations.find(g => g.id === a.cover && g.verdict === 'approved');
+    const pipe = a.stages.filter(x => x.inPipeline);
+
+    const pipeline = '<div class="pipeline">' + pipe.map((x, i) =>
+      (i ? '<span class="line"></span>' : '') +
+      '<a href="#/asset/' + encodeURIComponent(a.id) + '" data-jump="' + x.stage + '" class="s-' + x.status + (a.currentStage === x.stage ? ' current' : '') + '">' +
+      '<span class="ring">' + (x.status === 'approved' ? '✓' : i + 1) + '</span><span class="lbl">' + esc(x.label) + '</span>' +
+      '<span class="st">' + (STAGE_LABEL[x.status] || x.status) + (x.count ? ' · ' + x.count : '') + '</span></a>').join('') + '</div>';
+
+    const sections = a.stages.map((x, si) => {
+      const st = data.stages[x.stage] || { description: '', kinds: [] };
+      const gens = orderedGens(a).filter(g => g.stage === x.stage);
+      const prev = pipe[pipe.findIndex(p => p.stage === x.stage) - 1];
+      const kinds = [...new Set(gens.map(g => g.kind))];
+      let body;
+      if (!gens.length) {
+        body = '<div class="stage-empty">No takes yet' +
+          (prev && prev.status !== 'approved' ? '. This stage starts once <b>' + esc(prev.label) + '</b> is approved.' : '.') +
+          '<br><code class="cmd">python review.py add ' + esc(a.id) + ' &lt;file&gt; --stage ' + esc(x.stage) + ' --kind ' + esc(st.kinds[0] || 'other') + ' …</code></div>';
+      } else {
+        body = kinds.map(k => {
+          const kg = gens.filter(g => g.kind === k);
+          const ok = kg.find(g => g.verdict === 'approved');
+          return '<h3 class="kind-h">' + esc(kindLabel(k)) + (ok ? pillHtml('approved') : '') + '<span style="font-size:14px;font-weight:400;color:var(--muted)">' + kg.length + ' take' + (kg.length > 1 ? 's' : '') + '</span></h3>' +
+            '<div class="gens">' + (ok ? [ok].concat(kg.filter(g => g !== ok)) : kg).map(g => genTile(a, g)).join('') + '</div>';
+        }).join('');
+      }
+      return '<section class="band' + (si % 2 ? '' : ' alt') + '" id="stage-' + x.stage + '"><div class="wrap">' +
+        '<div class="stage-head"><h2>' + esc(x.label) + '</h2>' + pillHtml(x.status === 'in-review' ? 'in-review' : x.status) +
+        (x.inPipeline ? '' : '<span class="status st-waiting">Not in a ' + esc(typeOf(a.type).label) + '’s pipeline</span>') +
+        '<span class="d">' + esc(st.description) + '</span></div>' + body + '</div></section>';
+    }).join('');
 
     main.innerHTML =
       '<div class="asset-head"><a class="back" href="#/">‹ All assets</a>' +
@@ -425,29 +507,22 @@
       (a.requestedBy ? '<span>·</span><span>Requested by ' + esc(a.requestedBy) + '</span>' : '') + '</div>' +
       (a.description ? '<p class="desc">' + esc(a.description) + '</p>' : '') +
       '<div class="facts" style="margin-top:10px">' + sgLink(a.styleGuide) + '</div>' +
-      (approved ? '<div class="hero-img"><span class="tag status st-approved">Approved · ' + approved.id + '</span><img src="' + imgUrl(a, approved) + '" alt=""></div>' : '') +
-      '</div>' +
-      '<section class="band"><div class="wrap">' +
-      (groups.length ? groups.map(grp =>
-        '<h3 class="version-h">Prompt ' + esc(grp.v) + '<span class="sub">' + grp.gens.length + ' take' + (grp.gens.length > 1 ? 's' : '') + '</span></h3>' +
-        '<div class="gens">' + grp.gens.map(g =>
-          '<div class="gen v-' + g.verdict + '" data-g="' + g.id + '"><div class="thumb"><img src="' + imgUrl(a, g) + '" alt="" loading="lazy"></div>' +
-          '<div class="gl"><b>' + g.id + '</b>' + pillHtml(g.verdict) + '</div>' +
-          '<div class="by">' + (g.creatorType === 'agent' ? '🤖 ' : g.creatorType === 'human' ? '👤 ' : '') + esc(g.creatorName || '—') + ' · ' + esc(g.created || '') + '</div></div>').join('') + '</div>'
-      ).join('') : '<div class="empty">No generations yet. Add one with <code class="cmd">python review.py add ' + esc(a.id) + ' &lt;image&gt; --prompt-version v1</code></div>') +
-      '</div></section>';
+      pipeline +
+      (cover ? '<div class="hero-img"><span class="tag status st-approved">Latest approved · ' + esc(stageLabel(cover.stage)) + ' · ' + esc(kindLabel(cover.kind)) + ' · ' + cover.id + '</span>' + media(a, cover) + '</div>' : '') +
+      '</div>' + sections;
 
     const list = orderedGens(a);
     main.querySelectorAll('.gen').forEach(el => el.onclick = () => openSheet(a, list, list.findIndex(g => g.id === el.dataset.g)));
+    main.querySelectorAll('[data-jump]').forEach(el => el.onclick = e => { e.preventDefault(); document.getElementById('stage-' + el.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
     if (openGen) { const i = list.findIndex(g => g.id === openGen); if (i >= 0) openSheet(a, list, i); }
-    window.scrollTo(0, 0);
+    else window.scrollTo(0, 0);
   }
 
   /* ================= Review sheet ================= */
 
   function openSheet(a, list, index) {
     const g = list[index];
-    review = { asset: a, list, index, draft: { verdict: g.verdict === 'superseded' ? 'pending' : g.verdict, issues: g.issues.slice(), notes: g.notes || '' } };
+    review = { asset: a, list, index, draft: { verdict: g.verdict === 'superseded' ? 'pending' : g.verdict, issues: g.issues.slice(), failure: (g.failure || []).slice(), notes: g.notes || '' } };
     drawSheet();
     sheetEl.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -465,15 +540,18 @@
     const g = list[index];
     const reviewer = localStorage.getItem('assetReviewer') || '';
     const v = draft.verdict;
+    const replaced = a.generations.find(x => x !== g && x.verdict === 'approved' && slotOf(x) === slotOf(g));
     sheetEl.innerHTML =
       '<div class="sheet"><div class="img">' +
-        '<img src="' + imgUrl(a, g) + '" alt="">' +
+        media(a, g) +
         (index > 0 ? '<button class="nav-btn prev" title="Previous (←)">‹</button>' : '') +
         (index < list.length - 1 ? '<button class="nav-btn next" title="Next (→)">›</button>' : '') +
       '</div><div class="side" style="position:relative">' +
         '<button class="close" title="Close (Esc)">✕</button>' +
         '<div><div style="font-size:14px;color:var(--muted)">' + esc(a.name) + ' · ' + (index + 1) + ' of ' + list.length + '</div>' +
-        '<h2>' + g.id + ' ' + pillHtml(g.verdict) + '</h2></div>' +
+        '<h2>' + g.id + ' ' + pillHtml(g.verdict) + '</h2>' +
+        '<div style="font-size:15px;margin-top:4px"><b>' + esc(stageLabel(g.stage)) + '</b> · ' + esc(kindLabel(g.kind)) + '</div></div>' +
+        ((g.basedOnVerdict === 'rejected' || g.basedOnVerdict === 'failed') ? '<div class="warn-box">⚠ Made from ' + esc(g.basedOn) + ', which was ' + (g.basedOnVerdict === 'failed' ? 'marked as failed' : 'rejected as a design') + '. Check before building further on it.</div>' : '') +
         '<div class="creator"><span class="av">' + (g.creatorType === 'agent' ? '🤖' : g.creatorType === 'human' ? '👤' : '❔') + '</span><div>' +
           '<div class="nm">' + esc(g.creatorName || 'Unknown creator') + '</div>' +
           '<div class="sub">' + (g.creatorType === 'agent' ? 'Agent' + (g.agentModel ? ' · ' + esc(g.agentModel) : '') : g.creatorType === 'human' ? 'Human' : 'creator_type missing') +
@@ -481,6 +559,7 @@
           '<span style="margin-left:auto">' + typePill(a.type) + '</span></div>' +
         '<div class="kv"><span>Prompt</span><span>' + esc(g.promptVersion || '—') + '</span>' +
           '<span>Tool</span><span>' + esc(g.tool || '—') + '</span>' +
+          (g.basedOn ? '<span>Made from</span><span><a href="#/asset/' + encodeURIComponent(a.id) + '/' + esc(g.basedOn) + '">' + esc(g.basedOn) + '</a> ' + (g.basedOnVerdict ? pillHtml(g.basedOnVerdict) : '') + '</span>' : '') +
           (g.attachments && g.attachments.length ? '<span>Attached</span><span>' + g.attachments.map(esc).join(', ') + '</span>' : '') +
           '<span>File</span><span><a href="' + 'assets/' + encodeURIComponent(a.id) + '/' + encodeURIComponent(g.md) + '" target="_blank" rel="noopener"><code class="cmd">' + esc(a.id + '/' + g.md) + '</code></a></span>' +
           (g.reviewed ? '<span>Reviewed</span><span>' + esc(g.reviewer || '—') + ' · ' + esc(g.reviewed) + '</span>' : '') +
@@ -488,15 +567,20 @@
         '</div>' +
         (g.creatorNotes ? '<div style="font-size:14px;color:var(--muted)">“' + esc(g.creatorNotes) + '”</div>' : '') +
         (g.prompt ? '<details class="prompt"><summary>Show prompt</summary><pre>' + esc(g.prompt) + '</pre></details>' : '') +
-        '<div><label class="h">Verdict</label><div class="verdicts">' +
+        '<div><label class="h">Verdict</label><div class="verdicts four">' +
           '<button class="approve' + (v === 'approved' ? ' on' : '') + '" data-v="approved">Approve<span class="k">A</span></button>' +
-          '<button class="reject' + (v === 'rejected' ? ' on' : '') + '" data-v="rejected">Reject<span class="k">R</span></button>' +
+          '<button class="reject' + (v === 'rejected' ? ' on' : '') + '" data-v="rejected" title="The design is wrong">Reject design<span class="k">R</span></button>' +
+          '<button class="fail' + (v === 'failed' ? ' on' : '') + '" data-v="failed" title="The generation broke">Failed<span class="k">F</span></button>' +
           '<button class="pending' + (v === 'pending' ? ' on' : '') + '" data-v="pending">Undecided<span class="k">U</span></button>' +
-        '</div>' + (a.approvedGeneration && a.approvedGeneration !== g.id && v === 'approved' ? '<div style="font-size:12px;color:var(--orange);margin-top:6px">Approving this replaces ' + a.approvedGeneration + '.</div>' : '') + '</div>' +
-        '<div><label class="h">What went wrong</label><div class="chips">' +
+        '</div>' + (replaced && v === 'approved' ? '<div style="font-size:12px;color:var(--orange);margin-top:6px">Approving this replaces ' + replaced.id + ' as the approved ' + esc(kindLabel(g.kind)) + '.</div>' : '') + '</div>' +
+        (v === 'rejected' ? '<div><label class="h">Why the design is rejected</label><div class="chips">' +
           Object.entries(data.issues).map(([k, it]) => '<button class="chip' + (draft.issues.includes(k) ? ' on' : '') + '" data-i="' + k + '" title="Feeds back into ' + esc(it.section) + '">' + esc(it.label) + '</button>').join('') +
-        '</div></div>' +
-        '<div><label class="h">Notes for the style guide</label><textarea id="notes" rows="4" placeholder="What went wrong, or what worked and should become a rule">' + esc(draft.notes) + '</textarea></div>' +
+        '</div></div>' : '') +
+        (v === 'failed' ? '<div><label class="h">What broke</label><div class="chips">' +
+          Object.entries(data.failures).map(([k, label]) => '<button class="chip fail' + (draft.failure.includes(k) ? ' on' : '') + '" data-f="' + k + '">' + esc(label) + '</button>').join('') +
+        '</div></div>' : '') +
+        '<div><label class="h">' + (v === 'approved' ? 'What worked' : v === 'failed' ? 'What happened' : 'Notes for the style guide') + '</label><textarea id="notes" rows="4" placeholder="' +
+          (v === 'approved' ? 'What made this the keeper, if it should become a rule' : v === 'failed' ? 'What broke, so the prompt or pipeline can be made more reliable' : 'What is wrong with the design') + '">' + esc(draft.notes) + '</textarea></div>' +
         '<div><label class="h">Reviewer</label><input class="txt" id="reviewer" value="' + esc(reviewer) + '" placeholder="Your name"></div>' +
         '<div class="actions"><button class="pill small" id="save">Save</button><button class="pill small ghost" id="savenext">Save &amp; next</button>' +
         '<span class="hint">⌘/Ctrl+Enter saves</span></div>' +
@@ -508,8 +592,10 @@
     sheetEl.querySelectorAll('.verdicts button').forEach(b => b.onclick = () => { syncDraft(); review.draft.verdict = b.dataset.v; drawSheet(); });
     sheetEl.querySelectorAll('.chip').forEach(b => b.onclick = () => {
       syncDraft();
-      const i = review.draft.issues.indexOf(b.dataset.i);
-      if (i >= 0) review.draft.issues.splice(i, 1); else review.draft.issues.push(b.dataset.i);
+      const arr = b.dataset.f ? review.draft.failure : review.draft.issues;
+      const key = b.dataset.f || b.dataset.i;
+      const i = arr.indexOf(key);
+      if (i >= 0) arr.splice(i, 1); else arr.push(key);
       drawSheet();
     });
     sheetEl.querySelector('#save').onclick = () => save(false);
@@ -535,18 +621,22 @@
     const { asset: a, list, index, draft } = review;
     const g = list[index];
     if (draft.verdict === 'rejected' && !draft.issues.length && !draft.notes.trim()) {
-      toast('Say what went wrong: pick a tag or write a note'); return;
+      toast('Say why the design is rejected: pick a tag or write a note'); return;
+    }
+    if (draft.verdict === 'failed' && !draft.failure.length && !draft.notes.trim()) {
+      toast('Say what broke: pick a reason or write a note'); return;
     }
     try {
       const r = await fetch('/api/review', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ asset: a.id, generation: g.id, verdict: draft.verdict, notes: draft.notes, issues: draft.issues, reviewer: localStorage.getItem('assetReviewer') || '' }) });
+        body: JSON.stringify({ asset: a.id, generation: g.id, verdict: draft.verdict, notes: draft.notes,
+          issues: draft.verdict === 'rejected' ? draft.issues : [], failure: draft.verdict === 'failed' ? draft.failure : [], reviewer: localStorage.getItem('assetReviewer') || '' }) });
       const res = await r.json();
       if (!r.ok) throw new Error(res.error || r.status);
       await load();
       const fresh = data.assets.find(x => x.id === a.id);
       const freshList = orderedGens(fresh);
       toast(g.id + ': ' + (STATUS_LABEL[draft.verdict] || draft.verdict));
-      renderAsset(fresh.id);
+      renderAsset(fresh.id, '__none');
       let i = index;
       if (next) {
         // next generation still awaiting review, else simply the next one
@@ -566,7 +656,7 @@
     if (e.key === 'Escape') { closeSheet(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); save(true); return; }
     if (typing) return;
-    const keys = { a: 'approved', r: 'rejected', u: 'pending' };
+    const keys = { a: 'approved', r: 'rejected', f: 'failed', u: 'pending' };
     if (keys[e.key.toLowerCase()]) { syncDraft(); review.draft.verdict = keys[e.key.toLowerCase()]; drawSheet(); }
     else if (e.key === 'ArrowLeft') move(-1);
     else if (e.key === 'ArrowRight') move(1);
@@ -582,10 +672,12 @@
       if (g.verdict === 'rejected') {
         const files = [...new Set(g.issues.map(i => data.issues[i]?.section).filter(Boolean))];
         (files.length ? files : [(a.styleGuide || 'prompt-library.md').split('#')[0]]).forEach(f => (bySection[f] = bySection[f] || []).push([a, g]));
-      } else keep.push([a, g]);
+      } else if (g.verdict === 'failed') (bySection.__failed = bySection.__failed || []).push([a, g]);
+      else keep.push([a, g]);
     }));
+    const failedList = bySection.__failed || []; delete bySection.__failed;
     const item = ([a, g]) => '<li><a href="#/asset/' + encodeURIComponent(a.id) + '/' + g.id + '">' + esc(a.name) + ' ' + g.id + '</a> ' +
-      '<span class="who">(' + (g.issues.map(i => data.issues[i]?.label || i).join(', ') || 'no tag') + ')</span>: ' + esc(g.notes || '—') + '</li>';
+      '<span class="who">(' + ([...g.issues.map(i => data.issues[i]?.label || i), ...(g.failure || []).map(f => data.failures[f] || f)].join(', ') || 'no tag') + ')</span>: ' + esc(g.notes || '—') + '</li>';
     const sections = Object.keys(bySection).sort();
 
     main.innerHTML =
@@ -595,8 +687,9 @@
       '<div class="stat"><div class="n">' + data.reports.length + '</div><div class="l">Reports</div></div></div></header>' +
 
       '<section class="band alt"><div class="wrap"><h2 class="big">Open lessons.</h2><p class="lead">Grouped by the style guide section they point at.</p>' +
-      (sections.length || keep.length ?
+      (sections.length || keep.length || failedList.length ?
         '<div class="fb-sections">' + sections.map(f => '<div class="fb"><h3>Fix · ' + esc(f.replace(/\.md$/, '').replace(/-/g, ' ')) + '</h3><div class="file">Styleguide/' + esc(f) + '</div><ul>' + bySection[f].map(item).join('') + '</ul></div>').join('') +
+        (failedList.length ? '<div class="fb"><h3>Failed generations</h3><div class="file">make the prompt or pipeline more reliable</div><ul>' + failedList.map(item).join('') + '</ul></div>' : '') +
         (keep.length ? '<div class="fb"><h3>Keep doing</h3><div class="file">notes on approved takes</div><ul>' + keep.map(item).join('') + '</ul></div>' : '') + '</div>'
         : '<div class="empty">No open lessons. Every review note is already in a report.</div>') +
       '<div class="cmdbox"><span class="c"># In Claude Code, from the repo root:</span><br>/asset-feedback<br><br>' +

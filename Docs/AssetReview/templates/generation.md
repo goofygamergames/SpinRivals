@@ -2,6 +2,9 @@
 generation: g001
 asset: spin-button
 asset_type: ui
+stage: design
+kind: element
+based_on:
 image: g001.png
 created: 2026-12-14
 creator_type: agent
@@ -15,6 +18,7 @@ verdict: pending
 reviewer:
 reviewed:
 issues:
+failure:
 feedback:
 ---
 # g001
@@ -27,12 +31,17 @@ Who made it:
   creator_name  the person's name, or the agent's name (Claude Code, a subagent's name...)
   agent_model   agents only: the model id (claude-opus-5-5); empty for a human
   requested_by  the person the art was made for
+Where it sits in the pipeline:
+  stage         design | 3d | rig | unity  (only the stages of the asset's type)
+  kind          design: concept, turnaround, key-poses, element; 3d: 3d-turnaround, model, 3d-key-poses;
+                rig: rig, animation; unity: in-game; any stage: other
+  based_on      the generation it was made from (a 3D take: the 2D turnaround it converts), or empty
 How it was made:
   asset_type    same as the asset's type
-  tool          image tool and model
+  tool          tool and model (image generator, 3D generator, rigging tool, Unity version)
   prompt_version  the style guide prompt version (v1, v2...); a changed prompt is a new version
   attachments   reference images attached to the prompt, comma-separated
-Review fields (verdict, reviewer, reviewed, issues, feedback) and "Review notes" are filled in by the
+Review fields (verdict, reviewer, reviewed, issues, failure, feedback) and "Review notes" are filled in by the
 review page or review.py review: leave them as they are.
 -->
 

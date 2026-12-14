@@ -5,7 +5,6 @@ type: ui
 style_guide: prompt-library.md
 requested_by: Style guide example
 created: 2026-12-14
-approved: g002
 example: true
 retired:
 ---

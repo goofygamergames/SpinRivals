@@ -7,7 +7,7 @@ review.py or by an agent shows up on the next refresh. Reviews made on the page 
 the generation's .md and, when sheet.json is set up, pushed to the Google Sheet.
 
   GET  /api/data     every asset, the types and colours, the issue tags, the reports, the sheet status
-  POST /api/review   {"asset", "generation", "verdict", "notes", "issues", "reviewer"}
+  POST /api/review   {"asset", "generation", "verdict", "notes", "issues", "failure", "reviewer"}
 
 Usage:
     python serve.py              # http://localhost:8042
@@ -59,12 +59,14 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?")[0] == "/api/data":
             assets = review.all_assets()
-            for a in assets:
-                a["status"] = review.derived_status(a)
             self.send_json({
                 "assets": review.public(assets),
                 "types": {k: {"label": v[0], "color": v[1]} for k, v in review.TYPES.items()},
+                "stages": {k: {"label": v[0], "description": v[1], "kinds": v[2]} for k, v in review.STAGES.items()},
+                "kinds": review.KIND_LABELS,
+                "pipelines": review.PIPELINES,
                 "issues": {k: {"label": v[0], "section": v[1]} for k, v in review.ISSUES.items()},
+                "failures": review.FAILURES,
                 "reports": review.list_reports(),
                 "openLessons": len(review.open_lessons(assets)),
                 "sheet": {"configured": bool(review.sheet_config()), **sheet_state},
@@ -80,10 +82,9 @@ class Handler(SimpleHTTPRequestHandler):
             data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
             asset, changed = review.set_verdict(
                 data["asset"], data["generation"], data["verdict"],
-                data.get("notes", ""), data.get("issues", []), data.get("reviewer", ""))
+                data.get("notes", ""), data.get("issues", []), data.get("reviewer", ""), data.get("failure", []))
             if review.sheet_config():
                 push_to_sheet([review.sheet_row(asset, g, "review") for g in asset["generations"] if g["id"] in changed])
-            asset["status"] = review.derived_status(asset)
             self.send_json({"ok": True, "asset": review.public(asset)})
         except review.ReviewError as e:
             self.send_json({"error": str(e)}, 400)

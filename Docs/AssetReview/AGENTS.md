@@ -15,9 +15,15 @@ Read `README.md` in this folder for the loop and the commands; run every command
      The id is lowercase kebab-case (`footman-2d-turnaround`, `spin-button`). Reuse the existing asset when
      the art is another take of the same thing: check `python review.py status` first.
      Types: `ui`, `unit`, `ruler`, `environment`, `prop`, `vfx`, `screen`, `other`.
-   - Each take: `python review.py add <id> <image> --prompt-version <vN> --tool "<image tool and model>"
-     --creator-type agent --creator-name "<your agent name>" --agent-model <your model id>
-     --requested-by "<the person who asked>" --prompt-file <file>`.
+   - Each take: `python review.py add <id> <file> --stage <stage> --kind <kind> --prompt-version <vN>
+     --tool "<tool and model>" --creator-type agent --creator-name "<your agent name>"
+     --agent-model <your model id> --requested-by "<the person who asked>" --prompt-file <file>`.
+   - **Pick the stage and kind** (README.md → Pipeline stages): Prompt 1 → `--stage design --kind turnaround`,
+     Prompt 2 → `design key-poses`, Prompt 3 → `3d 3d-turnaround`, Prompt 4 → `3d 3d-key-poses`; a UI element is
+     `design element`; rigs and clips go in `rig`; captures from Unity in `unity in-game`.
+   - **Say what it was made from** with `--based-on <gen>` (Prompt 3 from the picked Prompt 1 take, and so on).
+     Only build on an **approved** take: never start the 3D stage from a design that is rejected or still
+     awaiting review, unless the user asks.
      A subagent registers its own takes under its own name, with the parent's requester.
    - Always pass the exact prompt, and `--attachments` for the reference images you attached, so a
      reviewer can see why it came out that way.
@@ -32,9 +38,13 @@ Read `README.md` in this folder for the loop and the commands; run every command
 ## When asked to review
 
 Only when a person asks you to review, and say that your verdicts are suggestions:
-`python review.py review <id> <gen> approve|reject --issues <tags> --notes "..." --reviewer "agent (suggested)"`.
-A rejection must have at least one issue tag or a note saying what went wrong. Approving a take replaces
-the asset's previously approved one.
+`python review.py review <id> <gen> approve|reject|fail --issues <tags> | --failure <reasons> --notes "..." --reviewer "agent (suggested)"`.
+- **reject** = the generation worked but the design is wrong; needs an issue tag (`--issues`) or a note.
+- **fail** = the generation broke (blank, cut off, glitches, ignored the references, broken rig or import);
+  needs a failure reason (`--failure`) or a note.
+- **approve** replaces the previously approved take of the same stage and kind.
+You may mark an obviously broken output as failed yourself right after generating it (a blank image, a cut-off
+sheet), with the reason, and then try again.
 
 ## The feedback loop (`/asset-feedback`)
 

@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
-"""Asset Review for Spin Rivals: track generated art, review it, and feed the lessons back
-into the style guide (../Styleguide).
+"""Asset Review for Spin Rivals: track generated art through its pipeline, review it, and feed the
+lessons back into the style guide (../Styleguide).
 
 Everything is markdown, one folder per asset:
-    assets/<asset-id>/asset.md          what the asset is (name, type, style guide section, approved take)
-    assets/<asset-id>/<gen>.md          one file per generation: who made it, how, the prompt, the review
-    assets/<asset-id>/<gen>.png         the generation's image (same name as its .md)
+    assets/<asset-id>/asset.md          what the asset is: name, type, style guide section
+    assets/<asset-id>/<gen>.md          one file per generation: stage, who made it, how, the prompt, the review
+    assets/<asset-id>/<gen>.png         the generation's image or clip (same name as its .md)
 Templates are in templates/. Any .md dropped in an asset folder shows up on the review page.
+
+Every generation belongs to a stage of the asset's pipeline (Design -> 3D -> Rig -> Unity) and a kind
+within it (turnaround, key-poses, model, ...). Each stage + kind is a slot with at most one approved take.
+
+Verdicts: pending | approved | rejected (the design is turned down) | failed (the generation broke)
+          | superseded (a later take in the same slot was approved)
 
 Commands:
   python review.py new <id> --name "SPIN button" --type ui --section prompt-library.md --by NAME
-  python review.py add <id> <image> --prompt-version v1 --tool "Nano Banana" --creator-type agent
-                        --creator-name "Claude Code" [--agent-model claude-opus-5-5] [--requested-by NAME]
-                        [--prompt "..." | --prompt-file FILE] [--notes "..."] [--attachments a.png,b.png]
-  python review.py review <id> <gen> approve|reject|pending [--notes "..."] [--issues a,b] [--reviewer NAME]
+  python review.py add <id> <image> --stage design --kind turnaround --prompt-version v1 --tool "Nano Banana"
+                        --creator-type agent --creator-name "Claude Code" [--agent-model claude-opus-5-5]
+                        [--based-on g001] [--requested-by NAME] [--prompt "..." | --prompt-file FILE]
+                        [--notes "..."] [--attachments a.png,b.png]
+  python review.py review <id> <gen> approve|reject|fail|pending [--notes "..."] [--issues a,b]
+                        [--failure blank,cut-off] [--reviewer NAME]
   python review.py status [<id>]
   python review.py feedback [--dry-run]           collect open review notes into feedback/<report>.md
   python review.py applied <report> --summary "what changed in the style guide"
@@ -39,8 +47,8 @@ SHEET_CONFIG = ROOT / "sheet.json"
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 GEN_RE = re.compile(r"^g(\d{3,})$")
-IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif")
-VERDICTS = ("pending", "approved", "rejected", "superseded")
+MEDIA_EXT = (".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".mp4", ".webm")
+VERDICTS = ("pending", "approved", "rejected", "failed", "superseded")
 CREATOR_TYPES = ("agent", "human")
 
 # Asset types: label and colour. The review page draws its legend from this list.
@@ -55,8 +63,33 @@ TYPES = {
     "other": ("Other", "#8b8d98"),
 }
 
-# Issue tags a reviewer can put on a generation. Each points at the style guide section that should
-# be made clearer when the tag keeps coming back.
+# The pipeline stages, in order, with the kinds of take each holds (the first is the default).
+STAGES = {
+    "design": ("Design", "2D concepts, turnarounds and key poses",
+               ["concept", "turnaround", "key-poses", "element", "other"]),
+    "3d": ("3D", "3D turnarounds, models and 3D pose sheets", ["3d-turnaround", "model", "3d-key-poses", "other"]),
+    "rig": ("Rig", "Rigs and animation tests", ["rig", "animation", "other"]),
+    "unity": ("Unity", "In game: captures from the Editor or a build", ["in-game", "other"]),
+}
+KIND_LABELS = {
+    "concept": "Concepts", "turnaround": "2D turnaround", "key-poses": "Key poses", "element": "Element",
+    "3d-turnaround": "3D turnaround", "model": "Model", "3d-key-poses": "3D key pose sheet", "rig": "Rig",
+    "animation": "Animation", "in-game": "In game", "other": "Other",
+}
+# Which stages each asset type goes through.
+PIPELINES = {
+    "ui": ["design", "unity"],
+    "unit": ["design", "3d", "rig", "unity"],
+    "ruler": ["design", "3d", "rig", "unity"],
+    "environment": ["design", "3d", "unity"],
+    "prop": ["design", "3d", "unity"],
+    "vfx": ["design", "unity"],
+    "screen": ["design", "unity"],
+    "other": ["design", "3d", "rig", "unity"],
+}
+
+# Why a design is REJECTED. Each tag points at the style guide section that should get clearer when the tag
+# keeps coming back.
 ISSUES = {
     "off-style": ("Off style", "core-visual-rules.md"),
     "proportions": ("Proportions / silhouette", "character-style.md"),
@@ -74,10 +107,23 @@ ISSUES = {
     "prompt-ignored": ("Prompt instruction ignored", "prompt-library.md"),
 }
 
-ASSET_FIELDS = ["asset", "name", "type", "style_guide", "requested_by", "created", "approved", "example", "retired"]
-GEN_FIELDS = ["generation", "asset", "asset_type", "image", "created", "creator_type", "creator_name", "agent_model",
-              "requested_by", "tool", "prompt_version", "attachments", "verdict", "reviewer", "reviewed", "issues",
-              "feedback"]
+# Why a generation FAILED: the output is broken, whatever the design.
+FAILURES = {
+    "blank": "Blank or broken image",
+    "cut-off": "Cut off / cropped",
+    "artifacts": "Glitches / artifacts",
+    "wrong-subject": "Wrong subject or layout",
+    "ignored-references": "Ignored the attached images",
+    "wrong-format": "Wrong size, ratio or format",
+    "import-error": "Broken rig, import or build",
+    "tool-error": "Tool or pipeline error",
+    "other": "Other",
+}
+
+ASSET_FIELDS = ["asset", "name", "type", "style_guide", "requested_by", "created", "example", "retired"]
+GEN_FIELDS = ["generation", "asset", "asset_type", "stage", "kind", "based_on", "image", "created", "creator_type",
+              "creator_name", "agent_model", "requested_by", "tool", "prompt_version", "attachments", "verdict",
+              "reviewer", "reviewed", "issues", "failure", "feedback"]
 GEN_SECTIONS = ["Prompt", "Creator notes", "Review notes"]
 
 
@@ -152,11 +198,16 @@ def asset_dir(asset_id):
 def gen_from_md(path, asset_id):
     meta, body = read_doc(path)
     gid = meta.get("generation") or path.stem
-    image = meta.get("image") or next((path.stem + e for e in IMAGE_EXT if (path.parent / (path.stem + e)).exists()), "")
+    image = meta.get("image") or next((path.stem + e for e in MEDIA_EXT if (path.parent / (path.stem + e)).exists()), "")
+    stage = (meta.get("stage") or "design").lower()
+    kind = (meta.get("kind") or (STAGES[stage][2][0] if stage in STAGES else "other")).lower()
     return {
         "id": gid,
         "asset": meta.get("asset") or asset_id,
         "assetType": meta.get("asset_type", ""),
+        "stage": stage,
+        "kind": kind,
+        "basedOn": meta.get("based_on", ""),
         "file": image,
         "md": path.name,
         "created": meta.get("created", ""),
@@ -171,6 +222,7 @@ def gen_from_md(path, asset_id):
         "reviewer": meta.get("reviewer", ""),
         "reviewed": meta.get("reviewed", ""),
         "issues": as_list(meta.get("issues")),
+        "failure": as_list(meta.get("failure")),
         "feedback": meta.get("feedback") or None,
         "prompt": unfence(get_section(body, "Prompt")),
         "creatorNotes": get_section(body, "Creator notes"),
@@ -183,18 +235,19 @@ def save_gen(asset_id, g):
     path = asset_dir(asset_id) / (g.get("md") or g["id"] + ".md")
     body = read_doc(path)[1] if path.exists() else ""
     meta = {
-        "generation": g["id"], "asset": asset_id, "asset_type": g.get("assetType", ""), "image": g.get("file", ""),
+        "generation": g["id"], "asset": asset_id, "asset_type": g.get("assetType", ""), "stage": g.get("stage", ""),
+        "kind": g.get("kind", ""), "based_on": g.get("basedOn", ""), "image": g.get("file", ""),
         "created": g.get("created", ""), "creator_type": g.get("creatorType", ""),
         "creator_name": g.get("creatorName", ""), "agent_model": g.get("agentModel", ""),
         "requested_by": g.get("requestedBy", ""), "tool": g.get("tool", ""),
         "prompt_version": g.get("promptVersion", ""), "attachments": ", ".join(g.get("attachments", [])),
         "verdict": g.get("verdict", "pending"), "reviewer": g.get("reviewer", ""), "reviewed": g.get("reviewed", ""),
-        "issues": ", ".join(g.get("issues", [])), "feedback": g.get("feedback") or "",
+        "issues": ", ".join(g.get("issues", [])), "failure": ", ".join(g.get("failure", [])),
+        "feedback": g.get("feedback") or "",
         **g.get("_extra", {}),
     }
     if not path.exists():
-        body = (f"# {g['id']}\n\n"
-                + "".join(f"## {s}\n\n" for s in GEN_SECTIONS))
+        body = f"# {g['id']}\n\n" + "".join(f"## {s}\n\n" for s in GEN_SECTIONS)
         if g.get("prompt"):
             body = set_section(body, "Prompt", "```text\n" + g["prompt"].strip() + "\n```")
         if g.get("creatorNotes"):
@@ -206,6 +259,61 @@ def save_gen(asset_id, g):
 def gen_sort_key(g):
     m = GEN_RE.match(g["id"])
     return (0, int(m.group(1)), "") if m else (1, 0, g["created"] + g["id"])
+
+
+def slot(g):
+    return f"{g['stage']}/{g['kind']}"
+
+
+def stage_status(gens):
+    """not-started / in-review / approved (every kind with takes has an approved one) / needs-work."""
+    if not gens:
+        return "not-started"
+    kinds = {g["kind"] for g in gens}
+    approved = {g["kind"] for g in gens if g["verdict"] == "approved"}
+    if any(g["verdict"] == "pending" for g in gens):
+        return "in-review"
+    return "approved" if kinds <= approved else "needs-work"
+
+
+def pipeline_of(asset_type):
+    return PIPELINES.get(asset_type, PIPELINES["other"])
+
+
+def summarize(a):
+    """Stages, overall status, the cover take and design-rejection warnings; computed, never stored."""
+    gens = a["generations"]
+    by_id = {g["id"]: g for g in gens}
+    for g in gens:
+        base = by_id.get(g["basedOn"]) if g["basedOn"] else None
+        g["basedOnVerdict"] = base["verdict"] if base else ""
+    stages = []
+    order = pipeline_of(a["type"]) + [s for s in STAGES if s not in pipeline_of(a["type"])
+                                      and any(g["stage"] == s for g in gens)]
+    for s in order:
+        sg = [g for g in gens if g["stage"] == s]
+        stages.append({"stage": s, "label": STAGES.get(s, (s,))[0], "status": stage_status(sg),
+                       "approved": [g["id"] for g in sg if g["verdict"] == "approved"],
+                       "inPipeline": s in pipeline_of(a["type"]), "count": len(sg)})
+    in_pipe = [x for x in stages if x["inPipeline"]]
+    current = next((x["stage"] for x in in_pipe if x["status"] != "approved"), None)
+    if a.get("retired"):
+        status = "retired"
+    elif not gens:
+        status = "waiting"
+    elif any(g["verdict"] == "pending" for g in gens):
+        status = "in-review"
+    elif current is None:
+        status = "approved"
+    elif any(x["status"] == "needs-work" for x in in_pipe):
+        status = "needs-work"
+    else:
+        status = "in-progress"
+    approved = [g for g in gens if g["verdict"] == "approved"]
+    cover = (sorted(approved, key=lambda g: (list(STAGES).index(g["stage"]) if g["stage"] in STAGES else -1,
+                                             gen_sort_key(g)))[-1:] or gens[-1:] or [None])[0]
+    a.update(stages=stages, status=status, currentStage=current, cover=cover["id"] if cover else None)
+    return a
 
 
 def load_asset(asset_id, must_exist=True):
@@ -225,17 +333,13 @@ def load_asset(asset_id, must_exist=True):
         "styleGuide": meta.get("style_guide", ""),
         "requestedBy": meta.get("requested_by", ""),
         "created": meta.get("created", ""),
-        "approvedGeneration": meta.get("approved") or None,
         "example": meta.get("example", "").lower() == "true",
         "retired": meta.get("retired", "").lower() == "true",
         "description": strip_comments(re.sub(r"^#\s.*$", "", body, count=1, flags=re.M)),
         "generations": gens,
-        "_extra": {k: v for k, v in meta.items() if k not in ASSET_FIELDS},
+        "_extra": {k: v for k, v in meta.items() if k not in ASSET_FIELDS + ["approved"]},
     }
-    # the approved take is whichever generation file says so, if asset.md is out of date
-    if not a["approvedGeneration"]:
-        a["approvedGeneration"] = next((g["id"] for g in gens if g["verdict"] == "approved"), None)
-    return a
+    return summarize(a)
 
 
 def save_asset_md(a):
@@ -243,10 +347,9 @@ def save_asset_md(a):
     body = read_doc(path)[1] if path.exists() else f"# {a['name']}\n\n{a.get('description', '')}\n"
     meta = {"asset": a["id"], "name": a["name"], "type": a["type"], "style_guide": a.get("styleGuide", ""),
             "requested_by": a.get("requestedBy", ""), "created": a.get("created", ""),
-            "approved": a.get("approvedGeneration") or "",
             "example": "true" if a.get("example") else "", "retired": "true" if a.get("retired") else "",
             **a.get("_extra", {})}
-    write_doc(path, {k: v for k, v in meta.items() if v != "" or k in ("approved",)}, ASSET_FIELDS, body)
+    write_doc(path, meta, ASSET_FIELDS, body)
 
 
 def all_assets():
@@ -260,20 +363,6 @@ def find_gen(asset, gen_id):
         if g["id"] == gen_id:
             return g
     die(f"asset {asset['id']!r} has no generation {gen_id!r}")
-
-
-def derived_status(asset):
-    """waiting (no art) / in-review (a take awaits review) / approved / needs-work (all rejected)."""
-    if asset.get("retired"):
-        return "retired"
-    gens = asset.get("generations", [])
-    if asset.get("approvedGeneration"):
-        return "approved"
-    if not gens:
-        return "waiting"
-    if any(g["verdict"] == "pending" for g in gens):
-        return "in-review"
-    return "needs-work"
 
 
 def public(obj):
@@ -293,77 +382,89 @@ def new_asset(asset_id, name, type_, section, by, description="", example=False)
     if type_ not in TYPES:
         die(f"type must be one of: {', '.join(TYPES)}")
     asset_dir(asset_id).mkdir(parents=True, exist_ok=True)
-    a = {"id": asset_id, "name": name, "type": type_, "styleGuide": section or "", "requestedBy": by or "",
-         "created": today(), "approvedGeneration": None, "example": example, "description": description}
-    save_asset_md(a)
+    save_asset_md({"id": asset_id, "name": name, "type": type_, "styleGuide": section or "", "requestedBy": by or "",
+                   "created": today(), "example": example, "description": description})
     return load_asset(asset_id)
 
 
-def add_generation(asset_id, image, prompt_version, tool, creator_type, creator_name, agent_model="",
-                   requested_by="", prompt="", notes="", attachments=()):
+def add_generation(asset_id, image, stage, kind, prompt_version, tool, creator_type, creator_name, agent_model="",
+                   requested_by="", prompt="", notes="", attachments=(), based_on=""):
     a = load_asset(asset_id)
     if not a["registered"]:
         die(f"asset {asset_id!r} has no asset.md; create it with: python review.py new {asset_id} ...")
+    if stage not in STAGES:
+        die(f"--stage must be one of: {', '.join(STAGES)}")
+    if stage not in pipeline_of(a["type"]):
+        die(f"a {TYPES[a['type']][0]} has no {STAGES[stage][0]} stage (its stages: {', '.join(pipeline_of(a['type']))})")
+    kind = kind or STAGES[stage][2][0]
+    if kind not in STAGES[stage][2]:
+        die(f"--kind for {stage} must be one of: {', '.join(STAGES[stage][2])}")
+    if based_on:
+        find_gen(a, based_on)
     if creator_type not in CREATOR_TYPES:
         die("--creator-type must be agent or human")
     if not creator_name:
         die("--creator-name is required (the person's name, or the agent's name)")
     src = Path(image)
     if not src.is_file():
-        die(f"image not found: {image}")
-    if src.suffix.lower() not in IMAGE_EXT:
-        die(f"unsupported image type {src.suffix} (use {', '.join(IMAGE_EXT)})")
+        die(f"file not found: {image}")
+    if src.suffix.lower() not in MEDIA_EXT:
+        die(f"unsupported file type {src.suffix} (use {', '.join(MEDIA_EXT)})")
     nums = [int(m.group(1)) for g in a["generations"] if (m := GEN_RE.match(g["id"]))]
     gen_id = f"g{1 + max(nums or [0]):03d}"
     dest = asset_dir(asset_id) / (gen_id + src.suffix.lower())
     shutil.copyfile(src, dest)
-    g = {"id": gen_id, "assetType": a["type"], "file": dest.name, "md": gen_id + ".md", "created": today(),
-         "creatorType": creator_type, "creatorName": creator_name, "agentModel": agent_model or "",
+    g = {"id": gen_id, "assetType": a["type"], "stage": stage, "kind": kind, "basedOn": based_on or "",
+         "file": dest.name, "md": gen_id + ".md", "created": today(), "creatorType": creator_type,
+         "creatorName": creator_name, "agentModel": agent_model or "",
          "requestedBy": requested_by or a.get("requestedBy", ""), "tool": tool or "",
          "promptVersion": prompt_version or "", "attachments": list(attachments or []), "verdict": "pending",
-         "reviewer": "", "reviewed": "", "issues": [], "feedback": None, "prompt": prompt or "",
+         "reviewer": "", "reviewed": "", "issues": [], "failure": [], "feedback": None, "prompt": prompt or "",
          "creatorNotes": notes or "", "notes": ""}
     save_gen(asset_id, g)
     return load_asset(asset_id), g
 
 
-def set_verdict(asset_id, gen_id, verdict, notes=None, issues=None, reviewer=""):
-    if verdict not in ("pending", "approved", "rejected"):
-        die("verdict must be approve, reject or pending")
-    bad = [i for i in (issues or []) if i not in ISSUES]
+def set_verdict(asset_id, gen_id, verdict, notes=None, issues=None, reviewer="", failure=None):
+    if verdict not in ("pending", "approved", "rejected", "failed"):
+        die("verdict must be approve, reject, fail or pending")
+    bad = [i for i in (issues or []) if i not in ISSUES] + [f for f in (failure or []) if f not in FAILURES]
     if bad:
-        die(f"unknown issue tag(s) {bad}; known: {', '.join(ISSUES)}")
+        die(f"unknown tag(s) {bad}; issues: {', '.join(ISSUES)}; failures: {', '.join(FAILURES)}")
     a = load_asset(asset_id)
     g = find_gen(a, gen_id)
-    changed = [g]
-
-    if verdict == "approved":
-        prev = a.get("approvedGeneration")
-        if prev and prev != gen_id:
-            old = find_gen(a, prev)
-            old["verdict"] = "superseded"
-            changed.append(old)
-        a["approvedGeneration"] = gen_id
-    elif a.get("approvedGeneration") == gen_id:
-        a["approvedGeneration"] = None
-
-    g["verdict"] = verdict
     if notes is not None:
         g["notes"] = notes.strip()
     if issues is not None:
         g["issues"] = list(dict.fromkeys(issues))
+    if failure is not None:
+        g["failure"] = list(dict.fromkeys(failure))
+    if verdict == "rejected" and not (g["issues"] or g["notes"]):
+        die("a rejected design needs at least one issue tag or a note saying why")
+    if verdict == "failed" and not (g["failure"] or g["notes"]):
+        die("a failed generation needs a failure reason or a note saying what broke")
+    if verdict != "rejected":
+        g["issues"] = [] if verdict == "failed" else g["issues"]
+    if verdict != "failed":
+        g["failure"] = []
+
+    changed = [g]
+    if verdict == "approved":  # one approved take per stage + kind
+        for other in a["generations"]:
+            if other is not g and other["verdict"] == "approved" and slot(other) == slot(g):
+                other["verdict"] = "superseded"
+                changed.append(other)
+    g["verdict"] = verdict
     g["reviewer"] = reviewer or g.get("reviewer", "")
     g["reviewed"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M") if verdict != "pending" else ""
-    # A reviewed take with something to say is a lesson for the style guide, until a report picks it up.
-    has_lesson = verdict in ("approved", "rejected") and (g["notes"] or g["issues"])
+    # A reviewed take with something to say is a lesson, until a feedback report picks it up.
+    has_lesson = verdict in ("approved", "rejected", "failed") and (g["notes"] or g["issues"] or g["failure"])
     if has_lesson and g.get("feedback") in (None, "open"):
         g["feedback"] = "open"
     elif not has_lesson and g.get("feedback") == "open":
         g["feedback"] = None
     for x in changed:
         save_gen(asset_id, x)
-    if a["registered"]:
-        save_asset_md(a)
     return load_asset(asset_id), [x["id"] for x in changed]
 
 
@@ -392,34 +493,43 @@ def next_report_id():
 
 
 def build_report(report_id, lessons):
-    fixes, keeps = {}, []
+    fixes, fails, keeps = {}, [], []
     for a, g in lessons:
         if g["verdict"] == "rejected":
             files = sorted({ISSUES[i][1] for i in g["issues"] if i in ISSUES}) or [a.get("styleGuide") or "prompt-library.md"]
             for f in files:
                 fixes.setdefault(f.split("#")[0], []).append((a, g))
+        elif g["verdict"] == "failed":
+            fails.append((a, g))
         else:
             keeps.append((a, g))
 
-    def line(a, g):
-        tags = ", ".join(ISSUES[i][0] for i in g["issues"] if i in ISSUES) or "no tag"
+    def line(a, g, tags):
         note = g["notes"].replace("\n", " ") or "(no notes)"
-        who = f"{g['creatorType'] or '?'}: {g['creatorName'] or '?'}"
-        return (f"- **{a['name']}** `{a['id']}/{g['id']}` (prompt {g['promptVersion'] or '?'}, "
-                f"{g['tool'] or 'tool ?'}, made by {who}; {tags}): {note}")
+        where = f"{STAGES.get(g['stage'], (g['stage'],))[0]} / {KIND_LABELS.get(g['kind'], g['kind'])}"
+        return (f"- **{a['name']}** `{a['id']}/{g['id']}` ({where}, prompt {g['promptVersion'] or '?'}, "
+                f"{g['tool'] or 'tool ?'}, made by {g['creatorType'] or '?'}: {g['creatorName'] or '?'}; "
+                f"{tags or 'no tag'}): {note}")
 
     out = ["---", f"report: {report_id}", "status: open", f"created: {today()}", f"lessons: {len(lessons)}", "---", "",
            f"# Feedback report {report_id}", "",
            f"{len(lessons)} reviewed generation(s) across {len({a['id'] for a, _ in lessons})} asset(s).",
-           "Work through each style guide section below: make the rule or prompt that let the problem",
-           "through clearer, then fill in *Changes made to the style guide* and run",
+           "Work through each section below: make the rule or prompt that let the problem through clearer,",
+           "then fill in *Changes made to the style guide* and run",
            f"`python review.py applied {report_id} --summary \"...\"`.", "",
-           "## What to fix, by style guide section", ""]
+           "## Rejected designs: what to fix, by style guide section", ""]
     if not fixes:
-        out += ["Nothing rejected in this batch.", ""]
+        out += ["No designs rejected in this batch.", ""]
     for f in sorted(fixes):
-        out += [f"### {section_title(f)} (`Styleguide/{f}`)", ""] + [line(a, g) for a, g in fixes[f]] + [""]
-    out += ["## What worked (keep doing)", ""] + ([line(a, g) for a, g in keeps] or ["Nothing noted on approved takes."])
+        out += [f"### {section_title(f)} (`Styleguide/{f}`)", ""]
+        out += [line(a, g, ", ".join(ISSUES[i][0] for i in g["issues"] if i in ISSUES)) for a, g in fixes[f]] + [""]
+    out += ["## Failed generations", "",
+            "The output broke, whatever the design. Make the prompt (`Styleguide/prompt-library.md`) or the",
+            "pipeline step more reliable: a missing instruction in *Key points*, a reference that should be",
+            "attached, a ratio or size to state.", ""]
+    out += [line(a, g, ", ".join(FAILURES.get(f, f) for f in g["failure"])) for a, g in fails] or ["No failures in this batch."]
+    out += ["", "## What worked (keep doing)", ""]
+    out += [line(a, g, "") for a, g in keeps] or ["Nothing noted on approved takes."]
     out += ["", "## Changes made to the style guide", "", "- [ ] (file, what changed, which lessons it answers)", ""]
     return "\n".join(out)
 
@@ -481,13 +591,15 @@ def sheet_row(a, g, event=""):
     return {
         "key": f"{a['id']}/{g['id']}", "asset": a["id"], "asset_name": a["name"],
         "asset_type": TYPES.get(a["type"], (a["type"],))[0], "generation": g["id"],
-        "verdict": g["verdict"], "issues": ", ".join(ISSUES[i][0] for i in g["issues"] if i in ISSUES),
+        "stage": STAGES.get(g["stage"], (g["stage"],))[0], "kind": KIND_LABELS.get(g["kind"], g["kind"]),
+        "based_on": g["basedOn"], "verdict": g["verdict"],
+        "issues": ", ".join(ISSUES[i][0] for i in g["issues"] if i in ISSUES),
+        "failure": ", ".join(FAILURES.get(f, f) for f in g["failure"]),
         "notes": g["notes"], "reviewer": g["reviewer"], "reviewed": g["reviewed"],
         "creator_type": g["creatorType"], "creator_name": g["creatorName"], "agent_model": g["agentModel"],
         "requested_by": g["requestedBy"], "tool": g["tool"], "prompt_version": g["promptVersion"],
-        "created": g["created"], "approved_take": "yes" if a.get("approvedGeneration") == g["id"] else "",
-        "feedback": g.get("feedback") or "", "file": f"Docs/AssetReview/assets/{a['id']}/{g['md']}",
-        "event": event,
+        "created": g["created"], "feedback": g.get("feedback") or "",
+        "file": f"Docs/AssetReview/assets/{a['id']}/{g['md']}", "event": event,
     }
 
 
@@ -532,11 +644,14 @@ def selfcheck():
             problems.append(f"{where}: no asset.md (copy templates/asset.md)")
         if a["type"] not in TYPES:
             problems.append(f"{where}: unknown type {a['type']!r}")
-        approved = [g["id"] for g in a["generations"] if g["verdict"] == "approved"]
-        if len(approved) > 1:
-            problems.append(f"{where}: more than one approved generation {approved}")
-        if a.get("approvedGeneration") not in (None, *approved):
-            problems.append(f"{where}: approved {a.get('approvedGeneration')} is not an approved generation")
+        ids = {g["id"] for g in a["generations"]}
+        slots = {}
+        for g in a["generations"]:
+            if g["verdict"] == "approved":
+                slots.setdefault(slot(g), []).append(g["id"])
+        for s, gs in slots.items():
+            if len(gs) > 1:
+                problems.append(f"{where}: more than one approved take in {s}: {gs}")
         sg = (a.get("styleGuide") or "").split("#")[0]
         if sg and not (STYLEGUIDE / sg).exists():
             problems.append(f"{where}: style guide section {sg} not found")
@@ -544,6 +659,14 @@ def selfcheck():
             w = f"{where}/{g['md']}"
             if g["verdict"] not in VERDICTS:
                 problems.append(f"{w}: bad verdict {g['verdict']!r}")
+            if g["stage"] not in STAGES:
+                problems.append(f"{w}: stage must be one of {', '.join(STAGES)}")
+            elif g["stage"] not in pipeline_of(a["type"]):
+                problems.append(f"{w}: a {a['type']} asset has no {g['stage']} stage")
+            elif g["kind"] not in STAGES[g["stage"]][2]:
+                problems.append(f"{w}: kind {g['kind']!r} is not a {g['stage']} kind ({', '.join(STAGES[g['stage']][2])})")
+            if g["basedOn"] and g["basedOn"] not in ids:
+                problems.append(f"{w}: based_on {g['basedOn']} is not a generation of this asset")
             if not g["file"] or not (ASSETS / a["id"] / g["file"]).exists():
                 problems.append(f"{w}: image {g['file'] or '(none)'} missing")
             if g["creatorType"] not in CREATOR_TYPES:
@@ -558,13 +681,13 @@ def selfcheck():
                 problems.append(f"{w}: prompt_version is empty")
             if g["verdict"] == "rejected" and not (g["issues"] or g["notes"]):
                 problems.append(f"{w}: rejected without an issue tag or review note")
-            for i in g["issues"]:
-                if i not in ISSUES:
-                    problems.append(f"{w}: unknown issue tag {i!r}")
-        stray = [p.name for p in (ASSETS / a["id"]).iterdir()
-                 if p.suffix.lower() in IMAGE_EXT and not (p.with_suffix(".md")).exists()]
-        for s in stray:
-            problems.append(f"{where}/{s}: image without a generation .md (copy templates/generation.md)")
+            if g["verdict"] == "failed" and not (g["failure"] or g["notes"]):
+                problems.append(f"{w}: failed without a failure reason or review note")
+            problems += [f"{w}: unknown issue tag {i!r}" for i in g["issues"] if i not in ISSUES]
+            problems += [f"{w}: unknown failure reason {f!r}" for f in g["failure"] if f not in FAILURES]
+        for p in (ASSETS / a["id"]).iterdir():
+            if p.suffix.lower() in MEDIA_EXT and not p.with_suffix(".md").exists():
+                problems.append(f"{where}/{p.name}: file without a generation .md (copy templates/generation.md)")
     for i, (_, f) in ISSUES.items():
         if not (STYLEGUIDE / f).exists():
             problems.append(f"issue tag {i}: style guide file {f} not found")
@@ -577,15 +700,12 @@ def selfcheck():
 def print_status(asset_id=None):
     assets = [load_asset(asset_id)] if asset_id else all_assets()
     for a in assets:
-        gens = a["generations"]
-        c = {v: sum(g["verdict"] == v for g in gens) for v in VERDICTS}
-        print(f"{a['id']:<28} {a['type']:<12} {derived_status(a):<11} {len(gens):>3} takes  "
-              f"{c['approved']} approved  {c['rejected']} rejected  {c['pending']} pending"
-              + (f"  -> {a['approvedGeneration']}" if a.get("approvedGeneration") else ""))
+        stages = "  ".join(f"{s['label']}:{s['status']}" for s in a["stages"] if s["inPipeline"])
+        print(f"{a['id']:<28} {a['type']:<12} {a['status']:<11} {len(a['generations']):>3} takes  {stages}")
         if asset_id:
-            for g in gens:
-                print(f"  {g['id']}  {g['verdict']:<10} {g['promptVersion']:<4} {g['creatorType']:<5} "
-                      f"{g['creatorName'][:16]:<16} {','.join(g['issues'])}  {g['notes'][:50]}")
+            for g in a["generations"]:
+                print(f"  {g['id']}  {g['stage']:<6} {g['kind']:<14} {g['verdict']:<10} {g['promptVersion']:<4} "
+                      f"{g['creatorType']:<5} {g['creatorName'][:16]:<16} {','.join(g['issues'] + g['failure'])}")
     print(f"Open lessons for the style guide: {len(open_lessons())}")
 
 
@@ -607,8 +727,12 @@ def main(argv=None):
     p = sub.add_parser("add", help="add a generation: copies the image and writes its .md")
     p.add_argument("id")
     p.add_argument("image")
+    p.add_argument("--stage", required=True, choices=list(STAGES))
+    p.add_argument("--kind", default="", help="design: concept, turnaround, key-poses, element; 3d: 3d-turnaround, "
+                                              "model, 3d-key-poses; rig: rig, animation; unity: in-game; or other")
+    p.add_argument("--based-on", default="", help="the generation this one was made from (e.g. the 2D turnaround)")
     p.add_argument("--prompt-version", required=True)
-    p.add_argument("--tool", required=True, help="image tool and model, e.g. 'Nano Banana (gemini-3.1-flash)'")
+    p.add_argument("--tool", required=True, help="tool and model, e.g. 'Nano Banana (gemini-3.1-flash)'")
     p.add_argument("--creator-type", required=True, choices=CREATOR_TYPES)
     p.add_argument("--creator-name", required=True, help="person's name, or the agent's name")
     p.add_argument("--agent-model", default="", help="the agent's model id (agents only)")
@@ -618,12 +742,13 @@ def main(argv=None):
     p.add_argument("--notes", default="")
     p.add_argument("--attachments", default="", help="comma-separated reference images attached to the prompt")
 
-    p = sub.add_parser("review", help="approve, reject or reset a generation")
+    p = sub.add_parser("review", help="approve, reject (design), fail (broken output) or reset a generation")
     p.add_argument("id")
     p.add_argument("gen")
-    p.add_argument("verdict", choices=["approve", "reject", "pending"])
+    p.add_argument("verdict", choices=["approve", "reject", "fail", "pending"])
     p.add_argument("--notes")
-    p.add_argument("--issues", help="comma-separated tags: " + ", ".join(ISSUES))
+    p.add_argument("--issues", help="why the design is rejected: " + ", ".join(ISSUES))
+    p.add_argument("--failure", help="why the generation failed: " + ", ".join(FAILURES))
     p.add_argument("--reviewer", default="")
 
     p = sub.add_parser("status")
@@ -644,13 +769,15 @@ def main(argv=None):
             print(f"Created assets/{a.id}/asset.md")
         elif a.cmd == "add":
             prompt = Path(a.prompt_file).read_text(encoding="utf-8") if a.prompt_file else a.prompt
-            _, g = add_generation(a.id, a.image, a.prompt_version, a.tool, a.creator_type, a.creator_name,
-                                  a.agent_model, a.requested_by, prompt, a.notes, as_list(a.attachments))
-            print(f"Added assets/{a.id}/{g['md']} + {g['file']}, awaiting review")
+            _, g = add_generation(a.id, a.image, a.stage, a.kind, a.prompt_version, a.tool, a.creator_type,
+                                  a.creator_name, a.agent_model, a.requested_by, prompt, a.notes,
+                                  as_list(a.attachments), a.based_on)
+            print(f"Added assets/{a.id}/{g['md']} + {g['file']} ({g['stage']} / {g['kind']}), awaiting review")
         elif a.cmd == "review":
-            verdict = {"approve": "approved", "reject": "rejected", "pending": "pending"}[a.verdict]
+            verdict = {"approve": "approved", "reject": "rejected", "fail": "failed", "pending": "pending"}[a.verdict]
             issues = as_list(a.issues) if a.issues is not None else None
-            asset, changed = set_verdict(a.id, a.gen, verdict, a.notes, issues, a.reviewer)
+            failure = as_list(a.failure) if a.failure is not None else None
+            asset, changed = set_verdict(a.id, a.gen, verdict, a.notes, issues, a.reviewer, failure)
             print(f"{a.id}/{a.gen} -> {verdict}")
             if sheet_config():
                 try:

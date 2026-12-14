@@ -7,7 +7,7 @@ so the team can follow reviews without running the page:
 
 | Tab | What's in it |
 |---|---|
-| **Reviews** | One row per generation (key `asset/generation`), updated in place: verdict, issues, notes, reviewer, who made it (agent or human, name, model), tool, prompt version, the file in the repo. Verdicts and asset types are colour-coded like the review page. |
+| **Reviews** | One row per generation (key `asset/generation`), updated in place: stage (Design, 3D, Rig, Unity) and kind, verdict (approved, rejected design, failed, pending, superseded), why the design was rejected or why it failed, notes, reviewer, who made it (agent or human, name, model), tool, prompt version, what it was made from, the file in the repo. Verdicts and asset types are colour-coded like the review page. |
 | **History** | One row per review decision, appended and never changed: who decided what, and when. |
 
 The markdown files in `Docs/AssetReview/assets/` stay the source of truth; the Sheet is a copy for the team.
