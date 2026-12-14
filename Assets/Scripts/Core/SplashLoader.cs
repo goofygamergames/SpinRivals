@@ -7,13 +7,19 @@ namespace SpinRivals.Core
 {
     /// <summary>
     /// Loads the next scene in the background and shows its progress on a slider.
+    /// The splash stays up for at least <see cref="minimumSeconds"/>:
+    /// a fast load fills the bar evenly over that time, a slow load shows the real progress.
     /// </summary>
     public class SplashLoader : MonoBehaviour
     {
+        // Longest frame counted toward the minimum time, so a hitch (entering Play mode,
+        // loading the scene) can't eat the minimum time in a single frame.
+        private const float MaxCountedFrameTime = 0.1f;
+
         [SerializeField] private Slider progressBar;
         [SerializeField] private string sceneToLoad = "Main";
-        [Tooltip("Keep the splash screen up for at least this many seconds.")]
-        [SerializeField] private float minimumDisplayTime = 3f;
+        [Tooltip("The splash screen stays up for at least this many seconds, even if loading is done sooner.")]
+        [SerializeField] private float minimumSeconds = 3f;
 
         private void Start()
         {
@@ -23,7 +29,9 @@ namespace SpinRivals.Core
         private IEnumerator LoadRoutine()
         {
             SetProgress(0f);
-            float startTime = Time.unscaledTime;
+
+            // Let the first frame render so the splash is on screen before we start counting.
+            yield return null;
 
             AsyncOperation operation = SceneManager.LoadSceneAsync(sceneToLoad);
             if (operation == null)
@@ -34,24 +42,27 @@ namespace SpinRivals.Core
 
             operation.allowSceneActivation = false;
 
-            // Unity stops reporting progress at 0.9 until the scene is allowed to activate.
-            // The bar follows whichever is slower: the real loading or the minimum display time,
-            // so it fills smoothly instead of jumping to full and then waiting.
+            float elapsed = 0f;
             while (true)
             {
-                float loadProgress = Mathf.Clamp01(operation.progress / 0.9f);
-                float elapsed = Time.unscaledTime - startTime;
-                float timeProgress = minimumDisplayTime > 0f ? Mathf.Clamp01(elapsed / minimumDisplayTime) : 1f;
+                yield return null;
+                elapsed += Mathf.Min(Time.unscaledDeltaTime, MaxCountedFrameTime);
 
+                // Unity stops reporting progress at 0.9 until the scene is allowed to activate.
+                float loadProgress = Mathf.Clamp01(operation.progress / 0.9f);
+                float timeProgress = minimumSeconds > 0f ? Mathf.Clamp01(elapsed / minimumSeconds) : 1f;
+
+                // Whichever is slower drives the bar.
                 SetProgress(Mathf.Min(loadProgress, timeProgress));
 
                 if (loadProgress >= 1f && timeProgress >= 1f)
                 {
                     break;
                 }
-
-                yield return null;
             }
+
+            SetProgress(1f);
+            yield return null;
 
             operation.allowSceneActivation = true;
         }
