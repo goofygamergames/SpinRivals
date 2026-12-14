@@ -1,39 +1,80 @@
 # Spin Rivals Asset Review
 
 Every piece of generated art for Spin Rivals is filed, reviewed and tracked here. Lessons from the reviews
-are then fed back into the [style guide](../Styleguide/), so each round of art needs fewer retakes.
+are fed back into the [style guide](../Styleguide/), so each round of art needs fewer retakes. Reviews are
+also collected in a [Google Sheet](https://docs.google.com/spreadsheets/d/13QULo86ZB-51JE3ED2XsNdIyEMkTaE2tCrlBypp8v1E/edit)
+for the team (setup: [`google-sheet/README.md`](google-sheet/README.md)).
 
 ## The loop
 
 ```
    ┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
    │ 1. Generate  │ ──▶ │ 2. Register  │ ──▶ │ 3. Review    │ ──▶ │ 4. Feed back │
-   │ from the     │     │ every take   │     │ approve one, │     │ into the     │
-   │ style guide  │     │ review.py add│     │ explain rest │     │ style guide  │
-   └──────────────┘     └──────────────┘     └──────────────┘     └──────┬───────┘
-          ▲                                                              │
+   │ from the     │     │ image + .md  │     │ approve one, │     │ into the     │
+   │ style guide  │     │ per take     │     │ explain rest │     │ style guide  │
+   └──────────────┘     └──────────────┘     └──────┬───────┘     └──────┬───────┘
+          ▲                                         │ Google Sheet       │
           └──────────────────── clearer rules and prompts ◀──────────────┘
 ```
 
-1. **Generate.** An engineer or an agent follows the style guide (usually a prompt in
-   `prompt-library.md`) to make new art.
-2. **Register.** Every take goes in here, kept or not, with the prompt version and tool that made it.
-   An asset is one thing the game needs (the SPIN button, the Footman turnaround); its takes are
-   *generations*.
-3. **Review.** On the review page, a person approves the keeper and rejects the rest. A rejection always says
-   what went wrong: one or more **issue tags** and a note. Notes on an approved take record what worked.
+1. **Generate.** An engineer or an agent follows the style guide (usually a prompt in `prompt-library.md`).
+2. **Register.** Every take goes in here, kept or not, as an image plus a markdown file that says who made it
+   and how.
+3. **Review.** On the review page, a person approves the keeper and rejects the rest with **issue tags** and a
+   note. The review is written into the take's markdown file and sent to the Google Sheet.
 4. **Feed back.** On command (`/asset-feedback`), the open notes are grouped by the style guide section each
-   issue tag points at, written into a report in `feedback/`, and the agent makes those sections and prompts
-   clearer. The report records what changed.
+   issue tag points at, written into a report in `feedback/`, and the agent makes those sections clearer.
+
+## Files: one folder per asset, one .md per generation
+
+```
+assets/
+  spin-button/                 one folder per asset: lowercase-kebab-case
+    asset.md                   what the asset is: name, type, style guide section, approved take
+    g001.png  g001.md          generation 1: the image and its record
+    g002.png  g002.md          generation 2 ...
+```
+
+**Rules for every generation:**
+
+- **Every take gets a `.md` next to its image, with the same name** (`g003.png` + `g003.md`), kept or not.
+  `review.py add` writes both; by hand, copy [`templates/generation.md`](templates/generation.md).
+- The `.md` says **who made it**: `creator_type` (`agent` or `human`), `creator_name` (the person, or the
+  agent's name) and, for an agent, `agent_model`; plus `requested_by`.
+- It says **what it is and how it was made**: `asset_type`, `tool`, `prompt_version`, `attachments`, and the
+  full prompt under **## Prompt**.
+- The review fields (`verdict`, `reviewer`, `reviewed`, `issues`, `feedback`) and **## Review notes** belong to
+  the review page and `review.py review`. Leave them alone when writing the file.
+- A new asset needs `asset.md` first ([`templates/asset.md`](templates/asset.md), or `review.py new`).
+- Files are picked up automatically: refresh the page and a new folder or `.md` is there. Run
+  `python review.py selfcheck` to catch a missing field, an image without a `.md`, or a type mismatch.
+
+## Asset types
+
+Each type has a colour, used on the cards, the legend (click it to filter) and the Google Sheet.
+
+| Type | Colour | For |
+|---|---|---|
+| `ui` | blue `#0071e3` | Buttons, panels, icons, HUD pieces |
+| `unit` | red `#e5484d` | Army units: turnarounds, poses, 3D sheets |
+| `ruler` | purple `#8e4ec6` | Ruler avatars at the table |
+| `environment` | green `#30a46c` | The table, the town square, the kingdom |
+| `prop` | orange `#c2702a` | Scenery props |
+| `vfx` | pink `#d6409f` | Effects |
+| `screen` | teal `#0d9488` | Full-screen mock-ups |
+| `other` | grey `#8b8d98` | Anything else |
+
+Creators show as 🤖 **Agent** or 👤 **Human** on every take.
 
 ## Viewing and reviewing
 
 Double-click `serve.bat` (or run `python serve.py` here). It opens http://localhost:8042. The page needs this
-server: it saves reviews into the asset files. Run the style guide (`../Styleguide/serve.bat`, port 8041)
-alongside it to follow the links into the guide.
+server: it reads the markdown files and saves reviews into them. Run the style guide (`../Styleguide/serve.bat`,
+port 8041) alongside it to follow the links into the guide.
 
-On an asset, click a generation to review it. Keys: **A** approve, **R** reject, **U** undecided, **← →** previous and
-next, **Ctrl+Enter** save and jump to the next take awaiting review, **Esc** close.
+On an asset, click a take to review it. Keys: **A** approve, **R** reject, **U** undecided, **← →** previous and
+next, **Ctrl+Enter** save and jump to the next take awaiting review, **Esc** close. The footer says whether
+reviews are reaching the Google Sheet.
 
 ## Commands
 
@@ -41,15 +82,14 @@ Run from this folder:
 
 | Command | What it does |
 |---|---|
-| `python review.py new <id> --name "…" --type ui --section prompt-library.md --by NAME` | Register a new asset |
-| `python review.py add <id> <image> --prompt-version v1 --tool "…" --by NAME --prompt-file p.txt` | File a generation (copied in as `g001`, `g002`, …) |
-| `python review.py review <id> g002 approve\|reject\|pending --issues palette,text --notes "…"` | Review from the command line |
+| `python review.py new <id> --name "…" --type ui --section prompt-library.md --by NAME` | Register an asset (`asset.md`) |
+| `python review.py add <id> <image> --prompt-version v1 --tool "…" --creator-type agent --creator-name "Claude Code" --agent-model claude-opus-5-5 --prompt-file p.txt` | File a take: copies the image as `g00N` and writes `g00N.md` |
+| `python review.py review <id> g002 approve\|reject\|pending --issues palette,text --notes "…"` | Review from the command line (also updates the Sheet) |
 | `python review.py status [<id>]` | Overview, or every take of one asset |
 | `python review.py feedback [--dry-run]` | Collect open lessons into `feedback/<date>-<n>.md` |
 | `python review.py applied <report> --summary "change one; change two"` | Mark a report as applied |
-| `python review.py selfcheck` | Validate every asset file and issue tag |
-
-Asset types: `ui`, `unit`, `ruler`, `environment`, `prop`, `vfx`, `screen`, `other`.
+| `python review.py sheet-test` / `sheet-sync` | Check the Google Sheet connection / send every take to it |
+| `python review.py selfcheck` | Validate every asset and generation file |
 
 ## Issue tags
 
@@ -73,16 +113,19 @@ lives in `review.py` (`ISSUES`).
 | `technical` | Breaks the technical spec | `technical-spec.md` |
 | `prompt-ignored` | The model ignored part of the prompt | `prompt-library.md` |
 
-## Files
+## Everything in this folder
 
 | Path | Purpose |
 |---|---|
-| `assets/<id>/asset.json` | One asset: its details, every generation, verdicts, notes, issue tags |
-| `assets/<id>/generations/` | The generation images (`g001.png`, …). PNGs go through Git LFS |
+| `assets/<asset>/` | `asset.md`, and an image + `.md` per generation |
+| `templates/` | `asset.md` and `generation.md` to copy when writing files by hand |
 | `feedback/<date>-<n>.md` | Feedback reports and what was changed in the style guide |
+| `google-sheet/` | The Apps Script for the Google Sheet and its setup |
+| `sheet.example.json` | Copy to `sheet.json` (not committed) with the Sheet's URL and token |
 | `index.html` | The review page: self-contained, no build step |
 | `serve.py` / `serve.bat` | Local server and review API |
 | `review.py` | The data model and command line |
 | `AGENTS.md` | Rules for agents that generate, register or review art |
 
-`assets/example-spin-button/` is an example with placeholder images. Delete it once real art arrives.
+`assets/example-spin-button/` and `assets/example-footman-turnaround/` are examples with placeholder images.
+Delete them once real art arrives.

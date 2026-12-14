@@ -1,1 +1,3 @@
 __pycache__/
+# holds the Google Sheet token: never commit it
+sheet.json

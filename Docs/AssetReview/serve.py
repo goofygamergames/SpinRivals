@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Local server for the Spin Rivals Asset Review page.
 
-Serves this AssetReview/ folder plus a small JSON API, so reviews made on the page are saved
-straight into assets/<id>/asset.json (the same files review.py writes).
+Serves this AssetReview/ folder plus a small JSON API. The data is read fresh from the markdown files
+(assets/<asset>/asset.md and one .md per generation) on every request, so a file added by hand, by
+review.py or by an agent shows up on the next refresh. Reviews made on the page are written back into
+the generation's .md and, when sheet.json is set up, pushed to the Google Sheet.
 
-  GET  /api/data     every asset, the issue tags, the feedback reports and the open lesson count
+  GET  /api/data     every asset, the types and colours, the issue tags, the reports, the sheet status
   POST /api/review   {"asset", "generation", "verdict", "notes", "issues", "reviewer"}
 
 Usage:
@@ -12,14 +14,29 @@ Usage:
     python serve.py --port 9000
 """
 import argparse
+import datetime as dt
 import json
 import sys
+import threading
 import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import review
 
 DEFAULT_PORT = 8042
+sheet_state = {"last": "", "ok": None, "error": ""}
+
+
+def push_to_sheet(rows):
+    """Send rows to the Google Sheet in the background; a failure is reported on the page, never lost locally."""
+    def run():
+        try:
+            review.sheet_post(rows)
+            sheet_state.update(ok=True, error="")
+        except Exception as e:  # network, auth or script errors
+            sheet_state.update(ok=False, error=str(e))
+        sheet_state["last"] = dt.datetime.now().strftime("%H:%M:%S")
+    threading.Thread(target=run, daemon=True).start()
 
 
 class ExclusiveServer(ThreadingHTTPServer):
@@ -45,11 +62,12 @@ class Handler(SimpleHTTPRequestHandler):
             for a in assets:
                 a["status"] = review.derived_status(a)
             self.send_json({
-                "assets": assets,
-                "types": review.TYPES,
+                "assets": review.public(assets),
+                "types": {k: {"label": v[0], "color": v[1]} for k, v in review.TYPES.items()},
                 "issues": {k: {"label": v[0], "section": v[1]} for k, v in review.ISSUES.items()},
                 "reports": review.list_reports(),
                 "openLessons": len(review.open_lessons(assets)),
+                "sheet": {"configured": bool(review.sheet_config()), **sheet_state},
             })
             return
         super().do_GET()
@@ -60,13 +78,15 @@ class Handler(SimpleHTTPRequestHandler):
             return
         try:
             data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
-            asset, gen = review.set_verdict(
+            asset, changed = review.set_verdict(
                 data["asset"], data["generation"], data["verdict"],
                 data.get("notes", ""), data.get("issues", []), data.get("reviewer", ""))
+            if review.sheet_config():
+                push_to_sheet([review.sheet_row(asset, g, "review") for g in asset["generations"] if g["id"] in changed])
             asset["status"] = review.derived_status(asset)
-            self.send_json({"ok": True, "asset": asset})
-        except SystemExit:  # review.die() on bad input
-            self.send_json({"error": "invalid review (unknown asset, generation, verdict or issue tag)"}, 400)
+            self.send_json({"ok": True, "asset": review.public(asset)})
+        except review.ReviewError as e:
+            self.send_json({"error": str(e)}, 400)
         except (KeyError, ValueError) as e:
             self.send_json({"error": f"bad request: {e}"}, 400)
 
@@ -98,6 +118,7 @@ def main():
 
     url = f"http://localhost:{port}"
     print(f"Spin Rivals Asset Review -> {url}  (Ctrl+C to stop)")
+    print("Google Sheet: " + ("connected (sheet.json)" if review.sheet_config() else "not set up (see README.md)"))
     if not args.no_browser:
         webbrowser.open(url)
     try:
