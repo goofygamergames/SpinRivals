@@ -10,6 +10,9 @@
 //   GET  ?action=ping&token=...               {ok, rows}
 //   GET  ?action=reviews&token=...            {rows: [...]} every Reviews row, for agents and scripts
 
+// Leave empty to write to the spreadsheet this script is attached to (Extensions > Apps Script).
+// Set a spreadsheet ID only to write to a different file.
+const SHEET_ID = '';
 const REVIEWS = 'Reviews';
 const HISTORY = 'History';
 const COLS = [
@@ -39,8 +42,12 @@ const VERDICT_COLORS = {
 const MAX_ROWS = 500;
 const MAX_TEXT = 5000;
 
+function book_() {
+  return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = book_();
   prepare_(ss, REVIEWS, COLS);
   prepare_(ss, HISTORY, HIST);
   const props = PropertiesService.getScriptProperties();
@@ -80,8 +87,9 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   try {
     checkToken_(p.token);
-    const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(REVIEWS);
-    if (p.action === 'ping') return json_({ ok: true, rows: sh ? Math.max(0, sh.getLastRow() - 1) : 0 });
+    const ss = book_();
+    const sh = ss.getSheetByName(REVIEWS);
+    if (p.action === 'ping') return json_({ ok: true, rows: sh ? Math.max(0, sh.getLastRow() - 1) : 0, sheet: ss.getName(), url: ss.getUrl() });
     if (p.action === 'reviews') return json_({ rows: readAll_(sh) });
     return json_({ error: 'unknown action' });
   } catch (err) {
@@ -101,7 +109,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = book_();
     if (!ss.getSheetByName(REVIEWS) || !ss.getSheetByName(HISTORY)) setup();
     const now = Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'yyyy-MM-dd HH:mm:ss');
     const sh = ss.getSheetByName(REVIEWS);

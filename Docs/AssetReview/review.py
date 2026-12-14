@@ -631,7 +631,8 @@ def sheet_test():
         res = json.loads(r.read().decode("utf-8") or "{}")
     if res.get("error"):
         die("Google Sheet: " + res["error"])
-    print(f"Google Sheet connected: {res.get('rows', 0)} review rows.")
+    where = f" in \"{res['sheet']}\" ({res['url']})" if res.get("sheet") else ""
+    print(f"Google Sheet connected: {res.get('rows', 0)} review rows{where}.")
 
 
 # ---------------------------------------------------------------- checks
