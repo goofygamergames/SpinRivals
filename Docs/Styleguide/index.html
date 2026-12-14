@@ -14,7 +14,7 @@
     --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 52px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   body {
     font: 17px/1.47 var(--font); letter-spacing: -0.022em;
     color: var(--text); background: var(--bg);
@@ -39,6 +39,30 @@
   .ln-current { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ln-link { font-size: 12px; color: var(--text); background: none; border: none; cursor: pointer; font-family: inherit; }
   .ln-link:hover { color: var(--link); }
+
+
+  /* ---------- Section menu (appears under the sticky bar once the chapter strip is gone) ---------- */
+  #subnav {
+    position: fixed; top: 52px; left: 0; right: 0; z-index: 19; height: 44px;
+    background: rgba(255,255,255,.72);
+    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    transform: translateY(-100%); opacity: 0; pointer-events: none;
+    transition: transform .3s ease, opacity .3s ease;
+  }
+  #subnav.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  #subnav .inner {
+    max-width: 1024px; height: 100%; margin: 0 auto; padding: 0 22px;
+    display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  }
+  #subnav .inner::-webkit-scrollbar { display: none; }
+  .sn-item {
+    flex: 0 0 auto; font: 12px/1 var(--font); letter-spacing: -0.01em; color: var(--text);
+    background: none; border: none; border-radius: 980px; padding: 7px 12px; cursor: pointer; white-space: nowrap;
+  }
+  .sn-item:hover { color: var(--link); }
+  .sn-item.active { background: var(--text); color: #fff; }
+  .sn-item .e { margin-right: 5px; }
 
   /* ---------- Buttons ---------- */
   .pill {
@@ -106,7 +130,7 @@
   .status.ready { background: #e8f6ec; color: #1a7f37; }
 
   /* ---------- Sections ---------- */
-  section.band { padding: 96px 22px; scroll-margin-top: 52px; }
+  section.band { padding: 96px 22px; scroll-margin-top: 96px; }
   section.band:nth-of-type(odd) { background: var(--alt); }
   section.band:nth-of-type(even) { background: var(--bg); }
   .band .wrap { max-width: 760px; margin: 0 auto; }
@@ -138,7 +162,7 @@
   }
   .md pre {
     background: #1d1d1f; color: #f5f5f7; border-radius: 18px; padding: 20px 24px;
-    margin: 18px 0; overflow-x: auto; font-size: 14px; line-height: 1.5;
+    margin: 18px 0; overflow-x: auto; white-space: pre-wrap; font-size: 14px; line-height: 1.5;
   }
   .md pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
   .md hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
@@ -192,6 +216,7 @@
     <button class="pill small" onclick="downloadFullMd()">Download</button>
   </div>
 </nav>
+<div id="subnav"><div class="inner"></div></div>
 
 <header class="hero">
   <div class="eyebrow">Style Guide</div>
@@ -220,6 +245,8 @@
 (async function () {
   const main = document.getElementById('main');
   const chapters = document.querySelector('#chapters .inner');
+  const subnav = document.getElementById('subnav');
+  const subnavInner = subnav.querySelector('.inner');
   let sections = [];
 
   /* ================= Loading ================= */
@@ -407,6 +434,7 @@
 
   function build() {
     chapters.innerHTML = '';
+    subnavInner.innerHTML = '';
     main.innerHTML = '';
 
     // Overview tiles
@@ -427,6 +455,13 @@
         (s.draft ? '' : '<span class="new">Ready</span>');
       ch.onclick = go;
       chapters.appendChild(ch);
+
+      const sn = document.createElement('button');
+      sn.className = 'sn-item';
+      sn.dataset.target = s.id;
+      sn.innerHTML = '<span class="e">' + s.emoji + '</span>' + esc(s.title);
+      sn.onclick = go;
+      subnavInner.appendChild(sn);
 
       const t = document.createElement('div');
       t.className = 'tile';
@@ -456,9 +491,23 @@
     // Current section name in the sticky nav
     const current = document.getElementById('ln-current');
     const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) current.textContent = e.target.dataset.title || 'Style Guide'; });
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        current.textContent = e.target.dataset.title || 'Style Guide';
+        subnavInner.querySelectorAll('.sn-item').forEach(b => {
+          const on = b.dataset.target === e.target.id;
+          b.classList.toggle('active', on);
+          if (on) subnavInner.scrollTo({ left: b.offsetLeft - subnavInner.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+        });
+      });
     }, { rootMargin: '-30% 0px -65% 0px' });
     document.querySelectorAll('section.band').forEach(s => obs.observe(s));
+
+    // Show the section menu once the chapter strip has scrolled up under the sticky bar
+    const strip = document.getElementById('chapters');
+    new IntersectionObserver(([e]) => {
+      subnav.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 52);
+    }, { rootMargin: '-52px 0px 0px 0px' }).observe(strip);
   }
 
   /* ================= Export ================= */
