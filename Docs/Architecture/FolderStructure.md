@@ -1,10 +1,10 @@
 # Folder Structure
 
-All of Spin Rivals' own content lives in `Assets/_Project/`. The leading underscore keeps it at the top of the Project window and separates our work from everything else.
+All of Spin Rivals' own content lives in the folders listed below, directly under `Assets/`.
 
-**Rule:** anything we make goes in `Assets/_Project/`. Third-party assets, plugins and Asset Store packages stay outside it (for example `Assets/Plugins/` or the folder the package creates), so they can be updated or removed without touching our files. Unity packages installed through the Package Manager live in `Packages/` and are not edited.
+**Rule:** anything we make goes in these folders. Third-party assets, plugins and Asset Store packages go in their own folders (for example `Assets/Plugins/` or the vendor folder the package creates). That way they can be updated or removed without touching our files. Unity packages installed through the Package Manager live in `Packages/` and are not edited.
 
-## Assets/_Project
+## Assets
 
 | Folder | What goes in it |
 |---|---|
@@ -25,10 +25,12 @@ All of Spin Rivals' own content lives in `Assets/_Project/`. The leading undersc
 | `Scripts/Systems` | Save, audio, input and progression systems |
 | `Scripts/Editor` | Editor-only tools and inspectors (never in builds) |
 | `ScriptableObjects` | Data assets: tops, stats, arenas and balance values |
-| `Settings` | Project-specific render pipeline, input and quality settings |
+| `Settings` | Render pipeline, input and quality settings |
 | `Shaders` | Shaders and Shader Graphs |
 | `Fonts` | Fonts and TextMeshPro font assets |
 | `Data` | Other data files (JSON, CSV, localization tables) |
+
+`Scenes` and `Settings` also still hold files from Unity's starter template: the Main and Splash scenes and the URP render pipeline assets.
 
 ## Conventions
 
@@ -36,6 +38,6 @@ All of Spin Rivals' own content lives in `Assets/_Project/`. The leading undersc
 - Always commit `.meta` files together with their assets. Create, move and rename assets inside the Unity Editor so their meta files follow them.
 - When you add assembly definitions, put one per `Scripts` subfolder (`SpinRivals.Core`, `SpinRivals.Gameplay`, ...) and one for `Editor` that only targets the Editor.
 
-## Outside _Project
+## Template leftovers
 
-The template content Unity created with the project (`Scenes/`, `Settings/`, `TutorialInfo/`, `Readme.asset`, `InputSystem_Actions.inputactions`) is still in `Assets/`. Move what we keep into `_Project` from inside the Editor, and delete the tutorial files when they're no longer needed.
+`TutorialInfo/`, `Readme.asset` and `InputSystem_Actions.inputactions` also come from the starter template. Move the input actions into `Settings` from inside the Editor if we keep them, and delete the tutorial files when they're no longer needed.
