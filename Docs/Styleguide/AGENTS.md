@@ -18,3 +18,8 @@ Rules for any AI agent that reads this style guide.
   `status: draft` line once the section is complete.
 - Tested prompts go in `prompt-library.md` with a results log; picked images go in `images/` and
   are registered in `reference-images.md`.
+- **Every generated image goes to Asset Review** (`../AssetReview/`), kept or not: register it with
+  `review.py add` in the same task, with its prompt version, tool and exact prompt, and leave it for a
+  person to review. Follow `../AssetReview/AGENTS.md`.
+- **Review lessons come back here.** When asked to run `/asset-feedback`, the open review notes are
+  grouped by section of this guide; fix the rule or prompt that let each problem through.

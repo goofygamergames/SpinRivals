@@ -1,0 +1,64 @@
+{
+  "id": "example-spin-button",
+  "name": "SPIN button",
+  "type": "ui",
+  "example": true,
+  "styleGuide": "prompt-library.md",
+  "description": "The big round button that spins the reels. Placeholder images that show how the review loop works; delete this asset once real art arrives.",
+  "requestedBy": "Style guide example",
+  "created": "2026-12-14",
+  "approvedGeneration": "g002",
+  "generations": [
+    {
+      "id": "g001",
+      "file": "generations/g001.svg",
+      "promptVersion": "v1",
+      "tool": "Example (SVG)",
+      "createdBy": "agent",
+      "created": "2026-12-14",
+      "prompt": "Game UI asset, square 1:1: a single big round SPIN button ... (see Styleguide/prompt-library.md, SPIN button v1)",
+      "creatorNotes": "",
+      "verdict": "rejected",
+      "reviewer": "Example",
+      "reviewed": "2026-12-14",
+      "notes": "Came out as a rounded square, not a circle. 'Round' alone isn't enough; the prompt needs 'perfectly round disc' in both the subject and Key points.",
+      "issues": [
+        "composition",
+        "prompt-ignored"
+      ],
+      "feedback": "open"
+    },
+    {
+      "id": "g002",
+      "file": "generations/g002.svg",
+      "promptVersion": "v2",
+      "tool": "Example (SVG)",
+      "createdBy": "agent",
+      "created": "2026-12-14",
+      "prompt": "Game UI asset, square 1:1: a single big round SPIN button ... (see Styleguide/prompt-library.md, SPIN button v1) Added: perfectly round, gold rim.",
+      "creatorNotes": "Second run after v1 came out square",
+      "verdict": "approved",
+      "reviewer": "Example",
+      "reviewed": "2026-12-14",
+      "notes": "Gold rim plus two-tone face reads well at phone size; keep the lighter top band and darker bottom lip as a UI rule.",
+      "issues": [],
+      "feedback": "open"
+    },
+    {
+      "id": "g003",
+      "file": "generations/g003.svg",
+      "promptVersion": "v2",
+      "tool": "Example (SVG)",
+      "createdBy": "agent",
+      "created": "2026-12-14",
+      "prompt": "Game UI asset, square 1:1: a single big round SPIN button ... (see Styleguide/prompt-library.md, SPIN button v1) Added: perfectly round, gold rim.",
+      "creatorNotes": "",
+      "verdict": "pending",
+      "reviewer": "Claude (test)",
+      "reviewed": "",
+      "notes": "",
+      "issues": [],
+      "feedback": null
+    }
+  ]
+}

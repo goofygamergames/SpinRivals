@@ -7,6 +7,11 @@ The site finds files on its own: add `props-style.md` and it appears as a new se
 The guide starts mostly empty and grows as the art direction is decided. Only the Technical Spec
 is filled in.
 
+## Asset Review
+
+Art made from this guide is filed and reviewed in [`../AssetReview/`](../AssetReview/) (http://localhost:8042).
+Lessons from the reviews come back into these sections through `/asset-feedback`.
+
 ## Viewing it
 
 Double-click `serve.bat` (or run `python serve.py` in this folder). It opens

@@ -56,6 +56,9 @@ prompt and extend it:
   "about one and a half times as wide as it is tall".
 - **Same seed and same attachments** for every run of a prompt, so only the wording changes the result.
 - **Fill every `[bracket]`.** A prompt with a bracket left in it is not ready to run.
+- **Register every take in Asset Review** (`Docs/AssetReview`, `review.py add`), kept or not. The
+  review verdicts and notes there are where results logs get their rows, and `/asset-feedback` turns
+  them into changes on this page.
 - **Originality.** Never name another game, studio or artist in a prompt, and never attach another
   game's art as a style reference. See *What to Avoid*.
 
