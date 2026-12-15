@@ -198,7 +198,7 @@ test of Elara; the prompt says to draw it flat in 2D without the pedestal). v5 a
 | v3 | 2026-12-14 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Rejected | `ruler-elara/g002`: about 5½ heads, painted finish kept. Hair too tall ("enormous tall updo" read as a column), face too unpleasant ("cruel smirk, looking down her nose"). Fixed in the trait size limit, the *Default expression* rule and avatar prompt templates v4 |
 | v4 | 2026-12-15 | — | Not run | Superseded before running: Elara's look was replaced by the reviewer's reference |
 | v5 | 2026-12-15 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | **Picked** | `ruler-elara/g003`: matches the reference (long straight black hair, silver tiara, blue eyes, purple cape), a sly but pleasant smile, painted finish kept. About 4 heads tall, below the 5½-head battle target, and approved that way. Saved as `images/avatars/elara-battle-concept.png`. **Later rejected as off-style (2026-12-15)** when the battle look moved to the vinyl-toy figure |
-| v6 | 2026-12-15 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Awaiting review | `ruler-elara/g004`: 2D battle avatar style block v4, the reviewer's 3D toy test attached. A flat printed toy face and the same design; about 4 heads tall, not the 6 in the prompt (the attached test is itself about 4½ heads) |
+| v6 | 2026-12-15 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | **Picked** | `ruler-elara/g004`, approved 2026-12-15: 2D battle avatar style block v4, the reviewer's 3D toy test attached. A flat printed toy face and the same design; about 4 heads tall, not the 6 in the prompt (the attached test is itself about 4½ heads) |
 
 (v2 was the chibi-only style block, replaced before it was run.)
 
@@ -223,7 +223,7 @@ Key points to get right: exactly one character, full body, a clean 2D illustrati
 | Version | Date | Tool | Result | Notes |
 |---|---|---|---|---|
 | v5 | 2026-12-15 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Rejected | `ruler-elara-world/g001`: "too complicated, should be more simple". The world block was the battle block with only the proportions changed. Fixed in 2D world avatar style block v4 (the reviewer's toy-figure style in 2D) and world avatar prompt 1 template v6 |
-| v6 | 2026-12-15 | Unity AI CLI, Nano Banana 2.1, 2K 1:1 | Awaiting review | `ruler-elara-world/g002`: about 2 heads, smooth flat toy shapes, a decal face with huge glossy eyes, the same tiara, hair, cape, pendant and fan as the battle concept |
+| v6 | 2026-12-15 | Unity AI CLI, Nano Banana 2.1, 2K 1:1 | **Picked** | `ruler-elara-world/g002`, approved 2026-12-15: about 2 heads, smooth flat toy shapes, a decal face with huge glossy eyes, the same tiara, hair, cape, pendant and fan as the battle concept |
 
 **Attach:** for v6, only the approved battle concept. The reviewer's 3D test of this style,
 `UnityCliGeneratedAssets/Prompts/ref-elara-world-toy.png`, is kept for the 3D world stage.
