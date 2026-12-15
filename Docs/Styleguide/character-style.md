@@ -9,7 +9,8 @@ status: draft
 
 **Updated:** 2026-12-14
 
-How units and rulers look, and **the fixed set of prompts every character gets**. The look is read
+How units and ruler avatars look, and **the fixed set of prompts every character gets**. Units are
+sections 1–6; **avatars (the rulers) have their own, higher-detail section 7, Avatars**. The look is read
 off the units and rulers in [Concept Art](concept-art.md). This is the style we are trying now: run
 it, review the results in Asset Review, and tighten the rules from what comes back.
 
@@ -30,7 +31,7 @@ like hand-painted vinyl figures: bright, warm, glossy where it's metal, and full
 | **Unit, rank 1** | about 2.5 | Oversized head or helmet, broad chest, big hands and feet, short sturdy legs |
 | **Unit, rank 2–3** | about 2.75–3 | Same base design, bulkier and a little taller: more armour plates, a cape, bigger weapon. Never a new silhouette |
 | **Champion** (jackpot hero) | about 3 | The rank-3 look pushed further: heroic stance, flowing cape, the biggest weapon |
-| **Ruler** | about 3.5–4 | Caricature: big head, big expressive face, broad torso, big hands, short legs |
+| **Ruler avatar** | about 3.5–4 | Caricature at a higher detail level: see section 7 |
 
 - **Hands are big** (about the size of the face) so poses and weapons read on a phone.
 - **Heads and helmets are big**; a helmet can be wider than the shoulders.
@@ -41,8 +42,7 @@ like hand-painted vinyl figures: bright, warm, glossy where it's metal, and full
 - **Units:** simple faces, big eyes, small nose, a clear expression (determined, cheeky). Many units
   hide the face behind a helmet or hood; then the helmet's visor or the glowing eyes carry the
   expression.
-- **Rulers:** caricature faces: big nose, thick eyebrows, big mouth that can grin, gasp or snarl,
-  strong chin or beard. Every ruler must be readable by face alone at thumbnail size.
+- **Rulers:** see section 7.
 - Never realistic skin detail, wrinkles only where they are a feature (an old warlord).
 
 #### Rendering
@@ -64,8 +64,7 @@ like hand-painted vinyl figures: bright, warm, glossy where it's metal, and full
   cream mane** and blue-steel rider (horseshoe), **carved wood, leaf green and teal** (totem).
 - The **player's units are always blue-trimmed**; enemy versions swap blue for **red** (red plume,
   red crest on the shield). Design every unit so this one colour swap is all it takes.
-- Rulers each own one strong colour that matches their nameplate (see *UI & Feedback*), never blue
-  unless it's the player's ruler.
+- Rulers: see section 7.
 
 #### Silhouette
 
@@ -87,7 +86,9 @@ like hand-painted vinyl figures: bright, warm, glossy where it's metal, and full
 ### 2. The prompt set for every character
 
 **Every time an agent or a person asks for a character, deliver this full set of prompts, in this
-order, every one filled in and ready to copy.** Each prompt is run after the one it depends on has
+order, every one filled in and ready to copy.** The set is the same for units and avatars; only the
+style blocks, description block and templates differ: **units** use sections 3–5, **avatars** use
+section 7. Each prompt is run after the one it depends on has
 been picked, because later prompts attach the picked image.
 
 | # | Prompt | Makes | Attach | Run after |
@@ -117,7 +118,8 @@ been picked, because later prompts attach the picked image.
 - **3D comes from 2D, never from text alone.** Prompts 4–7 always attach the picked 2D images.
 - **File names** (in `images/characters/`): `[name]-01-concept.png`, `[name]-02-turnaround.png`,
   `[name]-03-prop-[prop].png`, `[name]-04-3d-front.png`, `[name]-05-3d-side.png`,
-  `[name]-06-3d-back.png`, `[name]-07-3d-[prop]-[view].png`.
+  `[name]-06-3d-back.png`, `[name]-07-3d-[prop]-[view].png`. Avatars use the same names with an
+  `avatar-` prefix (`avatar-[name]-01-concept.png`).
 - **Every take goes to Asset Review** (`review.py add`), kept or not.
 
 #### How to answer a character request
@@ -133,7 +135,7 @@ from the GDD's class table and these rules, and say which choices you made.
 
 ---
 
-### 3. Style blocks (version 1)
+### 3. Unit style blocks (version 1)
 
 Paste word for word into paragraph 2 of the matching prompts.
 
@@ -149,7 +151,7 @@ Polished stylised cartoon character art for a mobile game set in a warm, sunny f
 Stylised 3D game character model render for a mobile game, a faithful 3D rebuild of the attached 2D design with the same proportions, colours and details. Smooth sculpted chunky shapes with soft rounded edges, simple clean forms that a low-poly mobile game model could match, hand-painted-look colour textures with soft painted shading. No fine surface noise, no realistic pores, scratches or wear. Soft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows, no rim glow. Orthographic camera at the character's chest height, no perspective distortion. Matte cloth and leather, softly shiny steel and gold. No effects, no glow, no ground, no shadow on the background.
 ```
 
-### 4. The character description block
+### 4. The unit description block
 
 Fill once per character; paste into every prompt where `[DESCRIPTION]` appears.
 
@@ -165,7 +167,7 @@ The Footman, a rank-1 front-line soldier of the Crown faction. A stocky little s
 
 ---
 
-### 5. Prompt templates
+### 5. Unit prompt templates
 
 Fill every `[bracket]`. `[DESCRIPTION]` is the full description block, `[2D STYLE]` and
 `[3D STYLE]` are the style blocks above.
@@ -284,7 +286,7 @@ Key points to get right: exactly one [PROP], [VIEW] view only, matching the atta
 
 ---
 
-### 6. Check before picking
+### 6. Check before picking (units and avatars)
 
 - **Proportions:** count the heads; matches the table in section 1.
 - **Same character:** put every image of the set side by side. Same colours, same parts, same
@@ -297,3 +299,214 @@ Key points to get right: exactly one [PROP], [VIEW] view only, matching the atta
 - **Team colour:** swapping the blue parts to red would make a clear enemy version.
 - **Background** exactly `#CECECE`, edge to edge.
 - Plus the general checks in *Prompt Library* → *Check before picking*.
+- **Avatars:** also run the avatar checks in section 7.
+
+---
+
+### 7. Avatars
+
+The rulers at the table: the player's own ruler and every rival. They are on screen much larger
+than units (behind the table, on the victory and defeat screens, in the HUD portrait), they act out
+every moment of the match, and the technical spec gives them about twice a unit's budget. So
+**avatars are drawn and modelled at a higher level of detail than units**, while staying in the same
+world: same light, same palette, same painted-toy finish.
+
+Every avatar gets **the same seven-step prompt set** as a unit (section 2), with the avatar style
+blocks, description block and templates below.
+
+#### Units vs. avatars
+
+| | Units | Avatars |
+|---|---|---|
+| Height in heads | 2.5–3 | 3.5–4 |
+| Screen size | small, many at once | large, three or four at once, often half the screen |
+| Face | simple, often hidden by a helmet | the star of the design: detailed and highly expressive |
+| Hair, beard, fur | solid shapes | grouped into big soft clumps with a few strand lines in each |
+| Cloth | flat colour with soft folds | folds, seams and simple trim patterns (embroidered bands, piping) |
+| Metal, gems | a few rivets and a buckle | ornaments, filigree on crowns and pauldrons, several gems, spikes on armour |
+| Surface | smooth, almost no texture | subtle material texture: fur trim, velvet, leather grain, hammered steel |
+| Outline | thin, on the silhouette | thin on the silhouette, inner detail painted |
+| 3D budget (Technical Spec) | 3,000–6,000 tris | 5,000–10,000 tris |
+
+More detail means **more secondary shapes and material texture, never thinner or more realistic
+forms.** An avatar still has big hands, a big head and a chunky body, and still reads at thumbnail
+size in the HUD portrait.
+
+#### Avatar style rules
+
+- **Proportions:** about 3.5–4 heads tall. Big head, very big hands, broad torso, short legs. Each
+  avatar has one exaggerated body trait that sums them up (a barrel chest, a huge beard, spiked
+  shoulders, a long elegant neck).
+- **Faces:** caricature: a big nose, thick expressive eyebrows, a wide mouth that can grin, gasp,
+  snarl or pout, large eyes with clear irises and a bright catchlight. A strong chin, beard or
+  hairstyle. Every avatar must be recognisable **by face alone** at thumbnail size.
+- **Expression range:** avatars react to every moment (cheer, gasp, fury, smug, shrug, sulk). Design
+  faces with room to move: big brows, big mouth, no masks or visors over the face.
+- **Skin:** warm and soft, a little blush on cheeks and nose, smooth painted gradients; no pores,
+  no realistic wrinkles (an old ruler gets a few bold wrinkle shapes, not fine lines).
+- **Costume:** a royal silhouette that tells the archetype (king, queen, warlord) at a glance:
+  crowns and tiaras, fur-trimmed robes and capes, ornate armour. Layers are allowed (robe over tunic
+  over belt) as long as each layer is a clear shape.
+- **Colour:** each rival owns **one strong colour** that matches their nameplate (red, purple,
+  orange in the concept art), worn as the cape, robe or main cloth. **Blue is reserved for the
+  player's ruler.** Gold for crowns and jewellery on everyone.
+- **Never:** realistic anatomy, thin limbs, small hands, gritty damage, a face covered by a helmet
+  or mask, or a look that resembles a well-known character from another game or film.
+
+#### Avatar style blocks (version 1)
+
+**2D avatar style block v1** (avatar prompts 1, 2, 3):
+
+```
+Highly detailed polished stylised cartoon character art for a mobile game set in a warm, sunny fantasy market town, painted with rich soft volume so it looks like a premium hand-painted collectible figure, but still a 2D painting, not a photo and not a 3D render. A larger-than-life caricature: big head, very big hands, broad torso and short legs, chunky rounded shapes. A detailed, highly expressive face: large eyes with clear irises and a bright catchlight, thick expressive eyebrows, a big nose, a wide mouth, warm soft skin with a little blush on the cheeks and nose. Hair, beards and fur painted as big soft clumps with a few fine strand lines in each. Cloth with soft folds, seams and simple embroidered trim; fur trim, velvet, leather grain and hammered steel all read clearly; gold jewellery and gems with crisp small highlights. Bright, warm, saturated colours. A thin dark warm-brown line around the silhouette, inner detail painted. Warm light from the upper left with a gentle rim light. No glow, no magic effects, no sparkles, no shadow on the ground. Everything in sharp focus.
+```
+
+**3D avatar style block v1** (avatar prompts 4, 5, 6, 7):
+
+```
+Highly detailed stylised 3D game character model render for a mobile game, a faithful 3D rebuild of the attached 2D design with the same proportions, face, colours and details. A premium collectible-figure look: chunky sculpted caricature shapes with soft rounded edges, plus clear secondary forms such as clumped hair and beard, fur trim, cloth folds and seams, ornate armour edges and jewellery, all simple enough for a mid-poly mobile game model. Hand-painted-look colour textures with soft painted shading and subtle material texture (fur, velvet, leather, hammered steel), no realistic pores, no scratches or wear. A clean, expressive sculpted face with large eyes and a bright catchlight. Soft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows, no rim glow. Orthographic camera at the character's chest height, no perspective distortion. No effects, no glow, no ground, no shadow on the background.
+```
+
+#### The avatar description block
+
+Fill once per avatar; paste into every avatar prompt where `[DESCRIPTION]` appears.
+
+```
+[NAME], [archetype: a king / queen / warlord ...], [the player's ruler / a rival ruler] whose colour is [colour]. [Body: build, height in heads, the one exaggerated trait, posture.] [Face: face shape, eyes and eye colour, eyebrows, nose, mouth, skin tone, hair and beard: colour, shape and how it clumps; default expression.] [Costume from head to feet: crown or headwear, cape or robe, torso, sleeves and hands, belt, legs, boots; each with colours, materials and trim.] [Jewellery and ornaments: what and where, with gem colours.] Props: [list of props with one line each].
+```
+
+Example (the player's ruler, from the victory screen):
+
+```
+The Young King, a cheerful young king and the player's ruler, whose colour is royal blue. A sturdy young man about three and a half heads tall, broad shoulders, very big hands, short legs, standing tall and proud with his chest out. A round friendly face, big bright blue eyes with a strong catchlight, thick brown eyebrows, a small rounded nose with a little blush, a wide confident grin, warm light skin, thick wavy brown hair in big soft clumps falling over his forehead and ears, clean-shaven. A simple gold crown with five rounded points and a blue gem at the front sitting on his hair. A royal-blue long tunic with a high collar, gold piping down the front and two big round gold buttons at the chest, white fur epaulettes on the shoulders, brown leather bracers, a brown leather belt with a big square gold buckle, dark trousers and brown boots. Props: the gold crown; a large golden two-handled trophy with a crown emblem.
+```
+
+#### Avatar prompt templates
+
+Fill every `[bracket]`. `[DESCRIPTION]` is the avatar description block, `[2D AVATAR STYLE]` and
+`[3D AVATAR STYLE]` are the avatar style blocks above. File names use the `avatar-` prefix.
+
+#### Avatar prompt 1: 2D concept (idle-action pose)
+
+**Attach:** the picked avatars in *Reference Images* (until there are some: a crop of the rulers
+from `images/concept/Fantasy_spin_and_battle_game_ada944c6_2K.jpg`).
+
+```
+Game character concept art, portrait 3:4: one single cartoon ruler character for a mobile game, full body from head to feet, in a three-quarter view turned slightly to the left, in an expressive idle-action pose: [POSE AND MOOD: e.g. "leaning forward with both fists on his hips and his chest out, chin up, grinning, as if he has just won a round"]. Centred, filling about 80 percent of the image height, with a clear margin all round. The face is clearly visible and large enough to read every detail. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+
+[2D AVATAR STYLE]
+
+[DESCRIPTION]
+
+No other characters, no table, no throne, no scene, no ground, no shadow, no effects or sparkles, no text.
+
+Key points to get right: exactly one character, full body, three-quarter view, the face detailed and expressive; [the 3–5 details that matter most, e.g. "about three and a half heads tall, gold crown with a blue gem, white fur epaulettes, big hands"]; higher detail than a simple cartoon but still chunky; plain flat #CECECE grey background edge to edge.
+```
+
+#### Avatar prompt 2: 2D turnaround (front, side, back)
+
+**Attach:** picked `avatar-[name]-01-concept.png`.
+
+```
+Game character turnaround sheet, landscape 16:9: the attached ruler character drawn three times in one row, in three equal cells across the full width of the image. Left to right: the front view, facing the viewer squarely; the right side view in profile, facing the right edge of the image; the back view, facing away from the viewer. All three views are the same character at exactly the same scale and level of detail, standing on one shared ground line, flat views with no perspective, seen at eye level. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no ground, shadow, grid lines, frames, labels or text.
+
+[2D AVATAR STYLE]
+
+[DESCRIPTION]
+
+Every view is in a relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"]. In the side view: [SIDE DETAILS, e.g. "the profile of the nose and chin, how the hair falls behind the ear"]. In the back view: [BACK DETAILS, e.g. "the back of the hair, the cape or tunic's back seam"].
+
+Key points to get right: the same character as the attached concept, in three flat views (front, right side facing right, back), same scale on one ground line, neutral face, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
+```
+
+#### Avatar prompt 3: 2D prop sheet (one per prop)
+
+**Attach:** picked `avatar-[name]-01-concept.png` and `avatar-[name]-02-turnaround.png`.
+
+```
+Game prop turnaround sheet, landscape 16:9: one single [PROP] from the attached ruler character, on its own, drawn three times in one row in three equal cells across the full width of the image. Left to right: the front view, the right side view, the back view. All three views at exactly the same scale, centred in their cells on one shared centre line, flat views with no perspective. [ORIENTATION: e.g. "the crown sits upright as if worn" / "the trophy stands upright on its base"]. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no hands, no character, no stand, no shadow, no labels or text.
+
+[2D AVATAR STYLE]
+
+The prop: [PROP DESCRIPTION, copied from the props line of the description block and expanded: shape, size compared to the character, materials, colours, ornaments, gems, every part]. It must match the attached character exactly, at the same level of detail. In the side view: [SIDE DETAILS]. In the back view: [BACK DETAILS].
+
+Key points to get right: exactly one [PROP] in three flat views, same scale, nobody holding or wearing it; chunky but richly detailed like the character's costume; matches the attached character; plain flat #CECECE grey background edge to edge.
+```
+
+#### Avatar prompt 4: 3D front view
+
+**Attach:** picked `avatar-[name]-02-turnaround.png` and `avatar-[name]-01-concept.png`.
+
+```
+3D character model render, portrait 3:4: the attached ruler character rebuilt as a 3D game model, shown from the front, facing the viewer squarely, full body from head to feet, centred, filling about 80 percent of the image height. Same relaxed neutral pose and calm expression as the front view of the attached turnaround: standing straight and symmetrical, arms down and slightly away from the body, hands open and empty. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+
+[3D AVATAR STYLE]
+
+[DESCRIPTION]
+
+Hand-held items are left out: [HELD ITEMS]. No ground, no shadow, no base, no effects, no text.
+
+Key points to get right: the same character as the attached 2D turnaround, now in 3D, front view only; the face matches the 2D design exactly; same proportions (about [N] heads tall), colours and costume detail; empty hands; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
+```
+
+#### Avatar prompt 5: 3D side view
+
+**Attach:** picked `avatar-[name]-04-3d-front.png` and `avatar-[name]-02-turnaround.png`.
+
+```
+3D character model render, portrait 3:4: the exact same 3D ruler character model as the attached front render, now shown from its right side in profile, facing the right edge of the image, full body from head to feet, centred, filling about 80 percent of the image height, at the same scale, pose and expression as the front render. Use the side view of the attached 2D turnaround for the profile of the face, hair and costume. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+
+[3D AVATAR STYLE]
+
+[DESCRIPTION]
+
+Hand-held items are left out: [HELD ITEMS]. In profile: [SIDE DETAILS]. No ground, no shadow, no base, no effects, no text.
+
+Key points to get right: the same model, face, materials and lighting as the attached front render; a true side profile facing right; same scale and pose; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
+```
+
+#### Avatar prompt 6: 3D back view
+
+**Attach:** picked `avatar-[name]-04-3d-front.png`, `avatar-[name]-05-3d-side.png` and
+`avatar-[name]-02-turnaround.png`.
+
+```
+3D character model render, portrait 3:4: the exact same 3D ruler character model as the attached front and side renders, now shown from directly behind, facing away from the viewer, full body from head to feet, centred, filling about 80 percent of the image height, at the same scale and in the same pose. Use the back view of the attached 2D turnaround for the back of the hair, crown and costume. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+
+[3D AVATAR STYLE]
+
+[DESCRIPTION]
+
+Hand-held items are left out: [HELD ITEMS]. From the back: [BACK DETAILS]. No ground, no shadow, no base, no effects, no text.
+
+Key points to get right: the same model, materials and lighting as the attached renders; a true back view, no face visible; same scale and pose; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
+```
+
+#### Avatar prompt 7: 3D prop views (three prompts per prop)
+
+Run once each for `front`, `right side` and `back`. **Attach:** picked
+`avatar-[name]-03-prop-[prop].png`, `avatar-[name]-04-3d-front.png`, and for side and back also the
+picked 3D front view of this prop.
+
+```
+3D game prop model render, square 1:1: the [PROP] from the attached prop sheet rebuilt as a 3D game model, on its own, shown from the [VIEW: front / right side / back], [ORIENTATION], centred, filling about 80 percent of the image. Its materials, ornaments and finish match the attached 3D ruler render exactly. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+
+[3D AVATAR STYLE]
+
+The prop: [PROP DESCRIPTION, same as avatar prompt 3].
+
+No hands, no character, no stand, no ground, no shadow, no effects, no text.
+
+Key points to get right: exactly one [PROP], [VIEW] view only, matching the attached 2D prop sheet and the 3D ruler's materials and level of detail; chunky but richly detailed; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
+```
+
+#### Avatar checks before picking
+
+On top of the checks in section 6:
+
+- **Detail level:** clearly more detailed than a unit (clumped hair, fur, trim, ornaments) but the
+  big shapes still read when shrunk to the 120 px HUD portrait.
+- **Face:** recognisable by face alone; eyes have a catchlight; nothing covers the face.
+- **Same face in every view:** nose, brows, hairline and beard shape match between the concept,
+  turnaround and all three 3D views.
+- **Colour:** a rival wears their nameplate colour; only the player's ruler wears blue.

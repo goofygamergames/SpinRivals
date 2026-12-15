@@ -19,7 +19,8 @@ Rules for any AI agent that reads this style guide.
 - **Character requests:** whenever someone asks for a character (unit, champion or ruler), answer
   with the full prompt set in `character-style.md` → *The prompt set for every character*: 2D
   concept, 2D turnaround, one 2D sheet per prop (weapon, helmet, shield…), then 3D front, side and
-  back as separate prompts, and 3D views of every prop. Fill every bracket.
+  back as separate prompts, and 3D views of every prop. Fill every bracket. Units use the unit
+  style blocks and templates (sections 3–5); ruler avatars use the higher-detail ones in section 7.
 - Tested prompts go in `prompt-library.md` with a results log; picked images go in `images/` and
   are registered in `reference-images.md`.
 - **Every generated image goes to Asset Review** (`../AssetReview/`), kept or not: register it with

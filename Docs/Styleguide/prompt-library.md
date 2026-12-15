@@ -157,7 +157,11 @@ Nothing run yet.
 
 ## 4. Rulers and the table
 
-Not written yet.
+**Ruler avatars** get the same seven-step prompt set as units, at a higher level of detail, with
+their own style blocks and templates in *Characters* (`character-style.md`, section 7). Filled-in
+avatar entries and their results logs go here, one heading per avatar.
+
+The table and the town square: not written yet.
 
 ## 5. Full screens
 
