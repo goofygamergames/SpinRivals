@@ -1,5 +1,5 @@
 # Agent Instructions: Asset Review
-**Updated:** 2026-12-14
+**Updated:** 2026-12-15
 
 Rules for any AI agent (or subagent) that generates, registers, reviews or feeds back art for Spin Rivals.
 Read `README.md` in this folder for the loop and the commands; run every command from this folder.
@@ -20,8 +20,10 @@ Read `README.md` in this folder for the loop and the commands; run every command
      --agent-model <your model id> --requested-by "<the person who asked>" --prompt-file <file>`.
    - **Pick the stage and kind** (README.md → Pipeline stages): the character prompt set
      (`character-style.md` section 2): Prompt 1 → `--stage design --kind concept`, Prompts 2a/2b/2c (2D front,
-     side, back, one take each) → `design turnaround`, Prompt 3 (prop sheet) → `design other`, Prompts 4/5/6
-     (3D front, side, back) → `3d 3d-turnaround`; key poses → `design key-poses` / `3d 3d-key-poses`; a UI element is
+     side, back, one take each) → `design turnaround --view front|side|back`, Prompt 3 (prop sheet) →
+     `design other --part <prop>`, Prompts 4/5/6 (3D front, side, back) → `3d 3d-turnaround --view …`,
+     Prompt 7 (3D prop views) → `3d 3d-turnaround --part <prop> --view …`. Every view and every prop is its own
+     approval slot, so always pass `--view` (and `--part` for a prop); key poses → `design key-poses` / `3d 3d-key-poses`; a UI element is
      `design element`; rigs and clips go in `rig`; captures from Unity in `unity in-game`.
    - **Say what it was made from** with `--based-on <gen>` (a 3D view from its picked 2D view, and so on).
      Only build on an **approved** take: never start the 3D stage from a design that is rejected or still

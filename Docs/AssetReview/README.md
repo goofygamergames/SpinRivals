@@ -54,7 +54,11 @@ assets/
 ## Pipeline stages
 
 Every asset goes through stages, in order. The asset page has one section per stage, with the takes grouped
-by kind; each stage + kind has at most one approved take (approving a new one marks the old one *superseded*).
+by kind. A take can also name its **view** (`view:` front, side, back, ...) and the **part** it shows (`part:`
+empty for the character itself, or a prop such as `sword`). Each stage + kind + part + view is a slot with at
+most one approved take (approving a new one marks the old one *superseded*), so a turnaround's front, side and
+back views, and each prop's views, are approved one by one. On the page they sit side by side, one column each.
+Turnaround and 3D turnaround takes always need a view.
 
 | Stage | Kinds (`kind:`) | What goes in it |
 |---|---|---|
@@ -71,8 +75,9 @@ source is later rejected or failed, every take built on it shows a warning.
 
 The style guide's character prompt set (`character-style.md` section 2) maps onto the stages: Prompt 1 (2D
 concept) → Design / `concept`; Prompts 2a, 2b, 2c (the 2D front, side and back views, one take each) → Design /
-`turnaround`; Prompt 3 (prop sheet) → Design / `other`; Prompts 4, 5, 6 (3D front, side, back) → 3D /
-`3d-turnaround`; key pose sheets → Design / `key-poses` and 3D / `3d-key-poses`.
+`turnaround` with `--view front|side|back`; Prompt 3 (prop sheet) → Design / `other` with `--part <prop>`;
+Prompts 4, 5, 6 (3D front, side, back) → 3D / `3d-turnaround` with `--view`; Prompt 7 (3D prop views) → 3D /
+`3d-turnaround` with `--part <prop> --view front|side|back`; key pose sheets → Design / `key-poses` and 3D / `3d-key-poses`.
 
 ## Verdicts
 

@@ -9,15 +9,17 @@ Everything is markdown, one folder per asset:
 Templates are in templates/. Any .md dropped in an asset folder shows up on the review page.
 
 Every generation belongs to a stage of the asset's pipeline (Design -> 3D -> Rig -> Unity) and a kind
-within it (turnaround, key-poses, model, ...). Each stage + kind is a slot with at most one approved take.
+within it (turnaround, key-poses, model, ...). A take can also name the part it shows (empty for the character
+itself, or a prop such as "sword") and its view (front, side, back, ...). Each stage + kind + part + view is a
+slot with at most one approved take, so the front, side and back views, and each prop, are approved on their own.
 
 Verdicts: pending | approved | rejected (the design is turned down) | failed (the generation broke)
           | superseded (a later take in the same slot was approved)
 
 Commands:
   python review.py new <id> --name "SPIN button" --type ui --section prompt-library.md --by NAME
-  python review.py add <id> <image> --stage design --kind turnaround --prompt-version v1 --tool "Nano Banana"
-                        --creator-type agent --creator-name "Claude Code" [--agent-model claude-opus-5-5]
+  python review.py add <id> <image> --stage design --kind turnaround --view front [--part sword]
+                        --prompt-version v1 --tool "Nano Banana" --creator-type agent --creator-name "Claude Code" [--agent-model claude-opus-5-5]
                         [--based-on g001] [--requested-by NAME] [--prompt "..." | --prompt-file FILE]
                         [--notes "..."] [--attachments a.png,b.png]
   python review.py review <id> <gen> approve|reject|fail|pending [--notes "..."] [--issues a,b]
@@ -120,8 +122,14 @@ FAILURES = {
     "other": "Other",
 }
 
+# The view a take shows. Turnaround kinds need one, so their views are separate slots.
+VIEWS = {"front": "Front", "side": "Side", "back": "Back", "three-quarter": "Three-quarter", "top": "Top",
+         "other": "Other view"}
+VIEW_KINDS = ("turnaround", "3d-turnaround")
+PART_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,40}$")
+
 ASSET_FIELDS = ["asset", "name", "type", "style_guide", "requested_by", "created", "example", "retired"]
-GEN_FIELDS = ["generation", "asset", "asset_type", "stage", "kind", "based_on", "image", "created", "creator_type",
+GEN_FIELDS = ["generation", "asset", "asset_type", "stage", "kind", "part", "view", "based_on", "image", "created", "creator_type",
               "creator_name", "agent_model", "requested_by", "tool", "prompt_version", "attachments", "verdict",
               "reviewer", "reviewed", "issues", "failure", "feedback"]
 GEN_SECTIONS = ["Prompt", "Creator notes", "Review notes"]
@@ -207,6 +215,8 @@ def gen_from_md(path, asset_id):
         "assetType": meta.get("asset_type", ""),
         "stage": stage,
         "kind": kind,
+        "part": (meta.get("part") or "").lower(),
+        "view": (meta.get("view") or "").lower(),
         "basedOn": meta.get("based_on", ""),
         "file": image,
         "md": path.name,
@@ -236,7 +246,8 @@ def save_gen(asset_id, g):
     body = read_doc(path)[1] if path.exists() else ""
     meta = {
         "generation": g["id"], "asset": asset_id, "asset_type": g.get("assetType", ""), "stage": g.get("stage", ""),
-        "kind": g.get("kind", ""), "based_on": g.get("basedOn", ""), "image": g.get("file", ""),
+        "kind": g.get("kind", ""), "part": g.get("part", ""), "view": g.get("view", ""),
+        "based_on": g.get("basedOn", ""), "image": g.get("file", ""),
         "created": g.get("created", ""), "creator_type": g.get("creatorType", ""),
         "creator_name": g.get("creatorName", ""), "agent_model": g.get("agentModel", ""),
         "requested_by": g.get("requestedBy", ""), "tool": g.get("tool", ""),
@@ -262,15 +273,26 @@ def gen_sort_key(g):
 
 
 def slot(g):
-    return f"{g['stage']}/{g['kind']}"
+    """stage/kind/part/view: each slot holds at most one approved take."""
+    return f"{g['stage']}/{g['kind']}/{g.get('part', '')}/{g.get('view', '')}"
+
+
+def slot_label(g):
+    """'2D turnaround · sword · Front' for the sheet and messages."""
+    bits = [KIND_LABELS.get(g["kind"], g["kind"])]
+    if g.get("part"):
+        bits.append(g["part"])
+    if g.get("view"):
+        bits.append(VIEWS.get(g["view"], g["view"]))
+    return " · ".join(bits)
 
 
 def stage_status(gens):
-    """not-started / in-review / approved (every kind with takes has an approved one) / needs-work."""
+    """not-started / in-review / approved (every slot with takes has an approved one) / needs-work."""
     if not gens:
         return "not-started"
-    kinds = {g["kind"] for g in gens}
-    approved = {g["kind"] for g in gens if g["verdict"] == "approved"}
+    kinds = {slot(g) for g in gens}
+    approved = {slot(g) for g in gens if g["verdict"] == "approved"}
     if any(g["verdict"] == "pending" for g in gens):
         return "in-review"
     return "approved" if kinds <= approved else "needs-work"
@@ -388,7 +410,7 @@ def new_asset(asset_id, name, type_, section, by, description="", example=False)
 
 
 def add_generation(asset_id, image, stage, kind, prompt_version, tool, creator_type, creator_name, agent_model="",
-                   requested_by="", prompt="", notes="", attachments=(), based_on=""):
+                   requested_by="", prompt="", notes="", attachments=(), based_on="", view="", part=""):
     a = load_asset(asset_id)
     if not a["registered"]:
         die(f"asset {asset_id!r} has no asset.md; create it with: python review.py new {asset_id} ...")
@@ -399,6 +421,14 @@ def add_generation(asset_id, image, stage, kind, prompt_version, tool, creator_t
     kind = kind or STAGES[stage][2][0]
     if kind not in STAGES[stage][2]:
         die(f"--kind for {stage} must be one of: {', '.join(STAGES[stage][2])}")
+    view, part = (view or "").lower(), (part or "").lower()
+    if view and view not in VIEWS:
+        die(f"--view must be one of: {', '.join(VIEWS)}")
+    if kind in VIEW_KINDS and not view:
+        die(f"a {KIND_LABELS[kind]} take is one view: add --view ({', '.join(VIEWS)}); "
+            "each view is approved on its own")
+    if part and not PART_RE.match(part):
+        die("--part is a short kebab-case name of the prop it shows, e.g. sword or great-helm")
     if based_on:
         find_gen(a, based_on)
     if creator_type not in CREATOR_TYPES:
@@ -414,7 +444,8 @@ def add_generation(asset_id, image, stage, kind, prompt_version, tool, creator_t
     gen_id = f"g{1 + max(nums or [0]):03d}"
     dest = asset_dir(asset_id) / (gen_id + src.suffix.lower())
     shutil.copyfile(src, dest)
-    g = {"id": gen_id, "assetType": a["type"], "stage": stage, "kind": kind, "basedOn": based_on or "",
+    g = {"id": gen_id, "assetType": a["type"], "stage": stage, "kind": kind, "part": part, "view": view,
+         "basedOn": based_on or "",
          "file": dest.name, "md": gen_id + ".md", "created": today(), "creatorType": creator_type,
          "creatorName": creator_name, "agentModel": agent_model or "",
          "requestedBy": requested_by or a.get("requestedBy", ""), "tool": tool or "",
@@ -591,7 +622,7 @@ def sheet_row(a, g, event=""):
     return {
         "key": f"{a['id']}/{g['id']}", "asset": a["id"], "asset_name": a["name"],
         "asset_type": TYPES.get(a["type"], (a["type"],))[0], "generation": g["id"],
-        "stage": STAGES.get(g["stage"], (g["stage"],))[0], "kind": KIND_LABELS.get(g["kind"], g["kind"]),
+        "stage": STAGES.get(g["stage"], (g["stage"],))[0], "kind": slot_label(g),
         "based_on": g["basedOn"], "verdict": g["verdict"],
         "issues": ", ".join(ISSUES[i][0] for i in g["issues"] if i in ISSUES),
         "failure": ", ".join(FAILURES.get(f, f) for f in g["failure"]),
@@ -666,6 +697,12 @@ def selfcheck():
                 problems.append(f"{w}: a {a['type']} asset has no {g['stage']} stage")
             elif g["kind"] not in STAGES[g["stage"]][2]:
                 problems.append(f"{w}: kind {g['kind']!r} is not a {g['stage']} kind ({', '.join(STAGES[g['stage']][2])})")
+            if g["view"] and g["view"] not in VIEWS:
+                problems.append(f"{w}: view must be one of {', '.join(VIEWS)}")
+            if g["kind"] in VIEW_KINDS and not g["view"]:
+                problems.append(f"{w}: a {KIND_LABELS[g['kind']]} take needs a view (front, side, back, ...)")
+            if g["part"] and not PART_RE.match(g["part"]):
+                problems.append(f"{w}: part {g['part']!r} must be a short kebab-case name")
             if g["basedOn"] and g["basedOn"] not in ids:
                 problems.append(f"{w}: based_on {g['basedOn']} is not a generation of this asset")
             if not g["file"] or not (ASSETS / a["id"] / g["file"]).exists():
@@ -705,7 +742,7 @@ def print_status(asset_id=None):
         print(f"{a['id']:<28} {a['type']:<12} {a['status']:<11} {len(a['generations']):>3} takes  {stages}")
         if asset_id:
             for g in a["generations"]:
-                print(f"  {g['id']}  {g['stage']:<6} {g['kind']:<14} {g['verdict']:<10} {g['promptVersion']:<4} "
+                print(f"  {g['id']}  {g['stage']:<6} {slot_label(g)[:28]:<28} {g['verdict']:<10} {g['promptVersion']:<4} "
                       f"{g['creatorType']:<5} {g['creatorName'][:16]:<16} {','.join(g['issues'] + g['failure'])}")
     print(f"Open lessons for the style guide: {len(open_lessons())}")
 
@@ -731,7 +768,11 @@ def main(argv=None):
     p.add_argument("--stage", required=True, choices=list(STAGES))
     p.add_argument("--kind", default="", help="design: concept, turnaround, key-poses, element; 3d: 3d-turnaround, "
                                               "model, 3d-key-poses; rig: rig, animation; unity: in-game; or other")
-    p.add_argument("--based-on", default="", help="the generation this one was made from (e.g. the 2D turnaround)")
+    p.add_argument("--view", default="", help="the view the take shows: " + ", ".join(VIEWS) +
+                   "; required for turnaround and 3d-turnaround, so each view is approved on its own")
+    p.add_argument("--part", default="", help="a prop the take shows on its own (e.g. sword); leave out for the "
+                                              "character itself. Each part is approved on its own")
+    p.add_argument("--based-on", default="", help="the generation this one was made from (e.g. the 2D front view)")
     p.add_argument("--prompt-version", required=True)
     p.add_argument("--tool", required=True, help="tool and model, e.g. 'Nano Banana (gemini-3.1-flash)'")
     p.add_argument("--creator-type", required=True, choices=CREATOR_TYPES)
@@ -772,8 +813,8 @@ def main(argv=None):
             prompt = Path(a.prompt_file).read_text(encoding="utf-8") if a.prompt_file else a.prompt
             _, g = add_generation(a.id, a.image, a.stage, a.kind, a.prompt_version, a.tool, a.creator_type,
                                   a.creator_name, a.agent_model, a.requested_by, prompt, a.notes,
-                                  as_list(a.attachments), a.based_on)
-            print(f"Added assets/{a.id}/{g['md']} + {g['file']} ({g['stage']} / {g['kind']}), awaiting review")
+                                  as_list(a.attachments), a.based_on, a.view, a.part)
+            print(f"Added assets/{a.id}/{g['md']} + {g['file']} ({g['stage']} / {slot_label(g)}), awaiting review")
         elif a.cmd == "review":
             verdict = {"approve": "approved", "reject": "rejected", "fail": "failed", "pending": "pending"}[a.verdict]
             issues = as_list(a.issues) if a.issues is not None else None

@@ -4,6 +4,8 @@ asset: spin-button
 asset_type: ui
 stage: design
 kind: element
+part:
+view:
 based_on:
 image: g001.png
 created: 2026-12-14
@@ -35,6 +37,9 @@ Where it sits in the pipeline:
   stage         design | 3d | rig | unity  (only the stages of the asset's type)
   kind          design: concept, turnaround, key-poses, element; 3d: 3d-turnaround, model, 3d-key-poses;
                 rig: rig, animation; unity: in-game; any stage: other
+  part          a prop the take shows on its own (sword, great-helm), or empty for the character itself
+  view          front | side | back | three-quarter | top | other; required for turnaround and 3d-turnaround.
+                Each stage + kind + part + view has its own approved take
   based_on      the generation it was made from (a 3D take: the 2D turnaround it converts), or empty
 How it was made:
   asset_type    same as the asset's type

@@ -186,6 +186,10 @@
   .stage-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .stage-head h2 { font-size: clamp(32px, 4vw, 44px); font-weight: 700; letter-spacing: -0.005em; }
   .stage-head .d { color: var(--muted); font-size: 17px; flex-basis: 100%; margin-top: -4px; }
+  .slot-h { font-size: 15px; font-weight: 600; margin: 16px 0 0; display: flex; gap: 8px; align-items: center; }
+  /* The views of a turnaround (front, side, back) and each prop sit side by side, one column each. */
+  .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 24px; }
+  .slot-grid .gens { grid-template-columns: 1fr; }
   .kind-h { font-size: 21px; font-weight: 600; margin: 36px 0 2px; display: flex; gap: 10px; align-items: center; }
   .stage-empty { margin-top: 24px; background: rgba(0,0,0,.03); border: 1px dashed var(--line); border-radius: 18px; padding: 28px; text-align: center; color: var(--muted); font-size: 15px; }
   .band.alt .gen, .band.alt .stage-empty { background: #fff; }
@@ -324,7 +328,12 @@
     : '<img src="' + imgUrl(a, g) + '" alt=""' + (lazy ? ' loading="lazy"' : '') + '>';
   const stageLabel = k => (data.stages[k] || { label: k }).label;
   const kindLabel = k => data.kinds[k] || k;
-  const slotOf = g => g.stage + '/' + g.kind;
+  const slotOf = g => g.stage + '/' + g.kind + '/' + (g.part || '') + '/' + (g.view || '');
+  const VIEW_ORDER = ['', 'front', 'side', 'back', 'three-quarter', 'top', 'other'];
+  const viewLabel = v => (data.views && data.views[v]) || v;
+  const partLabel = p => p ? p.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase()) : '';
+  // 'Sword · Front': the part and view a take shows, or '' for a plain take.
+  const slotLabel = g => [partLabel(g.part), g.view ? viewLabel(g.view) : ''].filter(Boolean).join(' · ');
 
   function toast(msg) {
     const t = document.getElementById('toast');
@@ -522,8 +531,10 @@
   function orderedGens(a) {
     const sOrder = a.stages.map(x => x.stage);
     const kOrder = g => (data.stages[g.stage]?.kinds || []).indexOf(g.kind);
+    const vOrder = g => { const i = VIEW_ORDER.indexOf(g.view || ''); return i < 0 ? 99 : i; };
     return a.generations.slice().sort((x, y) =>
-      sOrder.indexOf(x.stage) - sOrder.indexOf(y.stage) || kOrder(x) - kOrder(y) || a.generations.indexOf(y) - a.generations.indexOf(x));
+      sOrder.indexOf(x.stage) - sOrder.indexOf(y.stage) || kOrder(x) - kOrder(y) ||
+      (x.part || '').localeCompare(y.part || '') || vOrder(x) - vOrder(y) || a.generations.indexOf(y) - a.generations.indexOf(x));
   }
 
   function genTile(a, g) {
@@ -531,6 +542,7 @@
       ? '<span class="warn-chip">⚠ Built on ' + esc(g.basedOn) + ', which was ' + (g.basedOnVerdict === 'failed' ? 'a failed take' : 'rejected') + '</span>' : '';
     return '<div class="gen v-' + g.verdict + '" data-g="' + g.id + '"><div class="thumb">' + media(a, g, true) + '</div>' +
       '<div class="gl"><b>' + g.id + '</b><span>' + esc(g.promptVersion || '') + '</span>' + pillHtml(g.verdict) + '</div>' +
+      (slotLabel(g) ? '<div class="by"><b>' + esc(slotLabel(g)) + '</b></div>' : '') +
       '<div class="by">' + (g.creatorType === 'agent' ? '🤖 ' : g.creatorType === 'human' ? '👤 ' : '') + esc(g.creatorName || '—') + ' · ' + esc(g.created || '') + '</div>' +
       (g.basedOn ? '<div class="from">From ' + esc(g.basedOn) + '</div>' : '') + warn + '</div>';
   }
@@ -558,11 +570,22 @@
           (prev && prev.status !== 'approved' ? '. This stage starts once <b>' + esc(prev.label) + '</b> is approved.' : '.') +
           '<br><code class="cmd">python review.py add ' + esc(a.id) + ' &lt;file&gt; --stage ' + esc(x.stage) + ' --kind ' + esc(st.kinds[0] || 'other') + ' …</code></div>';
       } else {
+        // One row per slot (part + view): each view, and each prop, is approved on its own.
         body = kinds.map(k => {
           const kg = gens.filter(g => g.kind === k);
-          const ok = kg.find(g => g.verdict === 'approved');
-          return '<h3 class="kind-h">' + esc(kindLabel(k)) + (ok ? pillHtml('approved') : '') + '<span style="font-size:14px;font-weight:400;color:var(--muted)">' + kg.length + ' take' + (kg.length > 1 ? 's' : '') + '</span></h3>' +
-            '<div class="gens">' + (ok ? [ok].concat(kg.filter(g => g !== ok)) : kg).map(g => genTile(a, g)).join('') + '</div>';
+          const slots = [...new Set(kg.map(slotOf))];
+          const okSlots = slots.filter(s => kg.some(g => slotOf(g) === s && g.verdict === 'approved'));
+          const count = '<span style="font-size:14px;font-weight:400;color:var(--muted)">' + kg.length + ' take' + (kg.length > 1 ? 's' : '') +
+            (slots.length > 1 ? ' · ' + okSlots.length + ' of ' + slots.length + ' views approved' : '') + '</span>';
+          const rows = slots.map(s => {
+            const sg = kg.filter(g => slotOf(g) === s);
+            const ok = sg.find(g => g.verdict === 'approved');
+            const label = slotLabel(sg[0]);
+            return (label ? '<h4 class="slot-h">' + esc(label) + (ok ? pillHtml('approved') : pillHtml(sg.some(g => g.verdict === 'pending') ? 'pending' : 'needs-work')) + '</h4>' : '') +
+              '<div class="gens">' + (ok ? [ok].concat(sg.filter(g => g !== ok)) : sg).map(g => genTile(a, g)).join('') + '</div>';
+          });
+          return '<h3 class="kind-h">' + esc(kindLabel(k)) + (okSlots.length === slots.length && okSlots.length ? pillHtml('approved') : '') + count + '</h3>' +
+            (slots.length > 1 ? '<div class="slot-grid">' + slots.map((s, i) => '<div>' + rows[i] + '</div>').join('') + '</div>' : rows.join(''));
         }).join('');
       }
       return '<section class="band' + (si % 2 ? '' : ' alt') + '" id="stage-' + x.stage + '"><div class="wrap">' +
@@ -623,7 +646,7 @@
         '<button class="close" title="Close (Esc)">✕</button>' +
         '<div><div style="font-size:14px;color:var(--muted)">' + esc(a.name) + ' · ' + (index + 1) + ' of ' + list.length + '</div>' +
         '<h2>' + g.id + ' ' + pillHtml(g.verdict) + '</h2>' +
-        '<div style="font-size:15px;margin-top:4px"><b>' + esc(stageLabel(g.stage)) + '</b> · ' + esc(kindLabel(g.kind)) + '</div></div>' +
+        '<div style="font-size:15px;margin-top:4px"><b>' + esc(stageLabel(g.stage)) + '</b> · ' + esc(kindLabel(g.kind)) + (slotLabel(g) ? ' · <b>' + esc(slotLabel(g)) + '</b>' : '') + '</div></div>' +
         ((g.basedOnVerdict === 'rejected' || g.basedOnVerdict === 'failed') ? '<div class="warn-box">⚠ Made from ' + esc(g.basedOn) + ', which was ' + (g.basedOnVerdict === 'failed' ? 'marked as failed' : 'rejected as a design') + '. Check before building further on it.</div>' : '') +
         '<div class="creator"><span class="av">' + (g.creatorType === 'agent' ? '🤖' : g.creatorType === 'human' ? '👤' : '❔') + '</span><div>' +
           '<div class="nm">' + esc(g.creatorName || 'Unknown creator') + '</div>' +
@@ -645,7 +668,7 @@
           '<button class="reject' + (v === 'rejected' ? ' on' : '') + '" data-v="rejected" title="The design is wrong">Reject design<span class="k">R</span></button>' +
           '<button class="fail' + (v === 'failed' ? ' on' : '') + '" data-v="failed" title="The generation broke">Failed<span class="k">F</span></button>' +
           '<button class="pending' + (v === 'pending' ? ' on' : '') + '" data-v="pending">Undecided<span class="k">U</span></button>' +
-        '</div>' + (replaced && v === 'approved' ? '<div style="font-size:12px;color:var(--orange);margin-top:6px">Approving this replaces ' + replaced.id + ' as the approved ' + esc(kindLabel(g.kind)) + '.</div>' : '') + '</div>' +
+        '</div>' + (replaced && v === 'approved' ? '<div style="font-size:12px;color:var(--orange);margin-top:6px">Approving this replaces ' + replaced.id + ' as the approved ' + esc(kindLabel(g.kind)) + (slotLabel(g) ? ' (' + esc(slotLabel(g)) + ')' : '') + '.</div>' : '') + '</div>' +
         (v === 'rejected' ? '<div><label class="h">Why the design is rejected</label><div class="chips">' +
           Object.entries(data.issues).map(([k, it]) => '<button class="chip' + (draft.issues.includes(k) ? ' on' : '') + '" data-i="' + k + '" title="Feeds back into ' + esc(it.section) + '">' + esc(it.label) + '</button>').join('') +
         '</div></div>' : '') +

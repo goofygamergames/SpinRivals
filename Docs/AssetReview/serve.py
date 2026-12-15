@@ -64,6 +64,7 @@ class Handler(SimpleHTTPRequestHandler):
                 "types": {k: {"label": v[0], "color": v[1]} for k, v in review.TYPES.items()},
                 "stages": {k: {"label": v[0], "description": v[1], "kinds": v[2]} for k, v in review.STAGES.items()},
                 "kinds": review.KIND_LABELS,
+                "views": review.VIEWS,
                 "pipelines": review.PIPELINES,
                 "issues": {k: {"label": v[0], "section": v[1]} for k, v in review.ISSUES.items()},
                 "failures": review.FAILURES,

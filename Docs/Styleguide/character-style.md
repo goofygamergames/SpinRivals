@@ -187,7 +187,8 @@ been picked, because later prompts attach the picked image.
   `[name]-03-prop-[prop].png`, `[name]-04-3d-front.png`, `[name]-05-3d-side.png`,
   `[name]-06-3d-back.png`, `[name]-07-3d-[prop]-[view].png`. Avatars use the same names with an
   `avatar-` prefix (`avatar-[name]-01-concept.png`).
-- **Every take goes to Asset Review** (`review.py add`), kept or not.
+- **Every take goes to Asset Review** (`review.py add`), kept or not, with its view (`--view front|side|back`)
+  and, for a prop, its part (`--part sword`): each view of the character and of every prop is approved on its own.
 
 #### How to answer a character request
 
