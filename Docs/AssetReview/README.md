@@ -69,9 +69,10 @@ Which stages an asset goes through depends on its type: **unit, ruler, other**: 
 A take made from another one says so with `based_on` (a 3D turnaround from the approved 2D turnaround). If that
 source is later rejected or failed, every take built on it shows a warning.
 
-The style guide's unit prompts map onto the stages: Prompt 1 (2D turnaround) → Design / `turnaround`,
-Prompt 2 (key poses) → Design / `key-poses`, Prompt 3 (2D-to-3D) → 3D / `3d-turnaround`, Prompt 4 (3D key pose
-sheet) → 3D / `3d-key-poses`.
+The style guide's character prompt set (`character-style.md` section 2) maps onto the stages: Prompt 1 (2D
+concept) → Design / `concept`; Prompts 2a, 2b, 2c (the 2D front, side and back views, one take each) → Design /
+`turnaround`; Prompt 3 (prop sheet) → Design / `other`; Prompts 4, 5, 6 (3D front, side, back) → 3D /
+`3d-turnaround`; key pose sheets → Design / `key-poses` and 3D / `3d-key-poses`.
 
 ## Verdicts
 

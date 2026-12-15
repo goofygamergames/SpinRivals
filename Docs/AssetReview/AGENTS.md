@@ -18,10 +18,12 @@ Read `README.md` in this folder for the loop and the commands; run every command
    - Each take: `python review.py add <id> <file> --stage <stage> --kind <kind> --prompt-version <vN>
      --tool "<tool and model>" --creator-type agent --creator-name "<your agent name>"
      --agent-model <your model id> --requested-by "<the person who asked>" --prompt-file <file>`.
-   - **Pick the stage and kind** (README.md → Pipeline stages): Prompt 1 → `--stage design --kind turnaround`,
-     Prompt 2 → `design key-poses`, Prompt 3 → `3d 3d-turnaround`, Prompt 4 → `3d 3d-key-poses`; a UI element is
+   - **Pick the stage and kind** (README.md → Pipeline stages): the character prompt set
+     (`character-style.md` section 2): Prompt 1 → `--stage design --kind concept`, Prompts 2a/2b/2c (2D front,
+     side, back, one take each) → `design turnaround`, Prompt 3 (prop sheet) → `design other`, Prompts 4/5/6
+     (3D front, side, back) → `3d 3d-turnaround`; key poses → `design key-poses` / `3d 3d-key-poses`; a UI element is
      `design element`; rigs and clips go in `rig`; captures from Unity in `unity in-game`.
-   - **Say what it was made from** with `--based-on <gen>` (Prompt 3 from the picked Prompt 1 take, and so on).
+   - **Say what it was made from** with `--based-on <gen>` (a 3D view from its picked 2D view, and so on).
      Only build on an **approved** take: never start the 3D stage from a design that is rejected or still
      awaiting review, unless the user asks.
      A subagent registers its own takes under its own name, with the parent's requester.

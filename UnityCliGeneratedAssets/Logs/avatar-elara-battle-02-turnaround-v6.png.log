@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a27a64-b6f1-7c13-8bf3-9fcee68e4b7b","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-01-concept-v6.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a27a64-ba44-7f8d-a568-a7178d654b53"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27a64-ba44-7f8d-a568-a7178d654b53","state":"Waiting"}
+{"event":"status","jobId":"01a27a64-ba44-7f8d-a568-a7178d654b53","state":"Done"}
+{"event":"done","jobId":"01a27a64-ba44-7f8d-a568-a7178d654b53","assetId":"01a27a65-6a58-75e0-b83b-a698b33a8d48","pointsCost":13,"bytes":4339238,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-02-turnaround-v6.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-02-turnaround-v6.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":304945,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"29ec41b5eeb7b1ee86174f0b4664437e","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

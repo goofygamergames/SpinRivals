@@ -153,11 +153,13 @@ been picked, because later prompts attach the picked image.
 | # | Prompt | Makes | Attach | Run after |
 |---|---|---|---|---|
 | **1** | **2D concept** | The character in an idle-action pose, three-quarter view | Style references only | First |
-| **2** | **2D turnaround** | Front, side and back views on one sheet, neutral pose, hands empty | Picked #1 | #1 picked |
-| **3** | **2D prop sheet**, one per prop | Each weapon, helmet, shield or other removable item on its own, front, side and back | Picked #1 and #2 | #2 picked |
-| **4** | **3D front view** | The character rebuilt as a 3D model render, from the front | Picked #2 and #1 | #2 picked |
-| **5** | **3D side view** | The same 3D model, from the right side | Picked #4 and #2 | #4 picked |
-| **6** | **3D back view** | The same 3D model, from the back | Picked #4, #5 and #2 | #4 picked |
+| **2a** | **2D front view** | The turnaround's front view on its own, neutral pose, hands empty | Picked #1 | #1 picked |
+| **2b** | **2D side view** | The right side view on its own, same scale and pose | Picked #1 and #2a | #2a picked |
+| **2c** | **2D back view** | The back view on its own, same scale and pose | Picked #1, #2a and #2b | #2a picked |
+| **3** | **2D prop sheet**, one per prop | Each weapon, helmet, shield or other removable item on its own, front, side and back | Picked #1 and #2a | #2a picked |
+| **4** | **3D front view** | The character rebuilt as a 3D model render, from the front | Picked #2a and #1 | #2a–c picked |
+| **5** | **3D side view** | The same 3D model, from the right side | Picked #4 and #2b | #4 picked |
+| **6** | **3D back view** | The same 3D model, from the back | Picked #4, #5 and #2c | #4 picked |
 | **7** | **3D prop views**, per prop: front, side, back as three prompts | Each prop as a 3D render | Picked #3 and #4 | #3 and #4 picked |
 
 #### Rules for the set
@@ -168,18 +170,20 @@ been picked, because later prompts attach the picked image.
   helmets, hats and crowns, staffs, bows and quivers, capes if they come off, the horse's saddle. A
   character with a sword, shield and helmet gets **three** prop sheets (#3) and **nine** 3D prop
   prompts (#7).
+- **The turnaround is three separate images** (front, side, back), never one sheet, so each view
+  is full size and can be attached on its own to the matching 3D prompt.
 - **The turnaround is for modelling:** worn items (helmet, armour, cape) are **on**, hand-held items
   are **off** (hands empty and relaxed). Every prop still gets its own sheet.
 - **Mounts** (the horse) are part of the character, not a prop: show rider and horse together in
   every view.
 - **Background:** plain flat `#CECECE` grey, edge to edge, in every prompt (see *Prompt Library*).
 - **One full set per star level.** A unit class needs three sets: 1★, 2★ and 3★. Make the 1★ first;
-  the 2★ set attaches the picked 1★ concept and turnaround as its base, and the 3★ set attaches the
+  the 2★ set attaches the picked 1★ concept and front view as its base, and the 3★ set attaches the
   picked 2★ ones, so each star is clearly the same unit, promoted.
 - **Same tool, same seed** for the whole set; log the tool with each run.
 - **3D comes from 2D, never from text alone.** Prompts 4–7 always attach the picked 2D images.
 - **File names** (in `images/characters/`), where `[name]` is the unit's name at that star
-  (`footman`, `knight`, `lionguard`): `[name]-01-concept.png`, `[name]-02-turnaround.png`,
+  (`footman`, `knight`, `lionguard`): `[name]-01-concept.png`, `[name]-02a-front.png`, `[name]-02b-side.png`, `[name]-02c-back.png`,
   `[name]-03-prop-[prop].png`, `[name]-04-3d-front.png`, `[name]-05-3d-side.png`,
   `[name]-06-3d-back.png`, `[name]-07-3d-[prop]-[view].png`. Avatars use the same names with an
   `avatar-` prefix (`avatar-[name]-01-concept.png`).
@@ -191,7 +195,7 @@ Reply with, in this order:
 
 1. The **character description block**, filled in.
 2. The **prop list** (every item that gets prompt #3 and #7).
-3. **Prompts 1–7** in code blocks, every bracket filled, with the **Attach** line above each.
+3. **Prompts 1, 2a, 2b, 2c and 3–7** in code blocks, every bracket filled, with the **Attach** line above each.
 
 If the request doesn't say enough to fill the description (faction, star level, colours, props),
 fill it from the GDD's class table and these rules, and say which choices you made. If it names no
@@ -244,7 +248,7 @@ Fill every `[bracket]`. `[DESCRIPTION]` is the full description block, `[2D STYL
 
 **Attach:** the style references in *Reference Images* (until there are some: the unit cards crop of
 `images/concept/Player_selects_units_for_battle_32639c6f_2K.jpg`). For a 2★ or 3★ unit, also attach
-the picked concept and turnaround of the star below.
+the picked concept and 2D front view of the star below.
 
 ```
 Game character concept art, portrait 3:4: one single cartoon character for a mobile game, full body from head to feet, in a three-quarter view turned slightly to the left, standing in an idle-action pose: [POSE: ready for action but at rest, e.g. "feet planted wide, sword held low and forward in the right hand, shield raised on the left arm, leaning slightly into the next step"]. Centred, filling about 80 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
@@ -260,25 +264,65 @@ No other characters, no scene, no ground, no shadow, no base or disc under the f
 Key points to get right: exactly one character, full body, three-quarter view, idle-action pose; the [N]★ look: [e.g. "plain iron, no gold, no gems"]; [the 3–5 details that matter most, e.g. "blue plume, big round shield, short broad sword, about two and a half heads tall"]; plain flat #CECECE grey background edge to edge.
 ```
 
-#### Prompt 2: 2D turnaround (front, side, back)
+#### Prompt 2: 2D turnaround, as three separate views (2a front, 2b side, 2c back)
+
+The turnaround is **three separate images**, one per view, never one sheet (reviewer, 2026-12-15).
+Make the front first; the side and back attach it, so all three share one scale and pose. Files:
+`[name]-02a-front.png`, `[name]-02b-side.png`, `[name]-02c-back.png`. Each view is its own take in
+Asset Review (Design / `turnaround`).
+
+**Prompt 2a: 2D front view**
 
 **Attach:** picked `[name]-01-concept.png`.
 
 ```
-Game character turnaround sheet, landscape 16:9: the attached character drawn three times in one row, in three equal cells across the full width of the image. Left to right: the front view, facing the viewer squarely; the right side view in profile, facing the right edge of the image; the back view, facing away from the viewer. All three views are the same character at exactly the same scale, standing on one shared ground line, flat views with no perspective, seen at eye level. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no ground, shadow, grid lines, frames, labels or text.
+Game character turnaround view, portrait 3:4: the attached character drawn once, on its own, in the front view of a modelling turnaround: facing the viewer squarely, full body from head to feet, a flat view with no perspective, seen at eye level. Centred, filling about 80 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no ground, shadow, grid lines, frames, labels or text.
 
 [2D STYLE]
 
 [DESCRIPTION]
 
-Every view is in a relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty. Worn items stay on: [WORN ITEMS, e.g. "the great helm with its plume, the armour, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no sword and no shield"]. In the side view: [SIDE DETAILS]. In the back view: [BACK DETAILS].
+A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty. Worn items stay on: [WORN ITEMS, e.g. "the great helm with its plume, the armour, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no sword and no shield"].
 
-Key points to get right: the same character as the attached concept, in three flat views (front, right side facing right, back), same scale on one ground line, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
+Key points to get right: the same character as the attached concept, the front view only, facing the viewer squarely; empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
 ```
+
+**Prompt 2b: 2D side view**
+
+**Attach:** picked `[name]-01-concept.png` and `[name]-02a-front.png`.
+
+```
+Game character turnaround view, portrait 3:4: the attached character drawn once, on its own, in the right side view of a modelling turnaround: in profile, facing the right edge of the image, full body from head to feet, a flat view with no perspective, seen at eye level. Exactly the same character, scale and pose as the attached front view: the same height in the image, the feet on the same level. Centred, filling about 80 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no ground, shadow, grid lines, frames, labels or text.
+
+[2D STYLE]
+
+[DESCRIPTION]
+
+A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty. Worn items stay on: [WORN ITEMS, e.g. "the great helm with its plume, the armour, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no sword and no shield"]. In the side view: [SIDE DETAILS].
+
+Key points to get right: the same character as the attached concept, the right side view only, a true profile facing right, the same scale and pose as the attached front view; empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
+```
+
+**Prompt 2c: 2D back view**
+
+**Attach:** picked `[name]-01-concept.png`, `[name]-02a-front.png` and `[name]-02b-side.png`.
+
+```
+Game character turnaround view, portrait 3:4: the attached character drawn once, on its own, in the back view of a modelling turnaround: facing directly away from the viewer, full body from head to feet, a flat view with no perspective, seen at eye level. Exactly the same character, scale and pose as the attached front and side views: the same height in the image, the feet on the same level. Centred, filling about 80 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no ground, shadow, grid lines, frames, labels or text.
+
+[2D STYLE]
+
+[DESCRIPTION]
+
+A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty. Worn items stay on: [WORN ITEMS, e.g. "the great helm with its plume, the armour, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no sword and no shield"]. In the back view: [BACK DETAILS].
+
+Key points to get right: the same character as the attached concept, the back view only, a true back view with no face visible, the same scale and pose as the attached front and side views; empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
+```
+
 
 #### Prompt 3: 2D prop sheet (one per prop)
 
-**Attach:** picked `[name]-01-concept.png` and `[name]-02-turnaround.png`.
+**Attach:** picked `[name]-01-concept.png` and `[name]-02a-front.png`.
 
 ```
 Game prop turnaround sheet, landscape 16:9: one single [PROP] from the attached character, on its own, drawn three times in one row in three equal cells across the full width of the image. Left to right: the front view, the right side view, the back view. All three views at exactly the same scale, centred in their cells on one shared centre line, flat views with no perspective. [ORIENTATION: e.g. "the sword stands upright, point up" / "the helmet sits upright as if worn" / "the shield stands upright, front facing the viewer"]. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no hands, no character, no stand, no shadow, no labels or text.
@@ -292,10 +336,10 @@ Key points to get right: exactly one [PROP] in three flat views, same scale, nob
 
 #### Prompt 4: 3D front view
 
-**Attach:** picked `[name]-02-turnaround.png` and `[name]-01-concept.png`.
+**Attach:** picked `[name]-02a-front.png` and `[name]-01-concept.png`.
 
 ```
-3D character model render, portrait 3:4: the attached character rebuilt as a 3D game model, shown from the front, facing the viewer squarely, full body from head to feet, centred, filling about 80 percent of the image height. Same relaxed neutral pose as the front view of the attached turnaround: standing straight and symmetrical, arms down and slightly away from the body, hands open and empty. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+3D character model render, portrait 3:4: the attached character rebuilt as a 3D game model, shown from the front, facing the viewer squarely, full body from head to feet, centred, filling about 80 percent of the image height. Same relaxed neutral pose as the attached 2D front view: standing straight and symmetrical, arms down and slightly away from the body, hands open and empty. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
 
 [3D STYLE]
 
@@ -303,15 +347,15 @@ Key points to get right: exactly one [PROP] in three flat views, same scale, nob
 
 Hand-held items are left out: [HELD ITEMS]. No ground, no shadow, no base, no effects, no text.
 
-Key points to get right: the same character as the attached 2D turnaround, now in 3D, front view only; same proportions (about [N] heads tall) and colours; empty hands; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
+Key points to get right: the same character as the attached 2D front view, now in 3D, front view only; same proportions (about [N] heads tall) and colours; empty hands; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
 ```
 
 #### Prompt 5: 3D side view
 
-**Attach:** picked `[name]-04-3d-front.png` and `[name]-02-turnaround.png`.
+**Attach:** picked `[name]-04-3d-front.png` and `[name]-02b-side.png`.
 
 ```
-3D character model render, portrait 3:4: the exact same 3D character model as the attached front render, now shown from its right side in profile, facing the right edge of the image, full body from head to feet, centred, filling about 80 percent of the image height, at the same scale and in the same pose as the front render. Use the side view of the attached 2D turnaround for the profile shapes. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+3D character model render, portrait 3:4: the exact same 3D character model as the attached front render, now shown from its right side in profile, facing the right edge of the image, full body from head to feet, centred, filling about 80 percent of the image height, at the same scale and in the same pose as the front render. Use the attached 2D side view for the profile shapes. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
 
 [3D STYLE]
 
@@ -324,10 +368,10 @@ Key points to get right: the same model, materials and lighting as the attached 
 
 #### Prompt 6: 3D back view
 
-**Attach:** picked `[name]-04-3d-front.png`, `[name]-05-3d-side.png` and `[name]-02-turnaround.png`.
+**Attach:** picked `[name]-04-3d-front.png`, `[name]-05-3d-side.png` and `[name]-02c-back.png`.
 
 ```
-3D character model render, portrait 3:4: the exact same 3D character model as the attached front and side renders, now shown from directly behind, facing away from the viewer, full body from head to feet, centred, filling about 80 percent of the image height, at the same scale and in the same pose. Use the back view of the attached 2D turnaround for the back details. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+3D character model render, portrait 3:4: the exact same 3D character model as the attached front and side renders, now shown from directly behind, facing away from the viewer, full body from head to feet, centred, filling about 80 percent of the image height, at the same scale and in the same pose. Use the attached 2D back view for the back details. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
 
 [3D STYLE]
 
@@ -674,25 +718,65 @@ No other characters, no scene, no pedestal, no ground, no shadow, no text, no ef
 Key points to get right: exactly one character; a chibi about two and a half heads tall with a very large round head and a tiny body; simple smooth shapes like a cute vinyl toy, drawn as a clean 2D illustration, not a 3D render; a flat graphic face with huge glossy anime eyes, a tiny nose shadow, a small simple mouth and flat blush; no texture and no small ornaments; instantly recognisable as the attached battle design: [IDENTIFYING SHAPES]; [EXPRESSION]; plain flat #CECECE grey background edge to edge.
 ```
 
-#### Avatar prompt 2: 2D turnaround (front, side, back)
+#### Avatar prompt 2: 2D turnaround, as three separate views (2a front, 2b side, 2c back)
+
+The turnaround is **three separate images**, one per view, never one sheet (reviewer, 2026-12-15).
+Make the front first; the side and back attach it, so all three share one scale and pose. Files:
+`avatar-[name]-02a-front.png`, `avatar-[name]-02b-side.png`, `avatar-[name]-02c-back.png`. Each view is its own take in
+Asset Review (Design / `turnaround`).
+
+**Avatar prompt 2a: 2D front view**
 
 **Attach:** picked `avatar-[name]-01-concept.png`.
 
 ```
-Game character turnaround sheet, landscape 16:9: the attached ruler character drawn three times in one row, in three equal cells across the full width of the image. Left to right: the front view, facing the viewer squarely; the right side view in profile, facing the right edge of the image; the back view, facing away from the viewer. All three views are the same character at exactly the same scale and level of detail, standing on one shared ground line, flat views with no perspective, seen at eye level. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no ground, shadow, grid lines, frames, labels or text.
+Game character turnaround view, portrait 3:4: the attached ruler character drawn once, on its own, in the front view of a modelling turnaround: facing the viewer squarely, full body from head to feet, a flat view with no perspective, seen at eye level. Centred, filling about 80 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no ground, shadow, grid lines, frames, labels or text.
 
 [2D AVATAR STYLE]
 
 [DESCRIPTION]
 
-Every view is in a relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"]. In the side view: [SIDE DETAILS, e.g. "the profile of the nose and chin, how the hair falls behind the ear"]. In the back view: [BACK DETAILS, e.g. "the back of the hair, the cape or tunic's back seam"].
+A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"].
 
-Key points to get right: the same character as the attached concept, in three flat views (front, right side facing right, back), same scale on one ground line, the same proportions as the concept ([PROPORTIONS]), neutral face, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
+Key points to get right: the same character as the attached concept, the front view only, facing the viewer squarely; the same proportions as the concept ([PROPORTIONS]), neutral face, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
 ```
+
+**Avatar prompt 2b: 2D side view**
+
+**Attach:** picked `avatar-[name]-01-concept.png` and `avatar-[name]-02a-front.png`.
+
+```
+Game character turnaround view, portrait 3:4: the attached ruler character drawn once, on its own, in the right side view of a modelling turnaround: in profile, facing the right edge of the image, full body from head to feet, a flat view with no perspective, seen at eye level. Exactly the same character, scale and pose as the attached front view: the same height in the image, the feet on the same level. Centred, filling about 80 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no ground, shadow, grid lines, frames, labels or text.
+
+[2D AVATAR STYLE]
+
+[DESCRIPTION]
+
+A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"]. In the side view: [SIDE DETAILS, e.g. "the profile of the nose and chin, how the hair falls behind the ear"].
+
+Key points to get right: the same character as the attached concept, the right side view only, a true profile facing right, the same scale and pose as the attached front view; the same proportions as the concept ([PROPORTIONS]), neutral face, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
+```
+
+**Avatar prompt 2c: 2D back view**
+
+**Attach:** picked `avatar-[name]-01-concept.png`, `avatar-[name]-02a-front.png` and `avatar-[name]-02b-side.png`.
+
+```
+Game character turnaround view, portrait 3:4: the attached ruler character drawn once, on its own, in the back view of a modelling turnaround: facing directly away from the viewer, full body from head to feet, a flat view with no perspective, seen at eye level. Exactly the same character, scale and pose as the attached front and side views: the same height in the image, the feet on the same level. Centred, filling about 80 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no ground, shadow, grid lines, frames, labels or text.
+
+[2D AVATAR STYLE]
+
+[DESCRIPTION]
+
+A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"]. In the back view: [BACK DETAILS, e.g. "the back of the hair, the cape or tunic's back seam"].
+
+Key points to get right: the same character as the attached concept, the back view only, a true back view with no face visible, the same scale and pose as the attached front and side views; the same proportions as the concept ([PROPORTIONS]), neutral face, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
+```
+
 
 #### Avatar prompt 3: 2D prop sheet (one per prop)
 
-**Attach:** picked `avatar-[name]-01-concept.png` and `avatar-[name]-02-turnaround.png`.
+**Attach:** picked `avatar-[name]-01-concept.png` and `avatar-[name]-02a-front.png`.
 
 ```
 Game prop turnaround sheet, landscape 16:9: one single [PROP] from the attached ruler character, on its own, drawn three times in one row in three equal cells across the full width of the image. Left to right: the front view, the right side view, the back view. All three views at exactly the same scale, centred in their cells on one shared centre line, flat views with no perspective. [ORIENTATION: e.g. "the crown sits upright as if worn" / "the trophy stands upright on its base"]. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, and nothing else on it: no hands, no character, no stand, no shadow, no labels or text.
@@ -706,10 +790,10 @@ Key points to get right: exactly one [PROP] in three flat views, same scale, nob
 
 #### Avatar prompt 4: 3D front view
 
-**Attach:** picked `avatar-[name]-02-turnaround.png` and `avatar-[name]-01-concept.png`.
+**Attach:** picked `avatar-[name]-02a-front.png` and `avatar-[name]-01-concept.png`.
 
 ```
-3D character model render, portrait 3:4: the attached ruler character rebuilt as a 3D game model, shown from the front, facing the viewer squarely, full body from head to feet, centred, filling about 80 percent of the image height. Same relaxed neutral pose and calm expression as the front view of the attached turnaround: standing straight and symmetrical, arms down and slightly away from the body, hands open and empty. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+3D character model render, portrait 3:4: the attached ruler character rebuilt as a 3D game model, shown from the front, facing the viewer squarely, full body from head to feet, centred, filling about 80 percent of the image height. Same relaxed neutral pose and calm expression as the attached 2D front view: standing straight and symmetrical, arms down and slightly away from the body, hands open and empty. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
 
 [3D AVATAR STYLE]
 
@@ -717,15 +801,15 @@ Key points to get right: exactly one [PROP] in three flat views, same scale, nob
 
 Hand-held items are left out: [HELD ITEMS]. No ground, no shadow, no base, no effects, no text.
 
-Key points to get right: the same character as the attached 2D turnaround, now in 3D, front view only; the face is a flat printed texture on a smooth glossy head, copied exactly from the 2D design, with no sculpted nose, lips or eye sockets; the same proportions ([PROPORTIONS]), colours and costume detail; empty hands; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
+Key points to get right: the same character as the attached 2D front view, now in 3D, front view only; the face is a flat printed texture on a smooth glossy head, copied exactly from the 2D design, with no sculpted nose, lips or eye sockets; the same proportions ([PROPORTIONS]), colours and costume detail; empty hands; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
 ```
 
 #### Avatar prompt 5: 3D side view
 
-**Attach:** picked `avatar-[name]-04-3d-front.png` and `avatar-[name]-02-turnaround.png`.
+**Attach:** picked `avatar-[name]-04-3d-front.png` and `avatar-[name]-02b-side.png`.
 
 ```
-3D character model render, portrait 3:4: the exact same 3D ruler character model as the attached front render, now shown from its right side in profile, facing the right edge of the image, full body from head to feet, centred, filling about 80 percent of the image height, at the same scale, pose and expression as the front render. Use the side view of the attached 2D turnaround for the profile of the face, hair and costume. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+3D character model render, portrait 3:4: the exact same 3D ruler character model as the attached front render, now shown from its right side in profile, facing the right edge of the image, full body from head to feet, centred, filling about 80 percent of the image height, at the same scale, pose and expression as the front render. Use the attached 2D side view for the profile of the face, hair and costume. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
 
 [3D AVATAR STYLE]
 
@@ -739,10 +823,10 @@ Key points to get right: the same model, face, materials and lighting as the att
 #### Avatar prompt 6: 3D back view
 
 **Attach:** picked `avatar-[name]-04-3d-front.png`, `avatar-[name]-05-3d-side.png` and
-`avatar-[name]-02-turnaround.png`.
+`avatar-[name]-02c-back.png`.
 
 ```
-3D character model render, portrait 3:4: the exact same 3D ruler character model as the attached front and side renders, now shown from directly behind, facing away from the viewer, full body from head to feet, centred, filling about 80 percent of the image height, at the same scale and in the same pose. Use the back view of the attached 2D turnaround for the back of the hair, crown and costume. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+3D character model render, portrait 3:4: the exact same 3D ruler character model as the attached front and side renders, now shown from directly behind, facing away from the viewer, full body from head to feet, centred, filling about 80 percent of the image height, at the same scale and in the same pose. Use the attached 2D back view for the back of the hair, crown and costume. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
 
 [3D AVATAR STYLE]
 

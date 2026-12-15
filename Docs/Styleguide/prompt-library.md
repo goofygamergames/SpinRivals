@@ -183,7 +183,9 @@ it in Asset Review (`ruler-elara`, `ruler-elara-world`).
    attached. Register it as a new asset, `ruler-[name]-world`, and name the approved battle take in
    its notes.
 6. Copy the approved battle concept to `images/avatars/` and register it in *Reference Images*.
-7. Every 3D render (avatar prompts 4 to 7, both versions) uses the 3D style blocks with the
+7. Make the 2D turnaround as three separate images, front first (avatar prompts 2a, 2b, 2c), then the
+   3D front, side and back views, each attaching its matching 2D view (avatar prompts 4, 5, 6).
+8. Every 3D render (avatar prompts 4 to 7, both versions) uses the 3D style blocks with the
    printed-face paragraph: the face is the 2D design's flat face as a texture, never sculpted.
 
 #### Battle concept (avatar prompt 1)
@@ -215,6 +217,18 @@ No other characters, no scene, no pedestal, no ground, no shadow, no UI, no text
 
 Key points to get right: exactly one character, full body, a clean 2D illustration of a glossy vinyl-toy figure, not a 3D render; slim youthful anime-figure proportions, about six heads tall, a slightly large head, long slender limbs, small neat hands and feet, not realistic and not a chibi; the face is flat printed graphics on a smooth glossy head, with no shaded nose, lips or eye sockets: large flat eyes with thick lash lines and catchlight dots, thin stroke eyebrows, a tiny nose hint, a small mouth line and two flat pink blush ovals; a pleasant face: a sly, self-satisfied smile with one eyebrow raised in amusement, smug and charming, never scary; hair, hat and crown together no more than half a head above the top of the head; long straight black hair, a silver tiara with an amethyst, a black velvet gown, a purple high-collared cape, an amethyst pendant and a black feather fan; plain flat #CECECE grey background edge to edge.
 ```
+
+#### Turnarounds and 3D views (avatar prompts 2, 4, 5, 6), both versions
+
+Run 2026-12-15 from the approved concepts (battle `g004`, world `g002`), all prompt v6, Unity AI CLI,
+Nano Banana 2.1, 2K. The exact prompts are in `UnityCliGeneratedAssets/Prompts/avatar-elara-[battle|world]-0[2-6]-*-v6.txt`.
+
+| Take | Battle (`ruler-elara`) | World (`ruler-elara-world`) | Result |
+|---|---|---|---|
+| 2D turnaround, one 16:9 sheet | `g005` | `g003` | Awaiting review. Made before the turnaround was split into three images: the next take uses avatar prompts 2a, 2b and 2c. The battle side view turns slightly toward the viewer instead of a true profile |
+| 3D front view | `g006` | `g004` | Awaiting review. Toon-shaded vinyl-toy models; the face is a flat printed texture with no sculpted nose or lips |
+| 3D side view | `g007` | `g005` | Awaiting review. True profiles at the same scale; the battle profile shows a small nose bump |
+| 3D back view | `g008` | `g006` | Awaiting review. True back views, no face, the hair one smooth sheet over the cape |
 
 #### World concept (world avatar prompt 1)
 
@@ -290,3 +304,5 @@ so nobody tries it again.
 - **2026-12-15:** the painted caricature battle look (battle blocks v3, sculpted 3D faces) was dropped
   after `ruler-elara/g003` was rejected as off-style. Battle avatars are now slim vinyl-toy figures of
   about six heads with a flat printed face, and every 3D face is a printed texture (battle blocks v4).
+- **2026-12-15:** the 2D turnaround as one 16:9 sheet with three views was dropped: the reviewer wants
+  three separate images (front, side, back), each attached on its own to the matching 3D prompt.
