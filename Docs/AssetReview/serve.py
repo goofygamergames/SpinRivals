@@ -14,6 +14,7 @@ Usage:
     python serve.py --port 9000
 """
 import argparse
+import importlib
 import datetime as dt
 import json
 import sys
@@ -22,6 +23,20 @@ import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import review
+
+# Pick up changes to review.py without a restart: an old server process would otherwise keep reviewing
+# with old rules (it once kept one approved take per kind after views got their own slots).
+_review_lock = threading.Lock()
+_review_mtime = [review.Path(review.__file__).stat().st_mtime]
+
+
+def fresh_review():
+    with _review_lock:
+        m = review.Path(review.__file__).stat().st_mtime
+        if m != _review_mtime[0]:
+            importlib.reload(review)
+            _review_mtime[0] = m
+            print("review.py changed: reloaded.")
 
 DEFAULT_PORT = 8042
 sheet_state = {"last": "", "ok": None, "error": ""}
@@ -57,6 +72,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        fresh_review()
         if self.path.split("?")[0] == "/api/data":
             assets = review.all_assets()
             self.send_json({
@@ -76,6 +92,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
+        fresh_review()
         if self.path.split("?")[0] != "/api/review":
             self.send_json({"error": "not found"}, 404)
             return
