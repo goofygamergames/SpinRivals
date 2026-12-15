@@ -356,6 +356,13 @@ section 2 and 7), with the current versions: 2D views v4, 3D views v5 (world), f
 
 Cost: about 900 credits for both versions (about 22 images at 12–13, 3 cut-outs at 3, 3 models at 203).
 
+**After review (2026-12-15):** the expression sheet without the beard (`g015`) was approved and the one with
+the beard (`g016`) rejected, so short beards are no longer drawn on the sheet. The spear model (`g018`) failed
+with a break in the shaft; rebuilt from the cut-out with a margin around it (`g019`, one piece). The world 3D
+side (`g007`) still had a small nose tip; the 5-fix edit gave a flat profile (`g013`). The world model (`g012`)
+failed with the wolf head floating behind him; a plain rerun (`g014`) still makes it a flat flap off the
+shoulder, so it needs the multi-view route. Cost: 418 credits (two models at 203, one edit at 12).
+
 ## 5. Full screens
 
 Not written yet. Full screens are assembled from the shared style blocks and the picked element

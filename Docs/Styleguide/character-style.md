@@ -1027,11 +1027,11 @@ The expressions, left to right, top row first: row 1: idle, a calm pleasant smil
 Key points to get right: exactly sixteen faces in the 4 by 4 grid of the guide; every face at the same size and on the same eye and mouth lines; the face as printed on the attached 3D render, matte, with no gloss or lighting; only the features, with no skin disc and no face outline; flat #00FF00 green everywhere else; no grid lines, guide marks, labels or text.
 ```
 
-**Beards and other face hair:** a short beard, goatee or moustache around the mouth belongs to the face, so
-the faceless edit (#8) removes it with the face, and it is drawn on the sheet instead: name it in FACE
-DETAILS ("a short black goatee under the mouth, drawn in every cell, moving with the mouth"), and it appears
-in all sixteen cells (`ruler-tarn/g016`; v1 without it, `g015`, lost the beard). A big beard that hangs below
-the chin or over the chest is part of the head shape: keep it on the model, and tell the faceless edit to keep it.
+**Beards and other face hair:** a short beard, goatee or moustache around the mouth is part of the face, so the
+faceless edit (#8) removes it and the sheet does **not** draw it back: the decal is eyes, brows, mouth and
+face paint only (`ruler-tarn/g015` without the beard was approved; `g016` with the beard drawn in every cell
+was rejected). A big beard that hangs below the chin or along the jaw is part of the head shape: keep it on
+the model, and tell the faceless edit to keep it.
 
 **Dark or tanned skin, and chibi faces:** the model tends to draw a patch of skin colour, or a faint tint,
 behind the features even when told not to (`ruler-tarn-world` `g010` drew an olive skin disc; `g011` still has
@@ -1057,12 +1057,21 @@ approved 3D back and side views; anything they don't have (a hair bun, a bow, a 
 take (`ruler-elara/g021` invented a hair bun on the back of the head). A rerun of the same input can come
 out without it (`g022`).
 
+**Anything behind the shoulders** (a wolf head on the back of a cloak, a quiver, wings) is hidden in the
+front view, so the model can only guess its shape: the world Tarn's wolf head came out as a flat flap
+standing off the shoulder twice (`ruler-tarn-world` `g012` failed, `g014`), while the battle Tarn, whose wolf
+head shows beside his head in the front view, was fine (`ruler-tarn/g017`). For such a character, build the
+model from the front plus the approved back view and a faceless side view with a multi-view model instead of
+rerunning the single-image one.
+
 #### Avatar prompt 10b: prop 3D model (one per hand-held prop, and per worn item that covers the face)
 
 No text prompt. Cut the grey background out of the picked 3D **front** view of the prop (#7,
-`photoroom-bg-removal`), then build it with Tripo P2 (`model3d-tripo-p2`, image to 3D) from the cut-out. File:
+`photoroom-bg-removal`), **place the cut-out on a larger transparent square so the prop fills about 70 percent
+of the height**, then build it with Tripo P2 (`model3d-tripo-p2`, image to 3D) from the cut-out. File:
 `avatar-[name]-10-model-[prop].glb`. Register it as `--stage 3d --kind model --part [prop]`, based on the #7
-front. A long thin prop (spear, staff) builds fine from its front view alone (`ruler-tarn/g018`, the spear).
+front. A prop that fills the whole image height came out with a break in the shaft (`ruler-tarn/g018`, failed);
+the same cut-out with a margin around it built in one piece (`g019`).
 
 **Check** in the 3D viewer: exactly one prop, no hand or character part on it; turn it round and compare the
 side with the picked #7 side view; the shaft is straight and in one piece.

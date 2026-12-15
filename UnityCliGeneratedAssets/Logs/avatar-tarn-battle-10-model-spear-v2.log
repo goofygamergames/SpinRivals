@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a27bbf-d6b9-7cb1-98eb-451b1c33de75","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-07-3d-spear-front-v1-cutout-padded.png"}
+{"event":"quoted","pointsCost":186,"worstCase":243,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":186,"jobIds":["01a27bbf-d9f4-771c-8afc-5cb0cbd7d622"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27bbf-d9f4-771c-8afc-5cb0cbd7d622","state":"Waiting"}
+{"event":"status","jobId":"01a27bbf-d9f4-771c-8afc-5cb0cbd7d622","state":"Done"}
+{"event":"done","jobId":"01a27bbf-d9f4-771c-8afc-5cb0cbd7d622","assetId":"01a27bc0-843d-77c7-af97-eb57b730c491","pointsCost":203,"bytes":2377148,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-10-model-spear-v2.glb","format":"glb","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-10-model-spear-v2.glb.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":203,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":186,"worstCase":243,"pointsPreAuthorized":186,"org":"3574387090378","orgName":null,"pointsAvailable":303929,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"b3c5924e849237b96e2d9fa7337f5e64","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
