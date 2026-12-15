@@ -28,9 +28,10 @@ like hand-painted vinyl figures: bright, warm, glossy where it's metal, and full
 
 | Character | Height in heads | Build |
 |---|---|---|
-| **Unit, rank 1** | about 2.5 | Oversized head or helmet, broad chest, big hands and feet, short sturdy legs |
-| **Unit, rank 2–3** | about 2.75–3 | Same base design, bulkier and a little taller: more armour plates, a cape, bigger weapon. Never a new silhouette |
-| **Champion** (jackpot hero) | about 3 | The rank-3 look pushed further: heroic stance, flowing cape, the biggest weapon |
+| **Unit, 1★** | about 2.5 | Oversized head or helmet, broad chest, big hands and feet, short sturdy legs |
+| **Unit, 2★** | about 2.75 | Same body, a little taller and bulkier (see *Star levels* below) |
+| **Unit, 3★** | about 3 | Taller and bulkiest, heroic stance (see *Star levels* below) |
+| **Champion** (jackpot hero) | about 3 | The 3★ look pushed further: heroic stance, flowing cape, the biggest weapon |
 | **Ruler avatar** | about 3.5–4 | Caricature at a higher detail level: see section 7 |
 
 - **Hands are big** (about the size of the face) so poses and weapons read on a phone.
@@ -71,7 +72,64 @@ like hand-painted vinyl figures: bright, warm, glossy where it's metal, and full
 - Each class has **one unmistakable shape**: plume and sword, big round shield, pointed hood and
   staff, green hood and bow, horse, carved mask. If two units look alike as black silhouettes, fix
   the design.
-- Ranks of one class keep the same silhouette idea and add to it.
+- Star levels of one class keep the same silhouette idea and add to it (see *Star levels*).
+
+#### Star levels (units)
+
+Every unit class has **three star levels**, the three merge ranks in the GDD: 1★ units merge
+into a 2★ and 2★ units into a 3★ (the GDD sets how many) (Footman 1★ → Knight 2★ → Lionguard 3★). **Each star level is a new
+character design that is visibly stronger and more expensive than the one below**, so a player can
+tell a unit's star level from across the table without reading the stars above its head.
+
+**The idea:** 1★ is a recruit in cheap, plain, practical gear. 2★ is a proper soldier with polished,
+fitted kit. 3★ is an elite champion in ornate, precious gear. Same person, same class, same team
+colour, promoted twice.
+
+#### Star levels: what changes per star
+
+| | 1★ Recruit | 2★ Veteran | 3★ Elite |
+|---|---|---|---|
+| **Height** | about 2.5 heads | about 2.75 heads, bulkier chest and shoulders | about 3 heads, broadest, heroic posture |
+| **Metal** | Dull grey iron, matte, simple flat plates, a few plain rivets | Polished bright steel with a soft shine, shaped plates | Polished steel with **gold** plates, edging and filigree |
+| **Gold** | **None** | Trim only: rivets, buckle, guard, edges | Large gold parts: pauldrons, crest, hilt, emblem |
+| **Gems** | **None** | None, or one small gem | One large gem on the weapon plus one or two small ones (helmet, chest, clasp) |
+| **Cloth and leather** | Undyed or faded cloth, plain brown leather, no trim | Dyed in the team colour with a simple trim band | Rich team colour with gold embroidery, long flowing cape |
+| **Weapon** | Short and plain: iron blade or plain wood, simple guard, wrapped grip | Bigger, cleaner shape, steel with gold guard or fittings | Biggest and most ornate: gold hilt or fittings, a gem, a distinctive shape |
+| **Helmet / headwear** | Simple open helmet or plain hood, small plume or none | Full helmet or shaped hood, tall team-colour plume | Crested helmet with gold parts, the biggest plume or a crest ornament |
+| **Team colour** | One small spot (a short plume, a tabard patch) | Clear areas (plume, cape, tabard) | Dominant with gold (long cape, tabard, plume, shield face) |
+| **Emblem** | None | A simple crown emblem on shield or chest | A raised gold emblem, the class's own motif (a lion for the Lionguard) |
+| **Parts** | Fewest: 3–4 gear pieces | 5–6 gear pieces | 7–8 gear pieces, layered, but each one a clear big shape |
+
+#### Star levels: rules
+
+- **Same silhouette idea, built up.** The 2★ and 3★ keep the class's signature shape (plume and
+  sword, big shield, pointed hood and staff…) and add to it: bigger, taller, more layers. A 3★ must
+  still be recognisable as the same class as its 1★. The only exception is a mount that the GDD
+  changes (the 3★ Griffin Knight rides a griffin): the rider keeps their look.
+- **Value is shown by material, not by effects.** Steel and gold and gems do the work. No glow,
+  aura or sparkles painted into a higher star; the merge VFX and the gold stars above the unit are
+  added in game.
+- **Each step is obvious at phone size.** Shrink 1★, 2★ and 3★ to unit size side by side: the
+  difference must read from colour (grey → blue and steel → blue and gold) and size alone.
+- **Team colour stays swappable.** At every star level, swapping blue for red gives the enemy
+  version.
+- **Every prop changes per star.** The 1★ sword, 2★ sword and 3★ sword are three separate props
+  with their own prop sheets.
+- **Stars are not drawn on the character.** The star count is UI above the unit's head.
+
+#### Star levels: per class
+
+Starting points for the six classes in the GDD; each star is designed and approved in its own
+prompt set.
+
+| Class | 1★ | 2★ | 3★ |
+|---|---|---|---|
+| **Sword** (Footman → Knight → Lionguard) | Round open iron helmet with a short blue plume, padded tunic over simple mail, a short plain iron sword with a straight guard and leather grip, a small round wooden shield | Polished steel great helm with a tall blue plume, full plate with gold rivets, short blue cape, a broad steel sword with a gold cross-guard and pommel | Crested great helm with a gold lion crest and the biggest plume, plate with gold edging and a gold lion emblem on the chest, long blue cape with gold trim, a large broadsword with a gold lion-head guard and a blue gem in the pommel |
+| **Shield** (Guard → Shieldwall → Bastion) | Iron kettle helmet, padded jerkin, a plain wooden plank shield with an iron rim, a short club | Steel helmet with cheek guards, plate armour, a tall steel-rimmed heater shield with a painted blue crown | Heavy crested helmet, massive gold-edged pauldrons, a huge steel tower shield with gold edging and a large gem boss in the middle |
+| **Staff** (Apprentice → Mage → Archmage) | Plain purple hooded robe with no trim, rope belt, a crooked wooden stick with a small rough crystal | Fitted robe with gold trim and a leather belt with pouches, a carved staff with a gold collar holding a cut crystal | Layered robe with gold embroidery and a tall pointed hood with a gem, a tall ornate staff with gold filigree around a large faceted crystal |
+| **Bow** (Archer → Ranger → Stormbow) | Plain green hood and tunic, leather bracers, a simple wooden short bow, a few arrows in a plain quiver | Hooded cloak with a leaf-shaped trim, leather armour, a recurve bow with a wrapped grip and steel tips, a full quiver | Layered green cloak with a gold leaf clasp, fitted leather and steel armour, a large recurve bow with gold inlay and a gem at the grip, an ornate quiver |
+| **Horseshoe** (Scout Rider → Lancer → Griffin Knight) | Light open helmet on a stocky pony with a plain leather saddle, a short spear | Steel helmet and breastplate on a bigger horse with a blue cloth caparison and a steel face plate, a long lance with a blue pennant | Gold-trimmed plate armour riding a griffin with a blue and gold harness, a long ornate lance with a gold tip |
+| **Totem** (Shaman → Druid → Beastcaller) | A small carved wooden mask, a leaf skirt, a plain carved stick totem | A bigger painted mask with green paint and feathers, a carved totem staff set with teal stones | A tall mask with antlers and feathers and gold and teal inlay, a big totem staff of stacked carved animal heads with a large teal gem |
 
 #### Never
 
@@ -114,9 +172,13 @@ been picked, because later prompts attach the picked image.
 - **Mounts** (the horse) are part of the character, not a prop: show rider and horse together in
   every view.
 - **Background:** plain flat `#CECECE` grey, edge to edge, in every prompt (see *Prompt Library*).
+- **One full set per star level.** A unit class needs three sets: 1★, 2★ and 3★. Make the 1★ first;
+  the 2★ set attaches the picked 1★ concept and turnaround as its base, and the 3★ set attaches the
+  picked 2★ ones, so each star is clearly the same unit, promoted.
 - **Same tool, same seed** for the whole set; log the tool with each run.
 - **3D comes from 2D, never from text alone.** Prompts 4–7 always attach the picked 2D images.
-- **File names** (in `images/characters/`): `[name]-01-concept.png`, `[name]-02-turnaround.png`,
+- **File names** (in `images/characters/`), where `[name]` is the unit's name at that star
+  (`footman`, `knight`, `lionguard`): `[name]-01-concept.png`, `[name]-02-turnaround.png`,
   `[name]-03-prop-[prop].png`, `[name]-04-3d-front.png`, `[name]-05-3d-side.png`,
   `[name]-06-3d-back.png`, `[name]-07-3d-[prop]-[view].png`. Avatars use the same names with an
   `avatar-` prefix (`avatar-[name]-01-concept.png`).
@@ -130,8 +192,9 @@ Reply with, in this order:
 2. The **prop list** (every item that gets prompt #3 and #7).
 3. **Prompts 1–7** in code blocks, every bracket filled, with the **Attach** line above each.
 
-If the request doesn't say enough to fill the description (faction, rank, colours, props), fill it
-from the GDD's class table and these rules, and say which choices you made.
+If the request doesn't say enough to fill the description (faction, star level, colours, props),
+fill it from the GDD's class table and these rules, and say which choices you made. If it names no
+star level, make the **1★** and say the 2★ and 3★ come next, once the 1★ is picked.
 
 ---
 
@@ -156,14 +219,18 @@ Stylised 3D game character model render for a mobile game, a faithful 3D rebuild
 Fill once per character; paste into every prompt where `[DESCRIPTION]` appears.
 
 ```
-[NAME], a [rank / role] of the [Crown / Wild] faction. [Body: build, height in heads, posture.] [Face: eyes, brows, mouth, hair or beard, expression; or the helmet / hood that hides it.] [Outfit from head to feet: helmet or hat, torso, arms, belt, legs, boots, cape, with colours and materials.] [Team colour: where the blue trim sits (plume, cape, tabard, shield crest).] Props: [list of props with one line each].
+[NAME], the [1★ / 2★ / 3★] [role] of the [CLASS] class, [Crown / Wild] faction: [star look, from the star level table: e.g. "a plain recruit in cheap iron and undyed cloth, no gold and no gems"]. [Body: build, height in heads, posture.] [Face: eyes, brows, mouth, hair or beard, expression; or the helmet / hood that hides it.] [Outfit from head to feet: helmet or hat, torso, arms, belt, legs, boots, cape, with colours and materials.] [Team colour: where the blue trim sits (plume, cape, tabard, shield crest).] Props: [list of props with one line each].
 ```
 
-Example (Footman, rank 1 Sword):
+Example (Footman, 1★ Sword):
 
 ```
-The Footman, a rank-1 front-line soldier of the Crown faction. A stocky little soldier about two and a half heads tall, broad chest, big gauntleted hands, short sturdy legs, standing firm. His face is hidden by a big round-topped steel great helm with a dark T-shaped visor slit and a tall royal-blue feather plume curling backwards. Brushed steel breastplate with round gold rivets at the shoulders, steel pauldrons and gauntlets, a brown leather belt with a big gold buckle, a short skirt of blue-steel scale mail, steel greaves and dark steel boots. Team colour: the blue plume. Props: a short, broad steel sword with a gold cross-guard, brown leather grip and round gold pommel; a round wooden shield with a steel rim and a steel boss in the middle; the great helm with its blue plume.
+The Footman, the 1★ front-line soldier of the Sword class, Crown faction: a plain recruit in cheap, practical iron and undyed cloth, with no gold and no gems anywhere. A stocky little soldier about two and a half heads tall, broad chest, big hands, short sturdy legs, standing firm. A round open-faced iron helmet with a short royal-blue plume, under it a young determined face with big eyes, thick eyebrows and a small confident smile. A padded off-white tunic over simple grey mail, plain iron shoulder plates, brown leather gloves, a plain brown leather belt with an iron buckle, brown trousers and brown leather boots. Team colour: the short blue plume. Props: a short, plain iron sword with a straight iron cross-guard and a brown leather-wrapped grip; a small round wooden shield with an iron rim; the round iron helmet with its blue plume.
 ```
+
+The same unit at 2★ (the Knight) would wear polished steel plate with gold rivets, a tall blue plume
+and a short blue cape and carry a broad sword with a gold guard; at 3★ (the Lionguard) gold-edged
+plate with a lion emblem, the biggest plume, a long gold-trimmed cape and a gem-set broadsword.
 
 ---
 
@@ -175,7 +242,8 @@ Fill every `[bracket]`. `[DESCRIPTION]` is the full description block, `[2D STYL
 #### Prompt 1: 2D concept (idle-action pose)
 
 **Attach:** the style references in *Reference Images* (until there are some: the unit cards crop of
-`images/concept/Player_selects_units_for_battle_32639c6f_2K.jpg`).
+`images/concept/Player_selects_units_for_battle_32639c6f_2K.jpg`). For a 2★ or 3★ unit, also attach
+the picked concept and turnaround of the star below.
 
 ```
 Game character concept art, portrait 3:4: one single cartoon character for a mobile game, full body from head to feet, in a three-quarter view turned slightly to the left, standing in an idle-action pose: [POSE: ready for action but at rest, e.g. "feet planted wide, sword held low and forward in the right hand, shield raised on the left arm, leaning slightly into the next step"]. Centred, filling about 80 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
@@ -184,9 +252,11 @@ Game character concept art, portrait 3:4: one single cartoon character for a mob
 
 [DESCRIPTION]
 
-No other characters, no scene, no ground, no shadow, no base or disc under the feet, no effects or sparkles, no text.
+[ONLY FOR 2★ AND 3★: "This is the promoted version of the attached [lower-star name]: the same person and the same class, now taller and bulkier, in more expensive gear as described. Keep the signature shapes of the attached character recognisable."]
 
-Key points to get right: exactly one character, full body, three-quarter view, idle-action pose; [the 3–5 details that matter most, e.g. "blue plume, big round shield, short broad sword, about two and a half heads tall"]; plain flat #CECECE grey background edge to edge.
+No other characters, no scene, no ground, no shadow, no base or disc under the feet, no effects or sparkles, no stars, no text.
+
+Key points to get right: exactly one character, full body, three-quarter view, idle-action pose; the [N]★ look: [e.g. "plain iron, no gold, no gems"]; [the 3–5 details that matter most, e.g. "blue plume, big round shield, short broad sword, about two and a half heads tall"]; plain flat #CECECE grey background edge to edge.
 ```
 
 #### Prompt 2: 2D turnaround (front, side, back)
@@ -297,6 +367,9 @@ Key points to get right: exactly one [PROP], [VIEW] view only, matching the atta
   big hands from a close camera).
 - **Readable small:** shrink the concept to card size; the class still reads from the silhouette.
 - **Team colour:** swapping the blue parts to red would make a clear enemy version.
+- **Star level:** place it next to the picked lower stars of the same class at unit size. The new
+  star reads as clearly stronger and more expensive (height, steel, gold, gems, cape), yet obviously
+  the same unit. A 1★ with any gold or gems is rerun.
 - **Background** exactly `#CECECE`, edge to edge.
 - Plus the general checks in *Prompt Library* → *Check before picking*.
 - **Avatars:** also run the avatar checks in section 7.
