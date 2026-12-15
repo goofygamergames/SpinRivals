@@ -225,7 +225,7 @@ Nano Banana 2.1, 2K. The exact prompts are in `UnityCliGeneratedAssets/Prompts/a
 
 | Take | Battle (`ruler-elara`) | World (`ruler-elara-world`) | Result |
 |---|---|---|---|
-| 2D turnaround, one 16:9 sheet | `g005` | `g003` | Awaiting review. Made before the turnaround was split into three images; replaced by the separate 2a, 2b and 2c views below. The battle side view turns slightly toward the viewer instead of a true profile |
+| 2D turnaround, one 16:9 sheet | `g005` (deleted) | `g003` (deleted) | Rejected and deleted 2026-12-15, replaced by the separate 2a, 2b and 2c views below. The battle side view turned slightly toward the viewer |
 | 2D front view, own image (2a, v7) | `g009` | `g007` | Awaiting review. Facing the viewer squarely, neutral pose, empty hands, printed face |
 | 2D side view, own image (2b, v7) | `g010` | `g008` | Awaiting review. True profiles at the same height as the front views; fixes the turned battle side view of the sheet |
 | 2D back view, own image (2c, v7) | `g011` | `g009` | Awaiting review. No face, hair over the cape; the world back is about 4 percent shorter than its front |
