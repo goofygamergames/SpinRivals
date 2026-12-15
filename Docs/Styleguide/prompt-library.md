@@ -251,7 +251,7 @@ and back.
 
 | Take | Battle (`ruler-elara`) | World (`ruler-elara-world`) | Result |
 |---|---|---|---|
-| 3D model v1 (`.glb`) | `g017` | `g015` | Awaiting review. Printed faces, tiara, cape, hair and colours carried over; plausible backs. Both stand upright but face sideways (their front is turned 90°), fixed with a rotation on import. The cape is part of the one mesh, which matters for the rig stage |
+| 3D model v1 (`.glb`) | `g017` | `g015` | Awaiting review. Printed faces, tiara, cape, hair and colours carried over; plausible backs. Both stand upright and face front (+Z); about 10,000 triangles each, one material with a 4096 albedo map and no normal, roughness or metallic maps. The cape is part of the one mesh, which matters for the rig stage |
 
 #### World concept (world avatar prompt 1)
 

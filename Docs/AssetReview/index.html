@@ -203,6 +203,25 @@
   .thumb video, .sheet .img video { width: 100%; height: 100%; object-fit: contain; }
   model-viewer { width: 100%; height: 100%; background: #cecece; --poster-color: #cecece; }
   .hero-img model-viewer { height: 560px; }
+  /* Full 3D viewer in the review sheet (viewer3d.js) */
+  .sheet .img:has(.v3d-host) { min-height: min(86vh, 900px); }
+  .sheet .img .v3d-host { position: absolute; inset: 0; }
+  .v3d { position: absolute; inset: 0; }
+  .v3d canvas { display: block; width: 100% !important; height: 100% !important; }
+  .v3d-bar, .v3d-light { position: absolute; left: 14px; right: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: none; }
+  .v3d-bar { top: 14px; } .v3d-light { bottom: 40px; }
+  .v3d-bar > *, .v3d-light > * { pointer-events: auto; }
+  .v3d-seg { display: inline-flex; background: rgba(255,255,255,.88); border-radius: 980px; padding: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .v3d-seg button { font: inherit; font-size: 12px; font-weight: 600; border: none; background: none; color: #333; border-radius: 980px; padding: 5px 11px; cursor: pointer; }
+  .v3d-seg button.on { background: #1d1d1f; color: #fff; }
+  .v3d-seg button:disabled { color: #aaa; cursor: default; }
+  .v3d-check { font-size: 12px; font-weight: 600; background: rgba(255,255,255,.88); border-radius: 980px; padding: 6px 12px; box-shadow: 0 1px 4px rgba(0,0,0,.12); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .v3d-sun { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; background: rgba(255,255,255,.88); border-radius: 14px; padding: 6px 12px; box-shadow: 0 1px 4px rgba(0,0,0,.12); font-size: 12px; font-weight: 600; }
+  .v3d-sun[hidden] { display: none; }
+  .v3d-sun label { display: inline-flex; gap: 6px; align-items: center; }
+  .v3d-sun input { width: 90px; }
+  .v3d-cam { margin-left: auto; }
+  .v3d-stats { position: absolute; left: 14px; right: 14px; bottom: 12px; font-size: 11px; color: #444; pointer-events: none; }
   .verdicts.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
   .verdicts .fail.on { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
   .chip.fail.on { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
@@ -284,6 +303,10 @@
   }
 </style>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script type="module" src="viewer3d.js"></script>
 </head>
 <body>
 
@@ -642,6 +665,7 @@
   }
 
   function closeSheet() {
+    window.Viewer3D?.release();
     sheetEl.classList.remove('open');
     sheetEl.innerHTML = '';
     document.body.style.overflow = '';
@@ -656,7 +680,7 @@
     const replaced = a.generations.find(x => x !== g && x.verdict === 'approved' && slotOf(x) === slotOf(g));
     sheetEl.innerHTML =
       '<div class="sheet"><div class="img">' +
-        media(a, g) +
+        (/\.glb$/i.test(g.file) ? '<div class="v3d-host"></div>' : media(a, g)) +
         (index > 0 ? '<button class="nav-btn prev" title="Previous (←)">‹</button>' : '') +
         (index < list.length - 1 ? '<button class="nav-btn next" title="Next (→)">›</button>' : '') +
       '</div><div class="side" style="position:relative">' +
@@ -700,6 +724,13 @@
       '</div></div>';
 
     sheetEl.querySelector('.close').onclick = closeSheet;
+    // 3D models open in the full viewer (viewer3d.js), which survives the sheet redrawing on every verdict change.
+    const host = sheetEl.querySelector('.v3d-host');
+    if (host) {
+      const url = imgUrl(a, g);
+      if (window.Viewer3D) window.Viewer3D.attach(host, url);
+      else window.addEventListener('viewer3d-ready', () => { if (host.isConnected) window.Viewer3D.attach(host, url); }, { once: true });
+    } else window.Viewer3D?.release();
     sheetEl.querySelector('.prev')?.addEventListener('click', () => move(-1));
     sheetEl.querySelector('.next')?.addEventListener('click', () => move(1));
     sheetEl.querySelectorAll('.verdicts button').forEach(b => b.onclick = () => { syncDraft(); review.draft.verdict = b.dataset.v; drawSheet(); });
