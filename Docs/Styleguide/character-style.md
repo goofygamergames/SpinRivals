@@ -153,7 +153,7 @@ been picked, because later prompts attach the picked image.
 | # | Prompt | Makes | Attach | Run after |
 |---|---|---|---|---|
 | **1** | **2D concept** | The character in an idle-action pose, three-quarter view | Style references only | First |
-| **2a** | **2D front view** | The turnaround's front view on its own, neutral pose, hands empty | Picked #1 | #1 picked |
+| **2a** | **2D front view** | The turnaround's front view on its own, A-pose, hands empty | Picked #1 | #1 picked |
 | **2b** | **2D side view** | The right side view on its own, same scale and pose | Picked #1 and #2a | #2a picked |
 | **2c** | **2D back view** | The back view on its own, same scale and pose | Picked #1, #2a and #2b | #2a picked |
 | **3** | **2D prop sheet**, one per prop | Each weapon, helmet, shield or other removable item on its own, front, side and back | Picked #1 and #2a | #2a picked |
@@ -173,7 +173,8 @@ been picked, because later prompts attach the picked image.
 - **The turnaround is three separate images** (front, side, back), never one sheet, so each view
   is full size and can be attached on its own to the matching 3D prompt.
 - **The turnaround is for modelling:** worn items (helmet, armour, cape) are **on**, hand-held items
-  are **off** (hands empty and relaxed). Every prop still gets its own sheet.
+  are **off** (hands empty), and the pose is an **A-pose**: arms straight and angled down about 45
+  degrees from the body, the same in every 2D and 3D view, so the model can be rigged. Every prop still gets its own sheet.
 - **Mounts** (the horse) are part of the character, not a prop: show rider and horse together in
   every view.
 - **Background:** plain flat `#CECECE` grey, edge to edge, in every prompt (see *Prompt Library*).
@@ -283,7 +284,7 @@ Game character turnaround view, portrait 3:4: the attached character drawn once,
 
 [DESCRIPTION]
 
-A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty. Worn items stay on: [WORN ITEMS, e.g. "the great helm with its plume, the armour, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no sword and no shield"].
+An A-pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, both arms straight with the elbows unbent, held out to the sides and angled down at about 45 degrees from the body, so there is a wide gap between each arm and the torso, hands open, flat and empty with the palms facing down. Worn items stay on: [WORN ITEMS, e.g. "the great helm with its plume, the armour, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no sword and no shield"].
 
 Key points to get right: the same character as the attached concept, the front view only, facing the viewer squarely; empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
 ```
@@ -299,7 +300,7 @@ Game character turnaround view, portrait 3:4: the attached character drawn once,
 
 [DESCRIPTION]
 
-A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty. Worn items stay on: [WORN ITEMS, e.g. "the great helm with its plume, the armour, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no sword and no shield"]. In the side view: [SIDE DETAILS].
+An A-pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, both arms straight with the elbows unbent, held out to the sides and angled down at about 45 degrees from the body, so there is a wide gap between each arm and the torso, hands open, flat and empty with the palms facing down. Worn items stay on: [WORN ITEMS, e.g. "the great helm with its plume, the armour, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no sword and no shield"]. In the side view: [SIDE DETAILS].
 
 Key points to get right: the same character as the attached concept, the right side view only, a true profile facing right, the same scale and pose as the attached front view; empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
 ```
@@ -315,7 +316,7 @@ Game character turnaround view, portrait 3:4: the attached character drawn once,
 
 [DESCRIPTION]
 
-A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty. Worn items stay on: [WORN ITEMS, e.g. "the great helm with its plume, the armour, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no sword and no shield"]. In the back view: [BACK DETAILS].
+An A-pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, both arms straight with the elbows unbent, held out to the sides and angled down at about 45 degrees from the body, so there is a wide gap between each arm and the torso, hands open, flat and empty with the palms facing down. Worn items stay on: [WORN ITEMS, e.g. "the great helm with its plume, the armour, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no sword and no shield"]. In the back view: [BACK DETAILS].
 
 Key points to get right: the same character as the attached concept, the back view only, a true back view with no face visible, the same scale and pose as the attached front and side views; empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
 ```
@@ -340,7 +341,7 @@ Key points to get right: exactly one [PROP] in three flat views, same scale, nob
 **Attach:** picked `[name]-02a-front.png` and `[name]-01-concept.png`.
 
 ```
-3D character model render, portrait 3:4: the attached character rebuilt as a 3D game model, shown from the front, facing the viewer squarely, full body from head to feet, centred, filling about 80 percent of the image height. Same relaxed neutral pose as the attached 2D front view: standing straight and symmetrical, arms down and slightly away from the body, hands open and empty. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+3D character model render, portrait 3:4: the attached character rebuilt as a 3D game model, shown from the front, facing the viewer squarely, full body from head to feet, centred, filling about 80 percent of the image height. Same A-pose as the attached 2D front view: standing straight and symmetrical, arms straight and angled down at about 45 degrees from the body, hands open and empty with the palms facing down. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
 
 [3D STYLE]
 
@@ -407,7 +408,8 @@ Key points to get right: exactly one [PROP], [VIEW] view only, matching the atta
 - **Proportions:** count the heads; matches the table in section 1.
 - **Same character:** put every image of the set side by side. Same colours, same parts, same
   number of rivets and plates, same plume. Anything that drifted is rerun, not picked.
-- **Turnaround and 3D views:** hands empty, held props absent, gap under the arms, side view is a
+- **Turnaround and 3D views:** A-pose (arms straight, about 45 degrees down from the body, the same
+  angle in every view), hands empty, held props absent, side view is a
   true profile, back view shows no face.
 - **3D views:** same scale and pose in front, side and back; orthographic (no foreshortened feet or
   big hands from a close camera).
@@ -656,6 +658,10 @@ game design docs: [Ruler Avatars](../GameDesign/ruler-avatars.md) (game design s
 
 #### Avatar prompt templates
 
+**Template version v11 (2026-12-15):** every turnaround and 3D view (2a, 2b, 2c, 4, 5, 6) now asks for
+an explicit A-pose: arms straight, angled down about 45 degrees from the body, palms down, in place of
+the looser "arms slightly away from the body" wording. The unit templates changed the same way.
+
 **Template version v10 (2026-12-15):** the flat-profile paragraph alone still gave a nose in every test,
 so the side views now get a follow-up edit pass when needed: Avatar prompts 2b-fix and 5-fix attach the
 side take and change only the face outline. v9 (round-head wording moved first, the word "profile" left
@@ -748,7 +754,7 @@ Game character turnaround view, portrait 3:4: the attached ruler character drawn
 
 [DESCRIPTION]
 
-A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"].
+An A-pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, both arms straight with the elbows unbent, held out to the sides and angled down at about 45 degrees from the body, so there is a wide gap between each arm and the torso, hands open, flat and empty with the palms facing down, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"].
 
 Key points to get right: the same character as the attached concept, the front view only, facing the viewer squarely; the same proportions as the concept ([PROPORTIONS]), neutral face, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
 ```
@@ -764,7 +770,7 @@ Game character turnaround view, portrait 3:4: the attached ruler character drawn
 
 [DESCRIPTION]
 
-A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"]. In the side view: [SIDE DETAILS, e.g. "how the hair falls behind the ear, the depth of the cape"].
+An A-pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, both arms straight with the elbows unbent, held out to the sides and angled down at about 45 degrees from the body, so there is a wide gap between each arm and the torso, hands open, flat and empty with the palms facing down, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"]. In the side view: [SIDE DETAILS, e.g. "how the hair falls behind the ear, the depth of the cape"].
 
 The face in profile, most important: the head is a smooth round toy head whose outline from forehead to chin is one smooth, unbroken curve, with no nose sticking out, no lips, no chin notch and no cheekbone; the printed eye, eyebrow, blush oval and mouth line sit as flat shapes on the side of that round head, near its front edge, with no nose drawn at all, as if the toy's flat printed face has turned with the head.
 
@@ -796,7 +802,7 @@ Game character turnaround view, portrait 3:4: the attached ruler character drawn
 
 [DESCRIPTION]
 
-A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"]. In the back view: [BACK DETAILS, e.g. "the back of the hair, the cape or tunic's back seam"].
+An A-pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, both arms straight with the elbows unbent, held out to the sides and angled down at about 45 degrees from the body, so there is a wide gap between each arm and the torso, hands open, flat and empty with the palms facing down, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"]. In the back view: [BACK DETAILS, e.g. "the back of the hair, the cape or tunic's back seam"].
 
 Key points to get right: the same character as the attached concept, the back view only, a true back view with no face visible, the same scale and pose as the attached front and side views; the same proportions as the concept ([PROPORTIONS]), neutral face, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
 ```
@@ -821,7 +827,7 @@ Key points to get right: exactly one [PROP] in three flat views, same scale, nob
 **Attach:** picked `avatar-[name]-02a-front.png` and `avatar-[name]-01-concept.png`.
 
 ```
-3D character model render, portrait 3:4: the attached ruler character rebuilt as a 3D game model, shown from the front, facing the viewer squarely, full body from head to feet, centred, filling about 80 percent of the image height. Same relaxed neutral pose and calm expression as the attached 2D front view: standing straight and symmetrical, arms down and slightly away from the body, hands open and empty. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+3D character model render, portrait 3:4: the attached ruler character rebuilt as a 3D game model, shown from the front, facing the viewer squarely, full body from head to feet, centred, filling about 80 percent of the image height. Same A-pose and calm expression as the attached 2D front view: standing straight and symmetrical, arms straight and angled down at about 45 degrees from the body, hands open and empty with the palms facing down. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
 
 [3D AVATAR STYLE]
 

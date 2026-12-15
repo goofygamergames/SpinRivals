@@ -322,3 +322,7 @@ so nobody tries it again.
   about six heads with a flat printed face, and every 3D face is a printed texture (battle blocks v4).
 - **2026-12-15:** the 2D turnaround as one 16:9 sheet with three views was dropped: the reviewer wants
   three separate images (front, side, back), each attached on its own to the matching 3D prompt.
+- **2026-12-15:** the loose "arms down and slightly away from the body" pose for turnarounds and 3D
+  views was replaced by an explicit A-pose (arms straight, about 45 degrees down from the body, palms
+  down) so every view, 2D and 3D, uses the same arm angle for rigging. Only the arm wording changes; the
+  2026-12-14 entry above dropped the old pipeline for its single sheet and flat style, not its A-pose.
