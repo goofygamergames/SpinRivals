@@ -1,0 +1,8 @@
+{"event":"uploaded","assetId":"01a27a72-bca3-70de-b4ac-02c8bacd8db8","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-01-concept-v6.png"}
+{"event":"uploaded","assetId":"01a27a72-bfa7-73e3-8870-320bfd9be1da","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-02a-front-v7.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a27a72-c34f-79ba-9aaa-1851c7c46623"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27a72-c34f-79ba-9aaa-1851c7c46623","state":"Waiting"}
+{"event":"status","jobId":"01a27a72-c34f-79ba-9aaa-1851c7c46623","state":"Done"}
+{"event":"done","jobId":"01a27a72-c34f-79ba-9aaa-1851c7c46623","assetId":"01a27a73-9de4-7942-ab4d-9f5014b708e0","pointsCost":13,"bytes":4342406,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-02b-side-v7.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-02b-side-v7.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":304813,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"765f07fd2b15b78b2dc1d9b2d939f3c7","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

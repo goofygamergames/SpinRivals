@@ -1,0 +1,8 @@
+{"event":"uploaded","assetId":"01a27a72-bca2-7ab1-b16c-2a993ae68916","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-world-01-concept-v6.png"}
+{"event":"uploaded","assetId":"01a27a72-bfa6-770f-9f53-dc2d7121cd1c","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-world-02a-front-v7.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a27a72-c2fc-7891-aab4-90f90510b77d"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27a72-c2fc-7891-aab4-90f90510b77d","state":"Waiting"}
+{"event":"status","jobId":"01a27a72-c2fc-7891-aab4-90f90510b77d","state":"Done"}
+{"event":"done","jobId":"01a27a72-c2fc-7891-aab4-90f90510b77d","assetId":"01a27a73-8d0b-7662-ae54-b984726ced1e","pointsCost":13,"bytes":4222451,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-world-02b-side-v7.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-world-02b-side-v7.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":304813,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"b06671d759272a0420c9f7a591504740","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
