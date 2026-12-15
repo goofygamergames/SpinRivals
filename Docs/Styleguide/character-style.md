@@ -454,6 +454,12 @@ Example (the player's ruler, from the victory screen):
 The Young King, a cheerful young king and the player's ruler, whose colour is royal blue. A sturdy young man about three and a half heads tall, broad shoulders, very big hands, short legs, standing tall and proud with his chest out. A round friendly face, big bright blue eyes with a strong catchlight, thick brown eyebrows, a small rounded nose with a little blush, a wide confident grin, warm light skin, thick wavy brown hair in big soft clumps falling over his forehead and ears, clean-shaven. A simple gold crown with five rounded points and a blue gem at the front sitting on his hair. A royal-blue long tunic with a high collar, gold piping down the front and two big round gold buttons at the chest, white fur epaulettes on the shoulders, brown leather bracers, a brown leather belt with a big square gold buckle, dark trousers and brown boots. Props: the gold crown; a large golden two-handled trophy with a crown emblem.
 ```
 
+#### Avatar roster
+
+The rulers players pick from, with a filled-in description block for each, are defined in the
+game design docs: [Ruler Avatars](../GameDesign/ruler-avatars.md) (game design site, http://localhost:8043). Paste a ruler's block from there as
+`[DESCRIPTION]`.
+
 #### Avatar prompt templates
 
 Fill every `[bracket]`. `[DESCRIPTION]` is the avatar description block, `[2D AVATAR STYLE]` and
