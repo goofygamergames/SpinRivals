@@ -171,7 +171,8 @@ been picked, because later prompts attach the picked image.
 - **One character description, pasted everywhere.** Write the description block (below) once and
   paste it word for word into every prompt of the set. Never reword it between prompts.
 - **What counts as a prop:** anything that could be a separate 3D part: hand-held weapons, shields,
-  helmets, hats and crowns, staffs, bows and quivers, capes if they come off, the horse's saddle. A
+  helmets, hats and crowns, staffs, bows and quivers, capes if they come off, the horse's saddle. Worn props (helmets, hats, crowns, capes) get a sheet and 3D views as a design
+  reference but stay on the character model; only hand-held props get a model of their own (#10b). A
   character with a sword, shield and helmet gets **three** prop sheets (#3) and **nine** 3D prop
   prompts (#7).
 - **The turnaround is three separate images** (front, side, back), never one sheet, so each view
