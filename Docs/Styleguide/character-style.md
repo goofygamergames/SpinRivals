@@ -402,6 +402,7 @@ taller model for battles. Side by side they must read as **the same person**.
 | Used for | matches: opponents, reactions, victory and defeat screens, the HUD portrait | the open world: travelling, meeting and challenging other rulers |
 | Proportions | about five and a half heads tall, a slightly large head with big expressive eyes, stylised rounded anatomy with no muscle or bone detail | chibi, about two and a half heads tall, the head almost half of the height and wider than the shoulders, short stubby limbs, big hands |
 | Detail | full: every ornament, trim, gem and material texture | simplified: only the shapes that identify the ruler (crown, hair, signature colour, main costume shapes, the exaggerated trait, the signature prop); small ornaments merged or left out |
+| Look | the painted collectible-figure style of the battle style blocks: soft volume, material texture, a caricature face | **a different, simpler style:** a smooth vinyl-toy chibi with two or three flat tones per colour, no material texture, and a flat graphic decal face with huge glossy anime eyes, a tiny nose shadow and flat blush ovals |
 | Exaggerated trait | drawn at full strength | kept and pushed a little further, so it reads when small |
 | Props | full size and detail | the same props, oversized relative to the body and simplified |
 | Made from | the description block: the **master design**, designed and approved first | the approved battle concept, attached as the reference |
@@ -489,13 +490,32 @@ Highly detailed polished stylised cartoon character art for a mobile game set in
 Highly detailed stylised 3D game character model render for a mobile game, a faithful 3D rebuild of the attached 2D design with the same proportions, face, colours and details. A premium collectible-figure look with the same stylised battle proportions as the 2D design (about five and a half heads tall, a slightly large head, simplified rounded anatomy): bold sculpted shapes with soft rounded edges, plus clear secondary forms such as clumped hair and beard, fur trim, cloth folds and seams, ornate armour edges and jewellery, all simple enough for a mid-poly mobile game model. Hand-painted-look colour textures with soft painted shading and subtle material texture (fur, velvet, leather, hammered steel), no realistic pores, no scratches or wear. A clean, expressive sculpted face with large eyes and a bright catchlight. Soft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows, no rim glow. Orthographic camera at the character's chest height, no perspective distortion. No effects, no glow, no ground, no shadow on the background.
 ```
 
-**2D world avatar style block v3** (world version, world avatar prompt 1 and avatar prompts 2, 3):
+**2D world avatar style block v4** (world version, world avatar prompt 1 and avatar prompts 2, 3; 2026-12-15):
+
+```
+Clean 2D cartoon illustration of a small chibi collectible figure for a mobile game, a flat 2D drawing, not a 3D render and not a photo of a toy. About two and a half heads tall, a very large round head, a small soft body, short stubby arms and legs, small rounded mitten-like hands, simple chunky shapes with no anatomy detail, as smooth and simple as a cute vinyl toy. Simple soft shading in two or three tones per colour with one gentle highlight, smooth satin surfaces with no texture, simplified clothing with only the main folds and a few bold trim details; no fine embroidery, no fur, lace or fabric texture, no small ornaments. A flat, graphic face drawn on the round head like a crisp decal: huge anime-style eyes, each made of a bold dark upper lash line, a big glossy iris in flat colour with a darker ring and a lighter lower half, a black pupil and one or two sharp white catchlights; thin stroke eyebrows; the nose only a tiny soft shadow; a small simple mouth; flat pink blush ovals; no sculpted or shaded facial features. Hair as a few big smooth glossy clumps with one soft shine band and no strand lines. Bright, warm, saturated colours. A clean dark warm-brown outline around the silhouette and the main shapes. Soft warm light from the upper left with a gentle rim light. No pedestal, no ground, no shadow, no glow, no effects, no sparkles. Everything in sharp focus.
+```
+
+**3D world avatar style block v4** (world version, avatar prompts 4, 5, 6, 7; 2026-12-15). The reviewer's
+3D test of this look is `UnityCliGeneratedAssets/Prompts/ref-elara-world-toy.png`; game model renders
+leave out its pedestal.
+
+```
+Stylised 3D chibi collectible figure for a mobile game, a faithful 3D rebuild of the attached 2D world design with the same proportions, face, colours and shapes: about two and a half heads tall, a very large round head, a small soft body, short stubby arms and legs, small rounded mitten-like hands, simple chunky shapes with no anatomy detail, like a smooth glossy vinyl toy. Soft clean shading with gentle highlights, smooth matte-satin surfaces, simplified clothing with only the main folds and a few bold trim details, simple enough for a low-poly mobile game model. A flat, graphic texture face painted onto the smooth round head like a crisp decal: huge anime-style eyes with a bold dark upper lash line, a big glossy iris in flat colour with a darker ring and a lighter lower half, a black pupil and sharp white catchlights; thin stroke eyebrows; the nose only a tiny soft shadow; a small simple mouth; flat pink blush ovals; no sculpted facial features. Hair as a few big smooth glossy clumps with a soft shine band. Soft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows, no rim glow. Orthographic camera at the character's chest height, no perspective distortion. No pedestal, no ground, no effects, no glow, no shadow on the background.
+```
+
+*Why v4 (Asset Review 2026-12-15, `ruler-elara-world/g001`, "too complicated, should be more simple"):*
+the v3 world blocks were the battle blocks with only the proportions changed, so they still asked for
+fur, velvet, embroidery and strand lines. The world version now has its own simple style, from the
+reviewer's toy-figure test prompt, drawn in 2D.
+
+**2D world avatar style block v3** (superseded 2026-12-15, too detailed; do not use):
 
 ```
 Highly detailed polished stylised cartoon character art for a mobile game set in a warm, sunny fantasy market town, painted with rich soft volume so it looks like a premium hand-painted collectible figure, but still a 2D painting, not a photo and not a 3D render. Chibi proportions for the open world: about two and a half heads tall, the head almost half of the whole height and wider than the shoulders, a small rounded body, short stubby arms and legs, big hands, chunky rounded shapes; simplified detail that keeps only the shapes that identify the character, so it reads when small on screen; never slim, long-limbed or realistically proportioned. A detailed, highly expressive face: large eyes with clear irises and a bright catchlight, thick expressive eyebrows, a big nose, a wide mouth, warm soft skin with a little blush on the cheeks and nose. Hair, beards and fur painted as big soft clumps with a few fine strand lines in each. Cloth with soft folds, seams and simple embroidered trim; fur trim, velvet, leather grain and hammered steel all read clearly; gold jewellery and gems with crisp small highlights. Bright, warm, saturated colours. A thin dark warm-brown line around the silhouette, inner detail painted. Warm light from the upper left with a gentle rim light. No glow, no magic effects, no sparkles, no shadow on the ground. Everything in sharp focus.
 ```
 
-**3D world avatar style block v3** (world version, avatar prompts 4, 5, 6, 7):
+**3D world avatar style block v3** (superseded 2026-12-15; do not use):
 
 ```
 Highly detailed stylised 3D game character model render for a mobile game, a faithful 3D rebuild of the attached 2D design with the same proportions, face, colours and details. A premium collectible-figure look with the same chibi proportions as the 2D design (about two and a half heads tall, the head almost half of the height, short stubby arms and legs, big hands): chunky sculpted shapes with soft rounded edges and only the secondary forms that identify the character (hair clumps, crown, main costume shapes), simple enough for a low-poly mobile game model. Hand-painted-look colour textures with soft painted shading and subtle material texture (fur, velvet, leather, hammered steel), no realistic pores, no scratches or wear. A clean, expressive sculpted face with large eyes and a bright catchlight. Soft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows, no rim glow. Orthographic camera at the character's chest height, no perspective distortion. No effects, no glow, no ground, no shadow on the background.
@@ -595,19 +615,27 @@ Key points to get right: exactly one character, full body, three-quarter view, t
 
 #### World avatar prompt 1: 2D world concept (from the battle design)
 
+**Template v6 (2026-12-15):** square 1:1, seen from slightly above, the 2D world style block v4 and a
+short **world description** instead of the full description block, so no small detail gets back in.
+
 **Attach:** the approved `avatar-[name]-battle-01-concept.png` (only after it is approved in Asset
-Review).
+Review). It shows who the character is; the prompt tells the model not to copy its painted style.
+
+`[WORLD DESCRIPTION]` is a short version of the description block, about half its length: name,
+archetype and colour; the exaggerated trait; eyes, brows, expression and skin in the flat-face terms
+of the world style; the crown; the two or three main costume shapes; the signature prop. Leave out
+jewellery, trim and anything smaller than a hand.
 
 ```
-Game character concept art, portrait 3:4: the attached ruler character redrawn as a small chibi figure for the open world of a mobile game, one single character, full body from head to feet, in a three-quarter view turned slightly to the left, in a relaxed travelling pose: [POSE AND MOOD: e.g. "striding forward with one arm swinging and his chin up, grinning, as if he is walking into town to find a rival"]. The same person as the attached design: the same face, hairstyle, colours, crown, costume and props, simplified for a small size. Centred, filling about 80 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+Game character concept art, square 1:1: the ruler character from the attached design redrawn as one single small chibi figure for the open world of a mobile game, full body from head to feet, seen from the front and slightly above, turned very slightly to the left. The attached image only shows who the character is (face, hair, colours, crown, costume and props): do not copy its painting style, its level of detail or its proportions. Centred, filling about 75 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
 
 [2D WORLD AVATAR STYLE]
 
-[DESCRIPTION]
+[WORLD DESCRIPTION] Pose: [POSE AND MOOD, usually the battle concept's signature pose, simplified: e.g. "one stubby hand on his hip, the other raising the trophy, chin up, grinning"].
 
-Simplify for the small size: keep [IDENTIFYING SHAPES, e.g. "the five-point crown with the blue gem, the wavy brown hair, the white fur epaulettes, the big gold buckle"]; merge or leave out [SMALL ORNAMENTS, e.g. "the gold piping, the bracers' stitching"]. No other characters, no scene, no ground, no shadow, no effects or sparkles, no text.
+No other characters, no scene, no pedestal, no ground, no shadow, no text, no effects.
 
-Key points to get right: exactly one character, full body, three-quarter view; instantly recognisable as the attached battle design (same face, hair, colours, crown and costume shapes); chibi proportions, about two and a half heads tall, the head almost half of the height, short stubby limbs and big hands; the same pleasant expression as the battle design: [EXPRESSION]; the exaggerated trait still clear but no bigger than in the battle design: [TRAIT], hair, hat and crown together no more than a third of the head's height above the head; plain flat #CECECE grey background edge to edge.
+Key points to get right: exactly one character; a chibi about two and a half heads tall with a very large round head and a tiny body; simple smooth shapes like a cute vinyl toy, drawn as a clean 2D illustration, not a 3D render; a flat graphic face with huge glossy anime eyes, a tiny nose shadow, a small simple mouth and flat blush; no texture and no small ornaments; instantly recognisable as the attached battle design: [IDENTIFYING SHAPES]; [EXPRESSION]; plain flat #CECECE grey background edge to edge.
 ```
 
 #### Avatar prompt 2: 2D turnaround (front, side, back)
@@ -719,7 +747,9 @@ On top of the checks in section 6:
   the signature prop all match. A world take that reads as someone else is rejected.
 - **Detail level:** battle: clearly more detailed than a unit (clumped hair, fur, trim, ornaments),
   and the big shapes still read when shrunk to the 120 px HUD portrait. World: only the identifying
-  shapes, readable when the whole figure is about 80 px tall.
+  shapes, readable when the whole figure is about 80 px tall; smooth toy-like surfaces with two or
+  three tones per colour, a flat decal face, no material texture, fine trim or strand lines. A world
+  take with battle-level detail is rejected.
 - **Face:** recognisable by face alone; eyes have a catchlight; nothing covers the face.
 - **Pleasant default face:** the concept and idle faces are likeable, villains included (sly and
   amused, not cruel, sneering or looking down the nose). A take with an unpleasant face is rejected.

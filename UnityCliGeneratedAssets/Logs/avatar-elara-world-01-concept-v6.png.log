@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a27a51-9c1f-79f2-8104-1e2e2f4bd640","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-01-concept-v5.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a27a51-a3ac-7f39-aa09-cdfe835eaab1"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27a51-a3ac-7f39-aa09-cdfe835eaab1","state":"Waiting"}
+{"event":"status","jobId":"01a27a51-a3ac-7f39-aa09-cdfe835eaab1","state":"Done"}
+{"event":"done","jobId":"01a27a51-a3ac-7f39-aa09-cdfe835eaab1","assetId":"01a27a52-3a5a-7c07-b86f-31a57158583f","pointsCost":13,"bytes":3820492,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-world-01-concept-v6.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-world-01-concept-v6.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":304971,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"fd5ac19bfb612bb49513427a7bfa9420","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
