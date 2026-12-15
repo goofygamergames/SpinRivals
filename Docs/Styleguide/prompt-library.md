@@ -333,7 +333,28 @@ block v4, Elara's approved concept attached as the look to match) and `avatar-ta
 
 | Version | Date | Tool | Result | Notes |
 |---|---|---|---|---|
-| Battle v1 | 2026-12-15 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Awaiting review | `ruler-tarn/g001`. The design reads well (fang crown, wolf pelt, cheek stripes, spear); the face has a shaded nose and brow structure instead of the printed toy face, and the finish is flatter than Elara's glossy vinyl look |
+| Battle v1 | 2026-12-15 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Approved | `ruler-tarn/g001`. The design reads well (fang crown, wolf pelt, cheek stripes, spear); the face has a shaded nose and brow structure instead of the printed toy face, and the finish is flatter than Elara's glossy vinyl look |
+
+### Chief Tarn Wolfmantle: the whole pipeline (2026-12-15)
+
+Run straight after the battle concept was approved, every prompt from the set (character-style.md
+section 2 and 7), with the current versions: 2D views v4, 3D views v5 (world), faceless edit v4 (attaching
+`ruler-elara/g019`), expression sheet v3, Tripo P2 for the models. Prompts in
+`UnityCliGeneratedAssets/Prompts/avatar-tarn-*`. All takes are awaiting review.
+
+| Step | Battle (`ruler-tarn`) | World (`ruler-tarn-world`) | Notes |
+|---|---|---|---|
+| Concept | `g001` (approved) | `g001` | World concept attaches the battle concept |
+| 2D front / side / back | `g002` / `g003`, `g005` | `g002` / `g003`, `g005` | Both first side views drew a profile nose; the flat-profile edit (2b-fix) fixed them: battle `g004`, world `g004` |
+| 2D spear sheet (#3) | `g006` `--part spear` | (no prop sheet: the world version shares the battle props) | |
+| 3D front / side / back | `g007` / `g008`, `g010` | `g006` / `g007` / `g008` | Battle 3D side had a nose again; 5-fix gave `g009`. World side came out flat first time |
+| 3D spear front / side / back (#7) | `g011` / `g012` / `g013` | | |
+| Faceless front (#8, v4) | `g014` | `g009` | Clean, smooth first time on both. The short beard went with the face |
+| Expression sheet (#9, v3) | `g015` (no beard), `g016` (beard drawn in every cell) | `g010` (failed: olive skin disc), `g011` (faint yellow-green tint) | The beard rule and the skin-tint note in character-style.md come from these |
+| Faceless model (#10, Tripo P2) | `g017` (10,812 triangles) | `g012` (11,210 triangles) | Clean all the way round, no invented shapes; blank face in Albedo, smooth in Clay with a low sun |
+| Spear model (#10b, Tripo P2) | `g018` (10,325 triangles) | | Built from the cut-out of the 3D spear front: one straight piece, no hand. The first prop model; added #10b to the prompt set |
+
+Cost: about 900 credits for both versions (about 22 images at 12–13, 3 cut-outs at 3, 3 models at 203).
 
 ## 5. Full screens
 

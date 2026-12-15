@@ -163,7 +163,8 @@ been picked, because later prompts attach the picked image.
 | **7** | **3D prop views**, per prop: front, side, back as three prompts | Each prop as a 3D render | Picked #3 and #4 | #3 and #4 picked |
 | **8** | **Faceless 3D front** (avatars) | An edit of #4 with every printed facial feature removed: the input for the 3D model | Picked #4 | #4 picked |
 | **9** | **Expression sheet** (avatars, 3D stage), one per version | The 16 face decals on the fixed sheet layout, in the printed-face look of the 3D render, matte | Picked #4 and the sheet template | #4 picked |
-| **10** | **3D model** (avatars) | The textured, faceless `.glb`, built from the cut-out of #8 | Cut-out of picked #8 | #8 picked |
+| **10** | **3D model** (avatars) | The textured, faceless `.glb`, built from the cut-out of #8, hands empty | Cut-out of picked #8 | #8 picked |
+| **10b** | **Prop 3D model** (avatars), one per hand-held prop | The prop as its own textured `.glb`, built from the cut-out of its 3D front (#7) | Cut-out of the picked #7 front | #7 front picked |
 
 #### Rules for the set
 
@@ -185,6 +186,11 @@ been picked, because later prompts attach the picked image.
   the 2★ set attaches the picked 1★ concept and front view as its base, and the 3★ set attaches the
   picked 2★ ones, so each star is clearly the same unit, promoted.
 - **Same tool, same seed** for the whole set; log the tool with each run.
+- **Hand-held props are always separate models.** The character model (#10) is built from the A-pose with
+  empty hands, so a weapon, staff or shield never fuses into it; each hand-held prop gets its own model
+  (#10b) and is attached to the hand bone in Unity. Worn items (crown, helmet, fur cloak) stay part of the
+  character model: they are on in every turnaround view, so they are built with it. They still get their
+  2D sheet (#3) and 3D views (#7) as the design reference.
 - **3D comes from 2D, never from text alone.** Prompts 4–7 always attach the picked 2D images.
 - **File names** (in `images/characters/`), where `[name]` is the unit's name at that star
   (`footman`, `knight`, `lionguard`): `[name]-01-concept.png`, `[name]-02a-front.png`, `[name]-02b-side.png`, `[name]-02c-back.png`,
@@ -1017,6 +1023,17 @@ The expressions, left to right, top row first: row 1: idle, a calm pleasant smil
 Key points to get right: exactly sixteen faces in the 4 by 4 grid of the guide; every face at the same size and on the same eye and mouth lines; the face as printed on the attached 3D render, matte, with no gloss or lighting; only the features, with no skin disc and no face outline; flat #00FF00 green everywhere else; no grid lines, guide marks, labels or text.
 ```
 
+**Beards and other face hair:** a short beard, goatee or moustache around the mouth belongs to the face, so
+the faceless edit (#8) removes it with the face, and it is drawn on the sheet instead: name it in FACE
+DETAILS ("a short black goatee under the mouth, drawn in every cell, moving with the mouth"), and it appears
+in all sixteen cells (`ruler-tarn/g016`; v1 without it, `g015`, lost the beard). A big beard that hangs below
+the chin or over the chest is part of the head shape: keep it on the model, and tell the faceless edit to keep it.
+
+**Dark or tanned skin, and chibi faces:** the model tends to draw a patch of skin colour, or a faint tint,
+behind the features even when told not to (`ruler-tarn-world` `g010` drew an olive skin disc; `g011` still has
+a faint yellow-green tint). Repeat "no skin colour anywhere: only the features on pure #00FF00" in the Key
+points, and check the green around each face with a colour picker before review.
+
 **After it:** cut the sheet locally (key out the green, cut the 16 cells, save the transparent sheet as
 `avatar-[name]-09-expressions-cut.png`) and check every cell against the template before review.
 
@@ -1035,6 +1052,16 @@ the front, so it guesses the sides and back and can invent shapes there. Compare
 approved 3D back and side views; anything they don't have (a hair bun, a bow, a ponytail, a lump) fails the
 take (`ruler-elara/g021` invented a hair bun on the back of the head). A rerun of the same input can come
 out without it (`g022`).
+
+#### Avatar prompt 10b: prop 3D model (one per hand-held prop)
+
+No text prompt. Cut the grey background out of the picked 3D **front** view of the prop (#7,
+`photoroom-bg-removal`), then build it with Tripo P2 (`model3d-tripo-p2`, image to 3D) from the cut-out. File:
+`avatar-[name]-10-model-[prop].glb`. Register it as `--stage 3d --kind model --part [prop]`, based on the #7
+front. A long thin prop (spear, staff) builds fine from its front view alone (`ruler-tarn/g018`, the spear).
+
+**Check** in the 3D viewer: exactly one prop, no hand or character part on it; turn it round and compare the
+side with the picked #7 side view; the shaft is straight and in one piece.
 
 #### Avatar checks before picking
 

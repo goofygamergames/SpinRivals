@@ -1,0 +1,8 @@
+{"event":"uploaded","assetId":"01a27ba2-b5b0-7cd9-869a-895d8a398c07","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-04-3d-front-v1.png"}
+{"event":"uploaded","assetId":"01a27ba2-b864-77eb-b364-c8cbe0255afc","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-08-3d-front-faceless-v3.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a27ba2-ba72-7534-8201-d8ea8e9beed8"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27ba2-ba72-7534-8201-d8ea8e9beed8","state":"Waiting"}
+{"event":"status","jobId":"01a27ba2-ba72-7534-8201-d8ea8e9beed8","state":"Done"}
+{"event":"done","jobId":"01a27ba2-ba72-7534-8201-d8ea8e9beed8","assetId":"01a27ba3-8982-70c1-92f7-4c44c2313ba3","pointsCost":13,"bytes":4489774,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-08-3d-front-faceless-v1.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-08-3d-front-faceless-v1.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":304798,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"1bfc98d1a062042b8a113708fd6626fb","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

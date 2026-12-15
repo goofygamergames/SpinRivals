@@ -24,7 +24,7 @@ Read `README.md` in this folder for the loop and the commands; run every command
      `design other --part <prop>`, Prompts 4/5/6 (3D front, side, back) → `3d 3d-turnaround --view …`,
      Prompt 7 (3D prop views) → `3d 3d-turnaround --part <prop> --view …`, avatar Prompt 8 (faceless 3D front) →
      `3d 3d-turnaround --part faceless --view front`, Prompt 9 (expression sheet) → `3d other --part expressions`,
-     Prompt 10 (3D model) → `3d model`. Every view and every prop is its own
+     Prompt 10 (3D model) → `3d model`, Prompt 10b (prop 3D model) → `3d model --part <prop>`. Every view and every prop is its own
      approval slot, so always pass `--view` (and `--part` for a prop); key poses → `design key-poses` / `3d 3d-key-poses`; a UI element is
      `design element`; rigs and clips go in `rig`; captures from Unity in `unity in-game`.
    - **Say what it was made from** with `--based-on <gen>` (a 3D view from its picked 2D view, and so on).

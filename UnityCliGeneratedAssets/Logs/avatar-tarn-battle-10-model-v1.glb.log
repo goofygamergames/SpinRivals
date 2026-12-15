@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a27ba8-d481-7677-ab44-2f4a36798910","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-08-3d-front-faceless-v1-cutout.png"}
+{"event":"quoted","pointsCost":186,"worstCase":243,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":186,"jobIds":["01a27ba8-d83c-7c25-a6b3-e72a008c0787"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27ba8-d83c-7c25-a6b3-e72a008c0787","state":"Waiting"}
+{"event":"status","jobId":"01a27ba8-d83c-7c25-a6b3-e72a008c0787","state":"Done"}
+{"event":"done","jobId":"01a27ba8-d83c-7c25-a6b3-e72a008c0787","assetId":"01a27baa-6773-7ec5-8926-6d755389e29b","pointsCost":203,"bytes":2379432,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-10-model-v1.glb","format":"glb","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-10-model-v1.glb.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":203,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":186,"worstCase":243,"pointsPreAuthorized":186,"org":"3574387090378","orgName":null,"pointsAvailable":304349,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"9016c1ccce4b646bc506e0903fc09a2b","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

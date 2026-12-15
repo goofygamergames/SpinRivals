@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a27ba5-e765-7b46-97a3-16bd8e1ade27",
+  "assetId": "01a27ba6-a4b1-7e44-8fe0-fd0c4c6bacfe",
+  "pointsCost": 12,
+  "createdAt": "2026-12-15T21:40:50.0778140+00:00",
+  "prompt": "Edit the attached image. Change only the outline of the face: remove the nose and the lips from the outline, so the front of the face, from the forehead down to the chin, is one smooth, round, unbroken curve, as round as the back of the head, like the smooth round head of a vinyl toy. Keep the flat painted eye, eyebrow, blush oval and small mouth line exactly where they are, as flat shapes on the side of the round head; the mouth is only a short flat line painted on the cheek, not a bump on the outline. Keep everything else exactly the same: the same character, pose, hair, tiara, cape, gown, colours, line style, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the attached image. Change only the outline of the face: remove the nose and the lips from the outline, so the front of the face, from the forehead down to the chin, is one smooth, round, unbroken curve, as round as the back of the head, like the smooth round head of a vinyl toy. Keep the flat painted eye, eyebrow, blush oval and small mouth line exactly where they are, as flat shapes on the side of the round head; the mouth is only a short flat line painted on the cheek, not a bump on the outline. Keep everything else exactly the same: the same character, pose, hair, tiara, cape, gown, colours, line style, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a27ba5-e402-72be-aaed-ecad90c40afa"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-world-02b-side-v1.png",
+      "assetId": "01a27ba5-e402-72be-aaed-ecad90c40afa"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27ba5-e765-7b46-97a3-16bd8e1ade27",
+    "format": "png"
+  }
+}

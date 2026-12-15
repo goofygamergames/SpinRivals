@@ -1,0 +1,8 @@
+{"event":"uploaded","assetId":"01a27ba7-6c5d-7ee0-bef4-7af835cf4280","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-world-04-3d-front-v1.png"}
+{"event":"uploaded","assetId":"01a27ba7-7282-742b-b4f6-9f9c0ff4e543","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-world-02b-side-v2.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a27ba7-7617-7dd0-9da2-3035b118078b"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27ba7-7617-7dd0-9da2-3035b118078b","state":"Waiting"}
+{"event":"status","jobId":"01a27ba7-7617-7dd0-9da2-3035b118078b","state":"Done"}
+{"event":"done","jobId":"01a27ba7-7617-7dd0-9da2-3035b118078b","assetId":"01a27ba8-7c90-7ed2-bdf8-d01cb8a0f10a","pointsCost":13,"bytes":4252177,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-world-05-3d-side-v1.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-world-05-3d-side-v1.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":304565,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"7a68a728fa693565c9d853c777a2da65","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

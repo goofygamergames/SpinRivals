@@ -1,0 +1,9 @@
+{"event":"uploaded","assetId":"01a27ba4-725a-7b9f-a2e3-140f4f3fe67a","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-03-prop-spear-v1.png"}
+{"event":"uploaded","assetId":"01a27ba4-7537-7984-89d2-bc165da3100b","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-04-3d-front-v1.png"}
+{"event":"uploaded","assetId":"01a27ba4-7824-788a-b81a-1a47eb2ef7d4","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-07-3d-spear-front-v1.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a27ba4-7aba-77f3-9d38-ac15371d5712"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27ba4-7aba-77f3-9d38-ac15371d5712","state":"Waiting"}
+{"event":"status","jobId":"01a27ba4-7aba-77f3-9d38-ac15371d5712","state":"Done"}
+{"event":"done","jobId":"01a27ba4-7aba-77f3-9d38-ac15371d5712","assetId":"01a27ba5-6467-7dbc-9969-ba2cb3e556dc","pointsCost":14,"bytes":4100493,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-07-3d-spear-side-v1.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-07-3d-spear-side-v1.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":14,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":304745,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"ab1cae85842c698e0a16130e3d6ad85b","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

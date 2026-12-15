@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a27ba5-e841-7371-8982-1a871de239ef",
+  "assetId": "01a27ba6-991b-7527-9461-16094d5f0fff",
+  "pointsCost": 12,
+  "createdAt": "2026-12-15T21:40:48.1566469+00:00",
+  "prompt": "Edit the attached 3D render. Change only the shape of the face: remove the modelled nose and lips, so seen from the side the front of the head, from the forehead down to the chin, is one smooth, round, unbroken curve, as round as the back of the head, like the smooth egg-shaped head of a vinyl toy. Keep the flat printed eye, eyebrow, blush oval and small mouth line exactly where they are, as a flat texture on the smooth head; the mouth is only a short printed line on the cheek, not a shape. Keep everything else exactly the same: the same 3D model, pose, hair, tiara, cape, gown, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the attached 3D render. Change only the shape of the face: remove the modelled nose and lips, so seen from the side the front of the head, from the forehead down to the chin, is one smooth, round, unbroken curve, as round as the back of the head, like the smooth egg-shaped head of a vinyl toy. Keep the flat printed eye, eyebrow, blush oval and small mouth line exactly where they are, as a flat texture on the smooth head; the mouth is only a short printed line on the cheek, not a shape. Keep everything else exactly the same: the same 3D model, pose, hair, tiara, cape, gown, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a27ba5-e458-7332-96d9-30b66de9d8e9"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-battle-05-3d-side-v1.png",
+      "assetId": "01a27ba5-e458-7332-96d9-30b66de9d8e9"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27ba5-e841-7371-8982-1a871de239ef",
+    "format": "png"
+  }
+}

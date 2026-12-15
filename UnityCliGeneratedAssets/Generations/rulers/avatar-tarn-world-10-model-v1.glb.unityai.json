@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a27ba8-d8d9-70b6-afe7-b49d7ee0b29a",
+  "assetId": "01a27baa-675a-7720-9f9a-b3bd3cf46776",
+  "pointsCost": 203,
+  "createdAt": "2026-12-15T21:44:57.3078768+00:00",
+  "modelName": "Tripo P2",
+  "params": {
+    "reference_image": "01a27ba8-d487-759b-a752-7eb6a44a401c"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "avatar-tarn-world-08-3d-front-faceless-v1-cutout.png",
+      "assetId": "01a27ba8-d487-759b-a752-7eb6a44a401c"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27ba8-d8d9-70b6-afe7-b49d7ee0b29a",
+    "format": "glb"
+  }
+}
