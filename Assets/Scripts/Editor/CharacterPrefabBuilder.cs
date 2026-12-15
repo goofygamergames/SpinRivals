@@ -219,7 +219,7 @@ namespace SpinRivals.EditorTools
                 }
 
                 float bodyDist = b.size.y * 2.1f;
-                Vector3 headPos = head ? head.position + Vector3.up * 0.06f * b.size.y : b.center;
+                Vector3 headPos = head ? new Vector3(head.position.x, Mathf.Lerp(head.position.y, b.max.y, 0.4f), head.position.z) : b.center;
                 float headDist = b.size.y * 0.55f;
 
                 face.SetExpression(FaceExpression.Idle);

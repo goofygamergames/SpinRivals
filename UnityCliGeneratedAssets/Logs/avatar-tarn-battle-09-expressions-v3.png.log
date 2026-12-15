@@ -1,0 +1,8 @@
+{"event":"uploaded","assetId":"01a27c11-4887-7516-99b2-800508529a9e","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-04-3d-front-v1.png"}
+{"event":"uploaded","assetId":"01a27c11-4bd2-7e0d-8dcd-5b3f42a6fc91","path":"Docs/Styleguide/images/templates/expression-sheet-template.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a27c11-4cfa-7727-8603-c12a08f4f296"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27c11-4cfa-7727-8603-c12a08f4f296","state":"Waiting"}
+{"event":"status","jobId":"01a27c11-4cfa-7727-8603-c12a08f4f296","state":"Done"}
+{"event":"done","jobId":"01a27c11-4cfa-7727-8603-c12a08f4f296","assetId":"01a27c12-33c5-71cf-a2ce-165cafe17db6","pointsCost":13,"bytes":4147344,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-09-expressions-v3.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-09-expressions-v3.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":303344,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"48b195e9c443d7ae350fc218723ebfb3","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

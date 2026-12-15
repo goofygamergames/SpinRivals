@@ -162,7 +162,7 @@ been picked, because later prompts attach the picked image.
 | **6** | **3D back view** | The same 3D model, from the back | Picked #4, #5 and #2c | #4 picked |
 | **7** | **3D prop views**, per prop: front, side, back as three prompts | Each prop as a 3D render | Picked #3 and #4 | #3 and #4 picked |
 | **8** | **Faceless 3D front** (avatars) | An edit of #4 with every printed facial feature removed: the input for the 3D model | Picked #4 | #4 picked |
-| **9** | **Expression sheet** (avatars, 3D stage), one per version | The 16 face decals on the fixed sheet layout, in the printed-face look of the 3D render, matte | Picked #4 and the sheet template | #4 picked |
+| **9** | **Expression sheet** (avatars, 3D stage), one per version | The 16 faces on the fixed sheet layout, rendered in the 3D look of the 3D render | Picked #4 and the sheet template | #4 picked |
 | **10** | **3D model** (avatars) | The textured, faceless `.glb`, built from the cut-out of #8, hands empty | Cut-out of picked #8 | #8 picked |
 | **10b** | **Prop 3D model** (avatars), one per hand-held prop and per worn item that covers the face | The prop as its own textured `.glb`, built from the cut-out of its 3D front (#7) | Cut-out of the picked #7 front | #7 front picked |
 
@@ -709,8 +709,11 @@ texture sits in a different place on every model.
     eye centres and eye and mouth lines in each cell. It is attached to prompt 9 as a layout guide.
 - **Made in the 3D stage, from the 3D render's face.** The decals go on the 3D model, so they copy the
   printed face as it looks on the picked 3D front (#4): its eye shapes, soft colour gradients and lash
-  lines, not the flatter 2D drawing. They are **matte**: no gloss, specular shine or lighting across the
-  face, only the eyes' own catchlights, because the game's lighting and the head's material add the shine.
+  lines, not the flatter 2D drawing. Since prompt 9 v4 they are **rendered in the model's 3D look**: glossy,
+  slightly domed eyeballs with a soft shadow under the lids, lids, brows and lips as soft sculpted shapes,
+  shaded open mouths, lit from the front left like the 3D render, in its hand-painted toy finish. A matte,
+  unlit decal (v2, v3) looked like a sticker on the 3D head (Jelmer, 2026-12-15: "not matching the style of
+  the 3D", "should be more 3D rendered on top of the face").
 - **Features only, no skin.** The sheet has no skin-coloured face disc: the faceless head already has the
   skin, and a disc would need to match it exactly and would show a seam. The decal is transparent around
   the features, so it works on any skin tone and under any light.
@@ -1010,6 +1013,24 @@ Edit the attached 3D render. Change only the face: remove the small [dent / bump
 
 #### Avatar prompt 9: expression sheet (one per version, 3D stage)
 
+**Prompt version v4 (2026-12-15), use this one:** the features are rendered in the 3D look of the picked 3D
+front instead of a matte printed decal, after the v3 sheet looked flat and out of style on the 3D head in
+Unity. First run: `ruler-tarn/g021`. It may draw thin cell borders; cut with `--border 10`.
+
+**Attach:** picked `avatar-[name]-04-3d-front.png` and `images/templates/expression-sheet-template.png`.
+
+```
+Face sheet for a 3D game character, square 1:1: sixteen versions of the face of the character in the first attached 3D render, laid out exactly on the second attached layout guide: a 4 by 4 grid of equal square cells, one face per cell, each face centred in its cell with the eyes on the guide's eye line and eye centres, and the mouth on the guide's mouth line, at exactly the same size and position in every cell. Render the facial features in exactly the same stylised 3D look as the attached 3D render, as if they were sculpted and rendered with the model: glossy, slightly domed eyeballs with soft shading at the top under the lids and a bright specular catchlight, irises with depth and a soft gradient, eyelids and lash lines as soft rounded 3D shapes that cast a gentle shadow on the eyeball, thick brows as soft sculpted shapes with subtle volume, a mouth with soft inner shading, lit lips edges and, when open, a shaded mouth interior with a rounded tongue and teeth, and the painted cheek stripes as smooth paint. The same soft studio light as the 3D render, from the front left, the same colours and the same hand-painted toy finish. Draw only the facial features themselves. No skin: no face disc, circle or oval of skin colour, no head, no face outline, no hair, no crown, no neck. The background of the whole sheet is one flat pure green, #00FF00, edge to edge, directly around every feature; do not draw the guide's grid lines, cell borders, circles, cross marks or any label or text, and do not write the expression names anywhere on the sheet; no cast shadows on the background.
+
+The expressions, left to right, top row first: row 1: idle, a calm pleasant smile; happy; cheering, a big open laugh with the eyes squeezed into happy arcs; smug, one brow raised and a sly closed smile. Row 2: gasp, eyes wide and round, small round open mouth; fury, brows down hard, teeth gritted; sulk, sad brows and a small pout; shrug, half-closed unimpressed eyes and a flat mouth. Row 3: blink, both eyes closed as gentle curves; wink, the left eye closed; determined, focused eyes and a firm small smile; worried, raised inner brows and a wobbly mouth. Row 4: crying, closed eyes with tear streams and an open wailing mouth; dazed, swirl eyes and a wavy mouth; sly smirk, narrowed eyes and a one-sided smile; talking, a relaxed face with the mouth half open.
+
+[FACE DETAILS, never the character's name, e.g. "The character's face: large fierce yellow-brown eyes with a bold dark upper lash line ... the nose only two small soft nostril dots, the same in every cell; two bold ochre painted stripes on each cheek; draw no beard"]
+
+Key points to get right: exactly sixteen faces in the 4 by 4 grid of the guide; every face at the same size and on the same eye and mouth lines; the features rendered in the same glossy, softly shaded 3D look as the attached render; only the features, with no skin disc, no skin colour and no face outline; flat #00FF00 green everywhere else; no grid lines, guide marks, labels or text.
+```
+
+The v3 prompt below is kept for reference.
+
 **Prompt version v3 (2026-12-15):** adds "do not write the expression names anywhere on the sheet" after
 the world v2 sheet labelled every face and pushed the faces off the grid (`ruler-elara-world`, failed).
 
@@ -1114,9 +1135,9 @@ On top of the checks in section 6:
 - **Faceless model:** the faceless 3D front (#8) and the 3D model (#10) show no facial feature at all,
   not even a faint brow or blush, and no facial shape: no nose, lips, eye sockets, brow ridge,
   cheekbones, dents or patches of shading where features were. A take with any of it left is rejected.
-- **Expression sheet look:** the faces match the printed face of the picked 3D front, matte (no gloss or
-  lighting across the face), features only on the green (no skin disc, no grid lines). A sheet with a
-  skin disc or glossy shading is rejected.
+- **Expression sheet look:** the faces look rendered like the picked 3D front (glossy eyes, soft shading on
+  the lids, brows and mouth), features only on the green (no skin disc, no skin tint). Thin cell borders are
+  cut away by the cutter's border; a skin disc or a flat, unlit sticker look is rejected.
 - **Expression sheet on the grid:** after the local cut, every cell's eyes and mouth sit on the
   template's guides (within about 2 percent of the cell size). A sheet that is off is regenerated.
 - **Printed face:** in 2D and in every 3D view the features are flat printed shapes (lash line, flat

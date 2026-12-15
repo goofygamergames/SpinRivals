@@ -21,42 +21,47 @@ the inputs are in *Characters* (avatar prompts 8–10).
 | Faceless 3D model, approved | Avatar prompt 10 (or the multi-view route) | `ruler-tarn/g017` |
 | Expression sheet, approved | Avatar prompt 9 | `ruler-tarn/g015` |
 
-### 1. Rig (Uthana)
+### 1. Rig (Mixamo)
 
-Rig the approved `.glb` with Uthana: it is the only rig that can later take generated motions
-(text-to-motion, video-to-motion) straight onto the character, and it is cheap (18 credits).
+Mixamo gives the standard 65-bone skeleton (fingers included) that every Mixamo and Humanoid clip fits.
+(The Uthana auto-rig was tried first and dropped on 2026-12-15 in favour of Mixamo.)
 
-```
-unity ai generate --model uthana-character-rig --in <model.glb> --in-param reference_model \
-  --param name=<name> --param include_fingers=false --param output_format=fbx \
-  --out UnityCliGeneratedAssets/Generations/rulers/avatar-<name>-11-rig-v1.fbx --format ndjson --yes --billed-to <org>
-```
-
-- `include_fingers=false`: our hands are big mitten shapes; finger joints only lower the rig quality.
-- `output_format=fbx`: Blender and Unity read it with no extra package.
-- Keep the `partnerResultId` from the log: it is the Uthana character id that generated motions target.
-- **Check** in Blender (x-ray, front and side): 22 bones with Mixamo names (`mixamorig:Hips` …
-  `mixamorig:Head`), every joint inside the mesh at the hips, knees, elbows and neck. The rig comes back in
-  a T-pose.
+1. **Upload file** (Blender): import the approved faceless `.glb`, remove the empty parent, apply all
+   transforms, move it so it is centred with the feet at z 0, name the mesh and material `<Name>_Body`, export
+   `SourceAssets/Characters/<Ruler>/Mixamo/<name>-for-mixamo.fbx` (forward −Z, up Y) and zip it with the albedo
+   PNG, so Mixamo shows the colours. Tarn: 1 m tall, A-pose, facing front.
+2. **Jelmer rigs it in Mixamo:** Upload Character, place the markers (chin, wrists, elbows, knees, groin),
+   Standard Skeleton (65), download *FBX for Unity*, T-pose, With Skin, saved next to the zip as
+   `<name>-for-unity.fbx`.
+3. **Check** in Blender: 65 `mixamorig:` bones, the mesh unchanged (same face count, smooth shading, `UVMap`).
 
 ### 2. Face UV island and material slot (Blender, through the Blender MCP)
 
-Done on the rigged FBX, so the rig is never touched. The body's own UV map stays as it is.
+Done on the Mixamo FBX, so the rig is never touched. The body's own UV map stays as it is.
 
 1. Import the FBX into the open scene (never `read_factory_settings`: it also stops the MCP server).
-2. **Find the face polygons:** polygons weighted at least 0.3 to `mixamorig:Head`, facing forward (world
-   normal Y below −0.15; the model faces −Y in Blender), whose albedo at the polygon centre is skin. Keep the
-   largest connected piece (drops ears and neck), then fill holes. Tarn: 166 polygons.
-3. **Second UV map `FaceUV`** on every loop: an orthographic projection from the front,
-   `u = (x − cx) / S + 0.5`, `v = (z − cz) / S + 0.5`, where `S` is the side of the cell square in metres and
-   `(cx, cz)` its centre. Tarn: `cx = 0.01`, `cz = 0.42`, `S = 0.19`, which puts the guide's eye line on the
-   eyes of the original 3D front.
-4. **Material slot `<Name>_Face`** for the face polygons; the rest keep `<Name>_Body`.
-5. **Preview in Blender** with the idle cell and the crying cell (the largest face): the features sit inside
-   the island and nothing is cut off except tears at the jaw line, which is fine.
-6. **Export** `Assets/Art/Characters/Rulers/<Ruler>/<Name>.fbx` (selected armature and mesh, FBX scale
-   all, forward −Z, up Y, no leaf bones, no animation, deform bones only), save the albedo next to it as
-   `<Name>_Albedo.png`, and save the scene as `SourceAssets/Characters/<Ruler>/<name>.blend`.
+2. **Find the face polygons** in world space (the model faces −Y in Blender): polygons above the shoulders,
+   facing forward (world normal Y below −0.15), within 0.2 m of the centre line, whose albedo at the polygon
+   centre is skin. Keep the largest connected piece (drops ears and neck), then fill holes.
+3. **Place the face from the faced 3D front** (avatar prompt 4, `g007` for Tarn): the faceless front (#8) has
+   the same framing and the model was built from it, so measure the eye centres and the mouth in the faced
+   front against the bare-skin face area of #8, and carry the same fractions to the model's face area. The
+   cell square `S` follows from the eye spacing (eyes at 32 % and 68 % of the cell), and the cell centre sits
+   `0.06 S` below the eye line (eyes at 44 % from the top). Tarn (1 m tall): eyes at z 0.810, `S = 0.225`,
+   centre `(−0.002, 0.797)`. The first try was placed by eye and sat too low and too small (Jelmer,
+   2026-12-15).
+4. **Second UV map `FaceUV`** on every loop: an orthographic projection from the front,
+   `u = (x − cx) / S + 0.5`, `v = (z − cz) / S + 0.5`.
+5. **Material slot `<Name>_Face`** for the face polygons; the rest keep `<Name>_Body`.
+6. **Grow the island** three polygon rings into anything facing forward or sideways (world normal Y below
+   0.25) whose projected UV lies in the cell: the features reach the cell edges, and with the bare-skin island
+   alone the far eye and cheek stripes were cut off in a three-quarter view. Where there is no feature the face
+   material shows the body albedo, so the bigger island is invisible. Tarn: 128 → 213 polygons.
+7. **Preview in Blender** with the same roughness as the body material (a different roughness shows as a
+   line round the face). Check idle and crying from the front and both three-quarter sides.
+8. **Export** `Assets/Art/Characters/Rulers/<Ruler>/<Name>.fbx` (selected armature and mesh, FBX scale all,
+   forward −Z, up Y, no leaf bones, no animation, smoothing off so the file's normals are used), save the
+   albedo next to it as `<Name>_Albedo.png`, and save the scene as `SourceAssets/Characters/<Ruler>/<name>.blend`.
 
 ### 3. Face atlas (local script, free)
 
@@ -114,6 +119,7 @@ It does, for each character:
 
 ### Pilot results
 
-| Character | Rig | Face island | Atlas | Unity | Notes |
+| Run | Rig | Face island | Atlas | Unity | Notes |
 |---|---|---|---|---|---|
-| Tarn battle | Uthana, 22 bones, 18 credits | 166 polygons, `S` 0.19 | from `g015` | prefab built, avatar valid | First built with Unity 6000.3.16f1; rebuilt unchanged after the upgrade to Unity 6000.7.0f1 (URP 17.7) |
+| Tarn battle, 1 | Uthana, 22 bones, 18 credits | 166 polygons, placed by eye (`S` 0.19) | matte sheet `g015` | prefab built (`g020`) | Jelmer: a line between face and body, face too low, flat sticker look; wants Mixamo |
+| Tarn battle, 2 | Mixamo, 65 bones | 213 polygons, placed from `g007` (`S` 0.225) | 3D-look sheet `g021` (prompt 9 v4) | prefab rebuilt on Unity 6000.7.0f1, avatar valid (`g022`) | No seam in Unity or Blender; whole faces from three-quarter view |
