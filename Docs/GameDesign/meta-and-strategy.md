@@ -7,7 +7,7 @@ order: 60
 ## Meta and strategy
 
 ### Banner (pre-match loadout)
-- Before a match you choose a **banner of 4 of the 6 classes**, plus the crown.
+- Before you set out you choose a **banner of 4 of the 6 classes**, plus the crown. It is used in every match until you change it (in town, for example; to be determined).
 - Only those symbols appear on your reels, so your collection shapes every spin.
 - Fewer symbols means more lines but less variety: a tight banner is consistent, a wide one gives counters.
 - Crown-heavy banners are sturdy and slow; Wild-heavy ones are fast and fragile.

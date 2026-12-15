@@ -7,35 +7,35 @@ status: draft
 
 ## Ruler Avatars
 
-*Reference for [Rulers & the Table](rulers-and-table.md). Version 1, 2026-12-14.*
+*Reference for [Rulers](rulers.md). Version 1, 2026-12-14.*
 
 > **Status:** first draft. Names, colours and personalities are original drafts; none of the images
 > have been generated yet.
 
 The ten rulers players pick from: five queens and five kings. Each has one exaggerated trait, one
 signature colour and a faction lean (Crown or Wild, see [Units & Factions](units-and-factions.md)). The signature prop is what they
-hold in the concept pose; the "at the table" line drives their reaction poses. Each block is the
+hold in the concept pose; the "personality" line drives their reaction poses in the world and in matches. Each block is the
 `[DESCRIPTION]` for the avatar prompt set in the style guide
 ([Characters → Avatars](../Styleguide/character-style.md)), which defines how rulers look in general.
 
 ### Villains
 
-Three rulers (Elara, Mortimer, Rorik) are the table's bad guys, the rivals players love
+Three rulers (Elara, Mortimer, Rorik) are the world's bad guys, the rivals players love
 to beat. Their villainy is **theatrical, never dark**: it comes from expression (sneers, smirks,
 scheming eyes), posture, spikier silhouettes and darker accent colours, while the rendering stays
 warm, bright and chunky like every other ruler. No gore, skulls, damage, grime or horror. Mortimer's poison lime must stay clearly yellower and brighter than Fenna's emerald green.
 
 ### Roster
 
-| # | Ruler | Archetype | Colour | Faction | Trait | Prop | At the table |
+| # | Ruler | Archetype | Colour | Faction | Trait | Prop | Personality |
 |---|---|---|---|---|---|---|---|
 | 1 | Queen Elara (villain) | Scheming sorceress-queen | Purple with black | Crown | Very long neck, tall widow's-peak updo | Raven-feather fan | Cruel smirk, steeples her fingers |
-| 2 | Gunna Ironbraid | Shieldmaiden warlord | Teal | Wild | Barrel chest, knee-length braids | War horn | Pounds the table, roars |
+| 2 | Gunna Ironbraid | Shieldmaiden warlord | Teal | Wild | Barrel chest, knee-length braids | War horn | Pounds her fist, roars |
 | 3 | Queen Mother Matilde | Ancient tiny queen | Rose pink | Crown | Tiny body, huge bun and crown | Cane-scepter | Sweet, then furious |
 | 4 | Queen Fenna of the Thornwood | Druid queen | Emerald green | Wild | Huge curly mane with leaves | Owl totem staff | Wild grin, claps |
 | 5 | Baroness Penny Goldpurse | Merchant queen | Mustard gold | Crown | Round, huge hoops and rings | Coin purse | Counts, clutches purse |
 | 6 | The Young King (Aldric) | Cheerful young king | Royal blue | Crown | Proud puffed chest | Golden trophy | Fist-pumps, grins |
-| 7 | Lord Rorik Ironjaw (villain) | Tyrant warlord | Crimson with black | Crown | Huge square jaw, spiked pauldrons | Jagged greatsword | Sneers, slams table |
+| 7 | Lord Rorik Ironjaw (villain) | Tyrant warlord | Crimson with black | Crown | Huge square jaw, spiked pauldrons | Jagged greatsword | Sneers, slams his fist |
 | 8 | King Barnabus the Bountiful | Feast king | Orange | Crown | Enormous round belly | Turkey leg, goblet | Belly laughs |
 | 9 | Mortimer the Sly (villain) | Usurper wizard | Poison lime green | Crown | Hunched back, long pointed beard, huge brows | Serpent staff | Rubs hands, cackles |
 | 10 | Chief Tarn Wolfmantle | Wild chieftain-king | Chestnut brown | Wild | Massive shoulders, wolf-pelt cloak | Bone spear | Howls, bares teeth |

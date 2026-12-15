@@ -12,11 +12,11 @@ order: 10
 
 ### Elevator pitch
 
-**Sit at a live table, spin up an army, merge it into legends, and beat the rulers around you.**
+**Travel a living kingdom, spin up an army, merge it into legends, and beat every ruler who challenges you.**
 
-Spin Rivals is a free mobile game set in a classic fantasy kingdom. Everyone at the table plays at once, so nobody waits. Each spin is one tap with a payoff. Every win grows the kingdom your ruler sits on.
+Spin Rivals is a free mobile game set in a classic fantasy kingdom. Your ruler travels an open world of towns, roads and castles full of other rulers, and anyone you meet can challenge you: a duel on the road, a four-way castle battle, a tournament in town. In every match all rulers spin at once, so nobody waits. Each spin is one tap with a payoff. Every win grows your kingdom.
 
-**Tagline:** Spin an army. Beat the table. Grow your kingdom.
+**Tagline:** Spin an army. Beat your rivals. Grow your kingdom.
 
 ### Overview
 
@@ -27,8 +27,9 @@ Spin Rivals is a free mobile game set in a classic fantasy kingdom. Everyone at 
 | **Business model** | Free to play (monetization is a proposal, see [Monetization](monetization.md)) |
 | **Audience** | Mass market: non-gamers and gamers alike, players of Monopoly Go / Coin Master style games |
 | **Session** | A match takes a few minutes; the next one is one tap away |
-| **Players per table** | 4 rulers (you plus three others) |
-| **v1 multiplayer** | Simulated: the other seats are bots that feel like real players |
+| **World** | An open world of towns, roads and castles; the ruler moves automatically (see [Open World](open-world.md)) |
+| **Players per match** | 2 (road duel) or 4 (castle battle, tournament) |
+| **v1 multiplayer** | Simulated: the other rulers in the world are bots that look and act like real players |
 
 ### Why now
 
@@ -38,6 +39,6 @@ The spin, merge and battle loop has just been proven on PC:
 - Peak of 32.8K players online (SteamDB, Nov 18); players average about 20 hours.
 - *Sources: developer post via GamesRadar+ and PALAI case study; SteamDB peak; Gamalytic playtime estimate.*
 
-**The gap:** Slotbound is PC, single-player and paid. Nobody has this loop on mobile, free, with live players at a table. Copycats are already appearing, so speed matters.
+**The gap:** Slotbound is PC, single-player and paid. Nobody has this loop on mobile, free, with live players in a shared world. Copycats are already appearing, so speed matters.
 
-**What we take from Slotbound and what we don't:** we share its *theme* (a classic fantasy army whose classes evolve, with two factions), which is generic. We do **not** use its pixel art style, unit names, faction names, paylines menu or any other specific design. Spin Rivals keeps its own chunky cartoon art, its own names, simultaneous PvP and the live table. The game must stay original.
+**What we take from Slotbound and what we don't:** we share its *theme* (a classic fantasy army whose classes evolve, with two factions), which is generic. We do **not** use its pixel art style, unit names, faction names, paylines menu or any other specific design. Spin Rivals keeps its own chunky cartoon art, its own names, simultaneous PvP and a living open world. The game must stay original.
