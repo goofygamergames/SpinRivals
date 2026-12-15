@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5406306306367908325
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_Name
+      value: Tarn_Battle
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9203368386567137410}
+  m_SourcePrefab: {fileID: 100100000, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+--- !u!1 &5171934613480559796 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+  m_PrefabInstance: {fileID: 5406306306367908325}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9203368386567137410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5171934613480559796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1beee9b61b13649b359c2b8f5d77d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpinRivals.Characters.FaceController
+  faceRenderer: {fileID: 8582271911925120972}
+  faceMaterialIndex: 1
+  defaultExpression: 0
+  autoBlink: 1
+  blinkInterval: {x: 2.5, y: 5.5}
+  blinkDuration: 0.12
+  blinkOver: 00000000
+  talkRate: 8
+  previewExpression: 0
+--- !u!137 &8582271911925120972 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4331710931774510633, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+  m_PrefabInstance: {fileID: 5406306306367908325}
+  m_PrefabAsset: {fileID: 0}

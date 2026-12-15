@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a27bda-f399-7813-8318-accfb3f9d125","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-10-model-v1.glb"}
+{"event":"quoted","pointsCost":18,"worstCase":18,"flatPricing":false,"provider":"Uthana","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":18,"jobIds":["01a27bda-f763-7e4d-883b-c098e838a997"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27bda-f763-7e4d-883b-c098e838a997","state":"Waiting"}
+{"event":"status","jobId":"01a27bda-f763-7e4d-883b-c098e838a997","state":"Done"}
+{"event":"done","jobId":"01a27bda-f763-7e4d-883b-c098e838a997","assetId":"01a27bdb-7847-7755-9fad-32272b443bdf","pointsCost":18,"bytes":12208812,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-11-rig-v1.fbx","format":"fbx","partnerResultId":"c2rHfjTgHBLa","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-11-rig-v1.fbx.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":18,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":18,"worstCase":18,"pointsPreAuthorized":18,"org":"3574387090378","orgName":null,"pointsAvailable":303362,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"e6ca3f4ced38bd2d9bc2455c8c6bd08f","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

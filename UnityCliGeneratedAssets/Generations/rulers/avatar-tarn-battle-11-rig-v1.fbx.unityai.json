@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "uthana-character-rig",
+  "orgId": "3574387090378",
+  "jobId": "01a27bda-f763-7e4d-883b-c098e838a997",
+  "assetId": "01a27bdb-7847-7755-9fad-32272b443bdf",
+  "pointsCost": 18,
+  "createdAt": "2026-12-15T22:38:32.9043161+00:00",
+  "partnerResultId": "c2rHfjTgHBLa",
+  "modelName": "Uthana Character Rig",
+  "params": {
+    "name": "tarn-battle",
+    "include_fingers": false,
+    "output_format": "fbx",
+    "reference_model": "01a27bda-f399-7813-8318-accfb3f9d125"
+  },
+  "inputs": [
+    {
+      "param": "reference_model",
+      "file": "avatar-tarn-battle-10-model-v1.glb",
+      "assetId": "01a27bda-f399-7813-8318-accfb3f9d125"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27bda-f763-7e4d-883b-c098e838a997",
+    "format": "fbx"
+  }
+}
