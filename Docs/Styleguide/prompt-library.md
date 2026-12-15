@@ -171,11 +171,36 @@ The exact prompts are stored with each take in Asset Review (`ruler-elara`).
 | Version | Date | Tool | Result | Notes |
 |---|---|---|---|---|
 | v1 | 2026-12-14 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Rejected | `ruler-elara/g001`: about 6½ heads tall, slim realistic limbs. Reviewer wants chibi proportions; the painted style and shading were good. Fixed in 2D avatar style block v2, the avatar proportion rule and Elara's description (no long neck, warm skin, short ruff) |
+| v3 | 2026-12-14 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Rejected | `ruler-elara/g002` (battle): about 5½ heads, painted finish kept. Hair too tall ("enormous tall updo" read as a column), face too unpleasant ("cruel smirk, looking down her nose"). Fixed in the trait size limit, the *Default expression* rule, avatar prompt templates v4 and Elara's description |
 
 > **Update 2026-12-14:** rulers now have two versions (see *Characters → Avatars → Two versions*). The chibi
 > target that `g001` was rejected against now applies to the **world** version only; its height is
 > close to the new **battle** version (about five and a half heads). The next battle take uses the 2D
 > battle avatar style block v3, saved as `avatar-elara-battle-01-concept.png`.
+
+**Ready to run (prompt v4, 2026-12-15):** both prompts were written together, as the templates now
+require, from Elara's updated description.
+
+- **Battle concept v4:** `UnityCliGeneratedAssets/Prompts/avatar-elara-battle-01-concept-v4.txt`
+  (`.params.json` for the Unity AI CLI). Attach the rulers crop. Saved as
+  `avatar-elara-battle-01-concept-v4.png`.
+- **World concept v4:** `UnityCliGeneratedAssets/Prompts/avatar-elara-world-01-concept-v4.txt`. Run
+  only after a battle concept is approved in Asset Review, with that approved image attached (not the
+  rulers crop). Register it as a new asset, `ruler-elara-world`, `--based-on` the approved battle take.
+
+World concept v4, as written:
+
+```
+Game character concept art, portrait 3:4: the attached ruler character redrawn as a small chibi figure for the open world of a mobile game, one single character, full body from head to feet, in a three-quarter view turned slightly to the left, in a relaxed travelling pose: strolling forward with small elegant steps, chin lifted, the closed black raven-feather fan tapping the palm of her other hand, with a sly, amused smile, as if she is walking into town to find a rival to beat. The same person as the attached design: the same face, hairstyle, colours, crown, costume and props, simplified for a small size. Centred, filling about 80 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
+
+Highly detailed polished stylised cartoon character art for a mobile game set in a warm, sunny fantasy market town, painted with rich soft volume so it looks like a premium hand-painted collectible figure, but still a 2D painting, not a photo and not a 3D render. Chibi proportions for the open world: about two and a half heads tall, the head almost half of the whole height and wider than the shoulders, a small rounded body, short stubby arms and legs, big hands, chunky rounded shapes; simplified detail that keeps only the shapes that identify the character, so it reads when small on screen; never slim, long-limbed or realistically proportioned. A detailed, highly expressive face: large eyes with clear irises and a bright catchlight, thick expressive eyebrows, a big nose, a wide mouth, warm soft skin with a little blush on the cheeks and nose. Hair, beards and fur painted as big soft clumps with a few fine strand lines in each. Cloth with soft folds, seams and simple embroidered trim; fur trim, velvet, leather grain and hammered steel all read clearly; gold jewellery and gems with crisp small highlights. Bright, warm, saturated colours. A thin dark warm-brown line around the silhouette, inner detail painted. Warm light from the upper left with a gentle rim light. No glow, no magic effects, no sparkles, no shadow on the ground. Everything in sharp focus.
+
+Queen Elara, a scheming sorceress-queen, a theatrical cartoon villain and a rival ruler whose colour is deep royal purple with black accents. A proud, charming woman, a big twisted updo as her one exaggerated trait, big graceful hands with pointed gold-tipped nails, her legs hidden under her gown, standing very upright with her chin lifted proudly. A narrow oval face with high cheekbones, large bright violet eyes with a strong catchlight and soft dark eyeshadow, thin elegantly arched black eyebrows with one raised in amusement, a long straight nose, a sly, self-satisfied closed-mouth smile with deep plum lips, warm pale peach skin with rosy blush on the cheeks, glossy black hair with a sharp widow's peak swept up into a large twisted bun in big smooth clumps with a few strand lines, sitting close to the head. A gold crown with five sharp spiky points and a large purple amethyst at the centre, set in front of the updo. A royal-purple velvet gown with a fitted black bodice, gold embroidered trim in sharp zigzag shapes along the neckline and hem, a short, stiff black lace ruff with small rounded points standing up just behind her neck, no higher than her ears, long purple sleeves flaring into pointed cuffs, a thin gold chain belt, and pointed black slippers under the hem. A gold choker with a teardrop amethyst, gold rings with purple gems. Props: a large folding fan of glossy black raven feathers on gold ribs with a purple gem at the pivot; the spiky gold crown.
+
+Simplify for the small size: keep the five-point spiky gold crown with the purple amethyst, the black twisted bun with the widow's peak, the short black lace ruff, the purple gown with the black bodice and pointed cuffs, and the black raven-feather fan; merge or leave out the zigzag embroidery (one simple gold band at the hem and neckline), the chain belt, the rings and the gem on the fan's pivot. No other characters, no scene, no ground, no shadow, no effects or sparkles, no text.
+
+Key points to get right: exactly one character, full body, three-quarter view; instantly recognisable as the attached battle design (same face, hair, colours, crown and costume shapes); chibi proportions, about two and a half heads tall, the head almost half of the height, short stubby limbs and big hands; the same pleasant expression as the battle design: a sly, self-satisfied closed-mouth smile with one eyebrow raised in amusement, bright open eyes, charming and likeable, not cruel or sneering; the exaggerated trait still clear but no bigger than in the battle design: the big twisted black bun, hair, hat and crown together no more than a third of the head's height above the head; plain flat #CECECE grey background edge to edge.
+```
 
 
 The table and the town square: not written yet.
@@ -214,3 +239,6 @@ so nobody tries it again.
 - **2026-12-14:** chibi-only rulers (style blocks v2) were replaced the same day by two versions per
   ruler, a battle version (about five and a half heads) and a chibi world version (about two and a
   half), with a battle and a world style block pair (v3).
+- **2026-12-15:** describing a ruler's trait as "enormous" or "tall" and giving villains a cruel,
+  sneering default face were dropped after `ruler-elara/g002` (hair too tall, face unpleasant). Traits
+  now have a height limit and every ruler's default face is pleasant; villains look sly and amused.

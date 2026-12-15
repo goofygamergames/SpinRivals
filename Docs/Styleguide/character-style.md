@@ -441,13 +441,24 @@ and still reads at thumbnail size in the HUD portrait.
 
 - **Proportions: two versions** (see *Two versions*). **Battle:** about five and a half heads tall, a slightly large head with big expressive eyes, stylised rounded anatomy with no muscle or bone detail;
   stylised, never realistic. **World:** chibi, about two and a half heads tall, the head almost half of the height and wider than the shoulders, short stubby limbs, big hands. Each ruler keeps **one exaggerated
-  trait** that sums them up (a barrel chest, a huge beard, spiked shoulders, an enormous updo) in both
+  trait** that sums them up (a barrel chest, a huge beard, spiked shoulders, a big updo) in both
   versions, drawn within the version's proportions, never by stretching the body.
+- **Trait size limit:** the trait is bigger than normal but never takes over the figure; the face
+  and body stay the focus. Hair, hat and crown together add **at most half a head** above the top of
+  the skull in the battle version, and at most a third of the head's height in the world version.
+  Write a big trait as "big" or "large" with that limit, never "enormous", "towering" or "tall":
+  image models read those as a column of hair taller than the head (`ruler-elara/g002`).
 - **Faces:** caricature: a big nose, thick expressive eyebrows, a wide mouth that can grin, gasp,
   snarl or pout, large eyes with clear irises and a bright catchlight. A strong chin, beard or
   hairstyle. Every avatar must be recognisable **by face alone** at thumbnail size.
 - **Expression range:** avatars react to every moment (cheer, gasp, fury, smug, shrug, sulk). Design
   faces with room to move: big brows, big mouth, no masks or visors over the face.
+- **Default expression: pleasant.** Players look at their own and their rivals' faces for the
+  whole match, so every ruler's idle face, villains included, is appealing and likeable: bright,
+  open eyes and a smile (a warm grin, a proud smile, a cheeky grin). A villain's default face is
+  **sly and self-satisfied**: one raised eyebrow, a knowing half-smile, an amused look. Never a
+  cruel smirk, a sneer, narrowed contemptuous eyes or looking down the nose in a concept or idle
+  pose; sneers, snarls and fury are for reaction poses only (losing, a rival's big win).
 - **Skin:** warm and soft, a little blush on cheeks and nose, smooth painted gradients; no pores,
   no realistic wrinkles (an old ruler gets a few bold wrinkle shapes, not fine lines).
 - **Costume:** a royal silhouette that tells the archetype (king, queen, warlord) at a glance:
@@ -540,6 +551,15 @@ game design docs: [Ruler Avatars](../GameDesign/ruler-avatars.md) (game design s
 
 #### Avatar prompt templates
 
+**Template version v4 (2026-12-15):** the key points now name a pleasant expression and the
+headwear height limit (after `ruler-elara/g002`: hair too tall, face too unpleasant). Prompts made
+from these templates are logged as prompt version v4.
+
+**Battle and world prompts are written together.** Whenever a ruler's battle concept prompt
+(avatar prompt 1) is written, write that ruler's world concept prompt (world avatar prompt 1) in the
+same task, filled from the same description block, and save both to the prompt library. The world
+prompt is only run after the battle concept is approved, with that concept attached.
+
 Fill every `[bracket]`. `[DESCRIPTION]` is the avatar description block. `[2D AVATAR STYLE]` and
 `[3D AVATAR STYLE]` are the **battle or world** avatar style blocks above, for the version you are
 making. `[PROPORTIONS]` is that version's line:
@@ -569,7 +589,7 @@ Game character concept art, portrait 3:4: one single cartoon ruler character for
 
 No other characters, no table, no throne, no scene, no ground, no shadow, no effects or sparkles, no text.
 
-Key points to get right: exactly one character, full body, three-quarter view, the face detailed and expressive; [PROPORTIONS]; [the 3–5 details that matter most, e.g. "gold crown with a blue gem, white fur epaulettes, a proud puffed-out chest"]; higher detail than a simple cartoon but still chunky; plain flat #CECECE grey background edge to edge.
+Key points to get right: exactly one character, full body, three-quarter view, the face detailed, expressive and pleasant: [EXPRESSION, e.g. "a warm confident grin"; a villain: "a sly, self-satisfied half-smile, not cruel or sneering"]; [PROPORTIONS]; hair, hat and crown together no more than half a head above the top of the head; [the 3–5 details that matter most, e.g. "gold crown with a blue gem, white fur epaulettes, a proud puffed-out chest"]; higher detail than a simple cartoon but still chunky; plain flat #CECECE grey background edge to edge.
 ```
 
 #### World avatar prompt 1: 2D world concept (from the battle design)
@@ -586,7 +606,7 @@ Game character concept art, portrait 3:4: the attached ruler character redrawn a
 
 Simplify for the small size: keep [IDENTIFYING SHAPES, e.g. "the five-point crown with the blue gem, the wavy brown hair, the white fur epaulettes, the big gold buckle"]; merge or leave out [SMALL ORNAMENTS, e.g. "the gold piping, the bracers' stitching"]. No other characters, no scene, no ground, no shadow, no effects or sparkles, no text.
 
-Key points to get right: exactly one character, full body, three-quarter view; instantly recognisable as the attached battle design (same face, hair, colours, crown and costume shapes); chibi proportions, about two and a half heads tall, the head almost half of the height, short stubby limbs and big hands; the exaggerated trait still clear: [TRAIT]; plain flat #CECECE grey background edge to edge.
+Key points to get right: exactly one character, full body, three-quarter view; instantly recognisable as the attached battle design (same face, hair, colours, crown and costume shapes); chibi proportions, about two and a half heads tall, the head almost half of the height, short stubby limbs and big hands; the same pleasant expression as the battle design: [EXPRESSION]; the exaggerated trait still clear but no bigger than in the battle design: [TRAIT], hair, hat and crown together no more than a third of the head's height above the head; plain flat #CECECE grey background edge to edge.
 ```
 
 #### Avatar prompt 2: 2D turnaround (front, side, back)
@@ -700,6 +720,10 @@ On top of the checks in section 6:
   and the big shapes still read when shrunk to the 120 px HUD portrait. World: only the identifying
   shapes, readable when the whole figure is about 80 px tall.
 - **Face:** recognisable by face alone; eyes have a catchlight; nothing covers the face.
+- **Pleasant default face:** the concept and idle faces are likeable, villains included (sly and
+  amused, not cruel, sneering or looking down the nose). A take with an unpleasant face is rejected.
+- **Headwear height:** measure hair, hat and crown above the top of the skull: at most half a head
+  (battle) or a third of the head (world). A taller take is rejected.
 - **What worked (keep it):** the painted rendering and shading of the first ruler take
   (`ruler-elara/g001`): soft volume, warm light, crisp gold highlights, velvet and lace that read
   clearly. Keep that finish in both versions.
