@@ -161,36 +161,67 @@ Nothing run yet.
 their own style blocks and templates in *Characters* (`character-style.md`, section 7). Filled-in
 avatar entries and their results logs go here, one heading per avatar.
 
-### Queen Elara: 2D concept (avatar prompt 1)
+### Queen Elara: battle and world concepts (the worked example)
 
-The pilot of the ten-ruler batch (rulers are listed in `Docs/GameDesign/ruler-avatars.md`). Uses the
-2D avatar style block and avatar prompt 1 from *Characters*, with Elara's description block.
-**Attach:** a crop of the three rulers from `images/concept/Fantasy_spin_and_battle_game_ada944c6_2K.jpg`.
-The exact prompts are stored with each take in Asset Review (`ruler-elara`).
+The pilot of the ten-ruler batch, and the pattern every other ruler follows (rulers are listed in
+`Docs/GameDesign/ruler-avatars.md`). Each ruler gets two concept prompts, written together from one
+description block: the **battle concept** (avatar prompt 1, battle style block) and the **world
+concept** (world avatar prompt 1, world style block). The exact prompt of every take is stored with
+it in Asset Review (`ruler-elara`, `ruler-elara-world`).
+
+**How the next ruler is made, step by step:**
+
+1. Write or update the ruler's description block in `ruler-avatars.md`. If there is a reference
+   image of the ruler (a crop of the concept art, a reviewer's sketch), describe what it shows.
+2. Write the battle and world concept prompts together from the templates, filling the pose,
+   expression, proportions and key points; save both as `avatar-[name]-battle-01-concept-vN` and
+   `avatar-[name]-world-01-concept-vN` (`.txt` plus `.params.json`) in `UnityCliGeneratedAssets/Prompts/`.
+3. Run the battle concept with the ruler's reference image (if any) and the picked avatars in
+   *Reference Images* attached. Register it as `ruler-[name]` and wait for the review.
+4. Feed every rejection back (`/asset-feedback`) and give the changed prompt a new version.
+5. Once a battle concept is approved, run the world concept with **only that approved image**
+   attached. Register it as a new asset, `ruler-[name]-world`, and name the approved battle take in
+   its notes.
+6. Copy the approved battle concept to `images/avatars/` and register it in *Reference Images*.
+
+#### Battle concept (avatar prompt 1)
+
+**Attach:** `UnityCliGeneratedAssets/Prompts/ref-elara.png` (the reviewer's reference: the purple
+queen from the concept art) and the crop of the three rulers from
+`images/concept/Fantasy_spin_and_battle_game_ada944c6_2K.jpg`.
 
 | Version | Date | Tool | Result | Notes |
 |---|---|---|---|---|
-| v1 | 2026-12-14 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Rejected | `ruler-elara/g001`: about 6½ heads tall, slim realistic limbs. Reviewer wants chibi proportions; the painted style and shading were good. Fixed in 2D avatar style block v2, the avatar proportion rule and Elara's description (no long neck, warm skin, short ruff) |
-| v3 | 2026-12-14 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Rejected | `ruler-elara/g002` (battle): about 5½ heads, painted finish kept. Hair too tall ("enormous tall updo" read as a column), face too unpleasant ("cruel smirk, looking down her nose"). Fixed in the trait size limit, the *Default expression* rule, avatar prompt templates v4 and Elara's description |
+| v1 | 2026-12-14 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Rejected | `ruler-elara/g001`: about 6½ heads tall, slim realistic limbs. The painted style and shading were good. Fixed in the avatar proportion rule and Elara's description (no long neck, warm skin, short ruff) |
+| v3 | 2026-12-14 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Rejected | `ruler-elara/g002`: about 5½ heads, painted finish kept. Hair too tall ("enormous tall updo" read as a column), face too unpleasant ("cruel smirk, looking down her nose"). Fixed in the trait size limit, the *Default expression* rule and avatar prompt templates v4 |
+| v4 | 2026-12-15 | — | Not run | Superseded before running: Elara's look was replaced by the reviewer's reference |
+| v5 | 2026-12-15 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | **Picked** | `ruler-elara/g003`: matches the reference (long straight black hair, silver tiara, blue eyes, purple cape), a sly but pleasant smile, painted finish kept. About 4 heads tall, below the 5½-head battle target, and approved that way. Saved as `images/avatars/elara-battle-concept.png` |
 
-> **Update 2026-12-14:** rulers now have two versions (see *Characters → Avatars → Two versions*). The chibi
-> target that `g001` was rejected against now applies to the **world** version only; its height is
-> close to the new **battle** version (about five and a half heads). The next battle take uses the 2D
-> battle avatar style block v3, saved as `avatar-elara-battle-01-concept.png`.
+(v2 was the chibi-only style block, replaced before it was run.)
 
-**Ready to run (prompt v5, 2026-12-15):** Elara's look was replaced by the reviewer's reference
-(`UnityCliGeneratedAssets/Prompts/ref-elara.png`, the purple queen from the concept art): a young
-queen with very long straight black hair, a silver tiara, big blue eyes, a black gown and a purple
-cape. The v4 prompts (updo and gold crown) were never run and are superseded.
+Battle concept v5, as run:
 
-- **Battle concept v5:** `UnityCliGeneratedAssets/Prompts/avatar-elara-battle-01-concept-v5.txt`
-  (`.params.json` for the Unity AI CLI). Attach `ref-elara.png` and the rulers crop. Saved as
-  `avatar-elara-battle-01-concept-v5.png`.
-- **World concept v5:** `UnityCliGeneratedAssets/Prompts/avatar-elara-world-01-concept-v5.txt`. Run
-  only after a battle concept is approved in Asset Review, with that approved image attached. Register
-  it as a new asset, `ruler-elara-world`, `--based-on` the approved battle take.
+```
+Game character concept art, portrait 3:4: one single cartoon ruler character for a mobile game, full body from head to feet, in a three-quarter view turned slightly to the left, in an expressive idle-action pose: standing very upright with her chin lifted proudly and a sly, amused smile, holding the half-open black raven-feather fan up beside her cheek in one hand, the other hand resting on her hip with her gold-tipped fingers spread, as if she has just thought of a clever plan to beat a rival. Centred, filling about 80 percent of the image height, with a clear margin all round. The face is clearly visible and large enough to read every detail. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
 
-World concept v5, as written:
+Highly detailed polished stylised cartoon character art for a mobile game set in a warm, sunny fantasy market town, painted with rich soft volume so it looks like a premium hand-painted collectible figure, but still a 2D painting, not a photo and not a 3D render. Stylised battle proportions: about five and a half heads tall, a slightly large head with big expressive eyes, big expressive hands, clear bold shapes and simplified rounded anatomy with no muscle or bone detail; the character's build (stocky, slender, round) reads at a glance. Not realistic, not a chibi. A detailed, highly expressive face: large eyes with clear irises and a bright catchlight, thick expressive eyebrows, a big nose, a wide mouth, warm soft skin with a little blush on the cheeks and nose. Hair, beards and fur painted as big soft clumps with a few fine strand lines in each. Cloth with soft folds, seams and simple embroidered trim; fur trim, velvet, leather grain and hammered steel all read clearly; gold jewellery and gems with crisp small highlights. Bright, warm, saturated colours. A thin dark warm-brown line around the silhouette, inner detail painted. Warm light from the upper left with a gentle rim light. No glow, no magic effects, no sparkles, no shadow on the ground. Everything in sharp focus.
+
+Queen Elara, a scheming sorceress-queen, a theatrical cartoon villain and a rival ruler whose colour is deep royal purple with black accents. A young, slender, graceful woman, very long glossy straight black hair falling to her waist as her one exaggerated trait, big graceful hands with neat pointed nails, her legs hidden under her gown, standing upright with her chin lifted proudly. A soft heart-shaped face with a small pointed chin, very large bright blue eyes with long dark lashes, a strong catchlight and soft purple eyeshadow, thin elegantly arched black eyebrows with one raised in amusement, a small neat nose, a sly, self-satisfied closed-mouth smile with rosy pink lips, warm pale peach skin with rosy blush on the cheeks, glossy jet-black hair parted in the middle and falling straight past her shoulders and down her back in big smooth clumps with a few strand lines and a soft shine. A slim silver tiara with pointed arches and a large purple amethyst at the centre, sitting on top of her head. A long black velvet gown with a fitted bodice and long black sleeves, a deep royal-purple cape with a high stiff standing collar falling from her shoulders to the floor, purple trim at the waist and cuffs, a thin silver belt, and pointed black slippers under the hem. A silver pendant with a large oval purple amethyst at her chest, small silver rings with purple gems. Props: a large folding fan of glossy black raven feathers on silver ribs with a purple gem at the pivot; the silver tiara.
+
+No other characters, no table, no throne, no scene, no ground, no shadow, no effects or sparkles, no text.
+
+Key points to get right: exactly one character, full body, three-quarter view, the face detailed, expressive and pleasant: a sly, self-satisfied closed-mouth smile with one eyebrow raised in amusement, bright open eyes, charming and likeable, not cruel or sneering; stylised battle proportions, about five and a half heads tall, a slightly large head, simplified rounded anatomy, not realistic and not a chibi; hair, hat and crown together no more than half a head above the top of the head; a young slender queen, very long straight glossy black hair parted in the middle, a slim silver tiara with a purple amethyst, very large bright blue eyes with long lashes, warm peach skin (not grey, green or lilac), a black gown with a deep purple floor-length cape with a high standing collar, a purple amethyst pendant and a black raven-feather fan; she matches the attached reference of her face and costume; a theatrical cartoon villain, smug and scheming, never scary; higher detail than a simple cartoon but still chunky; plain flat #CECECE grey background edge to edge.
+```
+
+#### World concept (world avatar prompt 1)
+
+**Attach:** only the approved battle concept, `avatar-elara-battle-01-concept-v5.png` (`ruler-elara/g003`).
+
+| Version | Date | Tool | Result | Notes |
+|---|---|---|---|---|
+| v5 | 2026-12-15 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Awaiting review | `ruler-elara-world/g001`: about 2½ heads, the same face, tiara, hair, cape, pendant and fan as the battle concept, strolling with the closed fan |
+
+World concept v5, as run:
 
 ```
 Game character concept art, portrait 3:4: the attached ruler character redrawn as a small chibi figure for the open world of a mobile game, one single character, full body from head to feet, in a three-quarter view turned slightly to the left, in a relaxed travelling pose: strolling forward with small elegant steps, chin lifted, the closed black raven-feather fan tapping the palm of her other hand, with a sly, amused smile, as if she is walking into town to find a rival to beat. The same person as the attached design: the same face, hairstyle, colours, crown, costume and props, simplified for a small size. Centred, filling about 80 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.
