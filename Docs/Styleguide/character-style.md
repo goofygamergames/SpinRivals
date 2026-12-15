@@ -466,7 +466,8 @@ and still reads at thumbnail size in the HUD portrait.
   over belt) as long as each layer is a clear shape.
 - **Colour:** each rival owns **one strong colour** that matches their nameplate (red, purple,
   orange in the concept art), worn as the cape, robe or main cloth. **Blue is reserved for the
-  player's ruler.** Gold for crowns and jewellery on everyone.
+  player's ruler.** Gold for crowns and jewellery on everyone, except Queen Elara, who wears
+  silver to match her reference design.
 - **Never:** realistic anatomy, proportions outside the version's range (battle about 5–6 heads, world about 2–3), small hands, gritty damage, a face covered by a helmet
   or mask, or a look that resembles a well-known character from another game or film.
 
