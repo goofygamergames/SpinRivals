@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a27b67-c23c-70e2-86fe-9d075032ccd1",
+  "assetId": "01a27b68-5322-7631-bd48-292f5daf0539",
+  "pointsCost": 12,
+  "createdAt": "2026-12-15T20:32:45.6249949+00:00",
+  "prompt": "Edit the attached 3D render. Change only the face: remove the small dent in the middle of the lower face, so the whole front of the head is one smooth, evenly curved, plain skin-coloured surface with no dent, bump, dimple or mark anywhere, like the smooth head of a vinyl toy before its face is printed. Keep everything else exactly the same: the head's shape and size, the skin colour and soft lighting, the hair, crown, costume, pose, materials, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the attached 3D render. Change only the face: remove the small dent in the middle of the lower face, so the whole front of the head is one smooth, evenly curved, plain skin-coloured surface with no dent, bump, dimple or mark anywhere, like the smooth head of a vinyl toy before its face is printed. Keep everything else exactly the same: the head's shape and size, the skin colour and soft lighting, the hair, crown, costume, pose, materials, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a27b67-beb4-7e71-8f56-658439c81543"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-elara-world-08-3d-front-faceless-v1.png",
+      "assetId": "01a27b67-beb4-7e71-8f56-658439c81543"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27b67-c23c-70e2-86fe-9d075032ccd1",
+    "format": "png"
+  }
+}

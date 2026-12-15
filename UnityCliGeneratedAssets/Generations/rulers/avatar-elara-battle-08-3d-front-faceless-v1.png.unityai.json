@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a27b66-b277-7363-bc1a-a3c417478fc9",
+  "assetId": "01a27b67-6796-79e7-b9e5-c367be6596ad",
+  "pointsCost": 12,
+  "createdAt": "2026-12-15T20:31:45.4547239+00:00",
+  "prompt": "Edit the attached 3D render. Remove the whole printed face: the eyes, eyelashes, eyeshadow, eyebrows, the nose hint, the mouth and the blush, so the front of the head is one smooth, evenly lit, plain skin-coloured surface with no features at all, like a vinyl toy before its face is printed. Keep the head exactly the same shape and size, with the same skin colour and the same soft lighting across it. The whole face area stays visible: no hair, fringe, crown or shadow is added over it. Keep everything else exactly the same: the same 3D model, pose, hair, crown, costume, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the attached 3D render. Remove the whole printed face: the eyes, eyelashes, eyeshadow, eyebrows, the nose hint, the mouth and the blush, so the front of the head is one smooth, evenly lit, plain skin-coloured surface with no features at all, like a vinyl toy before its face is printed. Keep the head exactly the same shape and size, with the same skin colour and the same soft lighting across it. The whole face area stays visible: no hair, fringe, crown or shadow is added over it. Keep everything else exactly the same: the same 3D model, pose, hair, crown, costume, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a27b66-aee2-7505-91c8-1122791a03e4"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-elara-battle-04-3d-front-v6.png",
+      "assetId": "01a27b66-aee2-7505-91c8-1122791a03e4"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27b66-b277-7363-bc1a-a3c417478fc9",
+    "format": "png"
+  }
+}

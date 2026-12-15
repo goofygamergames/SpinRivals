@@ -161,6 +161,9 @@ been picked, because later prompts attach the picked image.
 | **5** | **3D side view** | The same 3D model, from the right side | Picked #4 and #2b | #4 picked |
 | **6** | **3D back view** | The same 3D model, from the back | Picked #4, #5 and #2c | #4 picked |
 | **7** | **3D prop views**, per prop: front, side, back as three prompts | Each prop as a 3D render | Picked #3 and #4 | #3 and #4 picked |
+| **8** | **Faceless 3D front** (avatars) | An edit of #4 with every printed facial feature removed: the input for the 3D model | Picked #4 | #4 picked |
+| **9** | **Expression sheet** (avatars), one per version | The 16 face decals on the fixed sheet layout | Picked #1, #2a and the sheet template | #2a picked |
+| **10** | **3D model** (avatars) | The textured, faceless `.glb`, built from the cut-out of #8 | Cut-out of picked #8 | #8 picked |
 
 #### Rules for the set
 
@@ -509,7 +512,9 @@ and still reads at thumbnail size in the HUD portrait.
   line, hair, beard and headwear; every avatar must be recognisable **by face alone** at thumbnail size.
 - **Expression range:** avatars react to every moment (cheer, gasp, fury, smug, shrug, sulk). An
   expression is a new set of printed eye, brow and mouth shapes on the same head (swappable face
-  textures in 3D); no masks or visors over the face.
+  textures in 3D); no masks or visors over the face. In 3D the face is **never part of the model**:
+  the model is faceless and the face is a decal from the character's expression sheet (*The face
+  system*, below).
 - **Default expression: pleasant.** Players look at their own and their rivals' faces for the
   whole match, so every ruler's idle face, villains included, is appealing and likeable: bright,
   open eyes and a smile (a warm grin, a proud smile, a cheeky grin). A villain's default face is
@@ -655,6 +660,43 @@ The Young King, a cheerful young king and the player's ruler, whose colour is ro
 The rulers players pick from, with a filled-in description block for each, are defined in the
 game design docs: [Ruler Avatars](../GameDesign/ruler-avatars.md) (game design site, http://localhost:8043). Paste a ruler's block from there as
 `[DESCRIPTION]`.
+
+#### The face system: a faceless model plus an expression sheet
+
+Decided 2026-12-15 after the first 3D models (`ruler-elara` `g017`, `ruler-elara-world` `g015`) baked
+the face into their texture: the expressions could not change, and a face painted into a generated
+texture sits in a different place on every model.
+
+- **The 3D model is faceless.** The head's front is a smooth, evenly lit, skin-coloured egg shape with
+  no eyes, brows, nose, mouth or blush, and nothing (fringe, hair, crown) over the face area. It is
+  built from the faceless 3D front (prompt 8), never from a render with a face.
+- **The face is a decal.** In Unity every avatar uses the same face mesh (a thin curved patch on the
+  front of the head) with one shader that shows one cell of the character's expression sheet. The
+  face is placed per character once; changing expression only changes the cell index.
+- **One sheet per character and version, always the same layout,** so the system needs no per-character
+  setup:
+  - 2048 × 2048 pixels, a 4 × 4 grid of 512-pixel square cells, no gaps, transparent background.
+  - In every cell the features sit on the same guides: eye centres at 32 % and 68 % of the cell width
+    and 44 % of its height; brows above the eyes; mouth centred at 72 % of the height; blush ovals
+    level with the mouth top, under each eye. The features stay inside the face oval
+    (centre 50 % / 55 %, 84 % wide, 80 % high).
+  - The cells, left to right, top to bottom:
+
+    | | 1 | 2 | 3 | 4 |
+    |---|---|---|---|---|
+    | **Row 1** | Idle (pleasant) | Happy | Cheer (big open laugh) | Smug |
+    | **Row 2** | Gasp (surprised) | Fury | Sulk (sad) | Shrug (unimpressed) |
+    | **Row 3** | Blink (eyes closed) | Wink | Determined | Worried |
+    | **Row 4** | Crying | Dazed (defeated) | Sly smirk | Talk (mouth open) |
+
+  - The template `images/templates/expression-sheet-template.png` draws this grid with the face oval,
+    eye centres and eye and mouth lines in each cell. It is attached to prompt 9 as a layout guide.
+- **Generated on key green, cut locally.** The image model draws the features on flat `#00FF00` green;
+  a local script keys the green out, cuts the 16 cells on the grid and checks each cell's features
+  against the guides. The cutting is free and is what makes every sheet line up; the model alone will
+  not hold an exact grid.
+- **Battle and world each get their own sheet** (the world face has bigger, simpler eyes), on the same
+  layout.
 
 #### Avatar prompt templates
 
@@ -901,6 +943,48 @@ No hands, no character, no stand, no ground, no shadow, no effects, no text.
 Key points to get right: exactly one [PROP], [VIEW] view only, matching the attached 2D prop sheet and the 3D ruler's materials and level of detail; chunky but richly detailed; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
 ```
 
+#### Avatar prompt 8: faceless 3D front (edit pass)
+
+An edit of the picked 3D front, like the flat-profile edit pass: edits make one local change
+reliably, where a new prompt asking for "no face" brings the face back. Same model and size as prompt 4.
+
+**Attach:** only the picked `avatar-[name]-04-3d-front.png`. File: `avatar-[name]-08-3d-front-faceless.png`.
+
+```
+Edit the attached 3D render. Remove the whole printed face: the eyes, eyelashes, eyeshadow, eyebrows, the nose hint, the mouth and the blush, so the front of the head is one smooth, evenly lit, plain skin-coloured surface with no features at all, like a vinyl toy before its face is printed. Keep the head exactly the same shape and size, with the same skin colour and the same soft lighting across it. The whole face area stays visible: no hair, fringe, crown or shadow is added over it. Keep everything else exactly the same: the same 3D model, pose, hair, crown, costume, materials, lighting, image size, framing and the plain flat #CECECE grey background.
+```
+
+**Check:** no trace of any feature (look for faint brows, blush or a mouth line), the head shape and
+skin tone unchanged, nothing else changed (compare it with #4 side by side). Register it in the 3D stage
+as `--kind 3d-turnaround --view front --part faceless`.
+
+#### Avatar prompt 9: expression sheet (one per version)
+
+**Attach:** picked `avatar-[name]-01-concept.png` (or the world concept), picked `avatar-[name]-02a-front.png`
+and `images/templates/expression-sheet-template.png`. File: `avatar-[name]-09-expressions.png`, square 1:1, 2K.
+
+```
+Face decal sheet for a game, square 1:1: sixteen versions of the printed face of the attached character, laid out exactly on the attached layout guide: a 4 by 4 grid of equal square cells, one face per cell, each face centred in its cell with the eyes on the guide's eye line and eye centres, and the mouth on the guide's mouth line, at exactly the same size and position in every cell. Draw only the facial features, as flat printed shapes in the character's own face style: the eyes with their lash lines, irises, pupils and white catchlights, eyeshadow, eyebrows, the tiny nose hint, the mouth and the blush ovals. No head, no face outline, no skin, no hair, no crown, no neck. The background of the whole sheet is one flat pure green, #00FF00, edge to edge, also between and around the features; no grid lines, no guide marks, no labels, no text, no shadows.
+
+The expressions, left to right, top row first: row 1: idle, a calm pleasant smile; happy; cheering, a big open laugh with the eyes squeezed into happy arcs; smug, one brow raised and a sly closed smile. Row 2: gasp, eyes wide and round, small round open mouth; fury, brows down hard, teeth gritted; sulk, sad brows and a small pout; shrug, half-closed unimpressed eyes and a flat mouth. Row 3: blink, both eyes closed as gentle curves; wink, the left eye closed; determined, focused eyes and a firm small smile; worried, raised inner brows and a wobbly mouth. Row 4: crying, closed eyes with tear streams and an open wailing mouth; dazed, swirl eyes and a wavy mouth; sly smirk, narrowed eyes and a one-sided smile; talking, a relaxed face with the mouth half open.
+
+[FACE DETAILS, e.g. "Queen Elara's face: large bright blue eyes with a bold dark lash line flicked out at the corners, a flat band of soft purple eyeshadow, thin dark-brown brows, pale peach blush ovals, a small dark-rose mouth line"]
+
+Key points to get right: exactly sixteen faces in the 4 by 4 grid of the attached guide; every face at the same size and on the same eye and mouth lines; only the features, as flat printed shapes in the attached character's style, recognisably the same character in every cell; flat #00FF00 green everywhere else; no guide lines, labels or text.
+```
+
+**After it:** cut the sheet locally (key out the green, cut the 16 cells, save the transparent sheet as
+`avatar-[name]-09-expressions-cut.png`) and check every cell against the template before review.
+
+#### Avatar prompt 10: 3D model (faceless)
+
+No text prompt. Cut the grey background out of the picked #8 (`photoroom-bg-removal`), then build the
+model with Tripo P2 (`model3d-tripo-p2`, image to 3D) from the cut-out. File:
+`avatar-[name]-10-model.glb`. Register it as `--stage 3d --kind model`, based on #8.
+
+**Check** in the review page's 3D viewer: Albedo view shows no facial features anywhere on the head,
+Clay view shows no nose, lips or eye sockets, and the model stands upright facing front.
+
 #### Avatar checks before picking
 
 On top of the checks in section 6:
@@ -920,6 +1004,10 @@ On top of the checks in section 6:
 - **Flat profile:** in every side view (2D and 3D) the head's outline from forehead to chin is one smooth
   curve, with no nose, lips or chin sticking out. A side view with a profile nose is rejected, or fixed
   with the flat-profile edit pass (Avatar prompts 2b-fix and 5-fix) before review.
+- **Faceless model:** the faceless 3D front (#8) and the 3D model (#10) show no facial feature at all,
+  not even a faint brow or blush. A take with any feature left is rejected.
+- **Expression sheet on the grid:** after the local cut, every cell's eyes and mouth sit on the
+  template's guides (within about 2 percent of the cell size). A sheet that is off is regenerated.
 - **Printed face:** in 2D and in every 3D view the features are flat printed shapes (lash line, flat
   iris, catchlight dots, stroke brows, a tiny nose hint, a mouth line, blush ovals). A take with a
   shaded or sculpted nose, lips or eye sockets is rejected.

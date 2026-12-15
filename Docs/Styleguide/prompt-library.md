@@ -253,6 +253,22 @@ and back.
 |---|---|---|---|
 | 3D model v1 (`.glb`) | `g017` | `g015` | Awaiting review. Printed faces, tiara, cape, hair and colours carried over; plausible backs. Both stand upright and face front (+Z); about 10,000 triangles each, one material with a 4096 albedo map and no normal, roughness or metallic maps. The cape is part of the one mesh, which matters for the rig stage |
 
+The face was baked into both models' texture, so the expressions could not change (see *The face system*
+in `character-style.md`). Replaced by a faceless model, built from the faceless 3D front below.
+
+#### Faceless 3D fronts (avatar prompt 8), both versions
+
+Run 2026-12-15, edit passes on the approved 3D fronts, Nano Banana 2.1, 2K 3:4, 12 credits each. Prompts in
+`UnityCliGeneratedAssets/Prompts/avatar-elara-[battle|world]-08-3d-front-faceless-v[1|2].txt`.
+
+| Take | Battle (`ruler-elara`) | World (`ruler-elara-world`) | Result |
+|---|---|---|---|
+| v1: prompt 8 on the 3D front | `g018` | `g016` | Awaiting review. Every feature removed, nothing else changed. The world face kept a small dent where the mouth was |
+| v2: a second edit smoothing the dent | — | `g017` | Awaiting review. One smooth face |
+
+If a faceless take keeps a dent or bump, a second edit pass naming only that dent fixes it; check the face
+close up before review, since a dent becomes a dimple in the mesh.
+
 #### World concept (world avatar prompt 1)
 
 **Attach:** only the approved battle concept, `avatar-elara-battle-01-concept-v5.png` (`ruler-elara/g003`).
@@ -316,6 +332,9 @@ so nobody tries it again.
 - **2026-12-14:** chibi-only rulers (style blocks v2) were replaced the same day by two versions per
   ruler, a battle version (about five and a half heads) and a chibi world version (about two and a
   half), with a battle and a world style block pair (v3).
+- **2026-12-15:** 3D models built from a render with the face on (`ruler-elara/g017`, `ruler-elara-world/g015`)
+  were dropped: the face was baked into the texture, so it could not change expression, and its place differs
+  on every generated model. Models are now built faceless and the face is a decal from a fixed expression sheet.
 - **2026-12-15:** getting a flat profile face from the side-view prompt text alone (v8 rule paragraph, v9
   reworded) was dropped after four tries all drew a nose (`ruler-elara` `g012`, `g013`, `g015`,
   `ruler-elara-world` `g010`, `g011`, `g013`). Side views now get the flat-profile edit pass (Avatar prompts
