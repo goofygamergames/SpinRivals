@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spin Rivals — Game Design</title>
+<style>
+  /* Clean product-page look: white and light-grey bands, big tight headlines, one blue accent. */
+  :root {
+    --text: #1d1d1f; --muted: #6e6e73; --faint: #86868b;
+    --bg: #ffffff; --alt: #f5f5f7; --line: #d2d2d7;
+    --blue: #0071e3; --link: #0066cc;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    font: 17px/1.47 var(--font); letter-spacing: -0.022em;
+    color: var(--text); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Local nav (sticky, frosted) ---------- */
+  #localnav {
+    position: sticky; top: 0; z-index: 20; height: 52px;
+    background: rgba(255,255,255,.72);
+    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,.08);
+  }
+  #localnav .inner {
+    max-width: 1024px; height: 100%; margin: 0 auto; padding: 0 22px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .ln-title { font-size: 21px; font-weight: 600; letter-spacing: .011em; cursor: pointer; white-space: nowrap; }
+  .ln-spacer { flex: 1; }
+  .ln-current { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ln-link { font-size: 12px; color: var(--text); background: none; border: none; cursor: pointer; font-family: inherit; }
+  .ln-link:hover { color: var(--link); }
+
+
+  /* ---------- Section menu (appears under the sticky bar once the chapter strip is gone) ---------- */
+  #subnav {
+    position: fixed; top: 52px; left: 0; right: 0; z-index: 19; height: 44px;
+    background: rgba(255,255,255,.72);
+    backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    transform: translateY(-100%); opacity: 0; pointer-events: none;
+    transition: transform .3s ease, opacity .3s ease;
+  }
+  #subnav.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  #subnav .inner {
+    max-width: 1024px; height: 100%; margin: 0 auto; padding: 0 22px;
+    display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  }
+  #subnav .inner::-webkit-scrollbar { display: none; }
+  .sn-item {
+    flex: 0 0 auto; font: 12px/1 var(--font); letter-spacing: -0.01em; color: var(--text);
+    background: none; border: none; border-radius: 980px; padding: 7px 12px; cursor: pointer; white-space: nowrap;
+  }
+  .sn-item:hover { color: var(--link); }
+  .sn-item.active { background: var(--text); color: #fff; }
+  .sn-item .e { margin-right: 5px; }
+
+  /* ---------- Buttons ---------- */
+  .pill {
+    display: inline-block; font: 400 17px/1.18 var(--font); letter-spacing: -0.022em;
+    padding: 12px 22px; border-radius: 980px; cursor: pointer;
+    border: 1px solid var(--blue); background: var(--blue); color: #fff;
+  }
+  .pill:hover { background: #0077ed; text-decoration: none; }
+  .pill.ghost { background: transparent; color: var(--blue); }
+  .pill.ghost:hover { background: var(--blue); color: #fff; }
+  .pill.small { font-size: 12px; padding: 4px 11px; }
+  .chev::after { content: " ›"; }
+
+  /* ---------- Hero ---------- */
+  .hero { text-align: center; padding: 88px 22px 64px; background: var(--bg); }
+  .eyebrow { font-size: 21px; font-weight: 600; color: var(--muted); letter-spacing: .011em; }
+  .hero h1 {
+    font-size: clamp(48px, 9vw, 96px); line-height: 1.05; font-weight: 700; letter-spacing: -0.015em;
+    margin-top: 6px;
+  }
+  .hero .tagline {
+    font-size: clamp(21px, 3vw, 28px); line-height: 1.14; font-weight: 600; letter-spacing: .007em;
+    margin: 14px auto 0; max-width: 720px;
+  }
+  .hero .sub { font-size: 19px; color: var(--muted); max-width: 600px; margin: 18px auto 0; }
+  .hero-actions { margin-top: 32px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center; }
+
+  /* ---------- Chapter nav (all sections, scrollable) ---------- */
+  #chapters { background: var(--alt); border-top: 1px solid rgba(0,0,0,.04); }
+  #chapters .inner {
+    max-width: 1024px; margin: 0 auto; padding: 22px 22px 18px;
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; justify-content: safe center;
+  }
+  #chapters .inner::-webkit-scrollbar { display: none; }
+  .chapter {
+    flex: 0 0 auto; width: 92px; text-align: center; background: none; border: none; cursor: pointer;
+    font-family: inherit; color: var(--text); padding: 6px 2px; border-radius: 12px;
+  }
+  .chapter .ico { font-size: 30px; line-height: 1.2; display: block; }
+  .chapter .lbl { font-size: 12px; line-height: 1.33; letter-spacing: -0.01em; display: block; margin-top: 6px; }
+  .chapter .new { font-size: 10px; color: #bf4800; display: block; margin-top: 2px; }
+  .chapter:hover .lbl { color: var(--link); }
+
+  /* ---------- Overview tiles ---------- */
+  .tiles-band { background: var(--alt); padding: 64px 22px 88px; }
+  .tiles-band h2 { text-align: center; font-size: clamp(32px, 5vw, 48px); font-weight: 700; letter-spacing: -0.003em; line-height: 1.08; }
+  .tiles-band .lead { text-align: center; color: var(--muted); font-size: 19px; margin-top: 10px; }
+  .tiles {
+    max-width: 1024px; margin: 44px auto 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px;
+  }
+  .tile {
+    background: #fff; border-radius: 18px; padding: 28px 26px 24px; cursor: pointer;
+    display: flex; flex-direction: column; min-height: 190px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .tile:hover { transform: scale(1.02); box-shadow: 2px 4px 16px rgba(0,0,0,.08); }
+  .tile .ico { font-size: 36px; line-height: 1; }
+  .tile h3 { font-size: 21px; font-weight: 600; letter-spacing: .011em; margin-top: 16px; }
+  .tile p { font-size: 14px; color: var(--muted); margin-top: 6px; flex: 1; line-height: 1.43; }
+  .tile .meta { margin-top: 14px; font-size: 12px; }
+
+  .status { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 980px; padding: 3px 10px; }
+  .status.draft { background: #fff4e5; color: #bf4800; }
+  .status.ready { background: #e8f6ec; color: #1a7f37; }
+
+  /* ---------- Sections ---------- */
+  section.band { padding: 96px 22px; scroll-margin-top: 96px; }
+  section.band:nth-of-type(odd) { background: var(--alt); }
+  section.band:nth-of-type(even) { background: var(--bg); }
+  .band .wrap { max-width: 760px; margin: 0 auto; }
+  .band .sec-head { text-align: center; margin-bottom: 40px; }
+  .band .sec-head .ico { font-size: 56px; line-height: 1; }
+  .band .sec-head .num { font-size: 17px; font-weight: 600; color: var(--muted); margin-top: 18px; }
+  .band .sec-head h2 { font-size: clamp(36px, 6vw, 56px); line-height: 1.07; font-weight: 700; letter-spacing: -0.005em; margin-top: 4px; }
+  .band .sec-head .file { font: 12px var(--mono); color: var(--faint); margin-top: 14px; }
+  .band .sec-head .status { margin-top: 14px; }
+
+  /* ---------- Markdown content ---------- */
+  .md > h2:first-child { display: none; } /* shown as the section headline instead */
+  .md h2 { font-size: 32px; line-height: 1.12; font-weight: 700; margin: 48px 0 14px; }
+  .md h3 { font-size: 24px; line-height: 1.17; font-weight: 600; letter-spacing: .009em; margin: 44px 0 12px; }
+  .md h4 { font-size: 19px; font-weight: 600; margin: 28px 0 8px; }
+  .md p { margin: 14px 0; }
+  .md ul, .md ol { margin: 14px 0 14px 26px; }
+  .md li { margin: 6px 0; }
+  .md ul ul, .md ol ol { margin: 4px 0 4px 22px; }
+  .md strong { font-weight: 600; }
+  .md blockquote {
+    margin: 22px 0; padding: 20px 24px; border-radius: 18px;
+    background: rgba(0,0,0,.035); color: var(--muted); font-size: 17px;
+  }
+  section.band:nth-of-type(odd) .md blockquote { background: #fff; }
+  .md code {
+    font-family: var(--mono); font-size: .82em; background: rgba(0,0,0,.05);
+    border-radius: 6px; padding: 2px 6px; letter-spacing: 0;
+  }
+  .md pre {
+    background: #1d1d1f; color: #f5f5f7; border-radius: 18px; padding: 20px 24px;
+    margin: 18px 0; overflow-x: auto; white-space: pre-wrap; font-size: 14px; line-height: 1.5;
+  }
+  .md pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .md hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+  .md .table-wrap { overflow-x: auto; margin: 22px 0; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+  section.band:nth-of-type(even) .md .table-wrap { background: var(--alt); box-shadow: none; }
+  .md table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.4; }
+  .md th { text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; }
+  .md th, .md td { padding: 14px 18px; border-bottom: 1px solid rgba(0,0,0,.07); vertical-align: top; }
+  .md tr:last-child td { border-bottom: none; }
+  .md img { max-width: 100%; border-radius: 18px; display: block; margin: 8px auto; }
+  .md figure { margin: 28px 0; }
+  .md figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; text-align: center; }
+  .swatch {
+    display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); vertical-align: -2px; margin-right: 6px;
+  }
+
+  /* ---------- Status / error ---------- */
+  .notice { max-width: 760px; margin: 60px auto; padding: 32px; border-radius: 18px; background: var(--alt); }
+  .notice h2 { font-size: 28px; margin-bottom: 12px; }
+  .notice p { margin: 10px 0; color: var(--muted); }
+  .notice code { font-family: var(--mono); font-size: .85em; background: rgba(0,0,0,.06); border-radius: 6px; padding: 2px 6px; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--alt); color: var(--muted); font-size: 12px; line-height: 1.33; padding: 20px 22px 40px; }
+  footer .inner { max-width: 1024px; margin: 0 auto; border-top: 1px solid var(--line); padding-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+  footer code { font-family: var(--mono); }
+
+  #toast {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(90px);
+    background: rgba(29,29,31,.92); color: #fff; font-size: 14px; padding: 10px 20px; border-radius: 980px;
+    opacity: 0; transition: all .3s ease; pointer-events: none; z-index: 99;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 734px) {
+    .ln-current { display: none; }
+    section.band { padding: 64px 20px; }
+    .hero { padding-top: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="localnav">
+  <div class="inner">
+    <span class="ln-title" onclick="window.scrollTo({top:0})">Spin Rivals</span>
+    <span class="ln-current" id="ln-current">Game Design</span>
+    <span class="ln-spacer"></span>
+    <a class="ln-link" href="http://localhost:8041" target="_blank" rel="noopener">Style Guide ↗</a>
+    <button class="ln-link" onclick="copyFullMd()">Copy markdown</button>
+    <button class="pill small" onclick="downloadFullMd()">Download</button>
+  </div>
+</nav>
+<div id="subnav"><div class="inner"></div></div>
+
+<header class="hero">
+  <div class="eyebrow">Game Design</div>
+  <h1 id="doc-title">Spin Rivals</h1>
+  <p class="tagline">Spin an army. Beat the table. Grow your kingdom.</p>
+  <p class="sub" id="doc-intro">How Spin Rivals plays: the core loop, the units, the rulers at the table and the kingdom you grow. The main design plus every reference that goes with it.</p>
+  <div class="hero-actions">
+    <a class="pill" href="#explore">Explore the design</a>
+    <a class="pill ghost" href="#" onclick="downloadFullMd(); return false;">Download .md</a>
+  </div>
+</header>
+
+<div id="chapters"><div class="inner"></div></div>
+
+<main id="main"></main>
+
+<footer>
+  <div class="inner">
+    <span>Spin Rivals · Game Design Document</span>
+    <span>Generated live from the <code>.md</code> files in <code>Docs/GameDesign/</code>. Edit a file, refresh the page.</span>
+  </div>
+</footer>
+<div id="toast"></div>
+
+<script>
+(async function () {
+  const main = document.getElementById('main');
+  const chapters = document.querySelector('#chapters .inner');
+  const subnav = document.getElementById('subnav');
+  const subnavInner = subnav.querySelector('.inner');
+  let sections = [];
+
+  /* ================= Loading ================= */
+
+  async function fetchText(url) {
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status + ' ' + url);
+    return r.text();
+  }
+
+  // 1) manifest.json (served by serve.py); 2) directory listing (plain `python -m http.server`)
+  async function discoverFiles() {
+    try {
+      const files = JSON.parse(await fetchText('manifest.json'));
+      if (Array.isArray(files) && files.length) return files;
+    } catch (e) { /* fall through */ }
+    try {
+      const listing = await fetchText('./');
+      const found = new Set();
+      const re = /href="([^"?#]+\.md)"/gi;
+      let m;
+      while ((m = re.exec(listing))) {
+        const name = decodeURIComponent(m[1].split('/').pop());
+        if (!name.startsWith('_') && name.toLowerCase() !== 'readme.md') found.add(name);
+      }
+      if (found.size) return Array.from(found);
+    } catch (e) { /* fall through */ }
+    return null;
+  }
+
+  function parseFrontmatter(raw) {
+    const meta = {};
+    let body = raw;
+    const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+    if (m) {
+      body = raw.slice(m[0].length);
+      m[1].split(/\r?\n/).forEach(line => {
+        const kv = line.match(/^(\w+)\s*:\s*(.*)$/);
+        if (kv) meta[kv[1].toLowerCase()] = kv[2].trim();
+      });
+    }
+    return { meta, body: body.trim() };
+  }
+
+  function titleFromBody(body, file) {
+    const h = body.match(/^#{1,3}\s+(.+)$/m);
+    if (h) return h[1].trim();
+    return file.replace(/\.md$/i, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  }
+
+  // First plain paragraph of the body, for the overview tiles
+  function summaryFromBody(body) {
+    const para = body.split(/\r?\n\s*\r?\n/).map(s => s.trim())
+      .find(s => s && !/^(#|>|\||-|\*|\d+\.|```|!\[|\*\*Updated)/.test(s));
+    if (!para) return '';
+    const plain = para.replace(/[*`]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ');
+    return plain.length > 130 ? plain.slice(0, 127).replace(/\s+\S*$/, '') + '…' : plain;
+  }
+
+  async function load() {
+    const files = await discoverFiles();
+    if (!files) { showHelp(); return; }
+
+    const results = await Promise.all(files.map(async file => {
+      try {
+        const { meta, body } = parseFrontmatter(await fetchText(encodeURIComponent(file)));
+        if ((meta.hidden || '').toLowerCase() === 'true') return null;
+        return {
+          id: file.replace(/\.md$/i, '').replace(/[^\w-]+/g, '-'),
+          file,
+          title: meta.title || titleFromBody(body, file),
+          emoji: meta.emoji || '📄',
+          order: isNaN(parseFloat(meta.order)) ? 9999 : parseFloat(meta.order),
+          draft: (meta.status || '').toLowerCase() === 'draft',
+          summary: summaryFromBody(body),
+          md: body
+        };
+      } catch (e) {
+        return { id: 'err-' + file.replace(/[^\w-]+/g, '-'), file, title: file, emoji: '⚠️', order: 9999, draft: false, summary: '', md: '> Could not load `' + file + '` (' + e.message + ')' };
+      }
+    }));
+
+    sections = results.filter(Boolean).sort((a, b) => a.order - b.order || a.file.localeCompare(b.file));
+    build();
+  }
+
+  function showHelp() {
+    document.getElementById('chapters').style.display = 'none';
+    main.innerHTML =
+      '<div class="notice"><h2>The game design files could not be loaded.</h2>' +
+      '<p>This page reads the <code>.md</code> files next to it, so it has to be served over HTTP (browsers block <code>file://</code> reads).</p>' +
+      '<p>Double-click <code>serve.bat</code> in <code>Docs/GameDesign</code> (or run <code>python serve.py</code> there), then open <a href="http://localhost:8043">http://localhost:8043</a>.</p></div>';
+  }
+
+  /* ================= Markdown renderer ================= */
+
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function inline(s) {
+    s = esc(s);
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, src) => '<img src="' + src + '" alt="' + alt + '" loading="lazy">');
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, text, href) => {
+      const local = href.match(/^(?:\.\/)?([\w-]+)\.md(?:#[\w-]*)?$/);  // a sibling file = a section on this page
+      if (local) return '<a href="#' + local[1].replace(/[^\w-]+/g, '-') + '">' + text + '</a>';
+      return '<a href="' + href + '" target="_blank" rel="noopener">' + text + '</a>';
+    });
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    s = s.replace(/`([^`]+)`/g, (m, code) => {
+      const sw = /^#[0-9A-Fa-f]{6}$/.test(code) ? '<span class="swatch" style="background:' + code + '"></span>' : '';
+      return sw + '<code>' + code + '</code>';
+    });
+    return s;
+  }
+
+  function renderMd(md) {
+    const lines = md.split(/\r?\n/);
+    let html = '', i = 0, m;
+    const listStack = [];
+    const closeLists = d => { while (listStack.length > d) html += '</' + listStack.pop() + '>'; };
+
+    while (i < lines.length) {
+      const line = lines[i];
+      if ((m = line.match(/^```(\w*)/))) {
+        closeLists(0); i++;
+        const code = [];
+        while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i++; }
+        i++;
+        html += '<pre><code>' + esc(code.join('\n')) + '</code></pre>';
+        continue;
+      }
+      if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|[\s\-|:]+\|?\s*$/.test(lines[i + 1])) {
+        closeLists(0);
+        const header = line.split('|').slice(1, -1).map(c => c.trim());
+        i += 2;
+        const rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) { rows.push(lines[i].split('|').slice(1, -1).map(c => c.trim())); i++; }
+        html += '<div class="table-wrap"><table><thead><tr>' + header.map(h => '<th>' + inline(h) + '</th>').join('') + '</tr></thead><tbody>';
+        rows.forEach(r => { html += '<tr>' + r.map(c => '<td>' + inline(c) + '</td>').join('') + '</tr>'; });
+        html += '</tbody></table></div>';
+        continue;
+      }
+      if ((m = line.match(/^(#{1,4})\s+(.*)/))) {
+        closeLists(0);
+        const lvl = m[1].length;
+        html += '<h' + lvl + '>' + inline(m[2]) + '</h' + lvl + '>';
+        i++; continue;
+      }
+      if (/^\s*---+\s*$/.test(line)) { closeLists(0); html += '<hr>'; i++; continue; }
+      if (/^\s*>\s?/.test(line)) {
+        closeLists(0);
+        const q = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])) { q.push(lines[i].replace(/^\s*>\s?/, '')); i++; }
+        html += '<blockquote>' + q.map(inline).join('<br>') + '</blockquote>';
+        continue;
+      }
+      if ((m = line.match(/^\s*!\[([^\]]*)\]\(([^)\s]+)\)\s*$/))) {
+        closeLists(0);
+        html += '<figure><img src="' + m[2] + '" alt="' + esc(m[1]) + '" loading="lazy">' +
+          (m[1] ? '<figcaption>' + esc(m[1]) + '</figcaption>' : '') + '</figure>';
+        i++; continue;
+      }
+      if ((m = line.match(/^(\s*)([-*]|\d+\.)\s+(.*)/))) {
+        const depth = Math.floor(m[1].replace(/\t/g, '    ').length / 2 / 2) + 1;
+        const type = /^\d+\./.test(m[2]) ? 'ol' : 'ul';
+        while (listStack.length > depth) html += '</' + listStack.pop() + '>';
+        if (listStack.length === depth && listStack[depth - 1] !== type) html += '</' + listStack.pop() + '>';
+        while (listStack.length < depth) { html += '<' + type + '>'; listStack.push(type); }
+        let text = m[3];
+        i++;
+        while (i < lines.length && /^\s+\S/.test(lines[i]) && !/^\s*([-*]|\d+\.)\s/.test(lines[i])) { text += ' ' + lines[i].trim(); i++; }
+        html += '<li>' + inline(text) + '</li>';
+        continue;
+      }
+      if (/^\s*$/.test(line)) { closeLists(0); i++; continue; }
+      closeLists(0);
+      const p = [];
+      while (i < lines.length && !/^\s*$/.test(lines[i]) && !/^(\s*([-*]|\d+\.)\s|#|>|\||\s*---|```)/.test(lines[i])) { p.push(lines[i]); i++; }
+      if (p.length) html += '<p>' + p.map(inline).join(' ') + '</p>';
+      else i++;
+    }
+    closeLists(0);
+    return html;
+  }
+
+  /* ================= Build page ================= */
+
+  const statusPill = s => s.draft ? '<span class="status draft">In progress</span>' : '<span class="status ready">Ready</span>';
+
+  function build() {
+    chapters.innerHTML = '';
+    subnavInner.innerHTML = '';
+    main.innerHTML = '';
+
+    // Overview tiles
+    const ready = sections.filter(s => !s.draft).length;
+    const band = document.createElement('div');
+    band.className = 'tiles-band';
+    band.id = 'explore';
+    band.innerHTML = '<h2>Explore the design.</h2><p class="lead">' + sections.length + ' sections · ' + ready + ' ready, ' +
+      (sections.length - ready) + ' in progress</p><div class="tiles"></div>';
+    const tiles = band.querySelector('.tiles');
+
+    sections.forEach((s, n) => {
+      const go = () => document.getElementById(s.id).scrollIntoView();
+
+      const ch = document.createElement('button');
+      ch.className = 'chapter';
+      ch.innerHTML = '<span class="ico">' + s.emoji + '</span><span class="lbl">' + esc(s.title) + '</span>' +
+        (s.draft ? '' : '<span class="new">Ready</span>');
+      ch.onclick = go;
+      chapters.appendChild(ch);
+
+      const sn = document.createElement('button');
+      sn.className = 'sn-item';
+      sn.dataset.target = s.id;
+      sn.innerHTML = '<span class="e">' + s.emoji + '</span>' + esc(s.title);
+      sn.onclick = go;
+      subnavInner.appendChild(sn);
+
+      const t = document.createElement('div');
+      t.className = 'tile';
+      t.innerHTML = '<span class="ico">' + s.emoji + '</span><h3>' + esc(s.title) + '</h3>' +
+        '<p>' + esc(s.summary) + '</p><div class="meta">' + statusPill(s) + '</div>';
+      t.onclick = go;
+      tiles.appendChild(t);
+    });
+    main.appendChild(band);
+
+    // Sections
+    sections.forEach((s, n) => {
+      const sec = document.createElement('section');
+      sec.className = 'band';
+      sec.id = s.id;
+      sec.dataset.title = s.title;
+      sec.innerHTML =
+        '<div class="wrap"><div class="sec-head"><div class="ico">' + s.emoji + '</div>' +
+        '<div class="num">' + String(n + 1).padStart(2, '0') + '</div>' +
+        '<h2>' + esc(s.title) + '</h2>' +
+        (s.draft ? statusPill(s) : '') +
+        '<div class="file" title="Edit this file to change the section">' + esc(s.file) + '</div></div>' +
+        '<div class="md">' + renderMd(s.md) + '</div></div>';
+      main.appendChild(sec);
+    });
+
+    // Current section name in the sticky nav
+    const current = document.getElementById('ln-current');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        current.textContent = e.target.dataset.title || 'Game Design';
+        subnavInner.querySelectorAll('.sn-item').forEach(b => {
+          const on = b.dataset.target === e.target.id;
+          b.classList.toggle('active', on);
+          if (on) subnavInner.scrollTo({ left: b.offsetLeft - subnavInner.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+        });
+      });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    document.querySelectorAll('section.band').forEach(s => obs.observe(s));
+
+    // Show the section menu once the chapter strip has scrolled up under the sticky bar
+    const strip = document.getElementById('chapters');
+    new IntersectionObserver(([e]) => {
+      subnav.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 52);
+    }, { rootMargin: '-52px 0px 0px 0px' }).observe(strip);
+  }
+
+  /* ================= Export ================= */
+
+  function fullMd() {
+    const title = document.getElementById('doc-title').textContent.trim() + ' — Game Design Document';
+    const intro = document.getElementById('doc-intro').textContent.trim();
+    return '# ' + title + '\n\n> ' + intro + '\n\n---\n\n' + sections.map(s => s.md).join('\n\n---\n\n') + '\n';
+  }
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  window.copyFullMd = function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(fullMd()).then(() => toast('Game design copied as markdown'));
+    }
+  };
+
+  window.downloadFullMd = function () {
+    const blob = new Blob([fullMd()], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'SpinRivals_GameDesign.md';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast('SpinRivals_GameDesign.md downloaded');
+  };
+
+  await load();
+})();
+</script>
+</body>
+</html>

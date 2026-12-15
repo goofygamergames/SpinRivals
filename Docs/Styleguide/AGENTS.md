@@ -12,7 +12,7 @@ Rules for any AI agent that reads this style guide.
 - Most sections are still drafts (`status: draft`). Where a section is empty, say so and ask
   instead of guessing the style.
 - **Originality:** never borrow characters, names, silhouettes, colour schemes or logos from any
-  existing game (see `Docs/GameDesign/GDD.md` → Art direction). Never name a reference game in an
+  existing game (see `Docs/GameDesign/art-direction.md`). Never name a reference game in an
   image prompt.
 - When a decision is made in conversation, write it into the matching section and remove its
   `status: draft` line once the section is complete.
