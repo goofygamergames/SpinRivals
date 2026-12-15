@@ -163,6 +163,3 @@ lives in `review.py` (`ISSUES`).
 | `serve.py` / `serve.bat` | Local server and review API |
 | `review.py` | The data model and command line |
 | `AGENTS.md` | Rules for agents that generate, register or review art |
-
-`assets/example-spin-button/` and `assets/example-footman/` are examples with placeholder images.
-Delete them once real art arrives.
