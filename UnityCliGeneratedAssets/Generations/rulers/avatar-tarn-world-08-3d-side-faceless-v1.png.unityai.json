@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a27bc8-e621-7adb-920e-228a8d884ac7",
+  "assetId": "01a27bc9-7b09-7d1f-af95-ed0034a542f9",
+  "pointsCost": 12,
+  "createdAt": "2026-12-15T22:18:53.8242328+00:00",
+  "prompt": "Edit the attached 3D render, a side view. Remove the whole face: the printed eye, eyebrow, the two yellow cheek stripes, the mouth line and the black beard along the jaw, so the side of the head is plain smooth skin from the hairline to the chin, with the ear left as it is. Seen from the side, the front of the head from the forehead down to the chin is one smooth, round, unbroken curve, as round as the back of the head, like the smooth egg-shaped head of a vinyl toy before its face is printed: no nose, lips, eye socket, cheekbone, dent or bump, evenly shaded with no patches of light or shadow where the features were. Plain skin colour, the same as before. Keep everything else exactly the same: the head outline and size, the hair, fang crown, wolf pelt and wolf head, costume, pose, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the attached 3D render, a side view. Remove the whole face: the printed eye, eyebrow, the two yellow cheek stripes, the mouth line and the black beard along the jaw, so the side of the head is plain smooth skin from the hairline to the chin, with the ear left as it is. Seen from the side, the front of the head from the forehead down to the chin is one smooth, round, unbroken curve, as round as the back of the head, like the smooth egg-shaped head of a vinyl toy before its face is printed: no nose, lips, eye socket, cheekbone, dent or bump, evenly shaded with no patches of light or shadow where the features were. Plain skin colour, the same as before. Keep everything else exactly the same: the head outline and size, the hair, fang crown, wolf pelt and wolf head, costume, pose, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a27bc8-e25e-77e6-8174-c40c51b16b91"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-world-05-3d-side-v2.png",
+      "assetId": "01a27bc8-e25e-77e6-8174-c40c51b16b91"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27bc8-e621-7adb-920e-228a8d884ac7",
+    "format": "png"
+  }
+}

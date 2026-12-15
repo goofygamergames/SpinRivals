@@ -363,6 +363,14 @@ side (`g007`) still had a small nose tip; the 5-fix edit gave a flat profile (`g
 failed with the wolf head floating behind him; a plain rerun (`g014`) still makes it a flat flap off the
 shoulder, so it needs the multi-view route. Cost: 418 credits (two models at 203, one edit at 12).
 
+**World version, second round (2026-12-15):** the faceless front `g009` was rejected ("face not round enough,
+still see nose and eye sockets"); faceless edit v4 on it, attaching the approved world Elara head
+(`ruler-elara-world/g020`), gave a ball-smooth face (`g015`). Faceless side: v1 turned the camera to
+three-quarter (`g016`, failed by me), v2 with "do not move, turn or rotate the camera" kept the true side
+(`g017`). The model from front, side and back with Meshy 7.1 Multi-View (`g018`, 12,000 triangles) has the wolf
+head solid on the shoulder from every angle, a smooth blank face, and 4K albedo. Cost: 37 edits + 9 cut-outs +
+103 model = 149 credits.
+
 ## 5. Full screens
 
 Not written yet. Full screens are assembled from the shared style blocks and the picked element

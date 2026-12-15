@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "model3d-meshy-7-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a27bcb-6a4f-7ee6-bd04-7d63cd79ff29",
+  "assetId": "01a27bcc-f5ed-709a-aaf0-8909a8440e73",
+  "pointsCost": 103,
+  "createdAt": "2026-12-15T22:22:41.7357819+00:00",
+  "modelName": "Meshy 7.1 (Multi-View)",
+  "params": {
+    "texture_resolution": "4k",
+    "target_polycount": 12000,
+    "reference_images": [
+      "01a27bcb-63f3-7201-b244-d724c46b66ab",
+      "01a27bcb-6672-7558-a0b2-1afb4b2bf929",
+      "01a27bcb-672f-77b6-a265-fc43b6e46d28"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-world-08-3d-front-faceless-v2-cutout-1400.png",
+      "assetId": "01a27bcb-63f3-7201-b244-d724c46b66ab"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-world-08-3d-side-faceless-v2-cutout-1400.png",
+      "assetId": "01a27bcb-6672-7558-a0b2-1afb4b2bf929"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-world-06-3d-back-v1-cutout-1400.png",
+      "assetId": "01a27bcb-672f-77b6-a265-fc43b6e46d28"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27bcb-6a4f-7ee6-bd04-7d63cd79ff29",
+    "format": "glb"
+  }
+}

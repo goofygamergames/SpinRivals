@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a27bca-dbc0-7270-be10-b7dc291154c1",
+  "assetId": "01a27bcb-1efd-7890-b591-1a07fecc891a",
+  "pointsCost": 3,
+  "createdAt": "2026-12-15T22:20:41.5686494+00:00",
+  "modelName": "Photoroom Background Removal",
+  "params": {
+    "asset_id": "01a27bca-d823-7cd9-8a62-b06f0a47b042"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "avatar-tarn-world-06-3d-back-v1.png",
+      "assetId": "01a27bca-d823-7cd9-8a62-b06f0a47b042"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27bca-dbc0-7270-be10-b7dc291154c1",
+    "format": "png"
+  }
+}

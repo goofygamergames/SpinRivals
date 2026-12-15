@@ -1060,9 +1060,20 @@ out without it (`g022`).
 **Anything behind the shoulders** (a wolf head on the back of a cloak, a quiver, wings) is hidden in the
 front view, so the model can only guess its shape: the world Tarn's wolf head came out as a flat flap
 standing off the shoulder twice (`ruler-tarn-world` `g012` failed, `g014`), while the battle Tarn, whose wolf
-head shows beside his head in the front view, was fine (`ruler-tarn/g017`). For such a character, build the
-model from the front plus the approved back view and a faceless side view with a multi-view model instead of
-rerunning the single-image one.
+head shows beside his head in the front view, was fine (`ruler-tarn/g017`). For such a character, use the
+**multi-view route** instead of rerunning the single-image one; it fixed the world Tarn first time
+(`ruler-tarn-world/g018`, the wolf head sits solid on the shoulder):
+
+1. **Faceless side:** an edit of the picked 3D side (#5) that removes the printed features the same way as
+   #8. Say "do not move, turn or rotate the camera; keep the exact same side-on angle", or the edit turns
+   the head to three-quarter (`g016`, failed; `g017` with that line kept the true side).
+2. **Cut out** the faceless front (#8), the faceless side and the picked 3D back (#6, which has no face).
+3. **Shrink** the cut-outs to about 1400 px: the model takes at most 10 MB of uploads in total.
+4. **Build** with Meshy 7.1 Multi-View (`model3d-meshy-7-1-multiview`): the faceless front first (`--ref`
+   order matters only for the first image), then side and back; `texture_resolution=4k`,
+   `target_polycount=12000`. About 104 credits, half the single-image model.
+
+Register the faceless side as `--stage 3d --kind 3d-turnaround --view side --part faceless`.
 
 #### Avatar prompt 10b: prop 3D model (one per hand-held prop, and per worn item that covers the face)
 

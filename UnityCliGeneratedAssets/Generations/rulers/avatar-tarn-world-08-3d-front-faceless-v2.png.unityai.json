@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a27bc8-ebea-77e1-bc1a-00126cdceff7",
+  "assetId": "01a27bc9-ba8f-704c-b72f-62aeeb903a80",
+  "pointsCost": 13,
+  "createdAt": "2026-12-15T22:19:09.7130767+00:00",
+  "prompt": "Edit the first attached 3D render. Replace the whole front of the head, from the crown and hairline down to the chin, with a perfectly smooth, featureless surface shaped like the front of an egg, as smooth and round as a ping-pong ball: no nose, no eye sockets, no hollows under the brow, no cheeks, no mouth area, no dent and no bump anywhere. Light it like a simple smooth ball: one soft highlight at the upper left and a gradual, even falloff towards the edges, with no lighter or darker patches inside the face that hint at eyes, a nose, cheeks or a mouth. Plain skin colour, the same as before. The second attached image only shows the target face surface: the same kind of featureless, evenly lit toy head (do not copy its character, hair, crown, costume or proportions). Keep everything else in the first image exactly the same: the head outline and size, the hair, fang crown, wolf pelt and wolf head, costume, pose, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the first attached 3D render. Replace the whole front of the head, from the crown and hairline down to the chin, with a perfectly smooth, featureless surface shaped like the front of an egg, as smooth and round as a ping-pong ball: no nose, no eye sockets, no hollows under the brow, no cheeks, no mouth area, no dent and no bump anywhere. Light it like a simple smooth ball: one soft highlight at the upper left and a gradual, even falloff towards the edges, with no lighter or darker patches inside the face that hint at eyes, a nose, cheeks or a mouth. Plain skin colour, the same as before. The second attached image only shows the target face surface: the same kind of featureless, evenly lit toy head (do not copy its character, hair, crown, costume or proportions). Keep everything else in the first image exactly the same: the head outline and size, the hair, fang crown, wolf pelt and wolf head, costume, pose, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a27bc8-e525-76ca-a09e-94d314ab2aa6",
+      "01a27bc8-e846-7fc8-9ca1-7eaf51870cb7"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-world-08-3d-front-faceless-v1.png",
+      "assetId": "01a27bc8-e525-76ca-a09e-94d314ab2aa6"
+    },
+    {
+      "param": "reference_images",
+      "file": "g020.png",
+      "assetId": "01a27bc8-e846-7fc8-9ca1-7eaf51870cb7"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27bc8-ebea-77e1-bc1a-00126cdceff7",
+    "format": "png"
+  }
+}
