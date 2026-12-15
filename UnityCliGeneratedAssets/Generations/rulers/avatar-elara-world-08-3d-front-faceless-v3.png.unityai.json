@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a27b6a-b961-76e9-a5ba-1587427f6080",
+  "assetId": "01a27b6b-64f8-7d19-aec4-875dbdf88431",
+  "pointsCost": 12,
+  "createdAt": "2026-12-15T20:36:06.6468424+00:00",
+  "prompt": "Edit the attached 3D render. Remove the whole face, both its printed features and any shape: the eyes, eyelashes, eyeshadow, eyebrows, the nose, the mouth and the blush, and also any modelled nose or nostrils, lips, eye sockets, brow ridge, cheekbones or chin. The front of the head becomes one smooth, evenly curved, egg-shaped surface, like a plain vinyl toy head before its face is printed: no bumps, dents, ridges or hollows anywhere, evenly shaded from top to bottom with one soft highlight, and no patches of light or shadow where the features used to be. Plain skin colour. Keep the head's outline, size and skin colour exactly the same. The whole face area stays visible: no hair, fringe, crown or shadow is added over it. Keep everything else exactly the same: the same 3D model, pose, hair, crown, costume, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the attached 3D render. Remove the whole face, both its printed features and any shape: the eyes, eyelashes, eyeshadow, eyebrows, the nose, the mouth and the blush, and also any modelled nose or nostrils, lips, eye sockets, brow ridge, cheekbones or chin. The front of the head becomes one smooth, evenly curved, egg-shaped surface, like a plain vinyl toy head before its face is printed: no bumps, dents, ridges or hollows anywhere, evenly shaded from top to bottom with one soft highlight, and no patches of light or shadow where the features used to be. Plain skin colour. Keep the head's outline, size and skin colour exactly the same. The whole face area stays visible: no hair, fringe, crown or shadow is added over it. Keep everything else exactly the same: the same 3D model, pose, hair, crown, costume, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a27b6a-b5e4-778a-92fe-56c0fa187103"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-elara-world-04-3d-front-v6.png",
+      "assetId": "01a27b6a-b5e4-778a-92fe-56c0fa187103"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27b6a-b961-76e9-a5ba-1587427f6080",
+    "format": "png"
+  }
+}

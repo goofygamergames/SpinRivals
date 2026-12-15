@@ -667,8 +667,11 @@ Decided 2026-12-15 after the first 3D models (`ruler-elara` `g017`, `ruler-elara
 the face into their texture: the expressions could not change, and a face painted into a generated
 texture sits in a different place on every model.
 
-- **The 3D model is faceless.** The head's front is a smooth, evenly lit, skin-coloured egg shape with
-  no eyes, brows, nose, mouth or blush, and nothing (fringe, hair, crown) over the face area. It is
+- **The 3D model is faceless and the face is smooth.** The head's front is a smooth, evenly curved,
+  skin-coloured egg shape: no printed features (eyes, brows, mouth, blush) and **no facial shape** either:
+  no nose, nostrils, lips, eye sockets, brow ridge, cheekbones or chin. The face decal then sits evenly
+  on it with no distortion, and the smooth head needs far fewer polygons. Nothing (fringe, hair, crown)
+  covers the face area. It is
   built from the faceless 3D front (prompt 8), never from a render with a face.
 - **The face is a decal.** In Unity every avatar uses the same face mesh (a thin curved patch on the
   front of the head) with one shader that shows one cell of the character's expression sheet. The
@@ -945,18 +948,31 @@ Key points to get right: exactly one [PROP], [VIEW] view only, matching the atta
 
 #### Avatar prompt 8: faceless 3D front (edit pass)
 
+**Prompt version v3 (2026-12-15):** also removes any facial shape (nose, eye sockets, brow ridge,
+cheekbones, lips, chin) and asks for even shading, after v1 left light patches where the battle eyes were
+(`ruler-elara/g018`) and a dent where the world mouth was (`ruler-elara-world/g016`).
+
 An edit of the picked 3D front, like the flat-profile edit pass: edits make one local change
 reliably, where a new prompt asking for "no face" brings the face back. Same model and size as prompt 4.
 
 **Attach:** only the picked `avatar-[name]-04-3d-front.png`. File: `avatar-[name]-08-3d-front-faceless.png`.
 
 ```
-Edit the attached 3D render. Remove the whole printed face: the eyes, eyelashes, eyeshadow, eyebrows, the nose hint, the mouth and the blush, so the front of the head is one smooth, evenly lit, plain skin-coloured surface with no features at all, like a vinyl toy before its face is printed. Keep the head exactly the same shape and size, with the same skin colour and the same soft lighting across it. The whole face area stays visible: no hair, fringe, crown or shadow is added over it. Keep everything else exactly the same: the same 3D model, pose, hair, crown, costume, materials, lighting, image size, framing and the plain flat #CECECE grey background.
+Edit the attached 3D render. Remove the whole face, both its printed features and any shape: the eyes, eyelashes, eyeshadow, eyebrows, the nose, the mouth and the blush, and also any modelled nose or nostrils, lips, eye sockets, brow ridge, cheekbones or chin. The front of the head becomes one smooth, evenly curved, egg-shaped surface, like a plain vinyl toy head before its face is printed: no bumps, dents, ridges or hollows anywhere, evenly shaded from top to bottom with one soft highlight, and no patches of light or shadow where the features used to be. Plain skin colour. Keep the head's outline, size and skin colour exactly the same. The whole face area stays visible: no hair, fringe, crown or shadow is added over it. Keep everything else exactly the same: the same 3D model, pose, hair, crown, costume, materials, lighting, image size, framing and the plain flat #CECECE grey background.
 ```
 
-**Check:** no trace of any feature (look for faint brows, blush or a mouth line), the head shape and
-skin tone unchanged, nothing else changed (compare it with #4 side by side). Register it in the 3D stage
+**Check:** no trace of any feature (look for faint brows, blush or a mouth line) and no shape: boost the
+contrast of a face crop and look for patches of light or shadow where the eyes, nose, cheeks or mouth were,
+since the 3D build turns those into bumps and dents. The head shape and skin tone unchanged, nothing else changed (compare it with #4 side by side). Register it in the 3D stage
 as `--kind 3d-turnaround --view front --part faceless`.
+
+**Avatar prompt 8-fix: smoothing pass.** A dent or bump can survive the edit even when the prompt forbids it
+(the world Elara kept a dent where the mouth was in v1 and v3, `ruler-elara-world` `g016`, `g018`). Run this on
+the faceless take, attaching only that take; it fixed the dent first time (`g017`). Name the spot you see.
+
+```
+Edit the attached 3D render. Change only the face: remove the small [dent / bump] in the [middle of the lower face], so the whole front of the head is one smooth, evenly curved, plain skin-coloured surface with no dent, bump, dimple or mark anywhere, like the smooth head of a vinyl toy before its face is printed. Keep everything else exactly the same: the head's shape and size, the skin colour and soft lighting, the hair, crown, costume, pose, materials, image size, framing and the plain flat #CECECE grey background.
+```
 
 #### Avatar prompt 9: expression sheet (one per version)
 
@@ -982,8 +998,9 @@ No text prompt. Cut the grey background out of the picked #8 (`photoroom-bg-remo
 model with Tripo P2 (`model3d-tripo-p2`, image to 3D) from the cut-out. File:
 `avatar-[name]-10-model.glb`. Register it as `--stage 3d --kind model`, based on #8.
 
-**Check** in the review page's 3D viewer: Albedo view shows no facial features anywhere on the head,
-Clay view shows no nose, lips or eye sockets, and the model stands upright facing front.
+**Check** in the review page's 3D viewer: Albedo view shows no facial features anywhere on the head;
+Clay view with the Sun light low from the side shows the face as one smooth curve, with no nose, lips,
+eye sockets, cheekbones or dents, and the model stands upright facing front.
 
 #### Avatar checks before picking
 
@@ -1005,7 +1022,8 @@ On top of the checks in section 6:
   curve, with no nose, lips or chin sticking out. A side view with a profile nose is rejected, or fixed
   with the flat-profile edit pass (Avatar prompts 2b-fix and 5-fix) before review.
 - **Faceless model:** the faceless 3D front (#8) and the 3D model (#10) show no facial feature at all,
-  not even a faint brow or blush. A take with any feature left is rejected.
+  not even a faint brow or blush, and no facial shape: no nose, lips, eye sockets, brow ridge,
+  cheekbones, dents or patches of shading where features were. A take with any of it left is rejected.
 - **Expression sheet on the grid:** after the local cut, every cell's eyes and mouth sit on the
   template's guides (within about 2 percent of the cell size). A sheet that is off is regenerated.
 - **Printed face:** in 2D and in every 3D view the features are flat printed shapes (lash line, flat
