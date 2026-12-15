@@ -35,6 +35,27 @@
   .ln-link.active { color: var(--faint); }
   .badge { display: inline-block; min-width: 18px; padding: 1px 6px; margin-left: 4px; border-radius: 980px; background: var(--orange); color: #fff; font-size: 11px; font-weight: 600; text-align: center; }
 
+  /* ---------- Stage menu (appears under the sticky bar once the pipeline has scrolled away) ---------- */
+  #subnav {
+    position: fixed; top: 52px; left: 0; right: 0; z-index: 19; height: 44px;
+    background: rgba(255,255,255,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    transform: translateY(-100%); opacity: 0; pointer-events: none; transition: transform .3s ease, opacity .3s ease;
+  }
+  #subnav.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  #subnav .inner { max-width: 1180px; height: 100%; margin: 0 auto; padding: 0 22px; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  #subnav .inner::-webkit-scrollbar { display: none; }
+  .sn-name { flex: 0 1 auto; font-size: 12px; font-weight: 600; margin-right: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+  .sn-item { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; font: 12px/1 var(--font); color: var(--text); background: none; border: none; border-radius: 980px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+  .sn-item:hover { color: var(--link); }
+  .sn-item.off { color: var(--faint); }
+  .sn-item.active { background: var(--text); color: #fff; }
+  .sn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: 0 0 auto; }
+  .sn-dot.s-approved { background: var(--green); }
+  .sn-dot.s-in-review { background: var(--orange); }
+  .sn-dot.s-needs-work { background: var(--red); }
+  section[id^="stage-"] { scroll-margin-top: 96px; }
+
   /* ---------- Buttons, pills ---------- */
   .pill { display: inline-block; font: 400 17px/1.18 var(--font); padding: 12px 22px; border-radius: 980px; cursor: pointer; border: 1px solid var(--blue); background: var(--blue); color: #fff; }
   .pill:hover { background: #0077ed; text-decoration: none; }
@@ -265,6 +286,8 @@
   </div>
 </nav>
 
+<div id="subnav"><div class="inner"></div></div>
+
 <main id="main"></main>
 
 <footer>
@@ -331,8 +354,57 @@
 
   /* ================= Routing ================= */
 
+  // Stage menu for the asset page; observers are dropped whenever the page is redrawn.
+  const subnav = document.getElementById('subnav');
+  const subnavInner = subnav.querySelector('.inner');
+  let subnavObs = [];
+  function clearSubnav() {
+    subnavObs.forEach(o => o.disconnect());
+    subnavObs = [];
+    subnav.classList.remove('show');
+    subnavInner.innerHTML = '';
+  }
+
+  function buildSubnav(a) {
+    subnavObs.forEach(o => o.disconnect());
+    subnavInner.innerHTML = '<span class="sn-name">' + esc(a.name) + '</span>' + a.stages.map(x =>
+      '<button class="sn-item' + (x.inPipeline ? '' : ' off') + '" data-target="stage-' + x.stage + '" title="' +
+      esc(STAGE_LABEL[x.status] || x.status) + '"><span class="sn-dot s-' + x.status + '"></span>' + esc(x.label) +
+      (x.count ? ' · ' + x.count : '') + '</button>').join('');
+    const setActive = id => subnavInner.querySelectorAll('.sn-item').forEach(b => {
+      const on = b.dataset.target === id;
+      b.classList.toggle('active', on);
+      if (on) subnavInner.scrollTo({ left: b.offsetLeft - subnavInner.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+    });
+    let pinned = null;   // the stage just clicked, kept lit while the page scrolls to it
+    subnavInner.querySelectorAll('.sn-item').forEach(b => b.onclick = () => {
+      pinned = b.dataset.target; setActive(pinned);
+      document.getElementById(pinned).scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => pinned = null, 900);
+    });
+
+    const bands = [...main.querySelectorAll('section[id^="stage-"]')];
+    const active = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting && !pinned) setActive(e.target.id);
+    }), { rootMargin: '-30% 0px -65% 0px' });
+    bands.forEach(s => active.observe(s));
+    // The last stage can be too short to reach the middle of the screen: light it up at the bottom of the page.
+    const onScroll = () => {
+      if (!pinned && bands.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) setActive(bands[bands.length - 1].id);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const scrollWatch = { disconnect: () => window.removeEventListener('scroll', onScroll) };
+
+    const strip = main.querySelector('.pipeline');
+    const reveal = new IntersectionObserver(([e]) =>
+      subnav.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 52), { rootMargin: '-52px 0px 0px 0px' });
+    if (strip) reveal.observe(strip);
+    subnavObs = [active, reveal, scrollWatch];
+  }
+
   function route() {
     if (!data) return;
+    clearSubnav();
     const h = location.hash.replace(/^#\/?/, '');
     const parts = h.split('/');
     document.getElementById('nav-assets').classList.toggle('active', !h || parts[0] === 'asset');
@@ -514,6 +586,7 @@
     const list = orderedGens(a);
     main.querySelectorAll('.gen').forEach(el => el.onclick = () => openSheet(a, list, list.findIndex(g => g.id === el.dataset.g)));
     main.querySelectorAll('[data-jump]').forEach(el => el.onclick = e => { e.preventDefault(); document.getElementById('stage-' + el.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
+    buildSubnav(a);
     if (openGen) { const i = list.findIndex(g => g.id === openGen); if (i >= 0) openSheet(a, list, i); }
     else window.scrollTo(0, 0);
   }
