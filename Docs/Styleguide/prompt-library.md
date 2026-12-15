@@ -256,6 +256,15 @@ and back.
 The face was baked into both models' texture, so the expressions could not change (see *The face system*
 in `character-style.md`). Replaced by a faceless model, built from the faceless 3D front below.
 
+#### Faceless 3D models (avatar prompt 10), both versions
+
+Run 2026-12-15 from the approved faceless fronts (battle `g019`, world `g020`): background cut out
+(`photoroom-bg-removal`, 3 credits each), then Tripo P2 (`model3d-tripo-p2`, default settings, 203 credits each).
+
+| Take | Battle (`ruler-elara`) | World (`ruler-elara-world`) | Result |
+|---|---|---|---|
+| 3D model v2, faceless (`.glb`) | `g021` | `g023` | Awaiting review. Faces blank in Albedo and smooth in Clay under a low side sun, front and profile; about 10,000–11,000 triangles, one 4096 albedo map. Upright, facing front |
+
 #### Faceless 3D fronts (avatar prompt 8), both versions
 
 Run 2026-12-15, edit passes on the approved 3D fronts, Nano Banana 2.1, 2K 3:4, 12 credits each. Prompts in

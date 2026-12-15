@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a27b82-ad18-7f27-bd1d-65b0357b8c21",
+  "assetId": "01a27b83-aa95-774e-90dd-730c2e40dc73",
+  "pointsCost": 203,
+  "createdAt": "2026-12-15T21:02:37.8501193+00:00",
+  "modelName": "Tripo P2",
+  "params": {
+    "reference_image": "01a27b82-a9a0-75dc-bf44-7f460f5dacff"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "avatar-elara-battle-08-3d-front-faceless-v3-cutout.png",
+      "assetId": "01a27b82-a9a0-75dc-bf44-7f460f5dacff"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27b82-ad18-7f27-bd1d-65b0357b8c21",
+    "format": "glb"
+  }
+}

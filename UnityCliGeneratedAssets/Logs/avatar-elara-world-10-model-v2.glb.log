@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a27b82-a9a2-7228-b53d-c7a802b0564b","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-world-08-3d-front-faceless-v4b-cutout.png"}
+{"event":"quoted","pointsCost":186,"worstCase":243,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":186,"jobIds":["01a27b82-ace7-70f6-9403-9f43d0363e89"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27b82-ace7-70f6-9403-9f43d0363e89","state":"Waiting"}
+{"event":"status","jobId":"01a27b82-ace7-70f6-9403-9f43d0363e89","state":"Done"}
+{"event":"done","jobId":"01a27b82-ace7-70f6-9403-9f43d0363e89","assetId":"01a27b84-007a-7235-8826-f6e7d74fdb7c","pointsCost":203,"bytes":2221764,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-world-10-model-v2.glb","format":"glb","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-world-10-model-v2.glb.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":203,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":186,"worstCase":243,"pointsPreAuthorized":186,"org":"3574387090378","orgName":null,"pointsAvailable":305510,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"deffea9e340231946df69e483fa2c7e1","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

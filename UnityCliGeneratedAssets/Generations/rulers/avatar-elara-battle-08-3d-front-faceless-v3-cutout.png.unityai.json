@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a27b82-287b-77aa-b6d0-f21624359602",
+  "assetId": "01a27b82-6054-70b1-ae80-ed4050b07176",
+  "pointsCost": 3,
+  "createdAt": "2026-12-15T21:01:13.4829619+00:00",
+  "modelName": "Photoroom Background Removal",
+  "params": {
+    "asset_id": "01a27b82-23d9-7f05-af12-52cc5920e90c"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "avatar-elara-battle-08-3d-front-faceless-v3.png",
+      "assetId": "01a27b82-23d9-7f05-af12-52cc5920e90c"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27b82-287b-77aa-b6d0-f21624359602",
+    "format": "png"
+  }
+}
