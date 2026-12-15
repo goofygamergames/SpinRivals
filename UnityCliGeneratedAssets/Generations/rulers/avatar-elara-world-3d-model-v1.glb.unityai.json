@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a27b59-8791-7b73-8e3a-4acba7ae2d5a",
+  "assetId": "01a27b5a-797a-70c2-9ae3-c0ca5e51ce17",
+  "pointsCost": 203,
+  "createdAt": "2026-12-15T20:17:37.9055041+00:00",
+  "modelName": "Tripo P2",
+  "params": {
+    "reference_image": "01a27b59-8437-75b4-98c8-87b89712f211"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "avatar-elara-world-04-3d-front-v6-cutout.png",
+      "assetId": "01a27b59-8437-75b4-98c8-87b89712f211"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27b59-8791-7b73-8e3a-4acba7ae2d5a",
+    "format": "glb"
+  }
+}

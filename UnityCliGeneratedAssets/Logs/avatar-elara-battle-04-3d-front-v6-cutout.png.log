@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a27b57-1ba9-7aca-9158-cd0f30c9f5cb","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-04-3d-front-v6.png"}
+{"event":"quoted","pointsCost":3,"worstCase":9,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":3,"jobIds":["01a27b57-1f1b-79d1-b530-4ce728baa6e3"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27b57-1f1b-79d1-b530-4ce728baa6e3","state":"Waiting"}
+{"event":"status","jobId":"01a27b57-1f1b-79d1-b530-4ce728baa6e3","state":"Done"}
+{"event":"done","jobId":"01a27b57-1f1b-79d1-b530-4ce728baa6e3","assetId":"01a27b57-5563-75af-9b5e-913c3a332281","pointsCost":3,"bytes":2794196,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-04-3d-front-v6-cutout.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-04-3d-front-v6-cutout.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":3,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":3,"worstCase":9,"pointsPreAuthorized":3,"org":"3574387090378","orgName":null,"pointsAvailable":306076,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"79f0d0c3d4d97685d2885032d43bede5","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

@@ -49,7 +49,7 @@ SHEET_CONFIG = ROOT / "sheet.json"
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 GEN_RE = re.compile(r"^g(\d{3,})$")
-MEDIA_EXT = (".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".mp4", ".webm")
+MEDIA_EXT = (".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".mp4", ".webm", ".glb")
 VERDICTS = ("pending", "approved", "rejected", "failed", "superseded")
 CREATOR_TYPES = ("agent", "human")
 

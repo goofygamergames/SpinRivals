@@ -201,6 +201,8 @@
   .gen .warn-chip { display: block; margin: 0 10px 10px; padding: 5px 8px; border-radius: 8px; background: var(--red-bg); color: var(--red); font-size: 11px; font-weight: 600; }
   .gen.v-failed .thumb { filter: grayscale(.7); }
   .thumb video, .sheet .img video { width: 100%; height: 100%; object-fit: contain; }
+  model-viewer { width: 100%; height: 100%; background: #cecece; --poster-color: #cecece; }
+  .hero-img model-viewer { height: 560px; }
   .verdicts.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
   .verdicts .fail.on { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
   .chip.fail.on { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
@@ -281,6 +283,7 @@
     .search { width: 100%; }
   }
 </style>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -327,7 +330,11 @@
   const typePill = k => { const t = typeOf(k); return '<span class="tpill" style="color:' + t.color + ';background:' + t.color + '1f">' + esc(t.label) + '</span>'; };
   const whoChip = g => g.creatorType ? '<span class="who ' + esc(g.creatorType) + '">' + (g.creatorType === 'agent' ? '🤖' : '👤') + ' ' + esc(g.creatorName || g.creatorType) + '</span>' : '';
   const imgUrl = (a, g) => 'assets/' + encodeURIComponent(a.id) + '/' + g.file.split('/').map(encodeURIComponent).join('/');
-  const media = (a, g, lazy) => /\.(mp4|webm)$/i.test(g.file)
+  // A 3D model (.glb): turns slowly in tiles; in the hero and the review sheet it can be orbited and zoomed.
+  const media = (a, g, lazy) => /\.glb$/i.test(g.file)
+    ? '<model-viewer src="' + imgUrl(a, g) + '" auto-rotate rotation-per-second="20deg" shadow-intensity="0.6" exposure="1.05"' +
+      ' environment-image="neutral" interaction-prompt="none"' + (lazy ? ' loading="lazy" disable-zoom disable-pan style="pointer-events:none"' : ' camera-controls') + '></model-viewer>'
+    : /\.(mp4|webm)$/i.test(g.file)
     ? '<video src="' + imgUrl(a, g) + '" muted loop autoplay playsinline></video>'
     : '<img src="' + imgUrl(a, g) + '" alt=""' + (lazy ? ' loading="lazy"' : '') + '>';
   const stageLabel = k => (data.stages[k] || { label: k }).label;

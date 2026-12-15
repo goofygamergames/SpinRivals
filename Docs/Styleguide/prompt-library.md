@@ -242,6 +242,17 @@ The 2D and 3D side views `g010`/`g008` and `g007`/`g005` were rejected 2026-12-1
 (a nose and lips do not fit a flat 2D face texture). The fix that worked is the edit pass, prompts
 `UnityCliGeneratedAssets/Prompts/edit-flat-side.txt` and `edit-flat-side-3d.txt` (Avatar prompts 2b-fix and 5-fix).
 
+#### 3D models (image to 3D), both versions
+
+Run 2026-12-15 from the approved 3D front renders (battle `g006`, world `g004`): the grey background cut out
+first (`photoroom-bg-removal`, 3 credits each), then one Tripo P2 reconstruction each (`model3d-tripo-p2`,
+default settings, no text prompt, 203 credits each). Only the front view goes in; the model guesses the sides
+and back.
+
+| Take | Battle (`ruler-elara`) | World (`ruler-elara-world`) | Result |
+|---|---|---|---|
+| 3D model v1 (`.glb`) | `g017` | `g015` | Awaiting review. Printed faces, tiara, cape, hair and colours carried over; plausible backs. Both stand upright but face sideways (their front is turned 90°), fixed with a rotation on import. The cape is part of the one mesh, which matters for the rig stage |
+
 #### World concept (world avatar prompt 1)
 
 **Attach:** only the approved battle concept, `avatar-elara-battle-01-concept-v5.png` (`ruler-elara/g003`).
