@@ -108,18 +108,10 @@ One block per art type. Each is pasted word for word into paragraph 2 of every p
 Bold, chunky, friendly 2D cartoon mobile game UI, not a 3D render and not a photo: crisp clean shapes, solid bright saturated colours, one thick dark outline around every shape and every letter, simple two-tone shading (a slightly lighter band along the top of each shape and a deeper-coloured bottom lip so it looks raised and pressable), no gradients beyond that, no glow, no bloom, no glare, no lens effects and no shadow on the background. Everything in sharp focus.
 ```
 
-### 2D character style block (EXAMPLE)
+### 2D and 3D character style blocks
 
-> EXAMPLE: format only. Not approved.
-
-```
-Bold flat 2D cartoon illustration for a mobile game set in a warm, classic fantasy kingdom, a little more grown-up than cute, not a 3D render and not a photo: chunky readable shapes, bright saturated colours, faces with attitude, one thick dark outline around the whole character and every shape, simple cel shading with one darker tone for shadows and one lighter tone for highlights, soft light from the upper left, no glow, no shiny highlights and no shadow of any kind under the character. Everything in sharp focus.
-```
-
-### 3D model sheet style block
-
-Not written yet. Written once the 2D look is locked: a 3D sheet is always made from a picked 2D
-render, never from text alone.
+Version 1 of both lives in *Characters* (`character-style.md`, section 3), next to the prompt set
+that uses them. Paste them from there word for word.
 
 ### 3D world style block
 
@@ -153,40 +145,13 @@ Key points to get right: exactly one perfectly round button and nothing else. Bl
 
 ## 3. Units
 
-Every unit gets the same set of prompts, run in order, each one built on the picked result of the one
-before:
+Every character (units, champions, rulers) gets the same **seven-step prompt set**, defined in
+*Characters* (`character-style.md`, sections 2 to 5): 2D concept, 2D turnaround, a 2D sheet per
+prop, then 3D front, side and back as separate prompts, and 3D views of each prop. Templates and the
+character description block are there; this section holds the filled-in entries and their results
+logs, one heading per character, in the entry format above.
 
-| Prompt | What it makes | Run after |
-|---|---|---|
-| 1. 2D turnaround | Front, side and back in an A-pose, plus the weapon on its own | First |
-| 2. Key poses | Idle, attack, hit and defeat poses, one pose per generation | Prompt 1 is picked |
-| 3. 2D-to-3D turnaround | The picked turnaround rebuilt as a 3D render, same views | Prompt 1 is picked |
-| 4. 3D key pose sheet | The picked poses rebuilt in 3D on one sheet | Prompts 2 and 3 are picked |
-
-Write **one description** per unit (body, colours, face, outfit, weapon) and paste it word for word
-into Prompts 1 and 3, so the 2D and 3D versions match. Ranks of one class share the same base
-design; a higher rank adds armour and detail, never a new silhouette.
-
-### Footman: Prompt 1, 2D turnaround (EXAMPLE)
-
-> EXAMPLE: shows a complete unit entry. Rank 1 of the Sword class (Crown faction) from the GDD.
-> Version 1, not run yet. Uses the 2D character style block.
-
-**Attach:** none yet (later: a picked unit as the style reference).
-
-```
-Game character turnaround sheet, landscape 16:9: one single cartoon soldier character for a mobile game, drawn three times in one row, plus his sword on its own, laid out on an invisible row of four equal cells across the full width of the image. Left to right: the front view, facing the viewer squarely; the right side view in profile, facing the right edge of the image; the back view, facing away from the viewer; and in the fourth cell the sword on its own, standing upright. Each view is centred in its own cell with a clear margin all round. All three views are the same character at exactly the same scale, standing on one shared ground line. Flat views with no perspective, seen at eye level. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge with no gradient or vignette, and nothing else on it: no ground, shadow, grid lines, frames, labels or text.
-
-Bold flat 2D cartoon illustration for a mobile game set in a warm, classic fantasy kingdom, a little more grown-up than cute, not a 3D render and not a photo: chunky readable shapes, bright saturated colours, faces with attitude, one thick dark outline around the whole character and every shape, simple cel shading with one darker tone for shadows and one lighter tone for highlights, soft light from the upper left, no glow, no shiny highlights and no shadow of any kind under the character. Everything in sharp focus.
-
-The character: [DESCRIPTION: a stocky young foot soldier with a big head and short sturdy legs, a confident grin and one raised eyebrow, a round steel helmet, a royal-blue tunic with a gold crown emblem over simple grey mail, brown boots and belt]. Every view is in a clean A-pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms straight out and down at about 45 degrees, clear of the body, hands open and empty. In the side view: [SIDE VIEW]. In the back view: [BACK VIEW]. The sword in the fourth cell: [PROP: a short, broad, chunky sword with a gold cross-guard and a brown leather grip].
-
-Key points to get right: one character in three flat views (front, right side facing right, back) plus the sword on its own, all at the same scale on one ground line, in the same A-pose with empty open hands. [The 3–5 details that matter most.] Thick dark outline and simple cel shading. No shadow, no labels or text. Plain flat #CECECE grey background, even from edge to edge.
-```
-
-| Version | Date | Tool | Result | Notes |
-|---|---|---|---|---|
-| v1 | | | Not run | Fill the brackets before running |
+Nothing run yet.
 
 ---
 
@@ -215,5 +180,10 @@ renders, never written from scratch.
 
 ## History
 
-Nothing yet. When an approach is tried and dropped, add one line here saying what it was and why it
-was dropped, so nobody tries it again.
+When an approach is tried and dropped, add one line here saying what it was and why it was dropped,
+so nobody tries it again.
+
+- **2026-12-14:** the first character pipeline (one turnaround with the weapon in a fourth cell, in
+  an A-pose, flat cel-shaded style with a thick outline) was replaced before it was run by the
+  seven-step set in *Characters*: props get their own sheets, 3D views are separate prompts, and
+  the style follows the painted look of the concept art.
