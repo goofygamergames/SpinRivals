@@ -161,6 +161,18 @@ Nothing run yet.
 their own style blocks and templates in *Characters* (`character-style.md`, section 7). Filled-in
 avatar entries and their results logs go here, one heading per avatar.
 
+### Queen Elara: 2D concept (avatar prompt 1)
+
+The pilot of the ten-ruler batch (rulers are listed in `Docs/GameDesign/ruler-avatars.md`). Uses the
+2D avatar style block and avatar prompt 1 from *Characters*, with Elara's description block.
+**Attach:** a crop of the three rulers from `images/concept/Fantasy_spin_and_battle_game_ada944c6_2K.jpg`.
+The exact prompts are stored with each take in Asset Review (`ruler-elara`).
+
+| Version | Date | Tool | Result | Notes |
+|---|---|---|---|---|
+| v1 | 2026-12-14 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Rejected | `ruler-elara/g001`: about 6½ heads tall, slim realistic limbs. Reviewer wants chibi proportions; the painted style and shading were good. Fixed in 2D avatar style block v2, the avatar proportion rule and Elara's description (no long neck, warm skin, short ruff) |
+
+
 The table and the town square: not written yet.
 
 ## 5. Full screens
@@ -191,3 +203,6 @@ so nobody tries it again.
   an A-pose, flat cel-shaded style with a thick outline) was replaced before it was run by the
   seven-step set in *Characters*: props get their own sheets, 3D views are separate prompts, and
   the style follows the painted look of the concept art.
+- **2026-12-14:** ruler avatars as 3.5–4-head "larger-than-life caricatures" (2D and 3D avatar style
+  blocks v1) were dropped after the first take (`ruler-elara/g001`) came out about 6½ heads tall and
+  realistic. Rulers are now chibi, about three heads tall (style blocks v2).

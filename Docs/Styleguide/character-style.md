@@ -32,7 +32,7 @@ like hand-painted vinyl figures: bright, warm, glossy where it's metal, and full
 | **Unit, 2★** | about 2.75 | Same body, a little taller and bulkier (see *Star levels* below) |
 | **Unit, 3★** | about 3 | Taller and bulkiest, heroic stance (see *Star levels* below) |
 | **Champion** (jackpot hero) | about 3 | The 3★ look pushed further: heroic stance, flowing cape, the biggest weapon |
-| **Ruler avatar** | about 3.5–4 | Caricature at a higher detail level: see section 7 |
+| **Ruler avatar** | about 3 (chibi) | Same small scale as units, at a higher detail level: see section 7 |
 
 - **Hands are big** (about the size of the face) so poses and weapons read on a phone.
 - **Heads and helmets are big**; a helmet can be wider than the shoulders.
@@ -391,7 +391,7 @@ blocks, description block and templates below.
 
 | | Units | Avatars |
 |---|---|---|
-| Height in heads | 2.5–3 | 3.5–4 |
+| Height in heads | 2.5–3 | about 3 (chibi), the head one third of the height |
 | Screen size | small, many at once | large, three or four at once, often half the screen |
 | Face | simple, often hidden by a helmet | the star of the design: detailed and highly expressive |
 | Hair, beard, fur | solid shapes | grouped into big soft clumps with a few strand lines in each |
@@ -407,9 +407,16 @@ size in the HUD portrait.
 
 #### Avatar style rules
 
-- **Proportions:** about 3.5–4 heads tall. Big head, very big hands, broad torso, short legs. Each
-  avatar has one exaggerated body trait that sums them up (a barrel chest, a huge beard, spiked
-  shoulders, a long elegant neck).
+- **Proportions: chibi.** About **three heads tall**: the head is about one third of the whole
+  height and about as wide as the shoulders, the body is small and rounded, arms and legs are short
+  and stubby, hands are big. Rulers share the small scale of the units and of the open world; what
+  sets them apart is detail and face, not height. Each avatar keeps **one exaggerated trait** that
+  sums them up (a barrel chest, a huge beard, spiked shoulders, an enormous updo), drawn within the
+  chibi body, never by stretching it: no long necks, long legs or slim waists.
+  *Why (Asset Review 2026-12-14, `ruler-elara/g001`, rejected for proportions):* the earlier rule asked
+  for 3.5–4-head caricatures and the model drew a slim 6½-head figure. The reviewer asked for small,
+  chibi proportions like the characters of classic creature-collecting RPGs, while keeping the
+  painted style and shading of that take.
 - **Faces:** caricature: a big nose, thick expressive eyebrows, a wide mouth that can grin, gasp,
   snarl or pout, large eyes with clear irises and a bright catchlight. A strong chin, beard or
   hairstyle. Every avatar must be recognisable **by face alone** at thumbnail size.
@@ -423,18 +430,35 @@ size in the HUD portrait.
 - **Colour:** each rival owns **one strong colour** that matches their nameplate (red, purple,
   orange in the concept art), worn as the cape, robe or main cloth. **Blue is reserved for the
   player's ruler.** Gold for crowns and jewellery on everyone.
-- **Never:** realistic anatomy, thin limbs, small hands, gritty damage, a face covered by a helmet
+- **Never:** realistic anatomy or tall proportions (over about three heads), thin or long limbs, small hands, gritty damage, a face covered by a helmet
   or mask, or a look that resembles a well-known character from another game or film.
 
-#### Avatar style blocks (version 1)
+#### Avatar style blocks (version 2)
 
-**2D avatar style block v1** (avatar prompts 1, 2, 3):
+Version 2 (2026-12-14) replaces the caricature proportions of version 1 with chibi proportions; every
+other word is unchanged, because the review approved version 1's painted rendering and shading.
+
+**2D avatar style block v2** (avatar prompts 1, 2, 3):
+
+```
+Highly detailed polished stylised cartoon character art for a mobile game set in a warm, sunny fantasy market town, painted with rich soft volume so it looks like a premium hand-painted collectible figure, but still a 2D painting, not a photo and not a 3D render. Chibi proportions: about three heads tall, the head about one third of the whole height and as wide as the shoulders, a small rounded body, short stubby arms and legs, big hands, chunky rounded shapes; never slim, long-limbed or realistically proportioned. A detailed, highly expressive face: large eyes with clear irises and a bright catchlight, thick expressive eyebrows, a big nose, a wide mouth, warm soft skin with a little blush on the cheeks and nose. Hair, beards and fur painted as big soft clumps with a few fine strand lines in each. Cloth with soft folds, seams and simple embroidered trim; fur trim, velvet, leather grain and hammered steel all read clearly; gold jewellery and gems with crisp small highlights. Bright, warm, saturated colours. A thin dark warm-brown line around the silhouette, inner detail painted. Warm light from the upper left with a gentle rim light. No glow, no magic effects, no sparkles, no shadow on the ground. Everything in sharp focus.
+```
+
+**3D avatar style block v2** (avatar prompts 4, 5, 6, 7):
+
+```
+Highly detailed stylised 3D game character model render for a mobile game, a faithful 3D rebuild of the attached 2D design with the same proportions, face, colours and details. A premium collectible-figure look with the same chibi proportions as the 2D design (about three heads tall, the head about one third of the height, short stubby arms and legs, big hands): chunky sculpted shapes with soft rounded edges, plus clear secondary forms such as clumped hair and beard, fur trim, cloth folds and seams, ornate armour edges and jewellery, all simple enough for a mid-poly mobile game model. Hand-painted-look colour textures with soft painted shading and subtle material texture (fur, velvet, leather, hammered steel), no realistic pores, no scratches or wear. A clean, expressive sculpted face with large eyes and a bright catchlight. Soft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows, no rim glow. Orthographic camera at the character's chest height, no perspective distortion. No effects, no glow, no ground, no shadow on the background.
+```
+
+**Version 1 (superseded 2026-12-14: rulers came out too tall and realistic; kept for the record, do not use):**
+
+**2D avatar style block v1** (superseded):
 
 ```
 Highly detailed polished stylised cartoon character art for a mobile game set in a warm, sunny fantasy market town, painted with rich soft volume so it looks like a premium hand-painted collectible figure, but still a 2D painting, not a photo and not a 3D render. A larger-than-life caricature: big head, very big hands, broad torso and short legs, chunky rounded shapes. A detailed, highly expressive face: large eyes with clear irises and a bright catchlight, thick expressive eyebrows, a big nose, a wide mouth, warm soft skin with a little blush on the cheeks and nose. Hair, beards and fur painted as big soft clumps with a few fine strand lines in each. Cloth with soft folds, seams and simple embroidered trim; fur trim, velvet, leather grain and hammered steel all read clearly; gold jewellery and gems with crisp small highlights. Bright, warm, saturated colours. A thin dark warm-brown line around the silhouette, inner detail painted. Warm light from the upper left with a gentle rim light. No glow, no magic effects, no sparkles, no shadow on the ground. Everything in sharp focus.
 ```
 
-**3D avatar style block v1** (avatar prompts 4, 5, 6, 7):
+**3D avatar style block v1** (superseded):
 
 ```
 Highly detailed stylised 3D game character model render for a mobile game, a faithful 3D rebuild of the attached 2D design with the same proportions, face, colours and details. A premium collectible-figure look: chunky sculpted caricature shapes with soft rounded edges, plus clear secondary forms such as clumped hair and beard, fur trim, cloth folds and seams, ornate armour edges and jewellery, all simple enough for a mid-poly mobile game model. Hand-painted-look colour textures with soft painted shading and subtle material texture (fur, velvet, leather, hammered steel), no realistic pores, no scratches or wear. A clean, expressive sculpted face with large eyes and a bright catchlight. Soft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows, no rim glow. Orthographic camera at the character's chest height, no perspective distortion. No effects, no glow, no ground, no shadow on the background.
@@ -451,7 +475,7 @@ Fill once per avatar; paste into every avatar prompt where `[DESCRIPTION]` appea
 Example (the player's ruler, from the victory screen):
 
 ```
-The Young King, a cheerful young king and the player's ruler, whose colour is royal blue. A sturdy young man about three and a half heads tall, broad shoulders, very big hands, short legs, standing tall and proud with his chest out. A round friendly face, big bright blue eyes with a strong catchlight, thick brown eyebrows, a small rounded nose with a little blush, a wide confident grin, warm light skin, thick wavy brown hair in big soft clumps falling over his forehead and ears, clean-shaven. A simple gold crown with five rounded points and a blue gem at the front sitting on his hair. A royal-blue long tunic with a high collar, gold piping down the front and two big round gold buttons at the chest, white fur epaulettes on the shoulders, brown leather bracers, a brown leather belt with a big square gold buckle, dark trousers and brown boots. Props: the gold crown; a large golden two-handled trophy with a crown emblem.
+The Young King, a cheerful young king and the player's ruler, whose colour is royal blue. A sturdy young chibi man about three heads tall, broad shoulders, very big hands, short legs, standing tall and proud with his chest out. A round friendly face, big bright blue eyes with a strong catchlight, thick brown eyebrows, a small rounded nose with a little blush, a wide confident grin, warm light skin, thick wavy brown hair in big soft clumps falling over his forehead and ears, clean-shaven. A simple gold crown with five rounded points and a blue gem at the front sitting on his hair. A royal-blue long tunic with a high collar, gold piping down the front and two big round gold buttons at the chest, white fur epaulettes on the shoulders, brown leather bracers, a brown leather belt with a big square gold buckle, dark trousers and brown boots. Props: the gold crown; a large golden two-handled trophy with a crown emblem.
 ```
 
 #### Avatar roster
@@ -479,7 +503,7 @@ Game character concept art, portrait 3:4: one single cartoon ruler character for
 
 No other characters, no table, no throne, no scene, no ground, no shadow, no effects or sparkles, no text.
 
-Key points to get right: exactly one character, full body, three-quarter view, the face detailed and expressive; [the 3–5 details that matter most, e.g. "about three and a half heads tall, gold crown with a blue gem, white fur epaulettes, big hands"]; higher detail than a simple cartoon but still chunky; plain flat #CECECE grey background edge to edge.
+Key points to get right: exactly one character, full body, three-quarter view, the face detailed and expressive; chibi proportions, about three heads tall with the head about one third of the height, short stubby limbs and big hands, nothing slim or long-limbed; [the 3–5 details that matter most, e.g. "gold crown with a blue gem, white fur epaulettes, a proud puffed-out chest"]; higher detail than a simple cartoon but still chunky; plain flat #CECECE grey background edge to edge.
 ```
 
 #### Avatar prompt 2: 2D turnaround (front, side, back)
@@ -495,7 +519,7 @@ Game character turnaround sheet, landscape 16:9: the attached ruler character dr
 
 Every view is in a relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"]. In the side view: [SIDE DETAILS, e.g. "the profile of the nose and chin, how the hair falls behind the ear"]. In the back view: [BACK DETAILS, e.g. "the back of the hair, the cape or tunic's back seam"].
 
-Key points to get right: the same character as the attached concept, in three flat views (front, right side facing right, back), same scale on one ground line, neutral face, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
+Key points to get right: the same character as the attached concept, in three flat views (front, right side facing right, back), same scale on one ground line, the same chibi proportions as the concept (about three heads tall), neutral face, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
 ```
 
 #### Avatar prompt 3: 2D prop sheet (one per prop)
@@ -525,7 +549,7 @@ Key points to get right: exactly one [PROP] in three flat views, same scale, nob
 
 Hand-held items are left out: [HELD ITEMS]. No ground, no shadow, no base, no effects, no text.
 
-Key points to get right: the same character as the attached 2D turnaround, now in 3D, front view only; the face matches the 2D design exactly; same proportions (about [N] heads tall), colours and costume detail; empty hands; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
+Key points to get right: the same character as the attached 2D turnaround, now in 3D, front view only; the face matches the 2D design exactly; the same chibi proportions (about three heads tall, the head one third of the height), colours and costume detail; empty hands; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
 ```
 
 #### Avatar prompt 5: 3D side view
@@ -583,9 +607,14 @@ Key points to get right: exactly one [PROP], [VIEW] view only, matching the atta
 
 On top of the checks in section 6:
 
+- **Proportions:** count the heads: about three, the head one third of the height; short stubby
+  limbs, big hands. A ruler over about three and a half heads, or with slim or long limbs, is rejected.
 - **Detail level:** clearly more detailed than a unit (clumped hair, fur, trim, ornaments) but the
   big shapes still read when shrunk to the 120 px HUD portrait.
 - **Face:** recognisable by face alone; eyes have a catchlight; nothing covers the face.
+- **What worked (keep it):** the painted rendering and shading of the first ruler take
+  (`ruler-elara/g001`): soft volume, warm light, crisp gold highlights, velvet and lace that read
+  clearly. Keep that finish when the proportions change.
 - **Same face in every view:** nose, brows, hairline and beard shape match between the concept,
   turnaround and all three 3D views.
 - **Colour:** a rival wears their nameplate colour; only the player's ruler wears blue.
