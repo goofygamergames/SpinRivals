@@ -162,7 +162,7 @@ been picked, because later prompts attach the picked image.
 | **6** | **3D back view** | The same 3D model, from the back | Picked #4, #5 and #2c | #4 picked |
 | **7** | **3D prop views**, per prop: front, side, back as three prompts | Each prop as a 3D render | Picked #3 and #4 | #3 and #4 picked |
 | **8** | **Faceless 3D front** (avatars) | An edit of #4 with every printed facial feature removed: the input for the 3D model | Picked #4 | #4 picked |
-| **9** | **Expression sheet** (avatars), one per version | The 16 face decals on the fixed sheet layout | Picked #1, #2a and the sheet template | #2a picked |
+| **9** | **Expression sheet** (avatars, 3D stage), one per version | The 16 face decals on the fixed sheet layout, in the printed-face look of the 3D render, matte | Picked #4 and the sheet template | #4 picked |
 | **10** | **3D model** (avatars) | The textured, faceless `.glb`, built from the cut-out of #8 | Cut-out of picked #8 | #8 picked |
 
 #### Rules for the set
@@ -694,6 +694,13 @@ texture sits in a different place on every model.
 
   - The template `images/templates/expression-sheet-template.png` draws this grid with the face oval,
     eye centres and eye and mouth lines in each cell. It is attached to prompt 9 as a layout guide.
+- **Made in the 3D stage, from the 3D render's face.** The decals go on the 3D model, so they copy the
+  printed face as it looks on the picked 3D front (#4): its eye shapes, soft colour gradients and lash
+  lines, not the flatter 2D drawing. They are **matte**: no gloss, specular shine or lighting across the
+  face, only the eyes' own catchlights, because the game's lighting and the head's material add the shine.
+- **Features only, no skin.** The sheet has no skin-coloured face disc: the faceless head already has the
+  skin, and a disc would need to match it exactly and would show a seam. The decal is transparent around
+  the features, so it works on any skin tone and under any light.
 - **Generated on key green, cut locally.** The image model draws the features on flat `#00FF00` green;
   a local script keys the green out, cuts the 16 cells on the grid and checks each cell's features
   against the guides. The cutting is free and is what makes every sheet line up; the model alone will
@@ -988,19 +995,26 @@ the faceless take, attaching only that take; it fixed the dent first time (`g017
 Edit the attached 3D render. Change only the face: remove the small [dent / bump] in the [middle of the lower face], so the whole front of the head is one smooth, evenly curved, plain skin-coloured surface with no dent, bump, dimple or mark anywhere, like the smooth head of a vinyl toy before its face is printed. Keep everything else exactly the same: the head's shape and size, the skin colour and soft lighting, the hair, crown, costume, pose, materials, image size, framing and the plain flat #CECECE grey background.
 ```
 
-#### Avatar prompt 9: expression sheet (one per version)
+#### Avatar prompt 9: expression sheet (one per version, 3D stage)
 
-**Attach:** picked `avatar-[name]-01-concept.png` (or the world concept), picked `avatar-[name]-02a-front.png`
-and `images/templates/expression-sheet-template.png`. File: `avatar-[name]-09-expressions.png`, square 1:1, 2K.
+**Prompt version v3 (2026-12-15):** adds "do not write the expression names anywhere on the sheet" after
+the world v2 sheet labelled every face and pushed the faces off the grid (`ruler-elara-world`, failed).
+
+**Prompt version v2 (2026-12-15):** made in the 3D stage from the picked 3D front instead of the 2D
+designs, matte, features only. v1 (2D look, attached concept and 2D front) drew each face on a skin disc and
+drew the grid lines in; its sheets were deleted.
+
+**Attach:** picked `avatar-[name]-04-3d-front.png` and `images/templates/expression-sheet-template.png`.
+File: `avatar-[name]-09-expressions.png`, square 1:1, 2K. Register as `--stage 3d --kind other --part expressions`.
 
 ```
-Face decal sheet for a game, square 1:1: sixteen versions of the printed face of the attached character, laid out exactly on the attached layout guide: a 4 by 4 grid of equal square cells, one face per cell, each face centred in its cell with the eyes on the guide's eye line and eye centres, and the mouth on the guide's mouth line, at exactly the same size and position in every cell. Draw only the facial features, as flat printed shapes in the character's own face style: the eyes with their lash lines, irises, pupils and white catchlights, eyeshadow, eyebrows, the tiny nose hint, the mouth and the blush ovals. No head, no face outline, no skin, no hair, no crown, no neck. The background of the whole sheet is one flat pure green, #00FF00, edge to edge, also between and around the features; no grid lines, no guide marks, no labels, no text, no shadows.
+Face decal sheet for a 3D game, square 1:1: sixteen versions of the printed face of the character in the first attached 3D render, laid out exactly on the second attached layout guide: a 4 by 4 grid of equal square cells, one face per cell, each face centred in its cell with the eyes on the guide's eye line and eye centres, and the mouth on the guide's mouth line, at exactly the same size and position in every cell. Copy the face exactly as it is printed on the 3D render: the same eye shape, iris colours with their soft gradients, pupils, lash lines, eyeshadow, eyebrows, nose hint, mouth and blush, as a smooth, matte printed decal: no gloss, no specular shine, no reflections, no lighting or shading across the face, only the eyes' own white catchlights. Draw only the facial features themselves. No skin: no face disc, circle or oval of skin colour, no head, no face outline, no hair, no crown, no neck. The background of the whole sheet is one flat pure green, #00FF00, edge to edge, directly around every feature; do not draw the guide's grid lines, cell borders, circles, cross marks or any label or text, and do not write the expression names anywhere on the sheet; no shadows.
 
 The expressions, left to right, top row first: row 1: idle, a calm pleasant smile; happy; cheering, a big open laugh with the eyes squeezed into happy arcs; smug, one brow raised and a sly closed smile. Row 2: gasp, eyes wide and round, small round open mouth; fury, brows down hard, teeth gritted; sulk, sad brows and a small pout; shrug, half-closed unimpressed eyes and a flat mouth. Row 3: blink, both eyes closed as gentle curves; wink, the left eye closed; determined, focused eyes and a firm small smile; worried, raised inner brows and a wobbly mouth. Row 4: crying, closed eyes with tear streams and an open wailing mouth; dazed, swirl eyes and a wavy mouth; sly smirk, narrowed eyes and a one-sided smile; talking, a relaxed face with the mouth half open.
 
-[FACE DETAILS, e.g. "Queen Elara's face: large bright blue eyes with a bold dark lash line flicked out at the corners, a flat band of soft purple eyeshadow, thin dark-brown brows, pale peach blush ovals, a small dark-rose mouth line"]
+[FACE DETAILS, never the character's name (the filter can block a name as a real person), e.g. "The character's face: large bright blue eyes with a bold dark lash line flicked out at the corners, a soft band of purple eyeshadow, thin dark-brown brows, pale pink blush ovals, a small dark-rose mouth line"]
 
-Key points to get right: exactly sixteen faces in the 4 by 4 grid of the attached guide; every face at the same size and on the same eye and mouth lines; only the features, as flat printed shapes in the attached character's style, recognisably the same character in every cell; flat #00FF00 green everywhere else; no guide lines, labels or text.
+Key points to get right: exactly sixteen faces in the 4 by 4 grid of the guide; every face at the same size and on the same eye and mouth lines; the face as printed on the attached 3D render, matte, with no gloss or lighting; only the features, with no skin disc and no face outline; flat #00FF00 green everywhere else; no grid lines, guide marks, labels or text.
 ```
 
 **After it:** cut the sheet locally (key out the green, cut the 16 cells, save the transparent sheet as
@@ -1038,6 +1052,9 @@ On top of the checks in section 6:
 - **Faceless model:** the faceless 3D front (#8) and the 3D model (#10) show no facial feature at all,
   not even a faint brow or blush, and no facial shape: no nose, lips, eye sockets, brow ridge,
   cheekbones, dents or patches of shading where features were. A take with any of it left is rejected.
+- **Expression sheet look:** the faces match the printed face of the picked 3D front, matte (no gloss or
+  lighting across the face), features only on the green (no skin disc, no grid lines). A sheet with a
+  skin disc or glossy shading is rejected.
 - **Expression sheet on the grid:** after the local cut, every cell's eyes and mouth sit on the
   template's guides (within about 2 percent of the cell size). A sheet that is off is regenerated.
 - **Printed face:** in 2D and in every 3D view the features are flat printed shapes (lash line, flat

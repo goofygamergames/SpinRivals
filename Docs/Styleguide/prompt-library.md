@@ -274,13 +274,15 @@ close up before review, since a dent becomes a dimple in the mesh.
 
 #### Expression sheets (avatar prompt 9), both versions
 
-Run 2026-12-15, Nano Banana 2.1, 2K 1:1, prompt v1, attaching the approved concept, the approved 2D front and the
-sheet template. Prompts in `UnityCliGeneratedAssets/Prompts/avatar-elara-[battle|world]-09-expressions-v1.txt`.
+Run 2026-12-15, Nano Banana 2.1, 2K 1:1. v1 attached the approved concept, 2D front and the sheet template; v2 and
+v3 attach the approved 3D front and the template. Prompts in `UnityCliGeneratedAssets/Prompts/avatar-elara-[battle|world]-09-expressions-v[1-3].txt`.
 Kept uncut for review.
 
 | Take | Battle (`ruler-elara`) | World (`ruler-elara-world`) | Result |
 |---|---|---|---|
-| v1 | `g020` | `g021` | Awaiting review. All 16 expressions in the right cells, on consistent eye and mouth lines; the world eyes bigger and rounder. Not as asked: each face is on a skin-coloured disc, and the grid lines are drawn in. Both can be removed when the sheet is cut |
+| v1 (2D look, design stage) | deleted | deleted | Rejected and deleted 2026-12-15: the sheet belongs in the 3D stage, in the 3D render's printed-face look, matte and without skin. Each face was also on a skin disc, with the grid lines drawn in |
+| v2 (3D stage, from the 3D front, matte, features only) | `g020` | `g021` (failed) | Battle: awaiting review; matte, no skin, on the grid, faint cell borders on the bottom row only. World: wrote the expression names above every face, pushing the faces off the grid |
+| v3 (adds "do not write the expression names") | — | `g022` | Awaiting review. Clean: no labels or grid lines, matte, on the grid. The first send was blocked by the content filter, which read "Queen Elara" as a real person; resent with the name removed, so character names stay out of this prompt |
 
 #### World concept (world avatar prompt 1)
 
@@ -345,6 +347,8 @@ so nobody tries it again.
 - **2026-12-14:** chibi-only rulers (style blocks v2) were replaced the same day by two versions per
   ruler, a battle version (about five and a half heads) and a chibi world version (about two and a
   half), with a battle and a world style block pair (v3).
+- **2026-12-15:** the expression sheet as a 2D-stage drawing from the 2D designs, with each face on a skin disc
+  (v1), was dropped: the decals are made in the 3D stage from the 3D front's printed face, matte and features only.
 - **2026-12-15:** 3D models built from a render with the face on (`ruler-elara/g017`, `ruler-elara-world/g015`)
   were dropped: the face was baked into the texture, so it could not change expression, and its place differs
   on every generated model. Models are now built faceless and the face is a decal from a fixed expression sheet.
