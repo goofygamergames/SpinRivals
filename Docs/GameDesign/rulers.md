@@ -11,7 +11,7 @@ order: 70
 - Cosmetics on the ruler are seen by everyone who meets them in the world or in a match (see [Monetization](monetization.md)).
 - **Every ruler has two versions**, the same character at two sizes:
   - **World version:** a small chibi figure (about two and a half heads tall) for the open world, where many rulers are on screen at once, far from the camera.
-  - **Battle version:** a taller, fully detailed figure (about five and a half heads tall) for matches: opponents, reactions, victory and defeat screens, and the HUD portrait.
+  - **Battle version:** a taller, fully detailed figure (about six heads tall, slim like an anime figure) for matches: opponents, reactions, victory and defeat screens, and the HUD portrait.
   - Side by side they must read as the same person: same face, hair, colours, crown, costume shapes and signature prop. The battle version is designed first; the world version is made from it.
   - The art rules for both are in the style guide (*Characters → Avatars → Two versions*).
 - Players pick their ruler from a roster of ten (five queens, five kings, three of them theatrical villains). Each one's look, colour, faction lean and personality: [Ruler Avatars](ruler-avatars.md).
