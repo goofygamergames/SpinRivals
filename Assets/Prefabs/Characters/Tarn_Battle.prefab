@@ -87,7 +87,7 @@ MonoBehaviour:
   autoBlink: 1
   blinkInterval: {x: 2.5, y: 5.5}
   blinkDuration: 0.12
-  blinkOver: 00000000
+  blinkOver: 00000000i
   talkRate: 8
   previewExpression: 0
 --- !u!137 &8582271911925120972 stripped

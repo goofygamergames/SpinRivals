@@ -116,4 +116,4 @@ It does, for each character:
 
 | Character | Rig | Face island | Atlas | Unity | Notes |
 |---|---|---|---|---|---|
-| Tarn battle | Uthana, 22 bones, 18 credits | 166 polygons, `S` 0.19 | from `g015` | prefab built, avatar valid | Built with Unity 6000.3.16f1 in batch mode (the project moved from 6000.3.10f1, which isn't installed) |
+| Tarn battle | Uthana, 22 bones, 18 credits | 166 polygons, `S` 0.19 | from `g015` | prefab built, avatar valid | First built with Unity 6000.3.16f1; rebuilt unchanged after the upgrade to Unity 6000.7.0f1 (URP 17.7) |
