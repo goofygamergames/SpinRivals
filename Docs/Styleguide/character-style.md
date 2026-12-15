@@ -7,7 +7,7 @@ status: draft
 
 ## Characters
 
-**Updated:** 2026-12-14
+**Updated:** 2026-12-15
 
 How units and ruler avatars look, and **the fixed set of prompts every character gets**. Units are
 sections 1–6; **avatars (the rulers) have their own, higher-detail section 7, Avatars**. The look is read
@@ -500,7 +500,10 @@ and still reads at thumbnail size in the HUD portrait.
   dots; thin stroke eyebrows; the nose only the faintest tiny shading hint; a small mouth line; two
   flat blush ovals. No drawn or sculpted facial structure: no shaded nose or lips, no eye sockets, no
   cheekbones. **In 3D the face is a flat texture printed on a smooth glossy head, never sculpted**, so
-  it matches the 2D design exactly. Character comes from eye shape and colour, brow angle, the mouth
+  it matches the 2D design exactly. **In profile the face stays flat:** the head's outline from forehead
+  to chin is one smooth, unbroken curve with no nose, lips or chin sticking out, and the printed eye, brow,
+  blush and mouth sit flat on the side of the round head, so a 2D face texture fits it (`ruler-elara`
+  `g007`, `g010`, `ruler-elara-world` `g005`, `g008`). Character comes from eye shape and colour, brow angle, the mouth
   line, hair, beard and headwear; every avatar must be recognisable **by face alone** at thumbnail size.
 - **Expression range:** avatars react to every moment (cheer, gasp, fury, smug, shrug, sulk). An
   expression is a new set of printed eye, brow and mouth shapes on the same head (swappable face
@@ -653,6 +656,14 @@ game design docs: [Ruler Avatars](../GameDesign/ruler-avatars.md) (game design s
 
 #### Avatar prompt templates
 
+**Template version v10 (2026-12-15):** the flat-profile paragraph alone still gave a nose in every test,
+so the side views now get a follow-up edit pass when needed: Avatar prompts 2b-fix and 5-fix attach the
+side take and change only the face outline. v9 (round-head wording moved first, the word "profile" left
+out) also failed and was dropped.
+
+**Template version v8 (2026-12-15):** avatar prompts 2b and 5 (the side views) add a flat-profile paragraph:
+the face stays a flat printed decal on a smooth round head, with no nose, lips or chin in the profile.
+
 **Template version v4 (2026-12-15):** the key points now name a pleasant expression and the
 headwear height limit (after `ruler-elara/g002`: hair too tall, face too unpleasant). Prompts made
 from these templates are logged as prompt version v4.
@@ -753,9 +764,25 @@ Game character turnaround view, portrait 3:4: the attached ruler character drawn
 
 [DESCRIPTION]
 
-A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"]. In the side view: [SIDE DETAILS, e.g. "the profile of the nose and chin, how the hair falls behind the ear"].
+A relaxed neutral pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, arms down and slightly away from the body so there is a gap under the arms, hands open, relaxed and empty, a calm neutral expression with the mouth closed. Worn items stay on: [WORN ITEMS, e.g. "the crown, the fur epaulettes, the belt"]. Hand-held items are left out: [HELD ITEMS, e.g. "no trophy"]. In the side view: [SIDE DETAILS, e.g. "how the hair falls behind the ear, the depth of the cape"].
 
-Key points to get right: the same character as the attached concept, the right side view only, a true profile facing right, the same scale and pose as the attached front view; the same proportions as the concept ([PROPORTIONS]), neutral face, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
+The face in profile, most important: the head is a smooth round toy head whose outline from forehead to chin is one smooth, unbroken curve, with no nose sticking out, no lips, no chin notch and no cheekbone; the printed eye, eyebrow, blush oval and mouth line sit as flat shapes on the side of that round head, near its front edge, with no nose drawn at all, as if the toy's flat printed face has turned with the head.
+
+Key points to get right: the same character as the attached concept, the right side view only, a true profile facing right; a flat face in profile: the head outline one smooth curve from forehead to chin with no nose, lips or chin sticking out, the eye, brow, blush and mouth flat on the side of the round head; the same scale and pose as the attached front view; the same proportions as the concept ([PROPORTIONS]), neutral face, empty open hands, [held items] not shown; [2–3 details]; no labels or text; plain flat #CECECE grey background edge to edge.
+```
+
+**Avatar prompt 2b-fix: flat-profile edit pass (2D side)**
+
+Text alone does not hold the flat profile: in tests (`ruler-elara` `g012`, `g013`, `ruler-elara-world` `g010`,
+`g011`) the model still drew a nose and lips with every wording tried. So check the 2b take; if its face
+outline shows a nose, lips or a chin step, run this edit pass on it (same model, same 3:4 size). It changes
+only the face outline and worked first time on both Elara sides (`ruler-elara` `g014`, `ruler-elara-world` `g012`).
+Register it as a new prompt version of the side view, based on the take it edits.
+
+**Attach:** only the 2b take to fix.
+
+```
+Edit the attached image. Change only the outline of the face: remove the nose and the lips from the outline, so the front of the face, from the forehead down to the chin, is one smooth, round, unbroken curve, as round as the back of the head, like the smooth round head of a vinyl toy. Keep the flat painted eye, eyebrow, blush oval and small mouth line exactly where they are, as flat shapes on the side of the round head; the mouth is only a short flat line painted on the cheek, not a bump on the outline. Keep everything else exactly the same: the same character, pose, hair, tiara, cape, gown, colours, line style, image size, framing and the plain flat #CECECE grey background.
 ```
 
 **Avatar prompt 2c: 2D back view**
@@ -816,9 +843,21 @@ Key points to get right: the same character as the attached 2D front view, now i
 
 [DESCRIPTION]
 
-Hand-held items are left out: [HELD ITEMS]. In profile: [SIDE DETAILS]. No ground, no shadow, no base, no effects, no text.
+Hand-held items are left out: [HELD ITEMS]. In profile: [SIDE DETAILS]. The face in profile, most important: the head is a smooth egg shape whose outline from forehead to chin is one smooth, unbroken curve, with no modelled nose, lips, brow ridge or chin; the printed eye, eyebrow, blush oval and mouth line wrap flat around the front of that smooth head as a texture, with no nose at all. No ground, no shadow, no base, no effects, no text.
 
-Key points to get right: the same model, face, materials and lighting as the attached front render; a true side profile facing right; the face stays a flat printed texture, with no sculpted nose or lips in the profile; same scale and pose; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
+Key points to get right: the same model, face, materials and lighting as the attached front render; a true side profile facing right; the face stays a flat printed texture: the head outline one smooth curve from forehead to chin, with no modelled nose, lips or chin in the profile; same scale and pose; orthographic, no perspective; plain flat #CECECE grey background edge to edge.
+```
+
+#### Avatar prompt 5-fix: flat-profile edit pass (3D side)
+
+Same as 2b-fix: the 3D side still came out with a modelled nose even with the flat 2D side attached
+(`ruler-elara` `g015`, `ruler-elara-world` `g013`). If the prompt 5 take shows a nose, lips or a chin in its
+profile, run this edit pass on it; it fixed both Elara 3D sides (`ruler-elara` `g016`, `ruler-elara-world` `g014`).
+
+**Attach:** only the prompt 5 take to fix.
+
+```
+Edit the attached 3D render. Change only the shape of the face: remove the modelled nose and lips, so seen from the side the front of the head, from the forehead down to the chin, is one smooth, round, unbroken curve, as round as the back of the head, like the smooth egg-shaped head of a vinyl toy. Keep the flat printed eye, eyebrow, blush oval and small mouth line exactly where they are, as a flat texture on the smooth head; the mouth is only a short printed line on the cheek, not a shape. Keep everything else exactly the same: the same 3D model, pose, hair, tiara, cape, gown, materials, lighting, image size, framing and the plain flat #CECECE grey background.
 ```
 
 #### Avatar prompt 6: 3D back view
@@ -872,6 +911,9 @@ On top of the checks in section 6:
   three tones per colour, a flat decal face, no material texture, fine trim or strand lines. A world
   take with battle-level detail is rejected.
 - **Face:** recognisable by face alone; eyes have a catchlight; nothing covers the face.
+- **Flat profile:** in every side view (2D and 3D) the head's outline from forehead to chin is one smooth
+  curve, with no nose, lips or chin sticking out. A side view with a profile nose is rejected, or fixed
+  with the flat-profile edit pass (Avatar prompts 2b-fix and 5-fix) before review.
 - **Printed face:** in 2D and in every 3D view the features are flat printed shapes (lash line, flat
   iris, catchlight dots, stroke brows, a tiny nose hint, a mouth line, blush ovals). A take with a
   shaded or sculpted nose, lips or eye sockets is rejected.

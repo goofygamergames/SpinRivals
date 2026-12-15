@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a27a92-9203-719a-bf80-6fb0f7607cac",
+  "assetId": "01a27a93-6ac8-7392-bdff-82932418359a",
+  "pointsCost": 12,
+  "createdAt": "2026-12-15T16:40:12.8099757+00:00",
+  "prompt": "Edit the attached image. Change only the outline of the face: remove the nose and the lips from the outline, so the front of the face, from the forehead down to the chin, is one smooth, round, unbroken curve, as round as the back of the head, like the smooth round head of a vinyl toy. Keep the flat painted eye, eyebrow, blush oval and small mouth line exactly where they are, as flat shapes on the side of the round head; the mouth is only a short flat line painted on the cheek, not a bump on the outline. Keep everything else exactly the same: the same character, pose, hair, tiara, cape, gown, colours, line style, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the attached image. Change only the outline of the face: remove the nose and the lips from the outline, so the front of the face, from the forehead down to the chin, is one smooth, round, unbroken curve, as round as the back of the head, like the smooth round head of a vinyl toy. Keep the flat painted eye, eyebrow, blush oval and small mouth line exactly where they are, as flat shapes on the side of the round head; the mouth is only a short flat line painted on the cheek, not a bump on the outline. Keep everything else exactly the same: the same character, pose, hair, tiara, cape, gown, colours, line style, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a27a92-8df4-7aa5-9445-c09d19076d67"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-elara-world-02b-side-v9.png",
+      "assetId": "01a27a92-8df4-7aa5-9445-c09d19076d67"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27a92-9203-719a-bf80-6fb0f7607cac",
+    "format": "png"
+  }
+}

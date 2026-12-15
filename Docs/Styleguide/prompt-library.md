@@ -232,6 +232,15 @@ Nano Banana 2.1, 2K. The exact prompts are in `UnityCliGeneratedAssets/Prompts/a
 | 3D front view | `g006` | `g004` | Awaiting review. Toon-shaded vinyl-toy models; the face is a flat printed texture with no sculpted nose or lips |
 | 3D side view | `g007` | `g005` | Awaiting review. True profiles at the same scale; the battle profile shows a small nose bump |
 | 3D back view | `g008` | `g006` | Awaiting review. True back views, no face, the hair one smooth sheet over the cape |
+| 2D side view v8 (2b with the flat-profile paragraph) | `g012` | `g010` | Still a nose and lips in the profile. The flat-profile rule as text was not enough |
+| 2D side view v9 (round-head wording first, no word "profile") | `g013` | `g011` | Battle: nose and lips; world: a small nose bump. Dropped |
+| 2D side view v10 (edit pass 2b-fix on v9) | `g014` | `g012` | Awaiting review. Both faces flat: one smooth curve from forehead to chin, nothing else changed |
+| 3D side view v8 (prompt 5 with the flat-profile paragraph, the v10 2D side attached) | `g015` | `g013` | Battle: a modelled nose; world: a small bump |
+| 3D side view v10 (edit pass 5-fix on v8) | `g016` | `g014` | Awaiting review. Both heads smooth egg shapes with the printed face flat on the side |
+
+The 2D and 3D side views `g010`/`g008` and `g007`/`g005` were rejected 2026-12-15 for their profile faces
+(a nose and lips do not fit a flat 2D face texture). The fix that worked is the edit pass, prompts
+`UnityCliGeneratedAssets/Prompts/edit-flat-side.txt` and `edit-flat-side-3d.txt` (Avatar prompts 2b-fix and 5-fix).
 
 #### World concept (world avatar prompt 1)
 
@@ -296,6 +305,10 @@ so nobody tries it again.
 - **2026-12-14:** chibi-only rulers (style blocks v2) were replaced the same day by two versions per
   ruler, a battle version (about five and a half heads) and a chibi world version (about two and a
   half), with a battle and a world style block pair (v3).
+- **2026-12-15:** getting a flat profile face from the side-view prompt text alone (v8 rule paragraph, v9
+  reworded) was dropped after four tries all drew a nose (`ruler-elara` `g012`, `g013`, `g015`,
+  `ruler-elara-world` `g010`, `g011`, `g013`). Side views now get the flat-profile edit pass (Avatar prompts
+  2b-fix and 5-fix), which worked first time.
 - **2026-12-15:** describing a ruler's trait as "enormous" or "tall" and giving villains a cruel,
   sneering default face were dropped after `ruler-elara/g002` (hair too tall, face unpleasant). Traits
   now have a height limit and every ruler's default face is pleasant; villains look sly and amused.
