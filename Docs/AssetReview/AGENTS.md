@@ -47,6 +47,8 @@ Only when a person asks you to review, and say that your verdicts are suggestion
 - **fail** = the generation broke (blank, cut off, glitches, ignored the references, broken rig or import);
   needs a failure reason (`--failure`) or a note.
 - **approve** replaces the previously approved take of the same stage and kind.
+- **A whole stage** (Design, 3D, Rig, Unity) can be approved at once with the **✓ Approve** button on the page or
+  `review.py approve-stage`. That is a person's sign-off: never run it yourself unless the user tells you to.
 You may mark an obviously broken output as failed yourself right after generating it (a blank image, a cut-off
 sheet), with the reason, and then try again.
 
@@ -73,7 +75,7 @@ When the user asks to feed the reviews back into the style guide:
 5. Run `python review.py selfcheck` and tell the user which sections changed and why.
 
 Never edit the review fields (`verdict`, `reviewer`, `reviewed`, `issues`, `feedback`, **## Review notes**)
-or `approved` in `asset.md` by hand: use the review page or `review.py review`, so approvals, the Google Sheet
+or `approved` / `stage_approved` in `asset.md` by hand: use the review page or `review.py review`, so approvals, the Google Sheet
 and feedback stay consistent.
 
 ## The Google Sheet

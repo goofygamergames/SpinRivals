@@ -128,6 +128,7 @@ Run from this folder:
 | `python review.py new <id> --name "…" --type ui --section prompt-library.md --by NAME` | Register an asset (`asset.md`) |
 | `python review.py add <id> <file> --stage design --kind turnaround --prompt-version v1 --tool "…" --creator-type agent --creator-name "Claude Code" --agent-model claude-opus-5-5 --prompt-file p.txt [--based-on g001]` | File a take: copies the file as `g00N` and writes `g00N.md` |
 | `python review.py review <id> g002 approve\|reject\|fail\|pending [--issues palette,text] [--failure cut-off] --notes "…"` | Review from the command line (also updates the Sheet) |
+| `python review.py approve-stage <id> design\|3d\|rig\|unity --reviewer "<name>" [--undo]` | Approve a whole stage (the **✓ Approve** button next to each stage on the page): the stage turns green while every take keeps its own verdict. Stored as `stage_approved` in `asset.md` |
 | `python review.py status [<id>]` | Overview, or every take of one asset |
 | `python review.py feedback [--dry-run]` | Collect open lessons into `feedback/<date>-<n>.md` |
 | `python review.py applied <report> --summary "change one; change two"` | Mark a report as applied |

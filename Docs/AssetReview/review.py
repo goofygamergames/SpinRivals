@@ -128,7 +128,8 @@ VIEWS = {"front": "Front", "side": "Side", "back": "Back", "three-quarter": "Thr
 VIEW_KINDS = ("turnaround", "3d-turnaround")
 PART_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,40}$")
 
-ASSET_FIELDS = ["asset", "name", "type", "style_guide", "requested_by", "created", "example", "retired"]
+ASSET_FIELDS = ["asset", "name", "type", "style_guide", "requested_by", "created", "example", "retired",
+                "stage_approved"]
 GEN_FIELDS = ["generation", "asset", "asset_type", "stage", "kind", "part", "view", "based_on", "image", "created", "creator_type",
               "creator_name", "agent_model", "requested_by", "tool", "prompt_version", "attachments", "verdict",
               "reviewer", "reviewed", "issues", "failure", "feedback"]
@@ -287,8 +288,28 @@ def slot_label(g):
     return " · ".join(bits)
 
 
-def stage_status(gens):
-    """not-started / in-review / approved (every slot with takes has an approved one) / needs-work."""
+def parse_stage_approvals(text):
+    """asset.md `stage_approved: design=Jelmer 2026-12-15 14:02; 3d=...` -> {stage: {"by", "at"}}."""
+    out = {}
+    for item in (text or "").split(";"):
+        stage, _, rest = item.strip().partition("=")
+        if stage.strip():
+            words = rest.strip().split()
+            at = " ".join(words[-2:]) if len(words) >= 2 and re.match(r"\d{4}-\d\d-\d\d$", words[-2]) else ""
+            by = " ".join(words[:-2] if at else words)
+            out[stage.strip()] = {"by": by, "at": at}
+    return out
+
+
+def format_stage_approvals(approvals):
+    return "; ".join(f"{s}={(v['by'] + ' ' + v['at']).strip()}" for s, v in approvals.items())
+
+
+def stage_status(gens, signed_off=False):
+    """not-started / in-review / approved (every slot with takes has an approved one, or the reviewer
+    approved the whole stage) / needs-work."""
+    if signed_off and gens:
+        return "approved"
     if not gens:
         return "not-started"
     kinds = {slot(g) for g in gens}
@@ -314,7 +335,9 @@ def summarize(a):
                                       and any(g["stage"] == s for g in gens)]
     for s in order:
         sg = [g for g in gens if g["stage"] == s]
-        stages.append({"stage": s, "label": STAGES.get(s, (s,))[0], "status": stage_status(sg),
+        signed = a.get("stageApprovals", {}).get(s)
+        stages.append({"stage": s, "label": STAGES.get(s, (s,))[0], "status": stage_status(sg, bool(signed)),
+                       "signedOff": signed if signed and sg else None,
                        "approved": [g["id"] for g in sg if g["verdict"] == "approved"],
                        "inPipeline": s in pipeline_of(a["type"]), "count": len(sg)})
     in_pipe = [x for x in stages if x["inPipeline"]]
@@ -323,7 +346,7 @@ def summarize(a):
         status = "retired"
     elif not gens:
         status = "waiting"
-    elif any(g["verdict"] == "pending" for g in gens):
+    elif any(g["verdict"] == "pending" and not a.get("stageApprovals", {}).get(g["stage"]) for g in gens):
         status = "in-review"
     elif current is None:
         status = "approved"
@@ -357,6 +380,7 @@ def load_asset(asset_id, must_exist=True):
         "created": meta.get("created", ""),
         "example": meta.get("example", "").lower() == "true",
         "retired": meta.get("retired", "").lower() == "true",
+        "stageApprovals": parse_stage_approvals(meta.get("stage_approved", "")),
         "description": strip_comments(re.sub(r"^#\s.*$", "", body, count=1, flags=re.M)),
         "generations": gens,
         "_extra": {k: v for k, v in meta.items() if k not in ASSET_FIELDS + ["approved"]},
@@ -370,6 +394,7 @@ def save_asset_md(a):
     meta = {"asset": a["id"], "name": a["name"], "type": a["type"], "style_guide": a.get("styleGuide", ""),
             "requested_by": a.get("requestedBy", ""), "created": a.get("created", ""),
             "example": "true" if a.get("example") else "", "retired": "true" if a.get("retired") else "",
+            "stage_approved": format_stage_approvals(a.get("stageApprovals", {})),
             **a.get("_extra", {})}
     write_doc(path, meta, ASSET_FIELDS, body)
 
@@ -497,6 +522,26 @@ def set_verdict(asset_id, gen_id, verdict, notes=None, issues=None, reviewer="",
     for x in changed:
         save_gen(asset_id, x)
     return load_asset(asset_id), [x["id"] for x in changed]
+
+
+def set_stage_approval(asset_id, stage, approve=True, reviewer=""):
+    """Approve a whole stage (design, 3d, rig, unity) on top of the per-take verdicts, or withdraw it.
+    The takes keep their own verdicts; the stage counts as approved while the sign-off stands."""
+    a = load_asset(asset_id)
+    if stage not in STAGES:
+        die(f"stage must be one of: {', '.join(STAGES)}")
+    approvals = dict(a.get("stageApprovals", {}))
+    if approve:
+        if not any(g["stage"] == stage for g in a["generations"]):
+            die(f"{asset_id} has no {STAGES[stage][0]} takes to approve yet")
+        if not reviewer.strip():
+            die("say who approves the stage (--reviewer, or the Reviewer name on the page)")
+        approvals[stage] = {"by": reviewer.strip(), "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M")}
+    else:
+        approvals.pop(stage, None)
+    a["stageApprovals"] = {s: approvals[s] for s in STAGES if s in approvals}
+    save_asset_md(a)
+    return load_asset(asset_id)
 
 
 # ---------------------------------------------------------------- feedback loop
@@ -671,6 +716,9 @@ def sheet_test():
 def selfcheck():
     problems = []
     for a in all_assets():
+        for st in a.get("stageApprovals", {}):
+            if st not in STAGES:
+                problems.append(f"{a['id']}: stage_approved names unknown stage {st!r}")
         where = f"assets/{a['id']}"
         if not a["registered"]:
             problems.append(f"{where}: no asset.md (copy templates/asset.md)")
@@ -793,6 +841,11 @@ def main(argv=None):
     p.add_argument("--failure", help="why the generation failed: " + ", ".join(FAILURES))
     p.add_argument("--reviewer", default="")
 
+    p = sub.add_parser("approve-stage", help="approve a whole stage of an asset (a person's sign-off), or --undo it")
+    p.add_argument("id")
+    p.add_argument("stage", choices=list(STAGES))
+    p.add_argument("--reviewer", default="")
+    p.add_argument("--undo", action="store_true")
     p = sub.add_parser("status")
     p.add_argument("id", nargs="?")
     p = sub.add_parser("feedback", help="collect open review notes into a report for the style guide")
@@ -827,6 +880,9 @@ def main(argv=None):
                     print("Google Sheet updated.")
                 except Exception as e:  # never lose a local review over a sheet hiccup
                     print(f"WARNING: Google Sheet not updated ({e}); run: python review.py sheet-sync")
+        elif a.cmd == "approve-stage":
+            set_stage_approval(a.id, a.stage, not a.undo, a.reviewer)
+            print(f"{a.id}: {STAGES[a.stage][0]} stage " + ("approval withdrawn" if a.undo else "approved"))
         elif a.cmd == "status":
             print_status(a.id)
         elif a.cmd == "feedback":

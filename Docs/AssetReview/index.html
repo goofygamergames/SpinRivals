@@ -185,6 +185,10 @@
   .pipeline .line { flex: 1; height: 2px; background: var(--line); margin-bottom: 40px; min-width: 24px; }
   .stage-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .stage-head h2 { font-size: clamp(32px, 4vw, 44px); font-weight: 700; letter-spacing: -0.005em; }
+  .stage-approve { margin-left: auto; font: inherit; font-size: 14px; font-weight: 600; color: #fff; background: var(--green); border: none; border-radius: 980px; padding: 8px 18px; cursor: pointer; }
+  .stage-approve:hover { filter: brightness(1.08); }
+  .stage-ok { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--green); background: var(--green-bg); border-radius: 980px; padding: 6px 8px 6px 16px; display: inline-flex; align-items: center; gap: 10px; }
+  .stage-undo { font: inherit; font-size: 12px; font-weight: 600; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 980px; padding: 3px 10px; cursor: pointer; }
   .stage-head .d { color: var(--muted); font-size: 17px; flex-basis: 100%; margin-top: -4px; }
   .slot-h { font-size: 15px; font-weight: 600; margin: 16px 0 0; display: flex; gap: 8px; align-items: center; }
   /* The views of a turnaround (front, side, back) and each prop sit side by side, one column each. */
@@ -590,6 +594,10 @@
       }
       return '<section class="band' + (si % 2 ? '' : ' alt') + '" id="stage-' + x.stage + '"><div class="wrap">' +
         '<div class="stage-head"><h2>' + esc(x.label) + '</h2>' + pillHtml(x.status === 'in-review' ? 'in-review' : x.status) +
+        (x.count ? (x.signedOff
+          ? '<span class="stage-ok">✓ Whole stage approved by ' + esc(x.signedOff.by || '—') + (x.signedOff.at ? ' · ' + esc(x.signedOff.at) : '') +
+            ' <button class="stage-undo" data-stage-undo="' + esc(x.stage) + '">Undo</button></span>'
+          : '<button class="stage-approve" data-stage-approve="' + esc(x.stage) + '" title="Approve the whole ' + esc(x.label) + ' stage; each take keeps its own verdict">✓ Approve ' + esc(x.label) + '</button>') : '') +
         (x.inPipeline ? '' : '<span class="status st-waiting">Not in a ' + esc(typeOf(a.type).label) + '’s pipeline</span>') +
         '<span class="d">' + esc(st.description) + '</span></div>' + body + '</div></section>';
     }).join('');
@@ -608,6 +616,8 @@
 
     const list = orderedGens(a);
     main.querySelectorAll('.gen').forEach(el => el.onclick = () => openSheet(a, list, list.findIndex(g => g.id === el.dataset.g)));
+    main.querySelectorAll('[data-stage-approve]').forEach(b => b.onclick = () => stageApprove(a, b.dataset.stageApprove, true));
+    main.querySelectorAll('[data-stage-undo]').forEach(b => b.onclick = () => stageApprove(a, b.dataset.stageUndo, false));
     main.querySelectorAll('[data-jump]').forEach(el => el.onclick = e => { e.preventDefault(); document.getElementById('stage-' + el.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
     buildSubnav(a);
     if (openGen) { const i = list.findIndex(g => g.id === openGen); if (i >= 0) openSheet(a, list, i); }
@@ -710,6 +720,30 @@
     const i = review.index + d;
     if (i < 0 || i >= review.list.length) return;
     openSheet(review.asset, review.list, i);
+  }
+
+  async function stageApprove(a, stage, approve) {
+    let reviewer = localStorage.getItem('assetReviewer') || '';
+    if (approve && !reviewer) {
+      reviewer = (prompt('Your name, for the stage approval') || '').trim();
+      if (!reviewer) return;
+      localStorage.setItem('assetReviewer', reviewer);
+    }
+    const st = a.stages.find(x => x.stage === stage);
+    const open = a.generations.filter(g => g.stage === stage && g.verdict === 'pending').length;
+    if (approve && open && !confirm('Approve the whole ' + st.label + ' stage? ' + open + ' take' + (open > 1 ? 's are' : ' is') +
+        ' still awaiting review; they keep their own verdict.')) return;
+    try {
+      const r = await fetch('/api/stage', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ asset: a.id, stage, approve, reviewer }) });
+      const res = await r.json();
+      if (!r.ok) throw new Error(res.error || r.status);
+      const y = window.scrollY;
+      await load();
+      renderAsset(a.id, '__none');
+      window.scrollTo(0, y);
+      toast(st.label + (approve ? ' stage approved' : ' stage approval withdrawn'));
+    } catch (e) { toast('Not saved: ' + e.message); }
   }
 
   async function save(next) {

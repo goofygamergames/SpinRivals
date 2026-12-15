@@ -93,6 +93,17 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         fresh_review()
+        if self.path.split("?")[0] == "/api/stage":
+            try:
+                data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+                asset = review.set_stage_approval(data["asset"], data["stage"], bool(data.get("approve", True)),
+                                                  data.get("reviewer", ""))
+                self.send_json({"ok": True, "asset": review.public(asset)})
+            except review.ReviewError as e:
+                self.send_json({"error": str(e)}, 400)
+            except (KeyError, ValueError) as e:
+                self.send_json({"error": f"bad request: {e}"}, 400)
+            return
         if self.path.split("?")[0] != "/api/review":
             self.send_json({"error": "not found"}, 404)
             return
