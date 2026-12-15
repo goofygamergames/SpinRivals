@@ -7,7 +7,7 @@ requested_by: Jelmer
 created: 2026-12-14
 example:
 retired:
-stage_approved: design=Jelmer 2026-12-15 13:13
+stage_approved: design=Jelmer 2026-12-15 13:13; 3d=Jelmer 2026-12-15 14:29
 ---
 # Queen Elara (battle version)
 

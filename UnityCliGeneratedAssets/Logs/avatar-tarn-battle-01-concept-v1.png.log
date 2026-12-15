@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a27b9c-ee02-7c7e-8b2f-52812b191bbd","path":"Docs/Styleguide/images/avatars/elara-battle-concept-v6.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a27b9c-f14a-7b6d-aa59-29cd74c33737"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27b9c-f14a-7b6d-aa59-29cd74c33737","state":"Waiting"}
+{"event":"status","jobId":"01a27b9c-f14a-7b6d-aa59-29cd74c33737","state":"Done"}
+{"event":"done","jobId":"01a27b9c-f14a-7b6d-aa59-29cd74c33737","assetId":"01a27b9d-92d8-71ad-a875-c574643d194e","pointsCost":13,"bytes":4846419,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-01-concept-v1.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-01-concept-v1.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":304901,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"8007842e36cc87e844e5a8d68ec3213b","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

@@ -323,6 +323,18 @@ Key points to get right: exactly one character; a chibi about two and a half hea
 
 The table and the town square: not written yet.
 
+### Chief Tarn Wolfmantle: battle and world concepts (second test, male)
+
+Picked as the second full-pipeline test: male, Wild faction, a heavy build, a fur cloak and one big prop (the
+spear), with a clear face for the decal (the wolf head sits behind his head, the beard is short). Prompts in
+`UnityCliGeneratedAssets/Prompts/avatar-tarn-battle-01-concept-v1.txt` (avatar prompt 1, template v4, 2D battle
+block v4, Elara's approved concept attached as the look to match) and `avatar-tarn-world-01-concept-v1.txt`
+(world avatar prompt 1, template v6; runs only after the battle concept is approved).
+
+| Version | Date | Tool | Result | Notes |
+|---|---|---|---|---|
+| Battle v1 | 2026-12-15 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Awaiting review | `ruler-tarn/g001`. The design reads well (fang crown, wolf pelt, cheek stripes, spear); the face has a shaded nose and brow structure instead of the printed toy face, and the finish is flatter than Elara's glossy vinyl look |
+
 ## 5. Full screens
 
 Not written yet. Full screens are assembled from the shared style blocks and the picked element
