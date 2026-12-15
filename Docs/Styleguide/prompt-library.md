@@ -172,6 +172,11 @@ The exact prompts are stored with each take in Asset Review (`ruler-elara`).
 |---|---|---|---|---|
 | v1 | 2026-12-14 | Unity AI CLI, Nano Banana 2.1, 2K 3:4 | Rejected | `ruler-elara/g001`: about 6½ heads tall, slim realistic limbs. Reviewer wants chibi proportions; the painted style and shading were good. Fixed in 2D avatar style block v2, the avatar proportion rule and Elara's description (no long neck, warm skin, short ruff) |
 
+> **Update 2026-12-14:** rulers now have two versions (see *Characters → Avatars → Two versions*). The chibi
+> target that `g001` was rejected against now applies to the **world** version only; its height is
+> close to the new **battle** version (about five and a half heads). The next battle take uses the 2D
+> battle avatar style block v3, saved as `avatar-elara-battle-01-concept.png`.
+
 
 The table and the town square: not written yet.
 
@@ -206,3 +211,6 @@ so nobody tries it again.
 - **2026-12-14:** ruler avatars as 3.5–4-head "larger-than-life caricatures" (2D and 3D avatar style
   blocks v1) were dropped after the first take (`ruler-elara/g001`) came out about 6½ heads tall and
   realistic. Rulers are now chibi, about three heads tall (style blocks v2).
+- **2026-12-14:** chibi-only rulers (style blocks v2) were replaced the same day by two versions per
+  ruler, a battle version (about five and a half heads) and a chibi world version (about two and a
+  half), with a battle and a world style block pair (v3).

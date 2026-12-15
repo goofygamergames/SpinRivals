@@ -18,7 +18,8 @@ today: Unity 6 (6000.3), URP, Android and iOS.
 | Asset class | Examples | Budget (tris) |
 |---|---|---|
 | Unit | Footman, Archer, Griffin Knight | 3,000–6,000 |
-| Ruler avatar | your ruler and the rulers at the table | 5,000–10,000 |
+| Ruler avatar, battle version | your ruler and rivals in a match | 5,000–10,000 |
+| Ruler avatar, world version | rulers in the open world (many on screen) | 2,000–4,000 |
 | Table and boards | the live table, reels, battle boards | 3,000–8,000 per board |
 | Scenery prop | stalls, banners, towers, barrels | 200–2,000 |
 | Whole visible scene | table, rulers, units, scenery | ≤ 150,000 |
