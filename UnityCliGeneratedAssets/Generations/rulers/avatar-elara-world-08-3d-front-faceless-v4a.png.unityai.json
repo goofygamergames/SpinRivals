@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a27b6f-2d79-75d6-9bd4-81324f38b8f0",
+  "assetId": "01a27b70-0ba7-7f1a-952f-62934ac1788d",
+  "pointsCost": 13,
+  "createdAt": "2026-12-15T20:41:12.4132101+00:00",
+  "prompt": "Edit the first attached 3D render. Replace the whole front of the head, from the crown and hairline down to the chin, with a perfectly smooth, featureless surface shaped like the front of an egg, as smooth as a ping-pong ball: no nose, no eye sockets, no hollows under the brow, no cheeks, no mouth area, no dent and no bump anywhere. Light it like a simple smooth ball: one soft highlight at the upper left and a gradual, even falloff towards the edges, with no lighter or darker patches inside the face that hint at eyes, a nose, cheeks or a mouth. Plain skin colour, the same as before. The second attached image only shows the target face surface: the same kind of featureless, evenly lit toy head (do not copy its character, hair, crown, costume or proportions). Keep everything else in the first image exactly the same: the head outline and size, the hair, crown, costume, pose, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the first attached 3D render. Replace the whole front of the head, from the crown and hairline down to the chin, with a perfectly smooth, featureless surface shaped like the front of an egg, as smooth as a ping-pong ball: no nose, no eye sockets, no hollows under the brow, no cheeks, no mouth area, no dent and no bump anywhere. Light it like a simple smooth ball: one soft highlight at the upper left and a gradual, even falloff towards the edges, with no lighter or darker patches inside the face that hint at eyes, a nose, cheeks or a mouth. Plain skin colour, the same as before. The second attached image only shows the target face surface: the same kind of featureless, evenly lit toy head (do not copy its character, hair, crown, costume or proportions). Keep everything else in the first image exactly the same: the head outline and size, the hair, crown, costume, pose, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a27b6f-27f4-7e58-8a61-c46996f12a0e",
+      "01a27b6f-2a87-7c73-9efe-593709122a02"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-elara-world-04-3d-front-v6.png",
+      "assetId": "01a27b6f-27f4-7e58-8a61-c46996f12a0e"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-elara-battle-08-3d-front-faceless-v3.png",
+      "assetId": "01a27b6f-2a87-7c73-9efe-593709122a02"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27b6f-2d79-75d6-9bd4-81324f38b8f0",
+    "format": "png"
+  }
+}

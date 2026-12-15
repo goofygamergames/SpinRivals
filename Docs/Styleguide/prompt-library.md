@@ -266,7 +266,8 @@ Run 2026-12-15, edit passes on the approved 3D fronts, Nano Banana 2.1, 2K 3:4, 
 | v1: prompt 8 on the 3D front | `g018` | `g016` | Awaiting review. Every feature removed, nothing else changed. The world face kept a small dent where the mouth was |
 | v1, checked again | `g018` | — | Contrast-boosted, the battle face shows patches of light where the eyes and cheeks were: implied shape |
 | v2: a second edit smoothing the dent (now prompt 8-fix) | — | `g017` | Awaiting review. One smooth face |
-| v3: prompt 8 tightened (no facial shape, even shading) | `g019` | `g018` | Awaiting review. Battle: smooth, one soft highlight, no patches. World: the dent came back, so the world uses `g017` |
+| v3: prompt 8 tightened (no facial shape, even shading) | `g019` | `g018` | Awaiting review. Battle: smooth, one soft highlight, no patches. World: the dent came back |
+| v4: ball-smooth face, the approved battle `g019` attached as the target surface | — | `g019` (from `g004`), `g020` (from `g017`) | From the original front the dent came back (`g019`); from the smoothed take it is clean, one soft highlight, no nose or socket shading (`g020`, awaiting review). The world `g016`–`g018` were rejected for nose and socket definition |
 
 If a faceless take keeps a dent or bump, a second edit pass naming only that dent fixes it; check the face
 close up before review, since a dent becomes a dimple in the mesh.

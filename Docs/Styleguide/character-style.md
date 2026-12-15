@@ -948,6 +948,19 @@ Key points to get right: exactly one [PROP], [VIEW] view only, matching the atta
 
 #### Avatar prompt 8: faceless 3D front (edit pass)
 
+**Prompt version v4 (2026-12-15):** v3 still left a faint nose and eye-socket shape in the shading of the
+matte world head (`ruler-elara-world` `g017`, `g018`, rejected: "still see nose and eye socket
+definition"). v4 asks for a face as smooth as a ping-pong ball, lit like a simple ball, and attaches an
+approved faceless head as the target surface; run on the smoothest earlier take it gave a clean face
+(`g020`). Use v4 for every character; use v3 below only when no approved faceless head exists yet.
+
+**Attach (v4):** the take to clean up first (the picked 3D front, or the smoothest faceless take so far),
+then an approved faceless 3D front of any avatar (the first one: `ruler-elara/g019`).
+
+```
+Edit the first attached 3D render. Replace the whole front of the head, from the crown and hairline down to the chin, with a perfectly smooth, featureless surface shaped like the front of an egg, as smooth as a ping-pong ball: no nose, no eye sockets, no hollows under the brow, no cheeks, no mouth area, no dent and no bump anywhere. Light it like a simple smooth ball: one soft highlight at the upper left and a gradual, even falloff towards the edges, with no lighter or darker patches inside the face that hint at eyes, a nose, cheeks or a mouth. Plain skin colour, the same as before. The second attached image only shows the target face surface: the same kind of featureless, evenly lit toy head (do not copy its character, hair, crown, costume or proportions). Keep everything else in the first image exactly the same: the head outline and size, the hair, crown, costume, pose, materials, lighting, image size, framing and the plain flat #CECECE grey background.
+```
+
 **Prompt version v3 (2026-12-15):** also removes any facial shape (nose, eye sockets, brow ridge,
 cheekbones, lips, chin) and asks for even shading, after v1 left light patches where the battle eyes were
 (`ruler-elara/g018`) and a dent where the world mouth was (`ruler-elara-world/g016`).
@@ -963,7 +976,8 @@ Edit the attached 3D render. Remove the whole face, both its printed features an
 
 **Check:** no trace of any feature (look for faint brows, blush or a mouth line) and no shape: boost the
 contrast of a face crop and look for patches of light or shadow where the eyes, nose, cheeks or mouth were,
-since the 3D build turns those into bumps and dents. The head shape and skin tone unchanged, nothing else changed (compare it with #4 side by side). Register it in the 3D stage
+since the 3D build turns those into bumps and dents. Look especially for a lighter band under where the
+eyes were and darker hollows beside a nose: that is how socket and nose shape survives on a matte head. The head shape and skin tone unchanged, nothing else changed (compare it with #4 side by side). Register it in the 3D stage
 as `--kind 3d-turnaround --view front --part faceless`.
 
 **Avatar prompt 8-fix: smoothing pass.** A dent or bump can survive the edit even when the prompt forbids it
