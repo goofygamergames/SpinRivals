@@ -272,6 +272,16 @@ Run 2026-12-15, edit passes on the approved 3D fronts, Nano Banana 2.1, 2K 3:4, 
 If a faceless take keeps a dent or bump, a second edit pass naming only that dent fixes it; check the face
 close up before review, since a dent becomes a dimple in the mesh.
 
+#### Expression sheets (avatar prompt 9), both versions
+
+Run 2026-12-15, Nano Banana 2.1, 2K 1:1, prompt v1, attaching the approved concept, the approved 2D front and the
+sheet template. Prompts in `UnityCliGeneratedAssets/Prompts/avatar-elara-[battle|world]-09-expressions-v1.txt`.
+Kept uncut for review.
+
+| Take | Battle (`ruler-elara`) | World (`ruler-elara-world`) | Result |
+|---|---|---|---|
+| v1 | `g020` | `g021` | Awaiting review. All 16 expressions in the right cells, on consistent eye and mouth lines; the world eyes bigger and rounder. Not as asked: each face is on a skin-coloured disc, and the grid lines are drawn in. Both can be removed when the sheet is cut |
+
 #### World concept (world avatar prompt 1)
 
 **Attach:** only the approved battle concept, `avatar-elara-battle-01-concept-v5.png` (`ruler-elara/g003`).
