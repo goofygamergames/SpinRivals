@@ -164,7 +164,7 @@ been picked, because later prompts attach the picked image.
 | **8** | **Faceless 3D front** (avatars) | An edit of #4 with every printed facial feature removed: the input for the 3D model | Picked #4 | #4 picked |
 | **9** | **Expression sheet** (avatars, 3D stage), one per version | The 16 face decals on the fixed sheet layout, in the printed-face look of the 3D render, matte | Picked #4 and the sheet template | #4 picked |
 | **10** | **3D model** (avatars) | The textured, faceless `.glb`, built from the cut-out of #8, hands empty | Cut-out of picked #8 | #8 picked |
-| **10b** | **Prop 3D model** (avatars), one per hand-held prop | The prop as its own textured `.glb`, built from the cut-out of its 3D front (#7) | Cut-out of the picked #7 front | #7 front picked |
+| **10b** | **Prop 3D model** (avatars), one per hand-held prop and per worn item that covers the face | The prop as its own textured `.glb`, built from the cut-out of its 3D front (#7) | Cut-out of the picked #7 front | #7 front picked |
 
 #### Rules for the set
 
@@ -172,7 +172,9 @@ been picked, because later prompts attach the picked image.
   paste it word for word into every prompt of the set. Never reword it between prompts.
 - **What counts as a prop:** anything that could be a separate 3D part: hand-held weapons, shields,
   helmets, hats and crowns, staffs, bows and quivers, capes if they come off, the horse's saddle. Worn props (helmets, hats, crowns, capes) get a sheet and 3D views as a design
-  reference but stay on the character model; only hand-held props get a model of their own (#10b). A
+  reference and stay on the character model, **unless they cover the face**: anything over the area where
+  the expression decal goes (a helmet with a visor or cheek guards, a mask, a low hood) is a separate model
+  (#10b), like a hand-held prop, so the face decal stays visible and the item can come off. A
   character with a sword, shield and helmet gets **three** prop sheets (#3) and **nine** 3D prop
   prompts (#7).
 - **The turnaround is three separate images** (front, side, back), never one sheet, so each view
@@ -189,8 +191,9 @@ been picked, because later prompts attach the picked image.
 - **Same tool, same seed** for the whole set; log the tool with each run.
 - **Hand-held props are always separate models.** The character model (#10) is built from the A-pose with
   empty hands, so a weapon, staff or shield never fuses into it; each hand-held prop gets its own model
-  (#10b) and is attached to the hand bone in Unity. Worn items (crown, helmet, fur cloak) stay part of the
-  character model: they are on in every turnaround view, so they are built with it. They still get their
+  (#10b) and is attached to the hand bone in Unity. Worn items (crown, open helmet, fur cloak) stay part of the
+  character model: they are on in every turnaround view, so they are built with it. A worn item that
+  covers any part of the face decal area is the exception: it gets its own model (#10b) instead. They still get their
   2D sheet (#3) and 3D views (#7) as the design reference.
 - **3D comes from 2D, never from text alone.** Prompts 4–7 always attach the picked 2D images.
 - **File names** (in `images/characters/`), where `[name]` is the unit's name at that star
@@ -1054,7 +1057,7 @@ approved 3D back and side views; anything they don't have (a hair bun, a bow, a 
 take (`ruler-elara/g021` invented a hair bun on the back of the head). A rerun of the same input can come
 out without it (`g022`).
 
-#### Avatar prompt 10b: prop 3D model (one per hand-held prop)
+#### Avatar prompt 10b: prop 3D model (one per hand-held prop, and per worn item that covers the face)
 
 No text prompt. Cut the grey background out of the picked 3D **front** view of the prop (#7,
 `photoroom-bg-removal`), then build it with Tripo P2 (`model3d-tripo-p2`, image to 3D) from the cut-out. File:
