@@ -1030,6 +1030,12 @@ model with Tripo P2 (`model3d-tripo-p2`, image to 3D) from the cut-out. File:
 Clay view with the Sun light low from the side shows the face as one smooth curve, with no nose, lips,
 eye sockets, cheekbones or dents, and the model stands upright facing front.
 
+**Then turn it all the way round** (Front, Side, Back, and ↻ 90° for the other side): the model only sees
+the front, so it guesses the sides and back and can invent shapes there. Compare the back and sides with the
+approved 3D back and side views; anything they don't have (a hair bun, a bow, a ponytail, a lump) fails the
+take (`ruler-elara/g021` invented a hair bun on the back of the head). A rerun of the same input can come
+out without it (`g022`).
+
 #### Avatar checks before picking
 
 On top of the checks in section 6:
@@ -1049,6 +1055,8 @@ On top of the checks in section 6:
 - **Flat profile:** in every side view (2D and 3D) the head's outline from forehead to chin is one smooth
   curve, with no nose, lips or chin sticking out. A side view with a profile nose is rejected, or fixed
   with the flat-profile edit pass (Avatar prompts 2b-fix and 5-fix) before review.
+- **Model all the way round:** a 3D model (#10) has nothing on its back or sides that the approved 3D
+  back and side views don't show. A model with an invented shape (a bun, bow, ponytail or lump) is failed.
 - **Faceless model:** the faceless 3D front (#8) and the 3D model (#10) show no facial feature at all,
   not even a faint brow or blush, and no facial shape: no nose, lips, eye sockets, brow ridge,
   cheekbones, dents or patches of shading where features were. A take with any of it left is rejected.

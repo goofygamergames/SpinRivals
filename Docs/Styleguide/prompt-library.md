@@ -263,7 +263,8 @@ Run 2026-12-15 from the approved faceless fronts (battle `g019`, world `g020`): 
 
 | Take | Battle (`ruler-elara`) | World (`ruler-elara-world`) | Result |
 |---|---|---|---|
-| 3D model v2, faceless (`.glb`) | `g021` | `g023` | Awaiting review. Faces blank in Albedo and smooth in Clay under a low side sun, front and profile; about 10,000–11,000 triangles, one 4096 albedo map. Upright, facing front |
+| 3D model v2, faceless (`.glb`) | `g021` (failed) | `g023` (approved) | Faces blank in Albedo and smooth in Clay under a low side sun, front and profile; about 10,000–11,000 triangles, one 4096 albedo map. Upright, facing front. The battle model invented a hair bun on the back of the head; the back was not checked before review |
+| 3D model v2, battle rerun | `g022` | — | Awaiting review. Same input as `g021`; no bun, the back one smooth sheet of hair, checked from every side |
 
 #### Faceless 3D fronts (avatar prompt 8), both versions
 
