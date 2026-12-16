@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a28093-9721-707e-adca-3d634330ba09",
+  "assetId": "01a28093-d24a-7775-9558-e77128fd7cf0",
+  "pointsCost": 3,
+  "createdAt": "2026-12-16T20:38:24.5302164+00:00",
+  "modelName": "Photoroom Background Removal",
+  "params": {
+    "asset_id": "01a28093-9387-7f0c-a93f-6bccb381ec46"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "avatar-tarn-battle-08-3d-side-faceless-nose-v1.png",
+      "assetId": "01a28093-9387-7f0c-a93f-6bccb381ec46"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28093-9721-707e-adca-3d634330ba09",
+    "format": "png"
+  }
+}

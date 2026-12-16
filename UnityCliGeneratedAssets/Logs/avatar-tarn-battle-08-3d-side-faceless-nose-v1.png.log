@@ -1,0 +1,8 @@
+{"event":"uploaded","assetId":"01a28092-7baa-729a-9444-2ccd82b1a049","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-05-3d-side-v2.png"}
+{"event":"uploaded","assetId":"01a28092-7e76-77be-a391-e15cd07fd959","path":"UnityCliGeneratedAssets/Generations/rulers/elara-nose-ref-side.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a28092-810a-7f81-9d53-3e2ba97a31af"],"outputTypes":[null]}
+{"event":"status","jobId":"01a28092-810a-7f81-9d53-3e2ba97a31af","state":"Waiting"}
+{"event":"status","jobId":"01a28092-810a-7f81-9d53-3e2ba97a31af","state":"Done"}
+{"event":"done","jobId":"01a28092-810a-7f81-9d53-3e2ba97a31af","assetId":"01a28093-2917-736d-a118-3c0489db6aeb","pointsCost":13,"bytes":4390971,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-08-3d-side-faceless-nose-v1.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-08-3d-side-faceless-nose-v1.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":305181,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"cff20ec87afeb94fb39b23f64820d855","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

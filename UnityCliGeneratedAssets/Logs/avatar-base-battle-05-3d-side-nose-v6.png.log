@@ -1,0 +1,8 @@
+{"event":"uploaded","assetId":"01a28092-7ba1-7f5f-afe8-ec77c4994fea","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-05-3d-side-v5.png"}
+{"event":"uploaded","assetId":"01a28092-7e9d-7e25-8187-23dfd5337c79","path":"UnityCliGeneratedAssets/Generations/rulers/elara-nose-ref-side.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a28092-8218-7468-b52f-9f8c08ac2c68"],"outputTypes":[null]}
+{"event":"status","jobId":"01a28092-8218-7468-b52f-9f8c08ac2c68","state":"Waiting"}
+{"event":"status","jobId":"01a28092-8218-7468-b52f-9f8c08ac2c68","state":"Done"}
+{"event":"done","jobId":"01a28092-8218-7468-b52f-9f8c08ac2c68","assetId":"01a28093-2817-798e-a3a8-e0217bef3e3d","pointsCost":13,"bytes":4267941,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-05-3d-side-nose-v6.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-05-3d-side-nose-v6.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":305181,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"13a8acd43ad30fe3e037fb6a8ab611e5","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

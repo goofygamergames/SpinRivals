@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a28094-91e8-7990-9aac-ea60258d9677","path":"UnityCliGeneratedAssets/Generations/rulers/tarn-multiview/tarn-battle-mv-v1-front.png"}
+{"event":"quoted","pointsCost":41,"worstCase":113,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":41,"jobIds":["01a28094-951e-7f97-8030-5cf6f16f155b"],"outputTypes":[null]}
+{"event":"status","jobId":"01a28094-951e-7f97-8030-5cf6f16f155b","state":"Waiting"}
+{"event":"status","jobId":"01a28094-951e-7f97-8030-5cf6f16f155b","state":"Done"}
+{"event":"done","jobId":"01a28094-951e-7f97-8030-5cf6f16f155b","assetId":"01a28099-18a3-7f03-b175-a3ed2ff3d096","pointsCost":65,"bytes":13073696,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-10-model-mv-nose-v1.glb","format":"glb","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-10-model-mv-nose-v1.glb.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":65,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":41,"worstCase":113,"pointsPreAuthorized":41,"org":"3574387090378","orgName":null,"pointsAvailable":304996,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"0e95d528a748258bb208a6008b93bb5c","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

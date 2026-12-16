@@ -990,6 +990,19 @@ Key points to get right: exactly one [PROP], [VIEW] view only, matching the atta
 
 #### Avatar prompt 8: faceless 3D front (edit pass)
 
+**Sculpted nose on every battle ruler (2026-12-16, Jelmer):** every battle ruler gets the small sculpted button
+nose of Queen Elara (`ruler-elara` `g023`, `g024`), modelled on the 3D model instead of printed on the face sheet,
+so the expression sheet has no nose and no nostril dots. Add it with one edit pass per view on the faceless front
+and on the side, attaching a close-up of Elara's nose as the second image (front and side crops:
+`UnityCliGeneratedAssets/Generations/rulers/elara-nose-ref-front.png`, `elara-nose-ref-side.png`); prompts
+`avatar-base-battle-04-3d-front-nose-v6.txt` and `avatar-tarn-battle-08-3d-side-faceless-nose-v1.txt` (the side
+pass also removes the printed face and beard). The back view needs no change. **Check the model's face:** Tripo
+can turn the shadow under the nose into a pit that reads as a nostril (`ruler-base/g023`). The fix is free:
+`Tools/Models/rebuild_nose.py` (Blender, background) fits a smooth surface around the nose and rebuilds a soft
+button nose there (`ruler-base/g024`). Tarn's came out clean without it (`ruler-tarn/g030`). For a ruler with a
+one-sided cloak or prop (Tarn's wolf head), send only the front, back and right views to Tripo Multi-View: a
+mirrored left view would add the prop to the other shoulder.
+
 **Prompt version v4 (2026-12-15):** v3 still left a faint nose and eye-socket shape in the shading of the
 matte world head (`ruler-elara-world` `g017`, `g018`, rejected: "still see nose and eye socket
 definition"). v4 asks for a face as smooth as a ping-pong ball, lit like a simple ball, and attaches an

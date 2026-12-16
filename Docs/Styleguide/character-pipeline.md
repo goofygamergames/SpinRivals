@@ -32,7 +32,7 @@ character anyway; this keeps the review viewer and Mixamo previews consistent to
 **One Mixamo rig for every battle ruler (2026-12-16, Jelmer).** Long cloth and hair confuse Mixamo's
 auto-skinning, so the Mixamo step is done once, on a neutral **base ruler** (`ruler-base`): battle
 proportions, A-pose, arms clear of the body, legs apart, fitted tunic and trousers, short hair, no cape, gown
-or long hair. The base is Tarn simplified (same body and proportions; no beard, cloak, fur, long mane or jewellery), so it matches the approved roster exactly. Upload: `SourceAssets/Characters/Base/Mixamo/base-battle-for-mixamo.zip` (model `ruler-base/g020`).
+or long hair. The base is Tarn simplified (same body and proportions; no beard, cloak, fur, long mane or jewellery), so it matches the approved roster exactly. Upload: `SourceAssets/Characters/Base/Mixamo/base-battle-for-mixamo.zip` (model `ruler-base/g024`, with the sculpted nose every battle ruler now has).
 Every other battle ruler then gets the base skeleton in Blender instead of its own Mixamo run: fit the base
 skeleton to the ruler (scale to its height, move the shoulder, elbow, wrist, hip, knee and ankle joints onto it),
 copy the skin weights from the base mesh onto the ruler's mesh, and fix long cloth with `<Name>_Skin.json`
