@@ -977,7 +977,10 @@ only the printed features (eyes, lashes, eyeshadow, brows, mouth, blush) and kee
 prompts `avatar-elara-battle-08-3d-front-faceless-nose-v5.txt` (front, `g023`) and
 `avatar-elara-battle-08-3d-side-faceless-nose-v1.txt` (side, `g024`) in `UnityCliGeneratedAssets/Prompts/`, and the
 expression sheet says "no nose, no nostril dots" (prompt 9 v5 below). **Check** the front for light patches at
-cheek and eye height: on `g023` they became a faint ridge across the face of the model (`g027`).
+cheek and eye height: on `g023` they became a faint ridge across the face of the model (`g027`). The fix is free, in Blender: fit a
+smooth surface through the front of the face, pull the face onto it with the nose and the edges blended out, and
+recompute the face normals with the UV seams welded (`g028`); recomputing normals per vertex without welding showed a
+seam down the middle.
 
 **Prompt version v4 (2026-12-15):** v3 still left a faint nose and eye-socket shape in the shading of the
 matte world head (`ruler-elara-world` `g017`, `g018`, rejected: "still see nose and eye socket

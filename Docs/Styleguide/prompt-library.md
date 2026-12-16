@@ -383,6 +383,7 @@ Multi-View from now on. Branch `feature/elara-battle-nose-multiview`. All takes 
 | Expression sheet, no nose (#9 v5) | `g025` | 16 faces in the 3D look, no nose dots, no grid lines |
 | Face atlas | `g026` | `cut_face_sheet.py --border 10 --eye-pull 0.035` |
 | Model, Tripo 3.1 Multi-View (#10) | `g027` | Front, mirrored left, back `g008`, right; solid all round, nose on the model. Faint ridge across the face at eye level from `g023`'s light patches |
+| Face smoothed in Blender | `g028` | The face pulled onto a smooth surface fitted through it, nose kept, normals recomputed: the ridge is gone. Free |
 
 Cost: 112 credits (two edits and the sheet 37, three cut-outs 9, model 66).
 
