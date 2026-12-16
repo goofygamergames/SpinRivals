@@ -23,6 +23,17 @@ the inputs are in *Characters* (avatar prompts 8–10).
 
 ### 1. Rig (Mixamo)
 
+**One Mixamo rig for every battle ruler (2026-12-16, Jelmer).** Long cloth and hair confuse Mixamo's
+auto-skinning, so the Mixamo step is done once, on a neutral **base ruler** (`ruler-base`): battle
+proportions, A-pose, arms clear of the body, legs apart, fitted tunic and trousers, short hair, no cape, gown
+or long hair. Upload: `SourceAssets/Characters/Base/Mixamo/base-battle-for-mixamo.zip` (model `ruler-base/g004`).
+Every other battle ruler then gets the base skeleton in Blender instead of its own Mixamo run: fit the base
+skeleton to the ruler (scale to its height, move the shoulder, elbow, wrist, hip, knee and ankle joints onto it),
+copy the skin weights from the base mesh onto the ruler's mesh, and fix long cloth with `<Name>_Skin.json`
+(section 2b). The bones keep their `mixamorig:` names, so every Mixamo clip and the Unity Humanoid set-up work
+the same for all rulers. The very short or very heavy rulers (Matilde, Barnabus) need the most joint fitting.
+The per-ruler steps below stay as the reference for the base itself.
+
 Mixamo gives the standard 65-bone skeleton (fingers included) that every Mixamo and Humanoid clip fits.
 (The Uthana auto-rig was tried first and dropped on 2026-12-15 in favour of Mixamo.)
 
