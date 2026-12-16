@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a2802e-09a7-7f90-82e4-d9e493f570db",
+  "assetId": "01a2802f-0d4d-70a9-b8dc-0914d8b0cfa7",
+  "pointsCost": 13,
+  "createdAt": "2026-12-16T18:48:20.0644837+00:00",
+  "prompt": "Edit the first attached 3D render. Change only the surface finish and shading so it matches the second attached 3D render exactly: a soft matte, clay-like toy finish, like a hand-painted soft-touch vinyl or clay figure, with broad soft diffuse shading, gentle ambient occlusion in the folds, a soft rim light, and no glossy shine: no sharp specular highlights, no wet or plastic look, no bright reflections on the skin, hair or clothes. The skin is soft and matte with only a faint broad sheen; the hair is matte clumps with at most a soft, low-contrast sheen; the cloth reads as soft matte fabric and the belt as matte leather; only the gold circlet keeps a soft metallic sheen. Keep the colours as they are, just as rich, with the same warm soft studio light from the front left. The second attached render only shows the target shading and finish: do not copy its character, hair, crown, costume, colours, pose or proportions. Do not move, turn or rotate the camera: keep the exact same front view. Keep everything else exactly the same: the same 3D model, shapes, proportions, A-pose, hair, circlet, tunic, belt, trousers, boots, the smooth featureless face with the small nose, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the first attached 3D render. Change only the surface finish and shading so it matches the second attached 3D render exactly: a soft matte, clay-like toy finish, like a hand-painted soft-touch vinyl or clay figure, with broad soft diffuse shading, gentle ambient occlusion in the folds, a soft rim light, and no glossy shine: no sharp specular highlights, no wet or plastic look, no bright reflections on the skin, hair or clothes. The skin is soft and matte with only a faint broad sheen; the hair is matte clumps with at most a soft, low-contrast sheen; the cloth reads as soft matte fabric and the belt as matte leather; only the gold circlet keeps a soft metallic sheen. Keep the colours as they are, just as rich, with the same warm soft studio light from the front left. The second attached render only shows the target shading and finish: do not copy its character, hair, crown, costume, colours, pose or proportions. Do not move, turn or rotate the camera: keep the exact same front view. Keep everything else exactly the same: the same 3D model, shapes, proportions, A-pose, hair, circlet, tunic, belt, trousers, boots, the smooth featureless face with the small nose, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a2802e-0421-7382-ab1a-63cfa1df1aea",
+      "01a2802e-0716-7222-8686-7e2b6721b488"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-base-battle-04-3d-front-v1.png",
+      "assetId": "01a2802e-0421-7382-ab1a-63cfa1df1aea"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-battle-04-3d-front-v1.png",
+      "assetId": "01a2802e-0716-7222-8686-7e2b6721b488"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a2802e-09a7-7f90-82e4-d9e493f570db",
+    "format": "png"
+  }
+}

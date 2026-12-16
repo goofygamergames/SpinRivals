@@ -1,0 +1,8 @@
+{"event":"uploaded","assetId":"01a2802e-0421-7382-ab1a-63cfa1df1aea","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-04-3d-front-v1.png"}
+{"event":"uploaded","assetId":"01a2802e-0716-7222-8686-7e2b6721b488","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-battle-04-3d-front-v1.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a2802e-09a7-7f90-82e4-d9e493f570db"],"outputTypes":[null]}
+{"event":"status","jobId":"01a2802e-09a7-7f90-82e4-d9e493f570db","state":"Waiting"}
+{"event":"status","jobId":"01a2802e-09a7-7f90-82e4-d9e493f570db","state":"Done"}
+{"event":"done","jobId":"01a2802e-09a7-7f90-82e4-d9e493f570db","assetId":"01a2802f-0d4d-70a9-b8dc-0914d8b0cfa7","pointsCost":13,"bytes":3953851,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-04-3d-front-matte-v2.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-04-3d-front-matte-v2.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":305754,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"4578140b74ff9f51db82c6a3ae5ab489","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

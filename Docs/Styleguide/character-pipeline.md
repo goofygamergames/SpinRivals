@@ -21,12 +21,18 @@ the inputs are in *Characters* (avatar prompts 8–10).
 | Faceless 3D model, approved | Avatar prompt 10 (or the multi-view route) | `ruler-tarn/g017` |
 | Expression sheet, approved | Avatar prompt 9 | `ruler-tarn/g015` |
 
+**Same material on every model (2026-12-16).** Tripo 3.1 Multi-View writes its own roughness map, often glossy
+(`ruler-base/g008`: median 0.41), while Tripo P2 gave Tarn a flat roughness 0.9. Before the Mixamo or Unity step,
+give every model Tarn's material: roughness 0.9, metallic 0, ORM map removed, normal map kept (free, Blender in
+background mode; `ruler-base/g009`). In Unity the `SpinRivals/Character` shader uses one smoothness for every
+character anyway; this keeps the review viewer and Mixamo previews consistent too.
+
 ### 1. Rig (Mixamo)
 
 **One Mixamo rig for every battle ruler (2026-12-16, Jelmer).** Long cloth and hair confuse Mixamo's
 auto-skinning, so the Mixamo step is done once, on a neutral **base ruler** (`ruler-base`): battle
 proportions, A-pose, arms clear of the body, legs apart, fitted tunic and trousers, short hair, no cape, gown
-or long hair. Upload: `SourceAssets/Characters/Base/Mixamo/base-battle-for-mixamo.zip` (model `ruler-base/g004`).
+or long hair. Upload: `SourceAssets/Characters/Base/Mixamo/base-battle-for-mixamo.zip` (model `ruler-base/g009`).
 Every other battle ruler then gets the base skeleton in Blender instead of its own Mixamo run: fit the base
 skeleton to the ruler (scale to its height, move the shoulder, elbow, wrist, hip, knee and ankle joints onto it),
 copy the skin weights from the base mesh onto the ruler's mesh, and fix long cloth with `<Name>_Skin.json`
