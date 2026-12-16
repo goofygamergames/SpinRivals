@@ -111,7 +111,9 @@ from `fromBones` to `toBone`: all of it above `fullAbove` (fraction of the heigh
 left on the legs towards the hem. Tarn: grey fur (saturation ≤ 0.08, value 0.12–0.85), 5 % of the height
 behind the hips, thighs and shins → Hips, full above 0.40, 10 % kept at the hem: 715 vertices. The darker fur
 tips at the hem fell under a first value floor of 0.25 and kept swinging as a spike. **Check:** the walk from
-the side and the back: the cloak hangs from the hips, no legs through it.
+the side and the back: the cloak hangs from the hips, no legs through it. Rule options added for Tarn's nose model: `frontOfHips` (pick
+vertices in front of the hips instead of behind), `maxHalfWidth` and `minAbove` (limit a rule sideways and in height),
+and `smoothFur` / `smoothMaxSaturation` at the top level (see *Borrowing a rig inside Unity* above).
 
 ### 3. Face atlas (local script, free)
 
@@ -203,3 +205,4 @@ walk is sampled straight onto the bones for the same reason. Register a contact 
 | Tarn battle, 4 | Mixamo FBX, avatar auto-mapped by Unity | as run 3 | `g021` with `--eye-pull 0.035` (`g025`); regenerated sheet `g024` failed | Mixamo walk loops on the prefab (`g026`) | Jelmer on run 3: "very close", eyes too far apart. Cloak hem stretches with the legs in the walk (Mixamo auto-skin) |
 | Tarn battle, 5 | as run 4 | as run 4 | as run 4 | cloak re-weighted to the hips at import (`g027`) | Jelmer: fix the cloak stretching in the walk |
 | Tarn battle, 6 (nose) | borrowed from Tarn battle in Unity (`CharacterRigTransfer`), nearest donor vertex 2.4 cm mean | 239 polygons, same placement as run 2 | no-nose sheet `g032`, cut `g033` | prefab `Tarn_Battle_Nose` next to `Tarn_Battle` (`g034`) | Sculpted nose model `g031`; faces and walk work; cloak hem follows the trailing leg a little |
+| Tarn battle, 7 (nose) | as run 6 | as run 6 | as run 6 | `Tarn_Battle_Nose_Skin.json`: cloak rule, front-flap rule, fur weights smoothed (`g035`) | Jelmer: fix the cloak hem; the spikes between and behind the legs are gone |
