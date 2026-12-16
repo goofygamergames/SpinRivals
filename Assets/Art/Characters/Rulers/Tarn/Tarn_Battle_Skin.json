@@ -1,0 +1,21 @@
+{
+ "rules": [
+  {
+   "name": "wolf-pelt cloak off the thighs",
+   "colourMaxSaturation": 0.08,
+   "colourMinValue": 0.12,
+   "colourMaxValue": 0.85,
+   "behindHips": 0.05,
+   "fromBones": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:RightLeg"
+   ],
+   "toBone": "mixamorig:Hips",
+   "fullAbove": 0.4,
+   "hemSpan": 0.35,
+   "keepAtHem": 0.1
+  }
+ ]
+}

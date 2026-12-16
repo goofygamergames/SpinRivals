@@ -67,6 +67,18 @@ the rig so weird", 2026-12-15). Blender is only used to *read* the model; the fa
    triangles it found and where the cell sits. Where a face triangle shows no feature, the skin from the
    albedo shows, so the grown island is invisible.
 
+### 2b. Skin weight fixes (Unity import)
+
+Mixamo's auto-skinning ties long cloth to the legs: Tarn's wolf-pelt cloak was weighted to the thighs and
+stretched out behind every stride (Jelmer, 2026-12-15). The FBX is not touched; `CharacterSkinPostprocessor`
+(`Assets/Scripts/Editor/`) fixes the weights at import from `<Name>_Skin.json` next to the FBX. Each rule picks
+vertices by colour in the albedo (at the vertex's UV0) and by sitting behind the hips, and moves their weight
+from `fromBones` to `toBone`: all of it above `fullAbove` (fraction of the height), with up to `keepAtHem`
+left on the legs towards the hem. Tarn: grey fur (saturation ≤ 0.08, value 0.12–0.85), 5 % of the height
+behind the hips, thighs and shins → Hips, full above 0.40, 10 % kept at the hem: 715 vertices. The darker fur
+tips at the hem fell under a first value floor of 0.25 and kept swinging as a spike. **Check:** the walk from
+the side and the back: the cloak hangs from the hips, no legs through it.
+
 ### 3. Face atlas (local script, free)
 
 ```
@@ -120,7 +132,7 @@ It does, for each character:
 - **Check images** in `Logs/CharacterChecks/<Name>/`: front, three-quarter, side and back; all sixteen faces;
   close-ups from both three-quarter sides; and the **Humanoid default pose** (every muscle at zero, front and
   side), which is where every retargeted animation starts; and the **walk loop**, nine frames from the side
-(the first and last must match) and eight from the front. Posed frames are baked to a plain mesh before
+(the first and last must match) and eight each from the front and the back. Posed frames are baked to a plain mesh before
 rendering: a camera rendered by hand in the Editor doesn't re-skin, so they would show the bind pose, and the
 walk is sampled straight onto the bones for the same reason. Register a contact sheet in Asset Review as
   `--stage unity --kind in-game`.
@@ -155,3 +167,4 @@ walk is sampled straight onto the bones for the same reason. Register a contact 
 | Tarn battle, 2 | Mixamo, 65 bones | 213 polygons, placed from `g007` (`S` 0.225) | 3D-look sheet `g021` (prompt 9 v4) | prefab rebuilt on Unity 6000.7.0f1, avatar valid (`g022`) | No seam in Unity or Blender; whole faces from three-quarter view |
 | Tarn battle, 3 | Mixamo FBX untouched, avatar skeleton rebuilt from its bind pose | mask from 213 polygons, UV1 written at import | `g021`, edge colour bled | one material `SpinRivals/Character` (`g023`) | Jelmer on run 2: rig weird, line still visible. Causes: Blender re-export of the rig plus a stale avatar skeleton in the meta; two materials with different lighting |
 | Tarn battle, 4 | Mixamo FBX, avatar auto-mapped by Unity | as run 3 | `g021` with `--eye-pull 0.035` (`g025`); regenerated sheet `g024` failed | Mixamo walk loops on the prefab (`g026`) | Jelmer on run 3: "very close", eyes too far apart. Cloak hem stretches with the legs in the walk (Mixamo auto-skin) |
+| Tarn battle, 5 | as run 4 | as run 4 | as run 4 | cloak re-weighted to the hips at import (`g027`) | Jelmer: fix the cloak stretching in the walk |

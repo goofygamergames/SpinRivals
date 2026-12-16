@@ -367,6 +367,7 @@ namespace SpinRivals.EditorTools
                         Vector3 c = new Vector3(ch.transform.position.x, b.center.y, ch.transform.position.z);
                         PosedShot($"walk-side-{i:00}.png", c, 90f, bodyDist, 512);
                         if (i < n) PosedShot($"walk-front-{i:00}.png", c, 0f, bodyDist, 512);
+                        if (i < n) PosedShot($"walk-back-{i:00}.png", c, 180f, bodyDist, 512);
                         var probe = new Mesh(); r.BakeMesh(probe, true); var vs = probe.vertices; Object.DestroyImmediate(probe);
                         if (firstVerts == null) firstVerts = vs;
                         float maxMove = 0f; for (int v = 0; v < vs.Length; v++) maxMove = Mathf.Max(maxMove, (vs[v] - firstVerts[v]).magnitude);
