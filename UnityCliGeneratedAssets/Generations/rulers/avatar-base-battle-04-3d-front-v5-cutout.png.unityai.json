@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a28071-ccad-7675-afcf-261eaba5a2fc",
+  "assetId": "01a28072-046d-790a-9b91-a1a06e2fdcba",
+  "pointsCost": 3,
+  "createdAt": "2026-12-16T20:01:28.0988088+00:00",
+  "modelName": "Photoroom Background Removal",
+  "params": {
+    "asset_id": "01a28071-c925-72e8-a8e7-7301d376331e"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "avatar-base-battle-04-3d-front-v5.png",
+      "assetId": "01a28071-c925-72e8-a8e7-7301d376331e"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28071-ccad-7675-afcf-261eaba5a2fc",
+    "format": "png"
+  }
+}
