@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a28043-d8fe-72e9-9991-5cc059ad799b",
+  "assetId": "01a28044-bbb6-7aa8-a808-14505e3a2a7c",
+  "pointsCost": 12,
+  "createdAt": "2026-12-16T19:12:00.9438691+00:00",
+  "prompt": "Edit the attached 3D render. Change only the length of the legs and the torso: make the legs much shorter and the torso a little longer, like a chunky toy figure. Measured from the top of the hair to the soles of the boots: the crotch, where the two legs separate, moves down to exactly one third of the total height above the floor, so the legs are only one third of the height; the tunic and torso stretch down to meet them, with the belt at the middle of the height; the boots stay the same size and the knees sit halfway down the shorter legs. Keep the head, neck, shoulders, arms and hands exactly the same size and shape, and the hands at the same height relative to the hips. Keep the same A-pose with the arms angled down at about 45 degrees away from the body and a clear gap between the legs. Keep everything else exactly the same: the hair, circlet, the smooth featureless face with the small nose, the tunic, belt, trousers, boots, colours, the soft matte clay-like finish, the front view, the whole figure centred and filling about 80 percent of the image height, and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the attached 3D render. Change only the length of the legs and the torso: make the legs much shorter and the torso a little longer, like a chunky toy figure. Measured from the top of the hair to the soles of the boots: the crotch, where the two legs separate, moves down to exactly one third of the total height above the floor, so the legs are only one third of the height; the tunic and torso stretch down to meet them, with the belt at the middle of the height; the boots stay the same size and the knees sit halfway down the shorter legs. Keep the head, neck, shoulders, arms and hands exactly the same size and shape, and the hands at the same height relative to the hips. Keep the same A-pose with the arms angled down at about 45 degrees away from the body and a clear gap between the legs. Keep everything else exactly the same: the hair, circlet, the smooth featureless face with the small nose, the tunic, belt, trousers, boots, colours, the soft matte clay-like finish, the front view, the whole figure centred and filling about 80 percent of the image height, and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a28043-d5e6-7919-8146-a64929864a19"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-base-battle-04-3d-front-v3.png",
+      "assetId": "01a28043-d5e6-7919-8146-a64929864a19"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28043-d8fe-72e9-9991-5cc059ad799b",
+    "format": "png"
+  }
+}

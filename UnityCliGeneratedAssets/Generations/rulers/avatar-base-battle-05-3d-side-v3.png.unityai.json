@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a28045-3876-7028-9efe-077df1d235da",
+  "assetId": "01a28045-fb13-7d5c-97fa-c3d13925288c",
+  "pointsCost": 13,
+  "createdAt": "2026-12-16T19:13:22.3929972+00:00",
+  "prompt": "Edit the first attached 3D render, a true side view from the character's right side. Change only the body proportions so they match the chunky toy figure in the second attached front render exactly, at the same height: a bigger head (one quarter of the total height from the top of the hair to the chin), a short thick neck, broad square shoulders, a sturdy torso and the tunic ending at the hips, the crotch at about three eighths of the height above the floor, short sturdy legs, thicker arms and legs, slightly bigger hands and the same big chunky ankle boots. Do not move, turn or rotate the camera or the character: keep the exact same true side profile facing right, the near arm hanging down along the side with the hand open. Keep the short close-cropped brown hair, the thin gold circlet, the smooth featureless face with only the small nose, the royal-blue tunic, the narrow brown belt, the fitted dark grey trousers, the brown boots, the colours, the soft matte clay-like finish, the whole figure from head to feet filling about 80 percent of the image height, and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the first attached 3D render, a true side view from the character's right side. Change only the body proportions so they match the chunky toy figure in the second attached front render exactly, at the same height: a bigger head (one quarter of the total height from the top of the hair to the chin), a short thick neck, broad square shoulders, a sturdy torso and the tunic ending at the hips, the crotch at about three eighths of the height above the floor, short sturdy legs, thicker arms and legs, slightly bigger hands and the same big chunky ankle boots. Do not move, turn or rotate the camera or the character: keep the exact same true side profile facing right, the near arm hanging down along the side with the hand open. Keep the short close-cropped brown hair, the thin gold circlet, the smooth featureless face with only the small nose, the royal-blue tunic, the narrow brown belt, the fitted dark grey trousers, the brown boots, the colours, the soft matte clay-like finish, the whole figure from head to feet filling about 80 percent of the image height, and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a28045-3198-7a1e-a810-360af57689a3",
+      "01a28045-3578-7e7a-971c-ff69f7db6dbf"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-base-battle-05-3d-side-matte-v2.png",
+      "assetId": "01a28045-3198-7a1e-a810-360af57689a3"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-base-battle-04-3d-front-v3.png",
+      "assetId": "01a28045-3578-7e7a-971c-ff69f7db6dbf"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28045-3876-7028-9efe-077df1d235da",
+    "format": "png"
+  }
+}
