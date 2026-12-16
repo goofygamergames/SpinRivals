@@ -992,7 +992,7 @@ Key points to get right: exactly one [PROP], [VIEW] view only, matching the atta
 
 **Sculpted nose on every battle ruler (2026-12-16, Jelmer):** every battle ruler gets the small sculpted button
 nose of Queen Elara (`ruler-elara` `g023`, `g024`), modelled on the 3D model instead of printed on the face sheet,
-so the expression sheet has no nose and no nostril dots. Add it with one edit pass per view on the faceless front
+so the expression sheet has no nose and no nostril dots (prompt 9 with the nose sentence replaced by "No nose at all ... leave the green between the eyes and the mouth empty": `avatar-tarn-battle-09-expressions-nonose-v5.txt`, `ruler-tarn/g032`). Add it with one edit pass per view on the faceless front
 and on the side, attaching a close-up of Elara's nose as the second image (front and side crops:
 `UnityCliGeneratedAssets/Generations/rulers/elara-nose-ref-front.png`, `elara-nose-ref-side.png`); prompts
 `avatar-base-battle-04-3d-front-nose-v6.txt` and `avatar-tarn-battle-08-3d-side-faceless-nose-v1.txt` (the side
