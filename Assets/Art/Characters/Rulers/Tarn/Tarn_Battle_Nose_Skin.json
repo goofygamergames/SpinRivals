@@ -1,0 +1,42 @@
+{
+ "rules": [
+  {
+   "name": "wolf-pelt cloak off the thighs",
+   "colourMaxSaturation": 0.08,
+   "colourMinValue": 0.12,
+   "colourMaxValue": 0.85,
+   "behindHips": 0.05,
+   "fromBones": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:RightLeg"
+   ],
+   "toBone": "mixamorig:Hips",
+   "fullAbove": 0.4,
+   "hemSpan": 0.35,
+   "keepAtHem": 0.1
+  },
+  {
+   "name": "front fur flap off the thighs",
+   "colourMaxSaturation": 0.08,
+   "colourMinValue": 0.12,
+   "colourMaxValue": 0.9,
+   "frontOfHips": 0.03,
+   "maxHalfWidth": 0.09,
+   "minAbove": 0.2,
+   "fromBones": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:RightLeg"
+   ],
+   "toBone": "mixamorig:Hips",
+   "fullAbove": 0.45,
+   "hemSpan": 0.2,
+   "keepAtHem": 0.2
+  }
+ ],
+ "smoothFur": 4,
+ "smoothMaxSaturation": 0.1
+}

@@ -50,8 +50,12 @@ the FBX root and the model comes in on its side; it is named `<Name>.fbx` with t
 `_Face.json` and `_FaceMask.png` (face polygons found across UV seams by vertex position: Tripo splits the mesh
 there). The skinned renderer keeps the donor's bounds (they are measured from the root bone). **Check** the walk from
 the side: where the new model's cloth hangs lower than the donor's, the hem picks up some leg weight (Tarn's nose
-model, `ruler-tarn/g034`: a strip of the cloak hem follows the trailing leg); add a `_Skin.json` rule for the new model
-if it shows in game.
+model, `ruler-tarn/g034`). A `<Name>_Skin.json` next to the plain model runs after the transfer (same rules as 2b);
+Tarn's nose model needed three things (`g035`): the donor's cloak rule, a rule for the front fur flap (it hung
+between the legs on both thighs and stretched into a spike), and `"smoothFur": 4`, which blends the weights of
+fur-coloured points below the hips with their neighbours: where a rule moved one vertex and not the one next to it,
+the cloak tore open at the shins. Starting the cloak rule at the hips' own depth (`behindHips` 0) caught the grey
+boot trim and was worse. To find what stretches, bake the walk frames and list the edges that grow most.
 
 Mixamo gives the standard 65-bone skeleton (fingers included) that every Mixamo and Humanoid clip fits.
 (The Uthana auto-rig was tried first and dropped on 2026-12-15 in favour of Mixamo.)

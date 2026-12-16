@@ -185,6 +185,19 @@ namespace SpinRivals.EditorTools
             for (int m = 0; m < mats.Length; m++) mats[m] = mat;
             renderer.sharedMaterials = mats;
 
+            // The donor's skin fixes came along with its weights, but where this model's cloth hangs lower than the
+            // donor's, the extra hem took leg weight from the nearest donor vertices: its own _Skin.json fixes that.
+            string skinJson = $"{s.Folder}/{s.Name}_Skin.json";
+            var hipsBone = renderer.bones.FirstOrDefault(t => t && t.name.EndsWith("Hips"));
+            if (File.Exists(skinJson) && hipsBone != null)
+            {
+                var toRoot = inst.transform.worldToLocalMatrix * renderer.transform.localToWorldMatrix;
+                CharacterSkinPostprocessor.ApplyRules(skinJson, $"{s.Folder}/{s.Name}_Albedo.png", mesh, renderer.bones, toRoot,
+                    inst.transform.InverseTransformPoint(hipsBone.position), s.Name);
+                EditorUtility.SetDirty(mesh);
+                AssetDatabase.SaveAssets();
+            }
+
             if (!inst.TryGetComponent(out Animator animator)) animator = inst.AddComponent<Animator>();
             animator.avatar = avatar;
             animator.applyRootMotion = false;
