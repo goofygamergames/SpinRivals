@@ -12,7 +12,10 @@ one expression sheet, 4x4 cells on flat #00FF00 green, in the fixed layout. This
    pixel, alpha unchanged), so texture filtering never pulls black or leftover green into the face edges,
 6. writes the atlas PNG and a JSON report with each cell's feature bounding box.
 
-Usage: python cut_face_sheet.py <sheet.png> <atlas.png> [--size 2048] [--align] [--border 6]
+Usage: python cut_face_sheet.py <sheet.png> <atlas.png> [--size 2048] [--align] [--border 6] [--eye-pull 0.035]
+
+--eye-pull moves the side features of every face (eyes, brows, cheek stripes) towards the centre line by that
+fraction of the cell; nose and mouth stay. Use it when the eyes sit too far apart on the model.
 """
 import argparse
 import json
@@ -98,6 +101,50 @@ def bleed_edges(im, solid=250, steps=24):
     return Image.fromarray(out, "RGBA")
 
 
+def components(alpha, threshold=1):
+    """Label 8-connected shapes where alpha >= THRESHOLD. Returns a label image (0 = empty) and the count."""
+    from collections import deque
+    mask = alpha >= threshold
+    lab = np.zeros(mask.shape, np.int32)
+    h, w = mask.shape
+    count = 0
+    for y0, x0 in zip(*np.nonzero(mask)):
+        if lab[y0, x0]:
+            continue
+        count += 1
+        lab[y0, x0] = count
+        q = deque([(y0, x0)])
+        while q:
+            y, x = q.popleft()
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    ny, nx = y + dy, x + dx
+                    if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not lab[ny, nx]:
+                        lab[ny, nx] = count
+                        q.append((ny, nx))
+    return lab, count
+
+
+def pull_in(cell, frac):
+    """Move the side features of one face towards the centre line by FRAC of the cell width.
+
+    Each connected shape centred left of 40 % of the cell (eye, brow, cheek stripes, tears on that side)
+    moves right, each centred right of 60 % moves left; nose and mouth stay. Image models keep their own
+    eye spacing whatever the prompt or guide says, so the spacing is set here instead."""
+    a = np.asarray(cell).copy()
+    c = a.shape[1]
+    lab, count = components(a[..., 3])
+    out = np.zeros_like(a)
+    d = round(frac * c)
+    for k in range(1, count + 1):
+        ys, xs = np.nonzero(lab == k)
+        mx = xs.mean() / c
+        shift = d if mx < 0.40 else (-d if mx > 0.60 else 0)
+        nx = np.clip(xs + shift, 0, c - 1)
+        out[ys, nx] = a[ys, xs]
+    return Image.fromarray(out, "RGBA")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("sheet")
@@ -105,6 +152,8 @@ def main():
     ap.add_argument("--size", type=int, default=2048)
     ap.add_argument("--border", type=int, default=6)
     ap.add_argument("--align", action="store_true", help="move every face so its centre matches the median")
+    ap.add_argument("--eye-pull", type=float, default=0.0,
+                    help="move the eyes, brows and cheek features of every face this fraction of the cell towards the centre")
     args = ap.parse_args()
 
     size, n = args.size, 4
@@ -119,6 +168,8 @@ def main():
         bd = args.border
         clean = Image.new("RGBA", (c, c), (0, 0, 0, 0))
         clean.paste(cell.crop((bd, bd, c - bd, c - bd)), (bd, bd))
+        if args.eye_pull:
+            clean = pull_in(clean, args.eye_pull)
         cells.append(clean)
         boxes.append(bbox_alpha(clean))
 

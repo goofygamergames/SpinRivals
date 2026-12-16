@@ -21,11 +21,12 @@ namespace SpinRivals.EditorTools
             public string Name;      // file prefix, e.g. "Tarn_Battle"
             public string Folder;    // folder with <Name>.fbx, <Name>_Albedo.png, <Name>_Faces.png
             public float Smoothness;
+            public string AnimationSet; // folder name under Assets/Art/Characters/Animations, e.g. "RulerBattle"
         }
 
         public static readonly Spec[] Characters =
         {
-            new Spec { Name = "Tarn_Battle", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f },
+            new Spec { Name = "Tarn_Battle", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle" },
         };
 
         const string PrefabFolder = "Assets/Prefabs/Characters";
@@ -60,53 +61,23 @@ namespace SpinRivals.EditorTools
             EditorApplication.Exit(code);
         }
 
-        // Mixamo bone -> Unity human bone. Used when the meta has no mapping yet.
-        static readonly (string human, string bone)[] MixamoMap =
-        {
-            ("Hips","Hips"),("Spine","Spine"),("Chest","Spine1"),("UpperChest","Spine2"),("Neck","Neck"),("Head","Head"),
-            ("LeftShoulder","LeftShoulder"),("LeftUpperArm","LeftArm"),("LeftLowerArm","LeftForeArm"),("LeftHand","LeftHand"),
-            ("RightShoulder","RightShoulder"),("RightUpperArm","RightArm"),("RightLowerArm","RightForeArm"),("RightHand","RightHand"),
-            ("LeftUpperLeg","LeftUpLeg"),("LeftLowerLeg","LeftLeg"),("LeftFoot","LeftFoot"),("LeftToes","LeftToeBase"),
-            ("RightUpperLeg","RightUpLeg"),("RightLowerLeg","RightLeg"),("RightFoot","RightFoot"),("RightToes","RightToeBase"),
-        };
-
-        // The avatar's skeleton must be the FBX's own bind pose. A meta left over from an earlier FBX keeps the old
-        // bone positions and Unity then builds a broken avatar ("Avatar Rig Configuration mis-match"). So: import as
-        // Generic, read the bind pose from the model, and write it into the human description before going Human.
+        // The avatar must be built from this FBX. A meta left over from an earlier FBX keeps the old bone positions
+        // ("Avatar Rig Configuration mis-match"), and writing the bind pose in by hand is wrong too: Unity takes the
+        // description's skeleton as the T-pose, so an A-pose bind put every clip's arms 45 degrees too high. So: clear
+        // the description and let Unity auto-map the bones and straighten the pose into a T-pose itself.
         static void RebuildAvatar(ModelImporter importer, string fbx)
         {
             var desc = importer.humanDescription;
+            desc.human = new HumanBone[0];
+            desc.skeleton = new SkeletonBone[0];
+            importer.humanDescription = desc;
             importer.animationType = ModelImporterAnimationType.Generic;
             importer.SaveAndReimport();
-
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
-            var all = model.GetComponentsInChildren<Transform>(true);
-            var names = new HashSet<string>(all.Select(t => t.name));
-
-            var skeleton = new List<SkeletonBone>();
-            foreach (var t in all)
-                skeleton.Add(new SkeletonBone { name = t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale });
-
-            var human = (desc.human ?? new HumanBone[0]).Where(h => names.Contains(h.boneName)).ToList();
-            if (human.Count < MixamoMap.Length)
-            {
-                human.Clear();
-                foreach (var (h, b) in MixamoMap)
-                {
-                    string bone = "mixamorig:" + b;
-                    if (!names.Contains(bone)) continue;
-                    var hb = new HumanBone { humanName = h, boneName = bone };
-                    hb.limit.useDefaultValues = true;
-                    human.Add(hb);
-                }
-            }
-
-            desc.human = human.ToArray();
-            desc.skeleton = skeleton.ToArray();
-            importer.humanDescription = desc;
             importer.animationType = ModelImporterAnimationType.Human;
             importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
             importer.SaveAndReimport();
+            var d = importer.humanDescription;
+            Debug.Log($"[CharacterPrefabBuilder] avatar auto-mapped: {d.human.Length} human bones, {d.skeleton.Length} skeleton bones");
         }
 
         public static GameObject Build(Spec s)
@@ -155,6 +126,8 @@ namespace SpinRivals.EditorTools
 
             if (!inst.TryGetComponent(out Animator animator)) animator = inst.AddComponent<Animator>();
             animator.applyRootMotion = false;
+            if (!string.IsNullOrEmpty(s.AnimationSet))
+                animator.runtimeAnimatorController = BuildAnimationSet(s.AnimationSet, fbx);
             var face = inst.GetComponent<FaceController>() ?? inst.AddComponent<FaceController>();
             var so = new SerializedObject(face);
             so.FindProperty("faceRenderer").objectReferenceValue = renderer;
@@ -167,6 +140,56 @@ namespace SpinRivals.EditorTools
             Object.DestroyImmediate(inst);
             Debug.Log($"[CharacterPrefabBuilder] built {prefabPath}");
             return prefab;
+        }
+
+        const string AnimationRoot = "Assets/Art/Characters/Animations";
+
+        // Mixamo clips (downloaded "without skin") share the 65 mixamorig: bone names, so they use the
+        // character's avatar. They loop and play in place: root rotation and height baked into the pose, and
+        // forward movement dropped because the Animator has root motion off. Returns <Set>.controller with a
+        // Walk state (the default) and one state per clip.
+        static RuntimeAnimatorController BuildAnimationSet(string set, string characterFbx)
+        {
+            string folder = $"{AnimationRoot}/{set}";
+            Avatar avatar = null;
+            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(characterFbx)) if (o is Avatar a) avatar = a;
+            var clips = new List<AnimationClip>();
+            foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { folder }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var mi = (ModelImporter)AssetImporter.GetAtPath(path);
+                mi.animationType = ModelImporterAnimationType.Human;
+                mi.avatarSetup = ModelImporterAvatarSetup.CopyFromOther;
+                mi.sourceAvatar = avatar;
+                mi.importAnimation = true;
+                mi.materialImportMode = ModelImporterMaterialImportMode.None;
+                var src = mi.defaultClipAnimations;
+                foreach (var c in src)
+                {
+                    c.name = Path.GetFileNameWithoutExtension(path);
+                    c.loopTime = true;
+                    c.loopPose = true;
+                    c.lockRootRotation = true; c.keepOriginalOrientation = true;
+                    c.lockRootHeightY = true; c.keepOriginalPositionY = false; c.heightFromFeet = true;
+                    c.lockRootPositionXZ = false;
+                }
+                mi.clipAnimations = src;
+                mi.SaveAndReimport();
+                foreach (var o in AssetDatabase.LoadAllAssetsAtPath(path))
+                    if (o is AnimationClip clip && !clip.name.StartsWith("__preview__")) clips.Add(clip);
+            }
+            string ctrlPath = $"{folder}/{set}.controller";
+            AssetDatabase.DeleteAsset(ctrlPath);
+            var ctrl = UnityEditor.Animations.AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);
+            var sm = ctrl.layers[0].stateMachine;
+            foreach (var clip in clips.OrderBy(c => c.name == "Walking" ? 0 : 1))
+            {
+                var st = sm.AddState(clip.name == "Walking" ? "Walk" : clip.name);
+                st.motion = clip;
+                Debug.Log($"[CharacterPrefabBuilder] {set}: clip {clip.name} {clip.length:0.00}s loop={clip.isLooping} human={clip.isHumanMotion}");
+            }
+            AssetDatabase.SaveAssets();
+            return ctrl;
         }
 
         static void SetupTexture(string path, bool isFaceAtlas)
@@ -263,6 +286,28 @@ namespace SpinRivals.EditorTools
                     Object.DestroyImmediate(tex);
                 }
 
+                // A camera rendered by hand in the Editor does not re-skin the mesh, so a posed or animated frame
+                // would still show the bind pose. Bake the current pose into a plain mesh and render that instead.
+                void PosedShot(string file, Vector3 target, float yaw, float dist, int size)
+                {
+                    var baked = new Mesh();
+                    r.BakeMesh(baked, true);
+                    var go = new GameObject("BakedPose");
+                    SceneManager_Move(go, scene);
+                    go.transform.SetPositionAndRotation(r.transform.position, r.transform.rotation);
+                    go.AddComponent<MeshFilter>().sharedMesh = baked;
+                    var mr = go.AddComponent<MeshRenderer>();
+                    mr.sharedMaterials = r.sharedMaterials;
+                    var mpb = new MaterialPropertyBlock();
+                    r.GetPropertyBlock(mpb, 0);
+                    mr.SetPropertyBlock(mpb, 0);
+                    r.enabled = false;
+                    Shot(file, target, yaw, dist, size);
+                    r.enabled = true;
+                    Object.DestroyImmediate(go);
+                    Object.DestroyImmediate(baked);
+                }
+
                 float bodyDist = b.size.y * 2.1f;
                 Vector3 headPos = head ? new Vector3(head.position.x, Mathf.Lerp(head.position.y, b.max.y, 0.4f), head.position.z) : b.center;
                 float headDist = b.size.y * 0.55f;
@@ -298,9 +343,36 @@ namespace SpinRivals.EditorTools
                     var headBone = anim.GetBoneTransform(HumanBodyBones.Head);
                     Debug.Log($"[CharacterPrefabBuilder] humanoid pose: hips {(hips ? hips.position : Vector3.zero)} head {(headBone ? headBone.position : Vector3.zero)} bounds {smr.bounds}");
                     Vector3 c = hips ? new Vector3(hips.position.x, b.center.y, hips.position.z) : b.center;
-                    Shot("humanoid-pose-front.png", c, 0f, bodyDist, 768);
-                    Shot("humanoid-pose-side.png", c, 90f, bodyDist, 768);
+                    PosedShot("humanoid-pose-front.png", c, 0f, bodyDist, 768);
+                    PosedShot("humanoid-pose-side.png", c, 90f, bodyDist, 768);
                     handler.Dispose();
+                }
+
+                // Walk check: step the Animator through one loop of the default state, side and front strips,
+                // plus the first and last frame from the side to see that the loop closes.
+                if (anim.runtimeAnimatorController != null && anim.runtimeAnimatorController.animationClips.Length > 0)
+                {
+                    var clip = anim.runtimeAnimatorController.animationClips[0];
+                    var smr2 = ch.GetComponentInChildren<SkinnedMeshRenderer>();
+                    smr2.updateWhenOffscreen = true;
+                    // Stepping the Animator by hand in the Editor moves the bones but not the skinning, so the clip is
+                    // sampled straight onto the bones instead (the controller's default state plays this same clip).
+                    const int n = 8;
+                    float step = clip.length / n;
+                    Vector3[] firstVerts = null;
+                    for (int i = 0; i <= n; i++)
+                    {
+                        clip.SampleAnimation(ch, i * step);
+                        var hips = anim.GetBoneTransform(HumanBodyBones.Hips);
+                        Vector3 c = new Vector3(ch.transform.position.x, b.center.y, ch.transform.position.z);
+                        PosedShot($"walk-side-{i:00}.png", c, 90f, bodyDist, 512);
+                        if (i < n) PosedShot($"walk-front-{i:00}.png", c, 0f, bodyDist, 512);
+                        var probe = new Mesh(); r.BakeMesh(probe, true); var vs = probe.vertices; Object.DestroyImmediate(probe);
+                        if (firstVerts == null) firstVerts = vs;
+                        float maxMove = 0f; for (int v = 0; v < vs.Length; v++) maxMove = Mathf.Max(maxMove, (vs[v] - firstVerts[v]).magnitude);
+                        Debug.Log($"[CharacterPrefabBuilder] walk frame {i}: baked mesh max move from frame 0 = {maxMove:0.000}");
+                        Debug.Log($"[CharacterPrefabBuilder] walk t={i * step:0.00}s hips {(hips ? hips.position : Vector3.zero)}");
+                    }
                 }
                 Debug.Log($"[CharacterPrefabBuilder] check images in {outDir}");
             }

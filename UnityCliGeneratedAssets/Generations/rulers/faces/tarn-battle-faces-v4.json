@@ -1,0 +1,250 @@
+{
+ "size": 2048,
+ "cell": 512,
+ "median_centre": [
+  0.5,
+  0.539
+ ],
+ "cells": [
+  {
+   "index": 0,
+   "name": "idle",
+   "bbox": [
+    0.096,
+    0.227,
+    0.906,
+    0.801
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 1,
+   "name": "happy",
+   "bbox": [
+    0.096,
+    0.178,
+    0.906,
+    0.809
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 2,
+   "name": "cheer",
+   "bbox": [
+    0.096,
+    0.168,
+    0.904,
+    0.91
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 3,
+   "name": "smug",
+   "bbox": [
+    0.096,
+    0.182,
+    0.906,
+    0.801
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 4,
+   "name": "gasp",
+   "bbox": [
+    0.098,
+    0.141,
+    0.904,
+    0.871
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 5,
+   "name": "fury",
+   "bbox": [
+    0.096,
+    0.268,
+    0.906,
+    0.852
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 6,
+   "name": "sulk",
+   "bbox": [
+    0.096,
+    0.24,
+    0.904,
+    0.816
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 7,
+   "name": "shrug",
+   "bbox": [
+    0.096,
+    0.273,
+    0.904,
+    0.799
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 8,
+   "name": "blink",
+   "bbox": [
+    0.098,
+    0.242,
+    0.904,
+    0.836
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 9,
+   "name": "wink",
+   "bbox": [
+    0.096,
+    0.227,
+    0.904,
+    0.848
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 10,
+   "name": "determined",
+   "bbox": [
+    0.096,
+    0.305,
+    0.904,
+    0.826
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 11,
+   "name": "worried",
+   "bbox": [
+    0.096,
+    0.246,
+    0.904,
+    0.855
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 12,
+   "name": "crying",
+   "bbox": [
+    0.082,
+    0.273,
+    0.918,
+    0.91
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 13,
+   "name": "dazed",
+   "bbox": [
+    0.098,
+    0.203,
+    0.904,
+    0.891
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 14,
+   "name": "sly_smirk",
+   "bbox": [
+    0.098,
+    0.297,
+    0.904,
+    0.832
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  },
+  {
+   "index": 15,
+   "name": "talk",
+   "bbox": [
+    0.096,
+    0.25,
+    0.904,
+    0.896
+   ],
+   "moved_px": [
+    0,
+    0
+   ],
+   "touches_edge": false
+  }
+ ]
+}

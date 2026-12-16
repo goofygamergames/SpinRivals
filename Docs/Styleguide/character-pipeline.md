@@ -76,9 +76,15 @@ python Tools/Faces/cut_face_sheet.py <approved sheet.png> UnityCliGeneratedAsset
 Scales the sheet to 2048 px, keys the #00FF00 green to transparency, removes the green fringe, clears a thin
 border in each cell, **bleeds colour into the soft and transparent edge pixels** (from two pixels inside the
 solid area, green clamped near edges), and writes a JSON with every cell's feature box (`--align` re-centres
-faces that drifted). Without the bleed, texture filtering pulled black and leftover green into the edges and
+faces that drifted; `--eye-pull 0.035` moves every face's eyes, brows and cheek stripes that fraction of the
+cell towards the centre line, keeping nose and mouth). Without the bleed, texture filtering pulled black and leftover green into the edges and
 the eyes and stripes had a thin green rim in Unity. **Check:** every face in the same place, two nostril dots
-in every cell, no green edge on a skin-coloured background. Copy it to the character folder as `<Name>_Faces.png`.
+in every cell, no green edge on a skin-coloured background.
+
+**Eye spacing is set here, not in the prompt.** On Tarn the eyes read too far apart on the model (Jelmer,
+2026-12-15). A regenerated sheet with a guide whose eye crosses sat closer (`expression-sheet-template-v2.png`,
+35 % and 65 %) and a prompt asking for a gap of three quarters of an eye came out *wider* (`g024`): the image
+model keeps its own spacing. `--eye-pull` moves the features exactly and costs nothing (Tarn: 0.035, `g025`). Copy it to the character folder as `<Name>_Faces.png`.
 
 ### 4. Unity set-up (Editor builder)
 
@@ -98,16 +104,25 @@ It does, for each character:
   face atlas through UV1 where the mask is on, one lighting model, smoothness 0.25. A separate face material
   with its own lighting code showed as a clear line round the face (Jelmer, 2026-12-15); with one material
   there is no boundary to see.
-- **Rig:** the avatar skeleton is rebuilt from the FBX's own bind pose on every build (import as Generic, read
-  the bones, write them into the human description, then Humanoid, avatar from this model, no animation). A
-  meta left from an earlier FBX otherwise keeps the old bone positions and Unity logs
-  `Avatar Rig Configuration mis-match`: the rig then looks wrong in every animation. The log must say
-  `valid=True human=True` and contain no `Rig Error`.
+- **Rig:** the avatar is rebuilt on every build: the human description is cleared, then Humanoid with the
+  avatar from this model, so Unity maps the bones itself (52 for a Mixamo rig) and straightens the pose into
+  its T-pose. A meta left from an earlier FBX otherwise keeps the old bone positions (`Avatar Rig
+  Configuration mis-match`), and writing the A-pose bind into the description by hand made every clip's arms
+  sit 45° too high. The log must say `valid=True human=True` and contain no `Rig Error`.
+- **Animations:** `Spec.AnimationSet` names a folder under `Assets/Art/Characters/Animations/` (Tarn:
+  `RulerBattle`). Its Mixamo clips (downloaded without skin from the same rig, raw files kept in
+  `SourceAssets/Characters/Mixamo/<Set>/`) import as Humanoid with the character's avatar, loop, and play in
+  place (root rotation and height baked; forward movement dropped, since root motion is off). The builder
+  writes `<Set>.controller` with a `Walk` state as the default and puts it on the prefab, so pressing Play shows
+  the walk loop.
 - **Prefab** `Assets/Prefabs/Characters/<Name>.prefab` with an `Animator` (no root motion) and a
   `FaceController` (material index 0).
 - **Check images** in `Logs/CharacterChecks/<Name>/`: front, three-quarter, side and back; all sixteen faces;
   close-ups from both three-quarter sides; and the **Humanoid default pose** (every muscle at zero, front and
-  side), which is where every retargeted animation starts. Register a contact sheet in Asset Review as
+  side), which is where every retargeted animation starts; and the **walk loop**, nine frames from the side
+(the first and last must match) and eight from the front. Posed frames are baked to a plain mesh before
+rendering: a camera rendered by hand in the Editor doesn't re-skin, so they would show the bind pose, and the
+walk is sampled straight onto the bones for the same reason. Register a contact sheet in Asset Review as
   `--stage unity --kind in-game`.
 
 ### 5. Faces in the game
@@ -126,7 +141,7 @@ It does, for each character:
 ### Checks before review
 
 - The rig: Humanoid avatar valid, no `Rig Error` in the log, and the Humanoid default pose looks like the
-  bind pose (head upright, shoulders level, arms and legs untwisted).
+  bind pose (head upright, shoulders level, arms and legs untwisted); in the walk the arms hang and swing.
 - Every face sits inside the face island and lines up with where the eyes and mouth belong.
 - No seam or colour step between the face and the skin around it in the close-ups, and no dark or green rim
   round the eyes, brows, mouth or paint.
@@ -139,3 +154,4 @@ It does, for each character:
 | Tarn battle, 1 | Uthana, 22 bones, 18 credits | 166 polygons, placed by eye (`S` 0.19) | matte sheet `g015` | prefab built (`g020`) | Jelmer: a line between face and body, face too low, flat sticker look; wants Mixamo |
 | Tarn battle, 2 | Mixamo, 65 bones | 213 polygons, placed from `g007` (`S` 0.225) | 3D-look sheet `g021` (prompt 9 v4) | prefab rebuilt on Unity 6000.7.0f1, avatar valid (`g022`) | No seam in Unity or Blender; whole faces from three-quarter view |
 | Tarn battle, 3 | Mixamo FBX untouched, avatar skeleton rebuilt from its bind pose | mask from 213 polygons, UV1 written at import | `g021`, edge colour bled | one material `SpinRivals/Character` (`g023`) | Jelmer on run 2: rig weird, line still visible. Causes: Blender re-export of the rig plus a stale avatar skeleton in the meta; two materials with different lighting |
+| Tarn battle, 4 | Mixamo FBX, avatar auto-mapped by Unity | as run 3 | `g021` with `--eye-pull 0.035` (`g025`); regenerated sheet `g024` failed | Mixamo walk loops on the prefab (`g026`) | Jelmer on run 3: "very close", eyes too far apart. Cloak hem stretches with the legs in the walk (Mixamo auto-skin) |
