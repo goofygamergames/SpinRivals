@@ -971,6 +971,14 @@ Key points to get right: exactly one [PROP], [VIEW] view only, matching the atta
 
 #### Avatar prompt 8: faceless 3D front (edit pass)
 
+**Sculpted nose (2026-12-15, Elara battle first):** Jelmer wants the small nose of the 3D front and side
+(`ruler-elara` `g006`, `g015`) kept on the model instead of drawn on the face sheet. Then the faceless edits remove
+only the printed features (eyes, lashes, eyeshadow, brows, mouth, blush) and keep the nose exactly as it is:
+prompts `avatar-elara-battle-08-3d-front-faceless-nose-v5.txt` (front, `g023`) and
+`avatar-elara-battle-08-3d-side-faceless-nose-v1.txt` (side, `g024`) in `UnityCliGeneratedAssets/Prompts/`, and the
+expression sheet says "no nose, no nostril dots" (prompt 9 v5 below). **Check** the front for light patches at
+cheek and eye height: on `g023` they became a faint ridge across the face of the model (`g027`).
+
 **Prompt version v4 (2026-12-15):** v3 still left a faint nose and eye-socket shape in the shading of the
 matte world head (`ruler-elara-world` `g017`, `g018`, rejected: "still see nose and eye socket
 definition"). v4 asks for a face as smooth as a ping-pong ball, lit like a simple ball, and attaches an
@@ -1012,6 +1020,11 @@ Edit the attached 3D render. Change only the face: remove the small [dent / bump
 ```
 
 #### Avatar prompt 9: expression sheet (one per version, 3D stage)
+
+**Prompt version v5 (2026-12-15):** v4 with the nose removed, for a character whose nose is sculpted on the model:
+"No nose at all: the nose is sculpted on the 3D model, so draw no nose, no nostril dots and no nose shading in any
+cell", repeated in the Key points, and the face details end with "No nose." First run `ruler-elara/g025` (no nose in
+any cell); prompt file `avatar-elara-battle-09-expressions-nonose-v5.txt`.
 
 **Prompt version v4 (2026-12-15), use this one:** the features are rendered in the 3D look of the picked 3D
 front instead of a matte printed decal, after the v3 sheet looked flat and out of style on the 3D head in
@@ -1066,6 +1079,17 @@ points, and check the green around each face with a colour picker before review.
 `avatar-[name]-09-expressions-cut.png`) and check every cell against the template before review.
 
 #### Avatar prompt 10: 3D model (faceless)
+
+**From 2026-12-15 use Tripo 3.1 Multi-View (`model3d-tripo3-1-multiview`) for every avatar model** (Jelmer). Inputs:
+the faceless front (#8), the faceless right side (#8 side edit), its mirror image as the left side (free, exactly
+consistent; a ring or other one-sided detail swaps hands), and the picked 3D back (#6). Cut each out
+(`photoroom-bg-removal`), zero alpha below 16 (the cut-outs leave faint stray pixels), and place all four on one
+1500x2000 transparent canvas with the figure 1700 px tall and the feet on one line (check the four heights match
+first). Keys: `reference_multiview_front`, `_left` (the character's own left side, so she faces the viewer's left),
+`_back`, `_right`; `texture_quality=detailed` costs the same. Quoted 41, charged 66 (`ruler-elara/g027`, 9,740
+triangles). The plugin build 0.1.0-alpha.14 sends only one `--in`: pass the front as `--in`, upload the others first
+and pass their asset ids as `--param reference_multiview_<side>=<id>`. The single-image route below is kept for
+reference.
 
 No text prompt. Cut the grey background out of the picked #8 (`photoroom-bg-removal`), then build the
 model with Tripo P2 (`model3d-tripo-p2`, image to 3D) from the cut-out. File:

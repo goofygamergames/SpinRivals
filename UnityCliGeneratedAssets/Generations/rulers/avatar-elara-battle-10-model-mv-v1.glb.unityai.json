@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a27c92-d955-76c0-8dab-ad2f1c4e64f2",
+  "assetId": "01a27c95-2f16-76b2-b53e-770b627e7e61",
+  "pointsCost": 66,
+  "createdAt": "2026-12-16T02:01:23.1685461+00:00",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "params": {
+    "reference_multiview_left": "01a27c92-6790-70b2-9d06-c59ee189dd93",
+    "reference_multiview_back": "01a27c92-74d8-7da9-9727-36fde2b7d5af",
+    "reference_multiview_right": "01a27c92-81c3-7024-a9c0-20d64e9a1a2f",
+    "texture_quality": "detailed",
+    "reference_multiview_front": "01a27c92-d641-7982-9271-a19ba371c7d4"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "elara-battle-mv-front.png",
+      "assetId": "01a27c92-d641-7982-9271-a19ba371c7d4"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27c92-d955-76c0-8dab-ad2f1c4e64f2",
+    "format": "glb"
+  }
+}

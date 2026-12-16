@@ -371,6 +371,21 @@ three-quarter (`g016`, failed by me), v2 with "do not move, turn or rotate the c
 head solid on the shoulder from every angle, a smooth blank face, and 4K albedo. Cost: 37 edits + 9 cut-outs +
 103 model = 149 credits.
 
+### Queen Elara: sculpted nose and multi-view model (2026-12-15)
+
+Jelmer asked to keep the nose of the 3D front and side (`g006`, `g015`) on the model and build it with Tripo 3.1
+Multi-View from now on. Branch `feature/elara-battle-nose-multiview`. All takes awaiting review.
+
+| Step | Take | Notes |
+|---|---|---|
+| Faceless front keeping the nose (#8, nose v5) | `g023` | Nose kept; soft light patches at cheek and eye height |
+| Faceless right side keeping the nose | `g024` | True side, nose in profile, smooth; mirrored for the left view |
+| Expression sheet, no nose (#9 v5) | `g025` | 16 faces in the 3D look, no nose dots, no grid lines |
+| Face atlas | `g026` | `cut_face_sheet.py --border 10 --eye-pull 0.035` |
+| Model, Tripo 3.1 Multi-View (#10) | `g027` | Front, mirrored left, back `g008`, right; solid all round, nose on the model. Faint ridge across the face at eye level from `g023`'s light patches |
+
+Cost: 112 credits (two edits and the sheet 37, three cut-outs 9, model 66).
+
 ## 5. Full screens
 
 Not written yet. Full screens are assembled from the shared style blocks and the picked element
