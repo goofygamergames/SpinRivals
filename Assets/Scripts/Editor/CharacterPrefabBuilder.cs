@@ -22,11 +22,15 @@ namespace SpinRivals.EditorTools
             public string Folder;    // folder with <Name>.fbx, <Name>_Albedo.png, <Name>_Faces.png
             public float Smoothness;
             public string AnimationSet; // folder name under Assets/Art/Characters/Animations, e.g. "RulerBattle"
+            public string RigDonor;  // optional: a character built earlier in this list whose Mixamo rig this plain model borrows
         }
 
         public static readonly Spec[] Characters =
         {
             new Spec { Name = "Tarn_Battle", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle" },
+            // Tarn with the sculpted nose (ruler-tarn/g031) and the no-nose face atlas (g033): a plain model that borrows
+            // Tarn_Battle's Mixamo rig, avatar and cloak-fixed weights (CharacterRigTransfer).
+            new Spec { Name = "Tarn_Battle_Nose", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle" },
         };
 
         const string PrefabFolder = "Assets/Prefabs/Characters";
@@ -103,6 +107,8 @@ namespace SpinRivals.EditorTools
             if (AssetDatabase.LoadAssetAtPath<Material>(oldFace) != null) AssetDatabase.DeleteAsset(oldFace);
             AssetDatabase.SaveAssets();
 
+            if (!string.IsNullOrEmpty(s.RigDonor)) return BuildWithDonorRig(s, fbx, mat);
+
             // The FBX is the rigged file exactly as Mixamo exported it; CharacterFacePostprocessor adds the face UVs.
             var importer = (ModelImporter)AssetImporter.GetAtPath(fbx);
             importer.importAnimation = false;
@@ -139,6 +145,62 @@ namespace SpinRivals.EditorTools
             var prefab = PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
             Object.DestroyImmediate(inst);
             Debug.Log($"[CharacterPrefabBuilder] built {prefabPath}");
+            return prefab;
+        }
+
+        // A plain model (no rig) that borrows another character's Mixamo rig: the donor FBX stays untouched, its
+        // skeleton, avatar and skin weights are reused, and the new mesh gets the weights in CharacterRigTransfer.
+        static GameObject BuildWithDonorRig(Spec s, string fbx, Material mat)
+        {
+            var donor = System.Array.Find(Characters, c => c.Name == s.RigDonor);
+            if (string.IsNullOrEmpty(donor.Name)) throw new System.Exception($"{s.Name}: rig donor {s.RigDonor} is not in the list");
+            string donorFbx = $"{donor.Folder}/{donor.Name}.fbx";
+
+            var importer = (ModelImporter)AssetImporter.GetAtPath(fbx);
+            importer.importAnimation = false;
+            importer.importCameras = false;
+            importer.importLights = false;
+            importer.importNormals = ModelImporterNormals.Import;
+            importer.materialImportMode = ModelImporterMaterialImportMode.None;
+            importer.animationType = ModelImporterAnimationType.None;
+            importer.isReadable = true;
+            importer.bakeAxisConversion = false;
+            importer.SaveAndReimport();
+
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
+            var donorModel = AssetDatabase.LoadAssetAtPath<GameObject>(donorFbx);
+            var mesh = CharacterRigTransfer.Transfer(model, donorModel, $"{s.Folder}/{s.Name}_Skinned.asset");
+            Avatar avatar = null;
+            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(donorFbx)) if (o is Avatar a) avatar = a;
+            Debug.Log($"[CharacterPrefabBuilder] {s.Name}: rig from {donor.Name}, avatar valid={(avatar != null && avatar.isValid)} human={(avatar != null && avatar.isHuman)}");
+
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(donorModel);
+            PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            inst.name = s.Name;
+            var renderer = inst.GetComponentInChildren<SkinnedMeshRenderer>();
+            renderer.sharedMesh = mesh;
+            // localBounds stay the donor's: they are measured from the root bone, and the body is the same size.
+            renderer.name = $"{s.Name}_Body";
+            var mats = new Material[mesh.subMeshCount];
+            for (int m = 0; m < mats.Length; m++) mats[m] = mat;
+            renderer.sharedMaterials = mats;
+
+            if (!inst.TryGetComponent(out Animator animator)) animator = inst.AddComponent<Animator>();
+            animator.avatar = avatar;
+            animator.applyRootMotion = false;
+            if (!string.IsNullOrEmpty(s.AnimationSet))
+                animator.runtimeAnimatorController = BuildAnimationSet(s.AnimationSet, donorFbx);
+            var face = inst.GetComponent<FaceController>() ?? inst.AddComponent<FaceController>();
+            var so = new SerializedObject(face);
+            so.FindProperty("faceRenderer").objectReferenceValue = renderer;
+            so.FindProperty("faceMaterialIndex").intValue = 0;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            Directory.CreateDirectory(PrefabFolder);
+            string prefabPath = $"{PrefabFolder}/{s.Name}.prefab";
+            var prefab = PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
+            Object.DestroyImmediate(inst);
+            Debug.Log($"[CharacterPrefabBuilder] built {prefabPath} (rig from {donor.Name})");
             return prefab;
         }
 

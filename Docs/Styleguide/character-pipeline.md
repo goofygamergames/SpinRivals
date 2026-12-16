@@ -40,6 +40,19 @@ copy the skin weights from the base mesh onto the ruler's mesh, and fix long clo
 the same for all rulers. The very short or very heavy rulers (Matilde, Barnabus) need the most joint fitting.
 The per-ruler steps below stay as the reference for the base itself.
 
+**Borrowing a rig inside Unity (2026-12-16, Tarn's nose model first).** A plain model of a ruler that already has a
+Mixamo rig can take that rig at the Unity import, with no Blender re-export of the skeleton: give its `Spec` a
+`RigDonor` (`CharacterPrefabBuilder`). `CharacterRigTransfer` matches the two models by their bounds, gives every new
+vertex the weights of the four nearest donor vertices facing the same way (so the donor's `_Skin.json` cloak fix comes
+along), moves the mesh into the donor's mesh space, and the prefab reuses the donor's bones, bind poses and avatar.
+The plain FBX comes from Blender with the transform applied (`bake_space_transform=True`), or its rotation stays on
+the FBX root and the model comes in on its side; it is named `<Name>.fbx` with the usual `_Albedo`, `_Faces`,
+`_Face.json` and `_FaceMask.png` (face polygons found across UV seams by vertex position: Tripo splits the mesh
+there). The skinned renderer keeps the donor's bounds (they are measured from the root bone). **Check** the walk from
+the side: where the new model's cloth hangs lower than the donor's, the hem picks up some leg weight (Tarn's nose
+model, `ruler-tarn/g034`: a strip of the cloak hem follows the trailing leg); add a `_Skin.json` rule for the new model
+if it shows in game.
+
 Mixamo gives the standard 65-bone skeleton (fingers included) that every Mixamo and Humanoid clip fits.
 (The Uthana auto-rig was tried first and dropped on 2026-12-15 in favour of Mixamo.)
 
@@ -185,3 +198,4 @@ walk is sampled straight onto the bones for the same reason. Register a contact 
 | Tarn battle, 3 | Mixamo FBX untouched, avatar skeleton rebuilt from its bind pose | mask from 213 polygons, UV1 written at import | `g021`, edge colour bled | one material `SpinRivals/Character` (`g023`) | Jelmer on run 2: rig weird, line still visible. Causes: Blender re-export of the rig plus a stale avatar skeleton in the meta; two materials with different lighting |
 | Tarn battle, 4 | Mixamo FBX, avatar auto-mapped by Unity | as run 3 | `g021` with `--eye-pull 0.035` (`g025`); regenerated sheet `g024` failed | Mixamo walk loops on the prefab (`g026`) | Jelmer on run 3: "very close", eyes too far apart. Cloak hem stretches with the legs in the walk (Mixamo auto-skin) |
 | Tarn battle, 5 | as run 4 | as run 4 | as run 4 | cloak re-weighted to the hips at import (`g027`) | Jelmer: fix the cloak stretching in the walk |
+| Tarn battle, 6 (nose) | borrowed from Tarn battle in Unity (`CharacterRigTransfer`), nearest donor vertex 2.4 cm mean | 239 polygons, same placement as run 2 | no-nose sheet `g032`, cut `g033` | prefab `Tarn_Battle_Nose` next to `Tarn_Battle` (`g034`) | Sculpted nose model `g031`; faces and walk work; cloak hem follows the trailing leg a little |
