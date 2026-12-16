@@ -21,7 +21,7 @@ Rules for any AI agent that reads this style guide.
   concept, the 2D turnaround as three separate images (front, side, back), one 2D sheet per prop (weapon, helmet, shield…), then 3D front, side and
   back as separate prompts, and 3D views of every prop; avatars add the faceless 3D front, the expression
   sheet and the faceless 3D model (prompts 8–10: the face is a texture, never part of the model). After
-  that, rigging, the face UV island and the Unity set-up follow `character-pipeline.md`. Fill every bracket. Units use the unit
+  that, rigging, the face mask and the Unity set-up follow `character-pipeline.md`. Fill every bracket. Units use the unit
   style blocks and templates (sections 3–5); ruler avatars use the higher-detail ones in section 7.
 - Tested prompts go in `prompt-library.md` with a results log; picked images go in `images/` and
   are registered in `reference-images.md`.

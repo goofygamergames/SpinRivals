@@ -8,7 +8,9 @@ one expression sheet, 4x4 cells on flat #00FF00 green, in the fixed layout. This
 3. clears a thin border inside every cell (nothing may bleed into the next cell when mip-mapped),
 4. optionally re-centres every face on the guide (--align): the features of each cell are moved so their
    bounding box centre sits at the same place in every cell (the median of all cells, or the guide),
-5. writes the atlas PNG and a JSON report with each cell's feature bounding box.
+5. bleeds colour into the soft and transparent edge pixels (each takes the colour of the nearest solid
+   pixel, alpha unchanged), so texture filtering never pulls black or leftover green into the face edges,
+6. writes the atlas PNG and a JSON report with each cell's feature bounding box.
 
 Usage: python cut_face_sheet.py <sheet.png> <atlas.png> [--size 2048] [--align] [--border 6]
 """
@@ -17,6 +19,7 @@ import json
 import statistics
 import sys
 
+import numpy as np
 from PIL import Image
 
 NAMES = [
@@ -53,6 +56,46 @@ def key_green(im):
 def bbox_alpha(cell, threshold=40):
     a = cell.split()[3].point(lambda v: 255 if v > threshold else 0)
     return a.getbbox()
+
+
+def bleed_edges(im, solid=250, steps=24):
+    """Give every pixel with alpha < SOLID the colour of the nearest solid pixel (alpha is kept).
+
+    Soft key edges keep a trace of green and fully transparent pixels are black; bilinear and mip filtering
+    mixes both into the visible edge as a dark or green rim on the character. Grows the solid colour outwards
+    STEPS pixels, averaging the known neighbours each step."""
+    a = np.asarray(im.convert("RGBA")).astype(np.float32)
+    rgb, alpha = a[..., :3].copy(), a[..., 3]
+    known = alpha >= solid
+    # The outer ring of "solid" pixels still carries spill: take colour only from pixels 2 px further in,
+    # and clamp green to max(red, blue) near the edge (face features have no real green).
+    for _ in range(2):
+        k = known.copy()
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            k &= np.roll(np.roll(known, dy, 0), dx, 1)
+        known = k
+    edge = ~known
+    for _ in range(3):
+        edge = edge | np.roll(edge, 1, 0) | np.roll(edge, -1, 0) | np.roll(edge, 1, 1) | np.roll(edge, -1, 1)
+    rgb[..., 1] = np.where(edge, np.minimum(rgb[..., 1], np.maximum(rgb[..., 0], rgb[..., 2])), rgb[..., 1])
+    rgb[~known] = 0
+    for _ in range(steps):
+        acc = np.zeros_like(rgb)
+        cnt = np.zeros(known.shape, np.float32)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if dx == 0 and dy == 0:
+                    continue
+                k = np.roll(np.roll(known, dy, 0), dx, 1)
+                acc += np.roll(np.roll(rgb, dy, 0), dx, 1) * k[..., None]
+                cnt += k
+        new = (~known) & (cnt > 0)
+        if not new.any():
+            break
+        rgb[new] = acc[new] / cnt[new][:, None]
+        known = known | new
+    out = np.dstack([rgb, alpha]).clip(0, 255).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
 
 
 def main():
@@ -100,6 +143,7 @@ def main():
             "touches_edge": bool(b and (b[0] <= args.border + 1 or b[1] <= args.border + 1
                                         or b[2] >= c - args.border - 1 or b[3] >= c - args.border - 1)),
         })
+    out = bleed_edges(out)
     out.save(args.atlas)
     with open(args.atlas.rsplit(".", 1)[0] + ".json", "w") as f:
         json.dump(report, f, indent=1)

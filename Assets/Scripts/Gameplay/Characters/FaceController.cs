@@ -15,7 +15,7 @@ namespace SpinRivals.Characters
         [Tooltip("The renderer with the face material (the skinned body mesh).")]
         [SerializeField] Renderer faceRenderer;
         [Tooltip("Index of the face material slot on that renderer.")]
-        [SerializeField] int faceMaterialIndex = 1;
+        [SerializeField] int faceMaterialIndex = 0;
         [SerializeField] FaceExpression defaultExpression = FaceExpression.Idle;
 
         [Header("Blink")]

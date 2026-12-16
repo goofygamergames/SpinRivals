@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tarn_Battle
       objectReference: {fileID: 0}
+    - target: {fileID: 4331710931774510633, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9ae37715935202b4e9127ffa200be92d, type: 2}
     - target: {fileID: 5866666021909216657, guid: 569e42d0a7853e7478db4c8777c21c9b, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
@@ -82,7 +86,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpinRivals.Characters.FaceController
   faceRenderer: {fileID: 8582271911925120972}
-  faceMaterialIndex: 1
+  faceMaterialIndex: 0
   defaultExpression: 0
   autoBlink: 1
   blinkInterval: {x: 2.5, y: 5.5}

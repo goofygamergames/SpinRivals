@@ -1,0 +1,6 @@
+{
+  "comment": "Where the face cell sits, as fractions of the model's height (feet at 0). Measured from the faced 3D front ruler-tarn/g007; see Docs/Styleguide/character-pipeline.md.",
+  "centreX": 0.0,
+  "centreY": 0.7971,
+  "size": 0.2251
+}

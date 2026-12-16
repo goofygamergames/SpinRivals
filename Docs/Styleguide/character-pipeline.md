@@ -10,7 +10,7 @@ status: draft
 **Updated:** 2026-12-15
 
 How an approved avatar gets from its faceless 3D model and expression sheet to a prefab in Unity: rig,
-face UV island, face atlas, import and set-up. Written from the first run on Chief Tarn Wolfmantle's battle
+face mask, face atlas, import and set-up. Written from the first run on Chief Tarn Wolfmantle's battle
 version (`ruler-tarn`); the other avatars follow once Jelmer has approved the pilot. The prompts that make
 the inputs are in *Characters* (avatar prompts 8–10).
 
@@ -35,33 +35,37 @@ Mixamo gives the standard 65-bone skeleton (fingers included) that every Mixamo 
    `<name>-for-unity.fbx`.
 3. **Check** in Blender: 65 `mixamorig:` bones, the mesh unchanged (same face count, smooth shading, `UVMap`).
 
-### 2. Face UV island and material slot (Blender, through the Blender MCP)
+### 2. Face mask and placement (Blender reads, Unity writes)
 
-Done on the Mixamo FBX, so the rig is never touched. The body's own UV map stays as it is.
+**The Mixamo FBX goes into Unity exactly as downloaded.** Re-exporting it from Blender changes the bone
+orientations, and the Humanoid avatar then retargets badly (tipped head, twisted limbs: Jelmer's "why is
+the rig so weird", 2026-12-15). Blender is only used to *read* the model; the face is added at import.
 
-1. Import the FBX into the open scene (never `read_factory_settings`: it also stops the MCP server).
+1. Import the FBX into the open Blender scene (never `read_factory_settings`: it also stops the MCP server).
 2. **Find the face polygons** in world space (the model faces −Y in Blender): polygons above the shoulders,
    facing forward (world normal Y below −0.15), within 0.2 m of the centre line, whose albedo at the polygon
-   centre is skin. Keep the largest connected piece (drops ears and neck), then fill holes.
-3. **Place the face from the faced 3D front** (avatar prompt 4, `g007` for Tarn): the faceless front (#8) has
+   centre is skin. Keep the largest connected piece (drops ears and neck), fill holes, then **grow three
+   polygon rings** into anything facing forward or sideways (world normal Y below 0.25) that projects into the
+   face cell: the features reach the cell edges, and without the extra rings the far eye and the cheek stripes
+   were cut off in a three-quarter view. Tarn: 128 → 213 polygons.
+3. **Export the face polygons' UV0 outlines** as JSON (`SourceAssets/Characters/<Ruler>/<name>-face-polys-uv0.json`)
+   and turn them into the face mask:
+
+   ```
+   python Tools/Faces/face_mask_from_uv.py <polys.json> Assets/Art/Characters/Rulers/<Ruler>/<Name>_FaceMask.png --size 1024 --grow 2
+   ```
+4. **Place the face from the faced 3D front** (avatar prompt 4, `g007` for Tarn): the faceless front (#8) has
    the same framing and the model was built from it, so measure the eye centres and the mouth in the faced
-   front against the bare-skin face area of #8, and carry the same fractions to the model's face area. The
-   cell square `S` follows from the eye spacing (eyes at 32 % and 68 % of the cell), and the cell centre sits
-   `0.06 S` below the eye line (eyes at 44 % from the top). Tarn (1 m tall): eyes at z 0.810, `S = 0.225`,
-   centre `(−0.002, 0.797)`. The first try was placed by eye and sat too low and too small (Jelmer,
-   2026-12-15).
-4. **Second UV map `FaceUV`** on every loop: an orthographic projection from the front,
-   `u = (x − cx) / S + 0.5`, `v = (z − cz) / S + 0.5`.
-5. **Material slot `<Name>_Face`** for the face polygons; the rest keep `<Name>_Body`.
-6. **Grow the island** three polygon rings into anything facing forward or sideways (world normal Y below
-   0.25) whose projected UV lies in the cell: the features reach the cell edges, and with the bare-skin island
-   alone the far eye and cheek stripes were cut off in a three-quarter view. Where there is no feature the face
-   material shows the body albedo, so the bigger island is invisible. Tarn: 128 → 213 polygons.
-7. **Preview in Blender** with the same roughness as the body material (a different roughness shows as a
-   line round the face). Check idle and crying from the front and both three-quarter sides.
-8. **Export** `Assets/Art/Characters/Rulers/<Ruler>/<Name>.fbx` (selected armature and mesh, FBX scale all,
-   forward −Z, up Y, no leaf bones, no animation, smoothing off so the file's normals are used), save the
-   albedo next to it as `<Name>_Albedo.png`, and save the scene as `SourceAssets/Characters/<Ruler>/<name>.blend`.
+   front against the bare-skin face area of #8, and carry the same fractions to the model. The cell square `S`
+   follows from the eye spacing (eyes at 32 % and 68 % of the cell), and the cell centre sits `0.06 S` below
+   the eye line. Write it, as fractions of the model's height, to `<Name>_Face.json` next to the FBX:
+   `{"centreX": 0.0, "centreY": 0.7971, "size": 0.2251}` for Tarn. The first try was placed by eye and sat too
+   low and too small (Jelmer, 2026-12-15).
+5. **Import script** `CharacterFacePostprocessor` (`Assets/Scripts/Editor/`) runs whenever the FBX, the JSON
+   or the mask changes: it projects every vertex from the front into the cell and writes UV1 =
+   (u, v, face mask), where the mask is read at each triangle's UV0 centre. The log line says how many face
+   triangles it found and where the cell sits. Where a face triangle shows no feature, the skin from the
+   albedo shows, so the grown island is invisible.
 
 ### 3. Face atlas (local script, free)
 
@@ -70,32 +74,41 @@ python Tools/Faces/cut_face_sheet.py <approved sheet.png> UnityCliGeneratedAsset
 ```
 
 Scales the sheet to 2048 px, keys the #00FF00 green to transparency, removes the green fringe, clears a thin
-border in each cell, and writes a JSON with every cell's feature box (`--align` re-centres faces that drifted).
-**Check:** every face in the same place, two nostril dots in every cell, no green edge. Copy it to the
-character folder as `<Name>_Faces.png`.
+border in each cell, **bleeds colour into the soft and transparent edge pixels** (from two pixels inside the
+solid area, green clamped near edges), and writes a JSON with every cell's feature box (`--align` re-centres
+faces that drifted). Without the bleed, texture filtering pulled black and leftover green into the edges and
+the eyes and stripes had a thin green rim in Unity. **Check:** every face in the same place, two nostril dots
+in every cell, no green edge on a skin-coloured background. Copy it to the character folder as `<Name>_Faces.png`.
 
 ### 4. Unity set-up (Editor builder)
 
 Add the character to `CharacterPrefabBuilder.Characters` (`Assets/Scripts/Editor/`), then run
-**Spin Rivals ▸ Characters ▸ Build All Character Prefabs**, or in batch mode:
+**Spin Rivals ▸ Characters ▸ Build All Character Prefabs**, or in batch mode (with the project closed in the
+Editor; delete the old log first, its lines can look like a pass):
 
 ```
-unity run . -- -executeMethod SpinRivals.EditorTools.CharacterPrefabBuilder.BuildAllBatch
+unity run --editor-version 6000.7.0f1 --log-file Logs/character-build.log --no-tail . -- -executeMethod SpinRivals.EditorTools.CharacterPrefabBuilder.BuildAllBatch
 ```
 
 It does, for each character:
 
 - **Textures:** albedo and face atlas at 2048 max, mip maps, high-quality compression; the atlas keeps its
   alpha (alpha is transparency) and clamps.
-- **Materials** next to the FBX: `<Name>_Body` (URP Lit, albedo, smoothness 0.25) and `<Name>_Face`
-  (`SpinRivals/Character Face`: the same albedo through UV0, the face atlas through UV1, the same smoothness,
-  so face and body light the same and meet with no seam). The FBX's two material slots are remapped to them.
-- **Rig:** Humanoid, avatar from this model, no animation imported. The log says `valid=True human=True`.
-- **Prefab** `Assets/Prefabs/Characters/<Name>.prefab` (a variant of the FBX) with an `Animator` (no root
-  motion) and a `FaceController` pointing at the skinned mesh and the face slot.
-- **Check images** (Spin Rivals ▸ Characters ▸ Capture Check Images, or the batch run): front,
-  three-quarter, side and back, plus all sixteen faces, in `Logs/CharacterChecks/<Name>/`. Register a
-  contact sheet in Asset Review as `--stage unity --kind in-game`.
+- **One material** `<Name>_Body` with shader `SpinRivals/Character` on the whole mesh: albedo through UV0, the
+  face atlas through UV1 where the mask is on, one lighting model, smoothness 0.25. A separate face material
+  with its own lighting code showed as a clear line round the face (Jelmer, 2026-12-15); with one material
+  there is no boundary to see.
+- **Rig:** the avatar skeleton is rebuilt from the FBX's own bind pose on every build (import as Generic, read
+  the bones, write them into the human description, then Humanoid, avatar from this model, no animation). A
+  meta left from an earlier FBX otherwise keeps the old bone positions and Unity logs
+  `Avatar Rig Configuration mis-match`: the rig then looks wrong in every animation. The log must say
+  `valid=True human=True` and contain no `Rig Error`.
+- **Prefab** `Assets/Prefabs/Characters/<Name>.prefab` with an `Animator` (no root motion) and a
+  `FaceController` (material index 0).
+- **Check images** in `Logs/CharacterChecks/<Name>/`: front, three-quarter, side and back; all sixteen faces;
+  close-ups from both three-quarter sides; and the **Humanoid default pose** (every muscle at zero, front and
+  side), which is where every retargeted animation starts. Register a contact sheet in Asset Review as
+  `--stage unity --kind in-game`.
 
 ### 5. Faces in the game
 
@@ -112,9 +125,11 @@ It does, for each character:
 
 ### Checks before review
 
-- The rig: joints inside the mesh; Humanoid avatar valid.
+- The rig: Humanoid avatar valid, no `Rig Error` in the log, and the Humanoid default pose looks like the
+  bind pose (head upright, shoulders level, arms and legs untwisted).
 - Every face sits inside the face island and lines up with where the eyes and mouth belong.
-- No seam or colour step between the face and the skin around it, in Unity's light.
+- No seam or colour step between the face and the skin around it in the close-ups, and no dark or green rim
+  round the eyes, brows, mouth or paint.
 - All sixteen faces swap in the check images; the body has no pink (missing shader) material.
 
 ### Pilot results
@@ -123,3 +138,4 @@ It does, for each character:
 |---|---|---|---|---|---|
 | Tarn battle, 1 | Uthana, 22 bones, 18 credits | 166 polygons, placed by eye (`S` 0.19) | matte sheet `g015` | prefab built (`g020`) | Jelmer: a line between face and body, face too low, flat sticker look; wants Mixamo |
 | Tarn battle, 2 | Mixamo, 65 bones | 213 polygons, placed from `g007` (`S` 0.225) | 3D-look sheet `g021` (prompt 9 v4) | prefab rebuilt on Unity 6000.7.0f1, avatar valid (`g022`) | No seam in Unity or Blender; whole faces from three-quarter view |
+| Tarn battle, 3 | Mixamo FBX untouched, avatar skeleton rebuilt from its bind pose | mask from 213 polygons, UV1 written at import | `g021`, edge colour bled | one material `SpinRivals/Character` (`g023`) | Jelmer on run 2: rig weird, line still visible. Causes: Blender re-export of the rig plus a stale avatar skeleton in the meta; two materials with different lighting |

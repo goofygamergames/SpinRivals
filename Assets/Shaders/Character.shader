@@ -1,15 +1,15 @@
-// Spin Rivals: the face material of an avatar.
-// The faceless model's face polygons have their own material slot and a second UV set (UV1, "FaceUV"),
-// projected from the front so 0..1 covers one cell of the expression atlas. This shader draws the body's
-// painted albedo (UV0, so the skin matches the body with no seam) and lays the chosen cell of the 4x4 face
-// atlas (UV1) on top, then lights it like URP Lit so it matches the body material.
+// Spin Rivals: the one material of an avatar, body and face together.
+// UV0 is the body's painted albedo. UV1 (written at import by CharacterFacePostprocessor) holds the face
+// projection: xy = position in the face cell (0..1), z = face mask (1 on the face polygons, 0 elsewhere).
+// The chosen cell of the 4x4 face atlas is laid over the albedo where the mask is on, before lighting, so the
+// face and the skin around it are lit by exactly the same code: there is no material boundary and no seam.
 // The cell is picked per renderer with a MaterialPropertyBlock (_FaceCell), see FaceController.
-Shader "SpinRivals/Character Face"
+Shader "SpinRivals/Character"
 {
     Properties
     {
-        [MainTexture] _BaseMap("Body Albedo (UV0)", 2D) = "white" {}
-        [MainColor] _BaseColor("Body Tint", Color) = (1, 1, 1, 1)
+        [MainTexture] _BaseMap("Albedo (UV0)", 2D) = "white" {}
+        [MainColor] _BaseColor("Tint", Color) = (1, 1, 1, 1)
         [NoScaleOffset] _FaceAtlas("Face Atlas (UV1)", 2D) = "black" {}
         _FaceCell("Face Cell", Range(0, 15)) = 0
         _FaceGrid("Atlas Grid (columns, rows)", Vector) = (4, 4, 0, 0)
@@ -21,6 +21,23 @@ Shader "SpinRivals/Character Face"
     SubShader
     {
         Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" }
+
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+        TEXTURE2D(_BaseMap);   SAMPLER(sampler_BaseMap);
+        TEXTURE2D(_FaceAtlas); SAMPLER(sampler_FaceAtlas);
+
+        CBUFFER_START(UnityPerMaterial)
+            float4 _BaseMap_ST;
+            half4 _BaseColor;
+            float _FaceCell;
+            float4 _FaceGrid;
+            float _FaceInset;
+            half _Smoothness;
+            half _Metallic;
+        CBUFFER_END
+        ENDHLSL
 
         Pass
         {
@@ -40,28 +57,14 @@ Shader "SpinRivals/Character Face"
             #pragma multi_compile_fog
             #pragma multi_compile_instancing
 
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-
-            TEXTURE2D(_BaseMap);   SAMPLER(sampler_BaseMap);
-            TEXTURE2D(_FaceAtlas); SAMPLER(sampler_FaceAtlas);
-
-            CBUFFER_START(UnityPerMaterial)
-                float4 _BaseMap_ST;
-                half4 _BaseColor;
-                float _FaceCell;
-                float4 _FaceGrid;
-                float _FaceInset;
-                half _Smoothness;
-                half _Metallic;
-            CBUFFER_END
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
                 float3 normalOS   : NORMAL;
                 float2 uv0        : TEXCOORD0;
-                float2 uv1        : TEXCOORD1;
+                float3 uv1        : TEXCOORD1;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -69,7 +72,7 @@ Shader "SpinRivals/Character Face"
             {
                 float4 positionCS : SV_POSITION;
                 float2 uv0        : TEXCOORD0;
-                float2 uv1        : TEXCOORD1;
+                float3 uv1        : TEXCOORD1;
                 float3 positionWS : TEXCOORD2;
                 float3 normalWS   : TEXCOORD3;
                 half   fogFactor  : TEXCOORD4;
@@ -94,11 +97,12 @@ Shader "SpinRivals/Character Face"
             half4 Frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i);
-                half4 body = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv0) * _BaseColor;
+                half3 albedo = (SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv0) * _BaseColor).rgb;
 
-                // One cell of the atlas: column-major left to right, top row first (cell 0 = top left).
-                float2 f = i.uv1;
+                // The face: one cell of the atlas (cell 0 = top left, left to right, top row first).
+                float2 f = i.uv1.xy;
                 float inside = step(0.0, f.x) * step(f.x, 1.0) * step(0.0, f.y) * step(f.y, 1.0);
+                float mask = saturate(i.uv1.z * 2.0 - 0.5); // sharpen the per-vertex mask
                 float cols = max(1.0, _FaceGrid.x);
                 float rows = max(1.0, _FaceGrid.y);
                 float cell = round(_FaceCell);
@@ -106,14 +110,13 @@ Shader "SpinRivals/Character Face"
                 float row = floor(cell / cols);
                 float2 fc = clamp(f, _FaceInset, 1.0 - _FaceInset);
                 float2 atlasUV = float2((col + fc.x) / cols, (rows - 1.0 - row + fc.y) / rows);
-                // Gradients from the unclamped UV, so the mip level doesn't jump at the cell edge.
                 float2 dx = ddx(f) / float2(cols, rows);
                 float2 dy = ddy(f) / float2(cols, rows);
                 half4 face = SAMPLE_TEXTURE2D_GRAD(_FaceAtlas, sampler_FaceAtlas, atlasUV, dx, dy);
-                half a = face.a * inside;
+                albedo = lerp(albedo, face.rgb, face.a * inside * mask);
 
                 SurfaceData s = (SurfaceData)0;
-                s.albedo = lerp(body.rgb, face.rgb, a);
+                s.albedo = albedo;
                 s.metallic = _Metallic;
                 s.smoothness = _Smoothness;
                 s.occlusion = 1;

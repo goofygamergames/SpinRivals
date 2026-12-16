@@ -683,12 +683,12 @@ texture sits in a different place on every model.
   on it with no distortion, and the smooth head needs far fewer polygons. Nothing (fringe, hair, crown)
   covers the face area. It is
   built from the faceless 3D front (prompt 8), never from a render with a face.
-- **The face is a texture on its own UV island.** After rigging, the face polygons of the faceless model
-  get their own material slot and a second UV set projected from the front, so one cell of the
-  expression sheet covers the face. One shader (`SpinRivals/Character Face`) draws the body's painted
-  skin with the chosen cell on top, so there is no seam; changing expression only changes the cell
-  index. The steps are in *Character Pipeline* (`character-pipeline.md`). (Decided 2026-12-15 instead of
-  a separate face patch mesh.)
+- **The face is a texture drawn through a mask, in the body's own material.** The rigged model is used
+  exactly as Mixamo exports it; at import, a script projects the face area from the front into one cell of
+  the expression sheet and marks the face triangles from a mask. One shader (`SpinRivals/Character`) and
+  one material draw the painted skin with the chosen cell on top, so there is no seam; changing expression
+  only changes the cell index. The steps are in *Character Pipeline* (`character-pipeline.md`). (Decided
+  2026-12-15: a separate face patch mesh, then a face material slot, were dropped; the slot showed a line.)
 - **One sheet per character and version, always the same layout,** so the system needs no per-character
   setup:
   - 2048 × 2048 pixels, a 4 × 4 grid of 512-pixel square cells, no gaps, transparent background.

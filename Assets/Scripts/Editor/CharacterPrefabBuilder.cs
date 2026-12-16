@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.IO;
 using SpinRivals.Characters;
 using UnityEditor;
@@ -27,8 +29,7 @@ namespace SpinRivals.EditorTools
         };
 
         const string PrefabFolder = "Assets/Prefabs/Characters";
-        const string FaceShader = "SpinRivals/Character Face";
-        const string BodyShader = "Universal Render Pipeline/Lit";
+        const string CharacterShader = "SpinRivals/Character";
 
         [MenuItem("Spin Rivals/Characters/Build All Character Prefabs")]
         public static void BuildAll()
@@ -59,6 +60,55 @@ namespace SpinRivals.EditorTools
             EditorApplication.Exit(code);
         }
 
+        // Mixamo bone -> Unity human bone. Used when the meta has no mapping yet.
+        static readonly (string human, string bone)[] MixamoMap =
+        {
+            ("Hips","Hips"),("Spine","Spine"),("Chest","Spine1"),("UpperChest","Spine2"),("Neck","Neck"),("Head","Head"),
+            ("LeftShoulder","LeftShoulder"),("LeftUpperArm","LeftArm"),("LeftLowerArm","LeftForeArm"),("LeftHand","LeftHand"),
+            ("RightShoulder","RightShoulder"),("RightUpperArm","RightArm"),("RightLowerArm","RightForeArm"),("RightHand","RightHand"),
+            ("LeftUpperLeg","LeftUpLeg"),("LeftLowerLeg","LeftLeg"),("LeftFoot","LeftFoot"),("LeftToes","LeftToeBase"),
+            ("RightUpperLeg","RightUpLeg"),("RightLowerLeg","RightLeg"),("RightFoot","RightFoot"),("RightToes","RightToeBase"),
+        };
+
+        // The avatar's skeleton must be the FBX's own bind pose. A meta left over from an earlier FBX keeps the old
+        // bone positions and Unity then builds a broken avatar ("Avatar Rig Configuration mis-match"). So: import as
+        // Generic, read the bind pose from the model, and write it into the human description before going Human.
+        static void RebuildAvatar(ModelImporter importer, string fbx)
+        {
+            var desc = importer.humanDescription;
+            importer.animationType = ModelImporterAnimationType.Generic;
+            importer.SaveAndReimport();
+
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
+            var all = model.GetComponentsInChildren<Transform>(true);
+            var names = new HashSet<string>(all.Select(t => t.name));
+
+            var skeleton = new List<SkeletonBone>();
+            foreach (var t in all)
+                skeleton.Add(new SkeletonBone { name = t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale });
+
+            var human = (desc.human ?? new HumanBone[0]).Where(h => names.Contains(h.boneName)).ToList();
+            if (human.Count < MixamoMap.Length)
+            {
+                human.Clear();
+                foreach (var (h, b) in MixamoMap)
+                {
+                    string bone = "mixamorig:" + b;
+                    if (!names.Contains(bone)) continue;
+                    var hb = new HumanBone { humanName = h, boneName = bone };
+                    hb.limit.useDefaultValues = true;
+                    human.Add(hb);
+                }
+            }
+
+            desc.human = human.ToArray();
+            desc.skeleton = skeleton.ToArray();
+            importer.humanDescription = desc;
+            importer.animationType = ModelImporterAnimationType.Human;
+            importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            importer.SaveAndReimport();
+        }
+
         public static GameObject Build(Spec s)
         {
             string fbx = $"{s.Folder}/{s.Name}.fbx";
@@ -70,43 +120,38 @@ namespace SpinRivals.EditorTools
             var albedo = AssetDatabase.LoadAssetAtPath<Texture2D>(albedoPath);
             var faces = AssetDatabase.LoadAssetAtPath<Texture2D>(facesPath);
 
-            var bodyMat = GetOrCreateMaterial($"{s.Folder}/{s.Name}_Body.mat", BodyShader);
-            bodyMat.SetTexture("_BaseMap", albedo);
-            bodyMat.SetColor("_BaseColor", Color.white);
-            bodyMat.SetFloat("_Smoothness", s.Smoothness);
-            bodyMat.SetFloat("_Metallic", 0f);
-            EditorUtility.SetDirty(bodyMat);
-
-            var faceMat = GetOrCreateMaterial($"{s.Folder}/{s.Name}_Face.mat", FaceShader);
-            faceMat.SetTexture("_BaseMap", albedo);
-            faceMat.SetTexture("_FaceAtlas", faces);
-            faceMat.SetFloat("_Smoothness", s.Smoothness);
-            faceMat.SetFloat("_Metallic", 0f);
-            EditorUtility.SetDirty(faceMat);
+            // One material for body and face (shader SpinRivals/Character): no material boundary, so no seam.
+            var mat = GetOrCreateMaterial($"{s.Folder}/{s.Name}_Body.mat", CharacterShader);
+            mat.SetTexture("_BaseMap", albedo);
+            mat.SetColor("_BaseColor", Color.white);
+            mat.SetTexture("_FaceAtlas", faces);
+            mat.SetFloat("_Smoothness", s.Smoothness);
+            mat.SetFloat("_Metallic", 0f);
+            EditorUtility.SetDirty(mat);
+            string oldFace = $"{s.Folder}/{s.Name}_Face.mat";
+            if (AssetDatabase.LoadAssetAtPath<Material>(oldFace) != null) AssetDatabase.DeleteAsset(oldFace);
             AssetDatabase.SaveAssets();
 
+            // The FBX is the rigged file exactly as Mixamo exported it; CharacterFacePostprocessor adds the face UVs.
             var importer = (ModelImporter)AssetImporter.GetAtPath(fbx);
-            importer.animationType = ModelImporterAnimationType.Human;
-            importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
             importer.importAnimation = false;
             importer.importCameras = false;
             importer.importLights = false;
-            importer.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
-            importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), $"{s.Name}_Body"), bodyMat);
-            importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), $"{s.Name}_Face"), faceMat);
-            importer.SaveAndReimport();
+            importer.importNormals = ModelImporterNormals.Import;
+            importer.materialImportMode = ModelImporterMaterialImportMode.None;
+            RebuildAvatar(importer, fbx);
 
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
-            var avatar = AssetDatabase.LoadAllAssetsAtPath(fbx);
-            foreach (var o in avatar)
+            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(fbx))
                 if (o is Avatar a) Debug.Log($"[CharacterPrefabBuilder] {s.Name} avatar: valid={a.isValid} human={a.isHuman}");
 
             var inst = (GameObject)PrefabUtility.InstantiatePrefab(model);
             var renderer = inst.GetComponentInChildren<SkinnedMeshRenderer>();
-            var mats = renderer.sharedMaterials;
-            int faceIndex = System.Array.IndexOf(mats, faceMat);
-            Debug.Log($"[CharacterPrefabBuilder] {s.Name} materials: {string.Join(", ", System.Array.ConvertAll(mats, m => m ? m.name : "null"))}; face slot {faceIndex}");
-            if (faceIndex < 0) throw new System.Exception($"{s.Name}: no face material slot after the remap");
+            var mats = new Material[renderer.sharedMesh.subMeshCount];
+            for (int m = 0; m < mats.Length; m++) mats[m] = mat;
+            renderer.sharedMaterials = mats;
+            int faceIndex = 0;
+            Debug.Log($"[CharacterPrefabBuilder] {s.Name}: {mats.Length} submesh(es), material {mat.name} ({mat.shader.name})");
 
             if (!inst.TryGetComponent(out Animator animator)) animator = inst.AddComponent<Animator>();
             animator.applyRootMotion = false;
@@ -231,6 +276,31 @@ namespace SpinRivals.EditorTools
                 {
                     face.SetExpression((FaceExpression)i);
                     Shot($"face-{i:00}-{(FaceExpression)i}.png", headPos, 20f, headDist, 320);
+                }
+                face.SetExpression(FaceExpression.Idle);
+                Shot("closeup-left.png", headPos, 35f, headDist * 0.8f, 1024);
+                Shot("closeup-right.png", headPos, -35f, headDist * 0.8f, 1024);
+
+                // The Humanoid default pose (all muscles at zero) is what every retargeted animation starts from:
+                // a broken avatar shows here as a tipped head, shrugged shoulders or twisted arms.
+                var anim = ch.GetComponent<Animator>();
+                if (anim.avatar != null && anim.avatar.isHuman)
+                {
+                    var handler = new HumanPoseHandler(anim.avatar, ch.transform);
+                    var pose = new HumanPose();
+                    handler.GetHumanPose(ref pose);
+                    pose.bodyRotation = Quaternion.identity;
+                    for (int m = 0; m < pose.muscles.Length; m++) pose.muscles[m] = 0f;
+                    handler.SetHumanPose(ref pose);
+                    var hips = anim.GetBoneTransform(HumanBodyBones.Hips);
+                    var smr = ch.GetComponentInChildren<SkinnedMeshRenderer>();
+                    smr.updateWhenOffscreen = true;
+                    var headBone = anim.GetBoneTransform(HumanBodyBones.Head);
+                    Debug.Log($"[CharacterPrefabBuilder] humanoid pose: hips {(hips ? hips.position : Vector3.zero)} head {(headBone ? headBone.position : Vector3.zero)} bounds {smr.bounds}");
+                    Vector3 c = hips ? new Vector3(hips.position.x, b.center.y, hips.position.z) : b.center;
+                    Shot("humanoid-pose-front.png", c, 0f, bodyDist, 768);
+                    Shot("humanoid-pose-side.png", c, 90f, bodyDist, 768);
+                    handler.Dispose();
                 }
                 Debug.Log($"[CharacterPrefabBuilder] check images in {outDir}");
             }
