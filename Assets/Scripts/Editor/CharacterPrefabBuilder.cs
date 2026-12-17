@@ -29,7 +29,7 @@ namespace SpinRivals.EditorTools
         public static readonly Spec[] Characters =
         {
             new Spec { Name = "Tarn_Battle", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle" },
-            // Tarn with the sculpted nose (ruler-tarn/g031) and the no-nose face atlas (g033): a plain model that borrows
+            // Tarn with the sculpted nose (ruler-tarn/g031) and the chosen dot face (g068, Jelmer 2026-12-17): a plain model that borrows
             // Tarn_Battle's Mixamo rig, avatar and cloak-fixed weights (CharacterRigTransfer).
             new Spec { Name = "Tarn_Battle_Nose", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle" },
             // The nose Tarn with a simpler, flat mouth on the face atlas (ruler-tarn sheet simplemouth-v1): same mesh,

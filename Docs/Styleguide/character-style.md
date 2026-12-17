@@ -742,6 +742,40 @@ texture sits in a different place on every model.
 - **Battle and world each get their own sheet** (the world face has bigger, simpler eyes), on the same
   layout.
 
+#### Battle face design: the dot face (decided 2026-12-17, Jelmer)
+
+Picked from three rounds of Tarn face lineups in Unity (scenes `Assets/Scenes/Dev/TarnFaceLineup.unity` and
+`TarnDotFaceLineup.unity`, `ruler-tarn` `g039`-`g069`). Tarn's battle face is now the **dot face**
+(`Tarn_Battle_Nose`, atlas `ruler-tarn/g068`):
+
+- **Eyes:** solid, glossy black dots, no eye whites and no iris, each a vertical oval about half the size of a
+  normal eye, with one round white shine at the top left. Expressions change the dot: closed eyes are short black
+  curves, happy eyes upward arcs, wide eyes slightly bigger round dots, narrowed eyes flattened dots.
+- **Brows:** short, straight, thick black dashes that carry most of the expression.
+- **Mouth:** small and simple: a dark line when closed, a small dark rounded shape when open (with a tongue,
+  and a band of teeth for cheer and fury). Smaller and darker than the mouth that comes with the big dots.
+- **Kept from the character:** the two ochre stripes on each cheek, no nose (it is sculpted on the model), and
+  the glossy, softly shaded 3D toy rendering of prompt 9.
+
+How it was made: two prompt 9 sheets with the face paragraph changed (`avatar-tarn-battle-09-expressions-dotbig-v1.txt`
+for the eyes, brows and stripes; `avatar-tarn-battle-09-expressions-dotface-v1.txt` for the mouths), cut as usual,
+then combined with `python Tools/Faces/swap_mouths.py <dotbig atlas> <dotface atlas> <out.png>`. It is decided for
+Tarn; for the next battle ruler, start from this design and confirm with Jelmer before making it the rule for all.
+
+What the lineups settled:
+
+- **Vary the face design, not the rendering.** All faces stay in the 3D look of prompt 9. Other art styles (flat
+  cel shading, ink outlines, clay, hand-painted, flat bean eyes and the like) were made and dropped (Jelmer:
+  "I didn't want to try different art styles but how the face actually looked like in that 3d style").
+- **No glasses** on battle faces (Jelmer, round 2).
+- **Liked on the way, as options for other rulers:** the simpler flat mouth (`g037`), thin arched brows
+  (`g044`) and bushy brows (`g045`). Not picked: round, almond, heavy-lid, dark and small eyes, a wide grin,
+  huge glossy eyes, big dark irises, small irises, long lashes, blush circles, the sleepy and soft-minimal
+  faces and the magenta "candy" eyes.
+- **Compare faces on the model, not on the sheet.** A new face goes on the existing model as a face variant and
+  into a lineup scene, where every Tarn plays the same expression at the same time (*Character Pipeline*,
+  "Comparing face sheets in Unity").
+
 #### Avatar prompt templates
 
 **Template version v11 (2026-12-15):** every turnaround and 3D view (2a, 2b, 2c, 4, 5, 6) now asks for
@@ -1093,6 +1127,24 @@ the model, and tell the faceless edit to keep it.
 behind the features even when told not to (`ruler-tarn-world` `g010` drew an olive skin disc; `g011` still has
 a faint yellow-green tint). Repeat "no skin colour anywhere: only the features on pure #00FF00" in the Key
 points, and check the green around each face with a colour picker before review.
+
+**Face-design variants (2026-12-17):** keep prompt 9 as it is and change only the face paragraph. What the
+lineup rounds taught:
+
+- Put the design change in one sentence **at the very start** of the prompt as well ("The design of this face,
+  to show in all sixteen faces: ..."). Without it the model drifts back to the attached render's face (bushy
+  brows came back normal, `g045` needed v3).
+- Variant faces paint skin shading or a whole olive face disc around the features much more often. Add at the
+  end: "paint nothing between or around the features: no skin, no skin-coloured or brown shading, no shadow and
+  no face shape; every pixel that is not part of an eye, brow, mouth, tear or cheek stripe is flat pure #00FF00.
+  The skin of the attached render must not appear on the sheet." If it still happens, lead with "Draw no face,
+  no skin, no head shape and no colour around the eyes and mouth in any cell ...".
+- The model will not change something that is strongly visible in the attached render: one cheek stripe
+  instead of two failed three times. Leave such features to an edit of the render, or keep them.
+- Green eyeshadow or a green tint left after the cut: `python Tools/Faces/reskin_green.py` turns greenish
+  pixels into the skin tone. A yellow-olive disc is not green enough for it: regenerate.
+- Mixing two sheets (the eyes of one, the mouths of another) is free and exact with
+  `Tools/Faces/swap_mouths.py`; do not ask the model to combine them.
 
 **After it:** cut the sheet locally (key out the green, cut the 16 cells, save the transparent sheet as
 `avatar-[name]-09-expressions-cut.png`) and check every cell against the template before review.
