@@ -142,7 +142,7 @@ the sixteen expressions together (Walk toggle and Next/Previous on the component
 `Logs/CharacterChecks/TarnFaceLineup/heads`. Design variants are written as the current sheet's prompt with only the face
 description changed; a change the image model resists goes first in the prompt. Variant sheets tend to paint olive skin shading
 around the features, which keys as green-brown patches: add *paint nothing between or around the features ... the skin of the
-attached render must not appear*. A single cheek stripe instead of two failed three times (`ruler-tarn` g039-g047).
+attached render must not appear*. A single cheek stripe instead of two failed three times (`ruler-tarn` g039-g047). Green eyeshadow or tint left in a cut atlas: `python Tools/Faces/reskin_green.py <atlas> <out>` turns greenish pixels into the skin tone at the same brightness (round 2, g048-g057; the lineup now takes any number of Tarns, front row first).
 
 ### 4. Unity set-up (Editor builder)
 

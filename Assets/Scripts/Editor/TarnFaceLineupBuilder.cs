@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 namespace SpinRivals.EditorTools
 {
     /// <summary>
-    /// Builds Assets/Scenes/Dev/TarnFaceLineup.unity: the ten Tarn face-design variants in two staggered rows with a
+    /// Builds Assets/Scenes/Dev/TarnFaceLineup.unity: the Tarn face-design variants in two staggered rows with a
     /// numbered label each, and a FaceLineupCycler that steps them all through the sixteen expressions together.
     /// Batch: -executeMethod SpinRivals.EditorTools.TarnFaceLineupBuilder.BuildBatch (builds the prefabs first).
     /// </summary>
@@ -19,16 +19,18 @@ namespace SpinRivals.EditorTools
         // Prefab name and the label shown above it, in lineup order.
         static readonly (string prefab, string label)[] Lineup =
         {
-            ("Tarn_Battle_Nose", "1 Current"),
-            ("Tarn_Battle_SimpleMouth", "2 Simple mouth"),
-            ("Tarn_Battle_FaceRoundEyes", "3 Round eyes"),
-            ("Tarn_Battle_FaceAlmondEyes", "4 Almond eyes"),
-            ("Tarn_Battle_FaceHeavyLids", "5 Heavy lids"),
-            ("Tarn_Battle_FaceDarkEyes", "6 Dark eyes"),
-            ("Tarn_Battle_FaceSmallEyes", "7 Small eyes"),
-            ("Tarn_Battle_FaceThinBrows", "8 Thin brows"),
-            ("Tarn_Battle_FaceBushyBrows", "9 Bushy brows"),
-            ("Tarn_Battle_FaceWideGrin", "10 Wide grin"),
+            ("Tarn_Battle_SimpleMouth", "1 Simple mouth"),
+            ("Tarn_Battle_FaceThinBrows", "2 Thin brows"),
+            ("Tarn_Battle_FaceBushyBrows", "3 Bushy brows"),
+            ("Tarn_Battle_FaceGlossyRound", "4 Glossy round"),
+            ("Tarn_Battle_FaceDotFace", "5 Dot face"),
+            ("Tarn_Battle_FaceBlushTiny", "6 Blush, tiny mouth"),
+            ("Tarn_Battle_FaceSleepy", "7 Sleepy"),
+            ("Tarn_Battle_FaceSmallIris", "8 Small iris"),
+            ("Tarn_Battle_FaceBigIris", "9 Big dark iris"),
+            ("Tarn_Battle_FaceLashes", "10 Lashes"),
+            ("Tarn_Battle_FaceSoftMinimal", "11 Soft minimal"),
+            ("Tarn_Battle_FaceCandyEyes", "12 Candy eyes"),
         };
 
         // Layout in units of the Tarn's height H (measured from the prefab): between Tarns in a row, and the back
@@ -77,11 +79,12 @@ namespace SpinRivals.EditorTools
             float Spacing = SpacingH * H, BackRowZ = BackRowZH * H, BackRowY = BackRowYH * H;
             Debug.Log($"[TarnFaceLineupBuilder] Tarn height {H:0.000}");
 
+            int perRow = (Lineup.Length + 1) / 2; // front row first, the rest behind on the riser
             var root = new GameObject("Lineup").transform;
             var riser = GameObject.CreatePrimitive(PrimitiveType.Cube);
             riser.name = "Riser";
             riser.transform.SetParent(root, false);
-            riser.transform.localScale = new Vector3(Spacing * 5.5f, BackRowY, 0.7f * H);
+            riser.transform.localScale = new Vector3(Spacing * (perRow + 0.5f), BackRowY, 0.7f * H);
             riser.transform.localPosition = new Vector3(Spacing / 2f, BackRowY / 2f, BackRowZ);
 
             var faces = new FaceController[Lineup.Length];
@@ -89,11 +92,12 @@ namespace SpinRivals.EditorTools
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Characters/{Lineup[i].prefab}.prefab");
                 if (prefab == null) throw new System.Exception($"Missing prefab {Lineup[i].prefab}: build the character prefabs first");
-                bool front = i < 5;
-                int slot = i % 5;
+                bool front = i < perRow;
+                int slot = front ? i : i - perRow;
+                float mid = (perRow - 1) / 2f;
                 var pos = front
-                    ? new Vector3((2f - slot) * Spacing, 0f, 0f)
-                    : new Vector3((2f - slot) * Spacing + Spacing / 2f, BackRowY, BackRowZ);
+                    ? new Vector3((mid - slot) * Spacing, 0f, 0f)
+                    : new Vector3((mid - slot) * Spacing + Spacing / 2f, BackRowY, BackRowZ);
                 var ch = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root);
                 ch.transform.position = pos;
                 ch.transform.rotation = Quaternion.identity; // faces +Z, towards the camera
@@ -110,7 +114,7 @@ namespace SpinRivals.EditorTools
             cam.backgroundColor = new Color(0.81f, 0.81f, 0.81f);
             cam.fieldOfView = 24f;
             cam.nearClipPlane = 0.05f;
-            camGo.transform.position = new Vector3(Spacing / 4f, 0.9f * H, 7.6f * H);
+            camGo.transform.position = new Vector3(Spacing / 4f, 0.9f * H, 7.6f * H * Mathf.Max(1f, perRow / 5f));
             camGo.transform.LookAt(new Vector3(Spacing / 4f, 0.6f * H, BackRowZ / 2f));
             camGo.AddComponent<AudioListener>();
 
