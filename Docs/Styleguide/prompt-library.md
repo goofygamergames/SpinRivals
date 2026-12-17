@@ -7,7 +7,7 @@ status: draft
 
 ## Prompt Library
 
-**Updated:** 2026-12-14
+**Updated:** 2026-12-17
 
 Ready-to-use image-generation prompts for Spin Rivals. Copy a prompt, change only what is specific to
 your asset, and keep the style wording word for word. This page is the source: the prompts and the
@@ -370,6 +370,26 @@ three-quarter (`g016`, failed by me), v2 with "do not move, turn or rotate the c
 (`g017`). The model from front, side and back with Meshy 7.1 Multi-View (`g018`, 12,000 triangles) has the wolf
 head solid on the shoulder from every angle, a smooth blank face, and 4K albedo. Cost: 37 edits + 9 cut-outs +
 103 model = 149 credits.
+
+### Chief Tarn Wolfmantle: battle face design and talking (2026-12-17)
+
+Face lineups in Unity to pick Tarn's battle face, then talking. Prompts in
+`UnityCliGeneratedAssets/Prompts/avatar-tarn-battle-09-expressions-*` and `avatar-tarn-battle-11-*`. Decisions
+are in character-style.md, *Battle face design: the dot face*.
+
+| Step | Battle (`ruler-tarn`) | Notes |
+|---|---|---|
+| Simple mouth (#9 variant) | `g036`-`g038` | Liked; kept as an option for other rulers |
+| Lineup round 1: face-design variants in the 3D look | `g039`-`g047` | A first round in other art styles was dropped ("how the face looked in that 3D style"). Olive skin patches fixed by putting the design change first and adding the no-skin sentence. Single cheek stripe failed three times |
+| Lineup round 2: very different looks | `g048`-`g057` | Thin brows, small iris and big iris kept from round 1; dot face picked; glasses removed ("No glasses") |
+| Dot face round: ten dot-face variants | `g058`-`g067` | `dotbig` eyes and `dotface` mouths picked |
+| Dot combo (#11 in the lineup) | `g068` (atlas), `g069` (heads) | `swap_mouths.py`; picked ("Yes, use #11") and made Tarn's battle face (`g070`) |
+| Talk mouths, speech (#11a) | `g071` | Used as is |
+| Talk mouths, expressive (#11b) | `g074` | About 1.7 times too wide and some stray eye arcs; fixed in the layer script |
+| Talking v1 (one talk atlas) | `g072`, `g073` | Replaced: eyes could not act while talking |
+| Talking v2 (eyes and mouth layers) | `g075` (layers), `g076` (render) | Moods, brow pops, blinks, side talk, on twos |
+
+Cost: about 13 credits per sheet; about 40 sheets in all.
 
 ## 5. Full screens
 

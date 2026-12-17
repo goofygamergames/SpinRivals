@@ -7,7 +7,7 @@ status: draft
 
 ## Character Pipeline
 
-**Updated:** 2026-12-15
+**Updated:** 2026-12-17
 
 How an approved avatar gets from its faceless 3D model and expression sheet to a prefab in Unity: rig,
 face mask, face atlas, import and set-up. Written from the first run on Chief Tarn Wolfmantle's battle
@@ -209,8 +209,14 @@ walk is sampled straight onto the bones for the same reason. Register a contact 
 - **Blink** runs on its own (every 2.5–5.5 s, 0.12 s), but only over the faces listed in *Blink over*
   (Idle by default): the blink cell carries its own mouth (the idle smile), so blinking over an open-mouthed
   face would show the wrong mouth.
-- **Talk:** set `Talking = true` and the mouth alternates between the talk cell and the current face, eight
-  times a second.
+- **Talk (characters with talking layers):** add a `TalkPerformer` next to the `FaceController` and give it
+  lines, each a text and a `Mood` (Neutral, Happy, Smug, Angry, Surprised, Worried, Sad). It works out a mouth
+  per sound from the letters, picks the eyes and brows from the mood (stressed words pop the brows), blinks
+  mid-line, slides and stretches the mouth, and steps on twos (12 fps). It only calls
+  `FaceController.SetTalkFace(...)` and `ClearTalk()`; the rig and the Animator are untouched, so the body keeps
+  whatever it is playing. `Evaluate(t)` is deterministic, so a cutscene can scrub it. Auto-blink pauses while
+  talking. Without talking layers (`HasTalkLayers` false) the old `Talking = true` still alternates the talk cell
+  with the current face, eight times a second.
 - Animator face states entered by a trigger need **Can Transition To Self** on, or firing the same trigger
   again does not restart the face.
 - The cell is set with a `MaterialPropertyBlock` (`_FaceCell`), so all characters share their materials.
@@ -236,3 +242,4 @@ walk is sampled straight onto the bones for the same reason. Register a contact 
 | Tarn battle, 6 (nose) | borrowed from Tarn battle in Unity (`CharacterRigTransfer`), nearest donor vertex 2.4 cm mean | 239 polygons, same placement as run 2 | no-nose sheet `g032`, cut `g033` | prefab `Tarn_Battle_Nose` next to `Tarn_Battle` (`g034`) | Sculpted nose model `g031`; faces and walk work; cloak hem follows the trailing leg a little |
 | Tarn battle, 7 (nose) | as run 6 | as run 6 | as run 6 | `Tarn_Battle_Nose_Skin.json`: cloak rule, front-flap rule, fur weights smoothed (`g035`) | Jelmer: fix the cloak hem; the spikes between and behind the legs are gone |
 | Tarn battle, 8 (dot face) | as run 6 | as run 6 | dot face picked from the lineups: `dotbig` eyes with `dotface` mouths via `swap_mouths.py` (`g068`) | `Tarn_Battle_Nose_Faces.png` replaced (`g070`) | Jelmer: use #11; Tarn's battle face is the dot face |
+| Tarn battle, 9 (talking) | as run 6 | as run 6 | eyes layer plus 32 mouths from two prompt 11 sheets (`g071`, `g074`), layers `g075` | `TarnTalk.unity`, face-only talking with moods (`g076`) | Jelmer: face only, no rig animation; v2 after "the lego movie does it a bit better": eyes act while the mouth talks |
