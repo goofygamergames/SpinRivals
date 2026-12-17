@@ -23,6 +23,7 @@ namespace SpinRivals.EditorTools
             public float Smoothness;
             public string AnimationSet; // folder name under Assets/Art/Characters/Animations, e.g. "RulerBattle"
             public string RigDonor;  // optional: a character built earlier in this list whose Mixamo rig this plain model borrows
+            public string FaceVariantOf; // optional: a character built earlier in this list whose prefab this one copies with only its own <Name>_Faces.png
         }
 
         public static readonly Spec[] Characters =
@@ -31,6 +32,9 @@ namespace SpinRivals.EditorTools
             // Tarn with the sculpted nose (ruler-tarn/g031) and the no-nose face atlas (g033): a plain model that borrows
             // Tarn_Battle's Mixamo rig, avatar and cloak-fixed weights (CharacterRigTransfer).
             new Spec { Name = "Tarn_Battle_Nose", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle" },
+            // The nose Tarn with a simpler, flat mouth on the face atlas (ruler-tarn sheet simplemouth-v1): same mesh,
+            // rig and animations as Tarn_Battle_Nose, only the face atlas differs.
+            new Spec { Name = "Tarn_Battle_SimpleMouth", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
         };
 
         const string PrefabFolder = "Assets/Prefabs/Characters";
@@ -86,6 +90,7 @@ namespace SpinRivals.EditorTools
 
         public static GameObject Build(Spec s)
         {
+            if (!string.IsNullOrEmpty(s.FaceVariantOf)) return BuildFaceVariant(s);
             string fbx = $"{s.Folder}/{s.Name}.fbx";
             string albedoPath = $"{s.Folder}/{s.Name}_Albedo.png";
             string facesPath = $"{s.Folder}/{s.Name}_Faces.png";
@@ -214,6 +219,43 @@ namespace SpinRivals.EditorTools
             var prefab = PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
             Object.DestroyImmediate(inst);
             Debug.Log($"[CharacterPrefabBuilder] built {prefabPath} (rig from {donor.Name})");
+            return prefab;
+        }
+
+        // A copy of another character's prefab with its own face atlas: the base's albedo, mesh, rig, animations
+        // and FaceController, and a material <Name>_Body.mat whose _FaceAtlas is <Name>_Faces.png.
+        static GameObject BuildFaceVariant(Spec s)
+        {
+            var baseSpec = System.Array.Find(Characters, c => c.Name == s.FaceVariantOf);
+            if (string.IsNullOrEmpty(baseSpec.Name)) throw new System.Exception($"{s.Name}: face variant base {s.FaceVariantOf} is not in the list");
+            var basePrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabFolder}/{baseSpec.Name}.prefab");
+            if (basePrefab == null) throw new System.Exception($"{s.Name}: build {baseSpec.Name} first");
+
+            string facesPath = $"{s.Folder}/{s.Name}_Faces.png";
+            SetupTexture(facesPath, true);
+            var baseMat = AssetDatabase.LoadAssetAtPath<Material>($"{baseSpec.Folder}/{baseSpec.Name}_Body.mat");
+            var mat = GetOrCreateMaterial($"{s.Folder}/{s.Name}_Body.mat", CharacterShader);
+            mat.CopyPropertiesFromMaterial(baseMat);
+            mat.SetTexture("_FaceAtlas", AssetDatabase.LoadAssetAtPath<Texture2D>(facesPath));
+            mat.SetFloat("_Smoothness", s.Smoothness);
+            EditorUtility.SetDirty(mat);
+            AssetDatabase.SaveAssets();
+
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(basePrefab);
+            PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            inst.name = s.Name;
+            foreach (var r in inst.GetComponentsInChildren<Renderer>())
+            {
+                var mats = r.sharedMaterials;
+                for (int m = 0; m < mats.Length; m++) if (mats[m] == baseMat) mats[m] = mat;
+                r.sharedMaterials = mats;
+            }
+
+            Directory.CreateDirectory(PrefabFolder);
+            string prefabPath = $"{PrefabFolder}/{s.Name}.prefab";
+            var prefab = PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
+            Object.DestroyImmediate(inst);
+            Debug.Log($"[CharacterPrefabBuilder] built {prefabPath} (face variant of {baseSpec.Name}, atlas {facesPath})");
             return prefab;
         }
 
