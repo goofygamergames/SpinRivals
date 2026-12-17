@@ -15,6 +15,7 @@ namespace SpinRivals.EditorTools
     public static class TarnFaceLineupBuilder
     {
         public const string ScenePath = "Assets/Scenes/Dev/TarnFaceLineup.unity";
+        public const string DotScenePath = "Assets/Scenes/Dev/TarnDotFaceLineup.unity";
 
         // Prefab name and the label shown above it, in lineup order.
         static readonly (string prefab, string label)[] Lineup =
@@ -37,8 +38,28 @@ namespace SpinRivals.EditorTools
         // row stands behind (away from the camera on +Z) on a riser, shifted half a place sideways.
         const float SpacingH = 0.95f, BackRowZH = -0.8f, BackRowYH = 0.3f;
 
+        // Round 3: the dot face (#5 of the first lineup) and nine variations on it.
+        static readonly (string prefab, string label)[] DotLineup =
+        {
+            ("Tarn_Battle_FaceDotFace", "1 Dot face"),
+            ("Tarn_Battle_FaceDotBig", "2 Big dots"),
+            ("Tarn_Battle_FaceDotThinBrows", "3 Thin brows"),
+            ("Tarn_Battle_FaceDotBushy", "4 Bushy brows"),
+            ("Tarn_Battle_FaceDotTinyMouth", "5 Tiny mouth"),
+            ("Tarn_Battle_FaceDotBlush", "6 Blush"),
+            ("Tarn_Battle_FaceDotBrown", "7 Brown, two shines"),
+            ("Tarn_Battle_FaceDotLid", "8 Lash stroke"),
+            ("Tarn_Battle_FaceDotWide", "9 Wide mouth"),
+            ("Tarn_Battle_FaceDotRound", "10 Round dots, bean brows"),
+        };
+
         [MenuItem("Spin Rivals/Characters/Build Tarn Face Lineup Scene")]
-        public static void Build()
+        public static void Build() => BuildScene(ScenePath, Lineup, "TarnFaceLineup");
+
+        [MenuItem("Spin Rivals/Characters/Build Tarn Dot Face Lineup Scene")]
+        public static void BuildDot() => BuildScene(DotScenePath, DotLineup, "TarnDotFaceLineup");
+
+        static void BuildScene(string scenePath, (string prefab, string label)[] Lineup, string checkName)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -129,12 +150,12 @@ namespace SpinRivals.EditorTools
             so.FindProperty("expressionLabel").objectReferenceValue = exprLabel;
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
-            EditorSceneManager.SaveScene(scene, ScenePath);
-            Debug.Log($"[TarnFaceLineupBuilder] saved {ScenePath} with {faces.Length} Tarns");
+            Directory.CreateDirectory(Path.GetDirectoryName(scenePath));
+            EditorSceneManager.SaveScene(scene, scenePath);
+            Debug.Log($"[TarnFaceLineupBuilder] saved {scenePath} with {faces.Length} Tarns");
 
             // Check images: the camera view at a few expressions.
-            string outDir = Path.GetFullPath("Logs/CharacterChecks/TarnFaceLineup");
+            string outDir = Path.GetFullPath($"Logs/CharacterChecks/{checkName}");
             Directory.CreateDirectory(outDir);
             foreach (var e in new[] { FaceExpression.Idle, FaceExpression.Cheer, FaceExpression.Fury, FaceExpression.Worried, FaceExpression.Talk, FaceExpression.Blink })
             {
@@ -186,7 +207,7 @@ namespace SpinRivals.EditorTools
             camGo.transform.SetPositionAndRotation(camPos, camRot); cam.fieldOfView = fov;
             foreach (var f in faces) f.SetExpression(FaceExpression.Idle);
             exprLabel.text = "1/16  Idle";
-            EditorSceneManager.SaveScene(scene, ScenePath);
+            EditorSceneManager.SaveScene(scene, scenePath);
         }
 
         public static void BuildBatch()
@@ -196,6 +217,7 @@ namespace SpinRivals.EditorTools
             {
                 CharacterPrefabBuilder.BuildAll();
                 Build();
+                BuildDot();
             }
             catch (System.Exception e)
             {

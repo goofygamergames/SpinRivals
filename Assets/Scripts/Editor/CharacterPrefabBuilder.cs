@@ -47,6 +47,16 @@ namespace SpinRivals.EditorTools
             new Spec { Name = "Tarn_Battle_FaceLashes", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
             new Spec { Name = "Tarn_Battle_FaceSoftMinimal", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
             new Spec { Name = "Tarn_Battle_FaceCandyEyes", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            // Dot-face variations (TarnDotFaceLineup).
+            new Spec { Name = "Tarn_Battle_FaceDotBig", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotThinBrows", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotBushy", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotTinyMouth", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotBlush", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotBrown", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotLid", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotWide", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotRound", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
         };
 
         const string PrefabFolder = "Assets/Prefabs/Characters";
