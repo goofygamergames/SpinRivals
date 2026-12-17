@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a28027-47dc-712a-b272-3690b430e352","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-06-3d-back-v1.png"}
+{"event":"quoted","pointsCost":3,"worstCase":9,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":3,"jobIds":["01a28027-4bc6-7da9-90ed-f63c20bcb882"],"outputTypes":[null]}
+{"event":"status","jobId":"01a28027-4bc6-7da9-90ed-f63c20bcb882","state":"Waiting"}
+{"event":"status","jobId":"01a28027-4bc6-7da9-90ed-f63c20bcb882","state":"Done"}
+{"event":"done","jobId":"01a28027-4bc6-7da9-90ed-f63c20bcb882","assetId":"01a28027-95ab-70a8-9fa5-df93a1001943","pointsCost":3,"bytes":1987683,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-06-3d-back-v1-cutout.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-06-3d-back-v1-cutout.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":3,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":3,"worstCase":9,"pointsPreAuthorized":3,"org":"3574387090378","orgName":null,"pointsAvailable":305865,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"060c6ad2fc14a3a0ec14b714994d5751","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

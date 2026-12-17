@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a28092-810a-7f81-9d53-3e2ba97a31af",
+  "assetId": "01a28093-2917-736d-a118-3c0489db6aeb",
+  "pointsCost": 13,
+  "createdAt": "2026-12-16T20:37:41.1691794+00:00",
+  "prompt": "Edit the first attached 3D render, a true side view from the character's right side. Do not move, turn or rotate the camera or the character. Change only the face so it matches the second attached close-up: a smooth, featureless face whose profile from forehead to chin is one smooth round curve broken only by a small, soft, rounded button nose sticking out a little, about two thirds of the way down from the hairline to the chin, exactly like the nose in the profile of the second image, in the same skin colour, no nostrils. Remove the beard and every printed facial feature: the eye, eyelashes, eyebrow, the gold face paint stripes, the blush and the mouth, so the side of the head is plain smooth skin from the hairline to the chin and jaw, evenly shaded with no patches where the features were. The second image only shows the nose shape: do not copy its character, hair, skin colour, collar or anything else. Keep everything else exactly the same: the same 3D model, head outline and size, hair, costume, pose, skin colour, soft matte clay-like finish, lighting, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the first attached 3D render, a true side view from the character's right side. Do not move, turn or rotate the camera or the character. Change only the face so it matches the second attached close-up: a smooth, featureless face whose profile from forehead to chin is one smooth round curve broken only by a small, soft, rounded button nose sticking out a little, about two thirds of the way down from the hairline to the chin, exactly like the nose in the profile of the second image, in the same skin colour, no nostrils. Remove the beard and every printed facial feature: the eye, eyelashes, eyebrow, the gold face paint stripes, the blush and the mouth, so the side of the head is plain smooth skin from the hairline to the chin and jaw, evenly shaded with no patches where the features were. The second image only shows the nose shape: do not copy its character, hair, skin colour, collar or anything else. Keep everything else exactly the same: the same 3D model, head outline and size, hair, costume, pose, skin colour, soft matte clay-like finish, lighting, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a28092-7baa-729a-9444-2ccd82b1a049",
+      "01a28092-7e76-77be-a391-e15cd07fd959"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-battle-05-3d-side-v2.png",
+      "assetId": "01a28092-7baa-729a-9444-2ccd82b1a049"
+    },
+    {
+      "param": "reference_images",
+      "file": "elara-nose-ref-side.png",
+      "assetId": "01a28092-7e76-77be-a391-e15cd07fd959"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28092-810a-7f81-9d53-3e2ba97a31af",
+    "format": "png"
+  }
+}

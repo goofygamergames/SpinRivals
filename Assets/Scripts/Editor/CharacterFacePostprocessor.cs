@@ -13,7 +13,7 @@ namespace SpinRivals.EditorTools
     /// - <c>Name_Face.json</c>: where the face cell sits, as fractions of the model's height (centreX, centreY, size).
     /// - <c>Name_FaceMask.png</c>: the face polygons drawn white in the body texture's UV space
     ///   (Tools/Faces/face_mask_from_uv.py).
-    /// It writes UV1 on every skinned mesh: xy = front projection into the face cell, z = 1 on face triangles.
+    /// It writes UV1 on every mesh: xy = front projection into the face cell, z = 1 on face triangles.
     /// The shader "SpinRivals/Character" uses it. Steps: Docs/Styleguide/character-pipeline.md.
     /// </summary>
     public class CharacterFacePostprocessor : AssetPostprocessor
@@ -26,7 +26,7 @@ namespace SpinRivals.EditorTools
             public float size;
         }
 
-        public override uint GetVersion() => 3;
+        public override uint GetVersion() => 4;
 
         void OnPreprocessModel()
         {
@@ -45,9 +45,13 @@ namespace SpinRivals.EditorTools
             var maskPx = maskTex.GetPixels32();
             Object.DestroyImmediate(maskTex);
 
-            foreach (var smr in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            // Skinned meshes (a rigged Mixamo FBX) and plain meshes (a model that borrows another character's rig,
+            // see CharacterRigTransfer) get the same face UVs.
+            var targets = new List<(Mesh mesh, Transform tr, string name)>();
+            foreach (var r in root.GetComponentsInChildren<SkinnedMeshRenderer>(true)) targets.Add((r.sharedMesh, r.transform, r.name));
+            foreach (var f in root.GetComponentsInChildren<MeshFilter>(true)) targets.Add((f.sharedMesh, f.transform, f.name));
+            foreach (var (mesh, meshTransform, meshName) in targets)
             {
-                var mesh = smr.sharedMesh;
                 if (mesh == null) continue;
                 var verts = mesh.vertices;
                 var uv0 = new List<Vector2>();
@@ -55,7 +59,7 @@ namespace SpinRivals.EditorTools
                 if (uv0.Count != verts.Length) continue;
 
                 // Positions in the model's root space (Y up, the character faces +Z).
-                var toRoot = root.transform.worldToLocalMatrix * smr.transform.localToWorldMatrix;
+                var toRoot = root.transform.worldToLocalMatrix * meshTransform.localToWorldMatrix;
                 var p = new Vector3[verts.Length];
                 float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
                 for (int i = 0; i < verts.Length; i++)
@@ -91,7 +95,7 @@ namespace SpinRivals.EditorTools
                 for (int i = 0; i < verts.Length; i++)
                     uv1.Add(new Vector3(0.5f - (p[i].x - cx) / s, 0.5f + (p[i].y - cy) / s, isFace[i] ? 1f : 0f));
                 mesh.SetUVs(1, uv1);
-                Debug.Log($"[CharacterFacePostprocessor] {Path.GetFileName(assetPath)} {smr.name}: {faceTris} face triangles, " +
+                Debug.Log($"[CharacterFacePostprocessor] {Path.GetFileName(assetPath)} {meshName}: {faceTris} face triangles, " +
                           $"height {h:F3}, cell {s:F3} at ({cx:F3}, {cy:F3})");
             }
         }

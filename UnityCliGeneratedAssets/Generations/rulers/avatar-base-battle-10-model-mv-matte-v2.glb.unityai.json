@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a28030-d075-722b-8b70-ec3bf1c46765",
+  "assetId": "01a28032-424e-7ead-8fd9-39ef45092013",
+  "pointsCost": 66,
+  "createdAt": "2026-12-16T18:51:50.5980700+00:00",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "params": {
+    "reference_multiview_left": "01a28030-873f-7924-a7ef-00afa954df91",
+    "reference_multiview_back": "01a28030-93f0-76ae-87a2-16bb561a6c4a",
+    "reference_multiview_right": "01a28030-a0e5-7654-bcdd-04081fbfedd6",
+    "texture_quality": "detailed",
+    "reference_multiview_front": "01a28030-cdbc-70cb-adbf-24c2f13435b3"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "base-battle-mv-matte-front.png",
+      "assetId": "01a28030-cdbc-70cb-adbf-24c2f13435b3"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28030-d075-722b-8b70-ec3bf1c46765",
+    "format": "glb"
+  }
+}

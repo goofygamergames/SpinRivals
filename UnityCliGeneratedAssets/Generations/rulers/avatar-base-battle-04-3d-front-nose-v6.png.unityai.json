@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a28092-8129-780d-a317-d1fb43182441",
+  "assetId": "01a28093-30c3-7e53-aabb-774427824382",
+  "pointsCost": 13,
+  "createdAt": "2026-12-16T20:37:43.0050461+00:00",
+  "prompt": "Edit the first attached 3D render. Add only a small sculpted nose to the smooth featureless face, exactly like the nose in the second attached close-up: a small, soft, rounded button nose modelled in the same skin colour, centred on the face about two thirds of the way down from the hairline to the chin, gently shaded like the rest of the head with one tiny soft highlight on its tip and a soft shadow below it, no nostrils. The second image only shows the nose shape: do not copy its character, hair, skin colour, collar or anything else. Everywhere else the face stays perfectly smooth and evenly lit, with no eyes, brows, eye sockets, mouth, lips, blush or beard. Keep everything else exactly the same: the same 3D model, head outline and size, hair, costume, pose, skin colour, soft matte clay-like finish, lighting, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the first attached 3D render. Add only a small sculpted nose to the smooth featureless face, exactly like the nose in the second attached close-up: a small, soft, rounded button nose modelled in the same skin colour, centred on the face about two thirds of the way down from the hairline to the chin, gently shaded like the rest of the head with one tiny soft highlight on its tip and a soft shadow below it, no nostrils. The second image only shows the nose shape: do not copy its character, hair, skin colour, collar or anything else. Everywhere else the face stays perfectly smooth and evenly lit, with no eyes, brows, eye sockets, mouth, lips, blush or beard. Keep everything else exactly the same: the same 3D model, head outline and size, hair, costume, pose, skin colour, soft matte clay-like finish, lighting, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a28092-7bae-7d8f-bfe6-50af44f4b385",
+      "01a28092-7e90-7180-a002-9ef87e850a59"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-base-battle-04-3d-front-v5.png",
+      "assetId": "01a28092-7bae-7d8f-bfe6-50af44f4b385"
+    },
+    {
+      "param": "reference_images",
+      "file": "elara-nose-ref-front.png",
+      "assetId": "01a28092-7e90-7180-a002-9ef87e850a59"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28092-8129-780d-a317-d1fb43182441",
+    "format": "png"
+  }
+}

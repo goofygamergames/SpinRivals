@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a2806f-6127-771a-b481-2a32732b11f9",
+  "assetId": "01a28070-13ab-7bed-b42d-876c9cd385db",
+  "pointsCost": 12,
+  "createdAt": "2026-12-16T19:59:21.1204959+00:00",
+  "prompt": "Edit the attached 3D render to make a plain, simple version of the same character. Remove the wolf-pelt cloak completely, including the wolf's head on the shoulder and all the grey fur hanging behind the body and between the arms and the body, so the background shows through there. Remove the grey fur flap hanging from the belt over the front of the legs. Replace the long wild black mane with short, close-cropped black hair that hugs the head and stops above the ears and the neck, with nothing hanging down. Remove the bone-and-tooth crown, the tooth necklace, both crossed leather straps, the gold arm rings and the gold wrist rings, and the fur trim at the top of the boots. Keep the same plain brown leather tunic ending at the hips without studs, one plain brown belt without the bone buckle, the dark brown trousers, the leather wrist wraps and plain brown boots. Keep the smooth featureless face with no beard, and keep exactly the same body, proportions, head size, A-pose, arms, hands, legs, gap between the legs, skin colour, soft matte clay-like finish, lighting, front view, framing and image size, and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the attached 3D render to make a plain, simple version of the same character. Remove the wolf-pelt cloak completely, including the wolf's head on the shoulder and all the grey fur hanging behind the body and between the arms and the body, so the background shows through there. Remove the grey fur flap hanging from the belt over the front of the legs. Replace the long wild black mane with short, close-cropped black hair that hugs the head and stops above the ears and the neck, with nothing hanging down. Remove the bone-and-tooth crown, the tooth necklace, both crossed leather straps, the gold arm rings and the gold wrist rings, and the fur trim at the top of the boots. Keep the same plain brown leather tunic ending at the hips without studs, one plain brown belt without the bone buckle, the dark brown trousers, the leather wrist wraps and plain brown boots. Keep the smooth featureless face with no beard, and keep exactly the same body, proportions, head size, A-pose, arms, hands, legs, gap between the legs, skin colour, soft matte clay-like finish, lighting, front view, framing and image size, and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a2806f-5d87-7ca6-b7e0-fad6a85fcf3a"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-battle-08-3d-front-faceless-v1.png",
+      "assetId": "01a2806f-5d87-7ca6-b7e0-fad6a85fcf3a"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a2806f-6127-771a-b481-2a32732b11f9",
+    "format": "png"
+  }
+}

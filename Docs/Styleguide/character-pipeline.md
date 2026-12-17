@@ -7,7 +7,7 @@ status: draft
 
 ## Character Pipeline
 
-**Updated:** 2026-12-15
+**Updated:** 2026-12-17
 
 How an approved avatar gets from its faceless 3D model and expression sheet to a prefab in Unity: rig,
 face mask, face atlas, import and set-up. Written from the first run on Chief Tarn Wolfmantle's battle
@@ -21,7 +21,41 @@ the inputs are in *Characters* (avatar prompts 8–10).
 | Faceless 3D model, approved | Avatar prompt 10 (or the multi-view route) | `ruler-tarn/g017` |
 | Expression sheet, approved | Avatar prompt 9 | `ruler-tarn/g015` |
 
+**Same material on every model (2026-12-16).** Tripo 3.1 Multi-View writes its own roughness map, often glossy
+(`ruler-base/g008`: median 0.41), while Tripo P2 gave Tarn a flat roughness 0.9. Before the Mixamo or Unity step,
+give every model Tarn's material: roughness 0.9, metallic 0, ORM map removed, normal map kept (free, Blender in
+background mode; `ruler-base/g009`). In Unity the `SpinRivals/Character` shader uses one smoothness for every
+character anyway; this keeps the review viewer and Mixamo previews consistent too.
+
 ### 1. Rig (Mixamo)
+
+**One Mixamo rig for every battle ruler (2026-12-16, Jelmer).** Long cloth and hair confuse Mixamo's
+auto-skinning, so the Mixamo step is done once, on a neutral **base ruler** (`ruler-base`): battle
+proportions, A-pose, arms clear of the body, legs apart, fitted tunic and trousers, short hair, no cape, gown
+or long hair. The base is Tarn simplified (same body and proportions; no beard, cloak, fur, long mane or jewellery), so it matches the approved roster exactly. Upload: `SourceAssets/Characters/Base/Mixamo/base-battle-for-mixamo.zip` (model `ruler-base/g024`, with the sculpted nose every battle ruler now has).
+Every other battle ruler then gets the base skeleton in Blender instead of its own Mixamo run: fit the base
+skeleton to the ruler (scale to its height, move the shoulder, elbow, wrist, hip, knee and ankle joints onto it),
+copy the skin weights from the base mesh onto the ruler's mesh, and fix long cloth with `<Name>_Skin.json`
+(section 2b). The bones keep their `mixamorig:` names, so every Mixamo clip and the Unity Humanoid set-up work
+the same for all rulers. The very short or very heavy rulers (Matilde, Barnabus) need the most joint fitting.
+The per-ruler steps below stay as the reference for the base itself.
+
+**Borrowing a rig inside Unity (2026-12-16, Tarn's nose model first).** A plain model of a ruler that already has a
+Mixamo rig can take that rig at the Unity import, with no Blender re-export of the skeleton: give its `Spec` a
+`RigDonor` (`CharacterPrefabBuilder`). `CharacterRigTransfer` matches the two models by their bounds, gives every new
+vertex the weights of the four nearest donor vertices facing the same way (so the donor's `_Skin.json` cloak fix comes
+along), moves the mesh into the donor's mesh space, and the prefab reuses the donor's bones, bind poses and avatar.
+The plain FBX comes from Blender with the transform applied (`bake_space_transform=True`), or its rotation stays on
+the FBX root and the model comes in on its side; it is named `<Name>.fbx` with the usual `_Albedo`, `_Faces`,
+`_Face.json` and `_FaceMask.png` (face polygons found across UV seams by vertex position: Tripo splits the mesh
+there). The skinned renderer keeps the donor's bounds (they are measured from the root bone). **Check** the walk from
+the side: where the new model's cloth hangs lower than the donor's, the hem picks up some leg weight (Tarn's nose
+model, `ruler-tarn/g034`). A `<Name>_Skin.json` next to the plain model runs after the transfer (same rules as 2b);
+Tarn's nose model needed three things (`g035`): the donor's cloak rule, a rule for the front fur flap (it hung
+between the legs on both thighs and stretched into a spike), and `"smoothFur": 4`, which blends the weights of
+fur-coloured points below the hips with their neighbours: where a rule moved one vertex and not the one next to it,
+the cloak tore open at the shins. Starting the cloak rule at the hips' own depth (`behindHips` 0) caught the grey
+boot trim and was worse. To find what stretches, bake the walk frames and list the edges that grow most.
 
 Mixamo gives the standard 65-bone skeleton (fingers included) that every Mixamo and Humanoid clip fits.
 (The Uthana auto-rig was tried first and dropped on 2026-12-15 in favour of Mixamo.)
@@ -77,7 +111,9 @@ from `fromBones` to `toBone`: all of it above `fullAbove` (fraction of the heigh
 left on the legs towards the hem. Tarn: grey fur (saturation ≤ 0.08, value 0.12–0.85), 5 % of the height
 behind the hips, thighs and shins → Hips, full above 0.40, 10 % kept at the hem: 715 vertices. The darker fur
 tips at the hem fell under a first value floor of 0.25 and kept swinging as a spike. **Check:** the walk from
-the side and the back: the cloak hangs from the hips, no legs through it.
+the side and the back: the cloak hangs from the hips, no legs through it. Rule options added for Tarn's nose model: `frontOfHips` (pick
+vertices in front of the hips instead of behind), `maxHalfWidth` and `minAbove` (limit a rule sideways and in height),
+and `smoothFur` / `smoothMaxSaturation` at the top level (see *Borrowing a rig inside Unity* above).
 
 ### 3. Face atlas (local script, free)
 
@@ -97,6 +133,35 @@ in every cell, no green edge on a skin-coloured background.
 2026-12-15). A regenerated sheet with a guide whose eye crosses sat closer (`expression-sheet-template-v2.png`,
 35 % and 65 %) and a prompt asking for a gap of three quarters of an eye came out *wider* (`g024`): the image
 model keeps its own spacing. `--eye-pull` moves the features exactly and costs nothing (Tarn: 0.035, `g025`). Copy it to the character folder as `<Name>_Faces.png`.
+
+**Comparing face sheets in Unity (2026-12-17).** A `Spec` with `FaceVariantOf = "<built character>"` copies that
+character's prefab (mesh, rig, animations, FaceController) with only its own `<Name>_Faces.png`, so a new sheet needs no
+model. **Spin Rivals ▸ Characters ▸ Build Tarn Face Lineup Scene** (`TarnFaceLineupBuilder`; batch: `...TarnFaceLineupBuilder.BuildBatch`)
+builds `Assets/Scenes/Dev/TarnFaceLineup.unity` with ten Tarn face variants and a `FaceLineupCycler` that steps them all through
+the sixteen expressions together (Walk toggle and Next/Previous on the component), and renders head close-ups to
+`Logs/CharacterChecks/TarnFaceLineup/heads`. Design variants are written as the current sheet's prompt with only the face
+description changed; a change the image model resists goes first in the prompt. Variant sheets tend to paint olive skin shading
+around the features, which keys as green-brown patches: add *paint nothing between or around the features ... the skin of the
+attached render must not appear*. A single cheek stripe instead of two failed three times (`ruler-tarn` g039-g047). Green eyeshadow or tint left in a cut atlas: `python Tools/Faces/reskin_green.py <atlas> <out>` turns greenish pixels into the skin tone at the same brightness (round 2, g048-g057; the lineup now takes any number of Tarns, front row first).
+
+**Talking layers (2026-12-17).** Generate the two mouth sheets (*Character Style*, "Talking"), cut them with
+`cut_face_sheet.py --border 10` (no `--eye-pull`), then:
+
+```
+python Tools/Faces/make_layer_atlases.py <face atlas> <Name>_Eyes.png --mouths <speech mouths> <Name>_Mouths.png --width 0:1.0 --keep-x 0 --mouths <expressive mouths> <Name>_Mouths2.png --width 1:1.6 --keep-x 1
+```
+
+It removes every mouth from the face atlas (the eyes layer) and places each mouth of a sheet on the face's Idle
+mouth: top edges aligned, scaled so the given cell is the given multiple of the Idle mouth's width, centred or
+(`--keep-x 1`) keeping its own sideways offset; blobs above 42 % of a cell (stray eye arcs) are dropped. Save the
+three files next to the model; the prefab builder gives them to the FaceController. The shader draws the eyes cell
+and one mouth cell over it (`_MouthAtlas`, `_MouthCell`, `_MouthXform` offset and stretch around `_MouthPivot`, the
+mouth's top centre); `FaceController.SetTalkFace(eyes, atlas, cell, offset, scale)` sets them through the property
+block. `TalkPerformer` (runtime) plays lines of text with a mood each. **Spin Rivals ▸ Characters ▸ Build Tarn Talk
+Scene** (`TarnTalkSceneBuilder`; batch `BuildBatch`, or `BuildSceneBatch` without the prefabs) builds
+`Assets/Scenes/Dev/TarnTalk.unity` and renders the script and all 32 mouths to `Logs/CharacterChecks/TarnTalk`.
+(The first version, one talk atlas of the idle face with 16 mouths, `g072`, was replaced the same day: the eyes
+could not act while talking.)
 
 ### 4. Unity set-up (Editor builder)
 
@@ -144,8 +209,14 @@ walk is sampled straight onto the bones for the same reason. Register a contact 
 - **Blink** runs on its own (every 2.5–5.5 s, 0.12 s), but only over the faces listed in *Blink over*
   (Idle by default): the blink cell carries its own mouth (the idle smile), so blinking over an open-mouthed
   face would show the wrong mouth.
-- **Talk:** set `Talking = true` and the mouth alternates between the talk cell and the current face, eight
-  times a second.
+- **Talk (characters with talking layers):** add a `TalkPerformer` next to the `FaceController` and give it
+  lines, each a text and a `Mood` (Neutral, Happy, Smug, Angry, Surprised, Worried, Sad). It works out a mouth
+  per sound from the letters, picks the eyes and brows from the mood (stressed words pop the brows), blinks
+  mid-line, slides and stretches the mouth, and steps on twos (12 fps). It only calls
+  `FaceController.SetTalkFace(...)` and `ClearTalk()`; the rig and the Animator are untouched, so the body keeps
+  whatever it is playing. `Evaluate(t)` is deterministic, so a cutscene can scrub it. Auto-blink pauses while
+  talking. Without talking layers (`HasTalkLayers` false) the old `Talking = true` still alternates the talk cell
+  with the current face, eight times a second.
 - Animator face states entered by a trigger need **Can Transition To Self** on, or firing the same trigger
   again does not restart the face.
 - The cell is set with a `MaterialPropertyBlock` (`_FaceCell`), so all characters share their materials.
@@ -168,3 +239,7 @@ walk is sampled straight onto the bones for the same reason. Register a contact 
 | Tarn battle, 3 | Mixamo FBX untouched, avatar skeleton rebuilt from its bind pose | mask from 213 polygons, UV1 written at import | `g021`, edge colour bled | one material `SpinRivals/Character` (`g023`) | Jelmer on run 2: rig weird, line still visible. Causes: Blender re-export of the rig plus a stale avatar skeleton in the meta; two materials with different lighting |
 | Tarn battle, 4 | Mixamo FBX, avatar auto-mapped by Unity | as run 3 | `g021` with `--eye-pull 0.035` (`g025`); regenerated sheet `g024` failed | Mixamo walk loops on the prefab (`g026`) | Jelmer on run 3: "very close", eyes too far apart. Cloak hem stretches with the legs in the walk (Mixamo auto-skin) |
 | Tarn battle, 5 | as run 4 | as run 4 | as run 4 | cloak re-weighted to the hips at import (`g027`) | Jelmer: fix the cloak stretching in the walk |
+| Tarn battle, 6 (nose) | borrowed from Tarn battle in Unity (`CharacterRigTransfer`), nearest donor vertex 2.4 cm mean | 239 polygons, same placement as run 2 | no-nose sheet `g032`, cut `g033` | prefab `Tarn_Battle_Nose` next to `Tarn_Battle` (`g034`) | Sculpted nose model `g031`; faces and walk work; cloak hem follows the trailing leg a little |
+| Tarn battle, 7 (nose) | as run 6 | as run 6 | as run 6 | `Tarn_Battle_Nose_Skin.json`: cloak rule, front-flap rule, fur weights smoothed (`g035`) | Jelmer: fix the cloak hem; the spikes between and behind the legs are gone |
+| Tarn battle, 8 (dot face) | as run 6 | as run 6 | dot face picked from the lineups: `dotbig` eyes with `dotface` mouths via `swap_mouths.py` (`g068`) | `Tarn_Battle_Nose_Faces.png` replaced (`g070`) | Jelmer: use #11; Tarn's battle face is the dot face |
+| Tarn battle, 9 (talking) | as run 6 | as run 6 | eyes layer plus 32 mouths from two prompt 11 sheets (`g071`, `g074`), layers `g075` | `TarnTalk.unity`, face-only talking with moods (`g076`) | Jelmer: face only, no rig animation; v2 after "the lego movie does it a bit better": eyes act while the mouth talks |

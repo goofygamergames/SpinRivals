@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a28551-6f61-7eb4-a35f-1d0025813709",
+  "assetId": "01a28553-2d47-723a-b7a4-9adfd0a5ec10",
+  "approval": "yes",
+  "prompt": "Mouth sheet for a 3D game character's talking animation, square 1:1: sixteen different mouth shapes of the character in the first attached face sheet, laid out exactly on the second attached layout guide: a 4 by 4 grid of equal square cells, one mouth per cell, each mouth centred horizontally in its cell on the guide's mouth line, at the same scale in every cell. Draw only the mouth: no eyes, no eyebrows, no cheek stripes, no nose, no face. Copy the mouth style of the attached face sheet exactly: small, simple, dark brown-black mouths without lip outlines, rendered in the same glossy, softly shaded 3D toy look and soft front-left light; open mouths have a dark brown interior, a rounded pink tongue where it shows, and smooth white teeth bands where teeth show. Every mouth about as wide as the mouths on the attached sheet; the widest open shapes at most a little wider.\n\nThe sixteen mouths, left to right, top row first, as for speech sounds: row 1: rest, a small calm closed line with a slight smile; M B P, lips pressed together, a short straight line, slightly pursed; small open, a narrow gap; AH, a medium open rounded shape. Row 2: big AH, wide open, a large rounded shape with the top teeth band and the tongue; E, a wide flat open shape with the top teeth showing; EE, a wide smile showing both teeth bands with a thin dark gap; O, a round open mouth. Row 3: OO, a small round puckered opening; F V, the top teeth band resting on the lower lip, a small flat shape; L TH, open with the tongue tip touching behind the top teeth; S, teeth together showing, mouth corners slightly back. Row 4: R W, a small rounded mouth pushed forward; U, a half-open rounded mouth; happy talk, an open smile with the top teeth and the tongue; smile, a closed upward curve.\n\nThe background of the whole sheet is one flat pure green, #00FF00, edge to edge, directly around every mouth; paint nothing else: no skin, no shading or shadow around the mouths, no face shape, and do not draw the guide's grid lines, cell borders, circles, cross marks, labels or text.\n\nKey points to get right: exactly sixteen mouths in the 4 by 4 grid, each on the guide's mouth line at the same scale; only the mouths, in the style of the attached sheet's mouths; flat #00FF00 green everywhere else; no labels or text.",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Mouth sheet for a 3D game character's talking animation, square 1:1: sixteen different mouth shapes of the character in the first attached face sheet, laid out exactly on the second attached layout guide: a 4 by 4 grid of equal square cells, one mouth per cell, each mouth centred horizontally in its cell on the guide's mouth line, at the same scale in every cell. Draw only the mouth: no eyes, no eyebrows, no cheek stripes, no nose, no face. Copy the mouth style of the attached face sheet exactly: small, simple, dark brown-black mouths without lip outlines, rendered in the same glossy, softly shaded 3D toy look and soft front-left light; open mouths have a dark brown interior, a rounded pink tongue where it shows, and smooth white teeth bands where teeth show. Every mouth about as wide as the mouths on the attached sheet; the widest open shapes at most a little wider.\n\nThe sixteen mouths, left to right, top row first, as for speech sounds: row 1: rest, a small calm closed line with a slight smile; M B P, lips pressed together, a short straight line, slightly pursed; small open, a narrow gap; AH, a medium open rounded shape. Row 2: big AH, wide open, a large rounded shape with the top teeth band and the tongue; E, a wide flat open shape with the top teeth showing; EE, a wide smile showing both teeth bands with a thin dark gap; O, a round open mouth. Row 3: OO, a small round puckered opening; F V, the top teeth band resting on the lower lip, a small flat shape; L TH, open with the tongue tip touching behind the top teeth; S, teeth together showing, mouth corners slightly back. Row 4: R W, a small rounded mouth pushed forward; U, a half-open rounded mouth; happy talk, an open smile with the top teeth and the tongue; smile, a closed upward curve.\n\nThe background of the whole sheet is one flat pure green, #00FF00, edge to edge, directly around every mouth; paint nothing else: no skin, no shading or shadow around the mouths, no face shape, and do not draw the guide's grid lines, cell borders, circles, cross marks, labels or text.\n\nKey points to get right: exactly sixteen mouths in the 4 by 4 grid, each on the guide's mouth line at the same scale; only the mouths, in the style of the attached sheet's mouths; flat #00FF00 green everywhere else; no labels or text.",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a28551-6b36-78c2-af4c-c1b7a5ea090c",
+      "01a28551-6dc1-7cc7-bc86-9fc4c1fcc36a"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-battle-09-expressions-dotface-v1.png",
+      "assetId": "01a28551-6b36-78c2-af4c-c1b7a5ea090c"
+    },
+    {
+      "param": "reference_images",
+      "file": "expression-sheet-template.png",
+      "assetId": "01a28551-6dc1-7cc7-bc86-9fc4c1fcc36a"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28551-6f61-7eb4-a35f-1d0025813709",
+    "format": "png",
+    "sha256": "a2ad1902a0c5eb487ffa75a10d3523b605dfd1ef7e3756229ac854660897fa29"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-17T18:45:53.1103446+00:00"
+}

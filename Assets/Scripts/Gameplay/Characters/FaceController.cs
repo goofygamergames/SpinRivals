@@ -11,6 +11,11 @@ namespace SpinRivals.Characters
     public class FaceController : MonoBehaviour
     {
         static readonly int FaceCellId = Shader.PropertyToID("_FaceCell");
+        static readonly int FaceAtlasId = Shader.PropertyToID("_FaceAtlas");
+        static readonly int MouthAtlasId = Shader.PropertyToID("_MouthAtlas");
+        static readonly int MouthCellId = Shader.PropertyToID("_MouthCell");
+        static readonly int MouthXformId = Shader.PropertyToID("_MouthXform");
+        static readonly int MouthPivotId = Shader.PropertyToID("_MouthPivot");
 
         [Tooltip("The renderer with the face material (the skinned body mesh).")]
         [SerializeField] Renderer faceRenderer;
@@ -30,6 +35,14 @@ namespace SpinRivals.Characters
         [Tooltip("Mouth changes per second while talking.")]
         [SerializeField] float talkRate = 8f;
 
+        [Header("Talking layers")]
+        [Tooltip("The face atlas with every mouth removed (Tools/Faces/make_layer_atlases.py): eyes, brows and paint only.")]
+        [SerializeField] Texture eyesAtlas;
+        [Tooltip("Mouth-only atlases on the same layout, placed on the face's mouth (speech mouths, expressive mouths).")]
+        [SerializeField] Texture[] mouthAtlases;
+        [Tooltip("Top centre of the face's mouth in cell UV (v up): the point the mouth layer stretches from.")]
+        [SerializeField] Vector2 mouthPivot = new Vector2(0.5f, 0.305f);
+
         [Header("Editor preview")]
         [SerializeField] FaceExpression previewExpression = FaceExpression.Idle;
 
@@ -41,6 +54,10 @@ namespace SpinRivals.Characters
         float talkTimer;
         bool mouthOpen;
         int shownCell = -1;
+        Texture shownAtlas;
+        bool talking;
+        int talkEyes, talkAtlasIndex, talkMouth;
+        Vector4 talkXform;
 
         public FaceExpression Current => current;
         public FaceExpression Default => defaultExpression;
@@ -56,6 +73,33 @@ namespace SpinRivals.Characters
         }
 
         public void ResetToDefault() => SetExpression(defaultExpression);
+
+        public bool HasTalkLayers => eyesAtlas != null && mouthAtlases != null && mouthAtlases.Length > 0;
+
+        /// <summary>
+        /// Talking: the eyes and brows of an expression with a separate mouth (atlas index, cell 0-15), moved by offset and
+        /// stretched by scale (cell units, around the mouth's top centre). Holds until ClearTalk.
+        /// </summary>
+        public void SetTalkFace(FaceExpression eyes, int atlas, int mouthCell, Vector2 offset, Vector2 scale)
+        {
+            if (!HasTalkLayers) return;
+            talking = true;
+            talkEyes = (int)eyes;
+            talkAtlasIndex = Mathf.Clamp(atlas, 0, mouthAtlases.Length - 1);
+            talkMouth = Mathf.Clamp(mouthCell, 0, 15);
+            talkXform = new Vector4(offset.x, offset.y, scale.x, scale.y);
+            blinkEnd = -1f;
+            shownCell = -1;
+            Refresh();
+        }
+
+        public void ClearTalk()
+        {
+            if (!talking) return;
+            talking = false;
+            shownCell = -1;
+            Refresh();
+        }
 
         /// <summary>For animation events: the expression's name or cell number.</summary>
         public void SetExpressionByName(string expression)
@@ -103,7 +147,7 @@ namespace SpinRivals.Characters
 
             if (autoBlink && t >= nextBlink)
             {
-                if (CanBlinkOver(current) && !mouthOpen) blinkEnd = t + blinkDuration;
+                if (CanBlinkOver(current) && !mouthOpen && !talking) blinkEnd = t + blinkDuration;
                 ScheduleBlink();
             }
 
@@ -120,26 +164,55 @@ namespace SpinRivals.Characters
 
         void Refresh()
         {
+            if (talking) { ApplyTalk(); return; }
             var shown = current;
             if (mouthOpen) shown = FaceExpression.Talk;
             else if (Time.time < blinkEnd) shown = FaceExpression.Blink;
             Apply((int)shown);
         }
 
+        Texture BaseAtlas()
+        {
+            var mats = faceRenderer.sharedMaterials;
+            return faceMaterialIndex < mats.Length && mats[faceMaterialIndex] != null ? mats[faceMaterialIndex].GetTexture(FaceAtlasId) : null;
+        }
+
         void Apply(int cell)
         {
-            if (faceRenderer == null || cell == shownCell) return;
+            if (faceRenderer == null) return;
+            var atlas = BaseAtlas();
+            if (cell == shownCell && atlas == shownAtlas) return;
             block ??= new MaterialPropertyBlock();
             faceRenderer.GetPropertyBlock(block, faceMaterialIndex);
             block.SetFloat(FaceCellId, cell);
+            if (atlas != null) block.SetTexture(FaceAtlasId, atlas);
+            block.SetFloat(MouthCellId, -1f);
             faceRenderer.SetPropertyBlock(block, faceMaterialIndex);
             shownCell = cell;
+            shownAtlas = atlas;
+        }
+
+        void ApplyTalk()
+        {
+            if (faceRenderer == null) return;
+            block ??= new MaterialPropertyBlock();
+            faceRenderer.GetPropertyBlock(block, faceMaterialIndex);
+            block.SetTexture(FaceAtlasId, eyesAtlas);
+            block.SetFloat(FaceCellId, talkEyes);
+            block.SetTexture(MouthAtlasId, mouthAtlases[talkAtlasIndex]);
+            block.SetFloat(MouthCellId, talkMouth);
+            block.SetVector(MouthXformId, talkXform);
+            block.SetVector(MouthPivotId, new Vector4(mouthPivot.x, mouthPivot.y, 0f, 0f));
+            faceRenderer.SetPropertyBlock(block, faceMaterialIndex);
+            shownCell = -1;
+            shownAtlas = eyesAtlas;
         }
 
         void OnValidate()
         {
             if (Application.isPlaying || faceRenderer == null) return;
             shownCell = -1;
+            shownAtlas = null;
             Apply((int)previewExpression);
         }
     }

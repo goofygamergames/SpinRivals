@@ -7,7 +7,7 @@ status: draft
 
 ## Characters
 
-**Updated:** 2026-12-15
+**Updated:** 2026-12-17
 
 How units and ruler avatars look, and **the fixed set of prompts every character gets**. Units are
 sections 1–6; **avatars (the rulers) have their own, higher-detail section 7, Avatars**. The look is read
@@ -165,6 +165,7 @@ been picked, because later prompts attach the picked image.
 | **9** | **Expression sheet** (avatars, 3D stage), one per version | The 16 faces on the fixed sheet layout, rendered in the 3D look of the 3D render | Picked #4 and the sheet template | #4 picked |
 | **10** | **3D model** (avatars) | The textured, faceless `.glb`, built from the cut-out of #8, hands empty | Cut-out of picked #8 | #8 picked |
 | **10b** | **Prop 3D model** (avatars), one per hand-held prop and per worn item that covers the face | The prop as its own textured `.glb`, built from the cut-out of its 3D front (#7) | Cut-out of the picked #7 front | #7 front picked |
+| **11** | **Talk mouth sheets** (avatars, 3D stage), two per version: speech and expressive | 16 speech mouths and 16 expressive mouths, mouths only, on the sheet layout, in the style of the picked #9 | Picked #9 and the sheet template | #9 picked and cut |
 
 #### Rules for the set
 
@@ -549,7 +550,7 @@ Version 3 (2026-12-14) splits the avatar blocks into a **battle** pair and a **w
 outside the proportions sentence is the same as version 1, whose painted rendering and shading the
 review approved. Use the pair that matches the version you are making.
 
-**Current blocks (2026-12-15):** 2D and 3D **battle** blocks v4, 2D **world** block v4 and 3D **world**
+**Current blocks (2026-12-16):** 2D **battle** block v4, 3D **battle** block v5 (matte), 2D **world** block v4 and 3D **world**
 block v5. The battle blocks follow the reviewer's vinyl-toy figure test
 (`UnityCliGeneratedAssets/Prompts/ref-elara-battle-toy.png`); both 3D blocks share the printed-face
 paragraph, so every 3D render gets the 2D design's flat face as a texture. A showcase render may stand
@@ -560,6 +561,24 @@ on a low round cream pedestal disc, as in the reviewer's tests; model sheet view
 
 ```
 Clean 2D cartoon illustration of one stylised ruler character for a mobile game, drawn like a polished glossy vinyl collectible figure with soft toon shading, a flat 2D drawing, not a 3D render and not a photo of a toy. Slim youthful anime-figure proportions, about six heads tall, a slightly large head, long slender limbs, small neat hands and feet, smooth simplified anatomy; a heavier ruler keeps their build (stocky, round) within these proportions. Not realistic, not a chibi. Smooth surfaces with soft toon shading in two or three tones per colour, gentle glossy highlights and a subtle rim light. Clothing as clean shapes with a few soft folds: velvet, fine trim, polished metal with sharp highlights, glossy faceted gems. Hair as smooth glossy clumps and locks with a shine band and no strand lines. The face, most important: a smooth, glossy toy-like head with no drawn facial structure: no shaded nose, no shaded lips, no eye sockets, no cheekbones. Every facial feature is a flat graphic shape, like the printed face of a vinyl toy: large flat eyes with a thick dark upper lash line, a big bright iris with a darker ring and a lighter lower half, a black pupil and one or two sharp white catchlight dots; single thin stroke eyebrows; the nose only the faintest tiny shading hint; a small curved mouth line with a little flat colour; two flat, clean blush ovals on the cheeks; the skin around them smooth, even and slightly glossy. Bright, warm, saturated colours. A thin clean dark warm-brown outline around the silhouette. Soft warm light from the upper left. No pedestal, no ground, no shadow, no glow, no effects, no sparkles. Everything in sharp focus.
+```
+
+**Proportions (2026-12-16, measured):** the approved battle rulers are about **four heads tall**, not six: at equal
+height the head (hair to chin) is about a quarter of the height and the legs about a third (Tarn `g007` about 4 heads,
+legs about 34 %; Elara `g006` about 4.3 heads). The "about six heads" wording let the base ruler come out at about five
+heads with long legs (`ruler-base/g005`); Jelmer asked for the roster's proportions. Block v5 now says four heads; the 2D
+block v4 still says six and gets the same change when it is next revised. **Check** every new battle ruler against
+`UnityCliGeneratedAssets/Captures/battle-proportions-base-tarn-elara.png` (all scaled to the same height, eighth lines).
+
+**3D battle avatar style block v5** (battle version, avatar prompts 4, 5, 6, 7; 2026-12-16, use this one): v4 with a
+matte, clay-like finish. Jelmer: every battle ruler must share the shading of Tarn's 3D front (`ruler-tarn/g007`);
+the base ruler's first take (`ruler-base/g001`) and Elara's 3D views were too glossy. **Attach `ruler-tarn/g007`
+as a shading reference** ("shows only the target shading and finish: do not copy its character"). For a take
+that came out glossy, the matte edit pass `UnityCliGeneratedAssets/Prompts/avatar-base-battle-04-3d-front-matte-v2.txt`
+fixes it without changing the shapes (`ruler-base` `g005`–`g007`).
+
+```
+Real-time 3D game character model render of one stylised ruler character for a mobile game, like a hand-painted soft-touch vinyl or clay collectible figure with a soft matte finish, rendered with a soft toon shader: a faithful 3D rebuild of the attached 2D design with the same proportions, face, colours and details. A fully three-dimensional modelled character with real volume and depth, not a drawing, not a painting, not an illustration, no outlines. Chunky stylised toy-figure proportions, about four heads tall: a big head, from the top of the hair to the chin about one quarter of the total height, a short neck, the legs about one third of the height, sturdy limbs, small neat hands and feet, smooth simplified anatomy; a slender or heavier ruler keeps their build within these proportions. Smooth matte 3D surfaces with broad soft diffuse shading and no sharp specular highlights, no wet or plastic shine, soft ambient occlusion in the folds and under the hair, and a subtle rim light. Clothing modelled as clean 3D shapes with a few soft folds and real thickness: velvet, fine trim, metal and gems with a soft sheen. Hair modelled as smooth matte 3D clumps and locks with at most a soft, low-contrast sheen. The face, most important: the head is a smooth, matte, vinyl-toy shape with no sculpted facial features at all: no modelled nose, no modelled lips, no eye sockets, no cheekbones. Every facial feature is a flat graphic texture printed onto that smooth surface, exactly like the printed face of a vinyl toy figure, copied from the face of the attached 2D design: large flat printed eyes with a thick dark upper lash line, a big bright iris with a darker ring and a lighter lower half, a black pupil and one or two sharp white catchlight dots, sitting flat on the skin with no depth; single thin printed eyebrow strokes; the nose only the faintest tiny shading hint; a small printed mouth line with a little flat colour; two flat, clean blush ovals printed on the cheeks. The skin around the features is smooth, even and soft matte, like the rest of the toy surface. Soft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows. Orthographic camera at the character's chest height, no perspective distortion. No pedestal, no ground, no effects, no glow, no shadow on the background.
 ```
 
 **3D battle avatar style block v4** (battle version, avatar prompts 4, 5, 6, 7; 2026-12-15):
@@ -724,6 +743,61 @@ texture sits in a different place on every model.
 - **Battle and world each get their own sheet** (the world face has bigger, simpler eyes), on the same
   layout.
 
+#### Battle face design: the dot face (decided 2026-12-17, Jelmer)
+
+Picked from three rounds of Tarn face lineups in Unity (scenes `Assets/Scenes/Dev/TarnFaceLineup.unity` and
+`TarnDotFaceLineup.unity`, `ruler-tarn` `g039`-`g069`). Tarn's battle face is now the **dot face**
+(`Tarn_Battle_Nose`, atlas `ruler-tarn/g068`):
+
+- **Eyes:** solid, glossy black dots, no eye whites and no iris, each a vertical oval about half the size of a
+  normal eye, with one round white shine at the top left. Expressions change the dot: closed eyes are short black
+  curves, happy eyes upward arcs, wide eyes slightly bigger round dots, narrowed eyes flattened dots.
+- **Brows:** short, straight, thick black dashes that carry most of the expression.
+- **Mouth:** small and simple: a dark line when closed, a small dark rounded shape when open (with a tongue,
+  and a band of teeth for cheer and fury). Smaller and darker than the mouth that comes with the big dots.
+- **Kept from the character:** the two ochre stripes on each cheek, no nose (it is sculpted on the model), and
+  the glossy, softly shaded 3D toy rendering of prompt 9.
+
+How it was made: two prompt 9 sheets with the face paragraph changed (`avatar-tarn-battle-09-expressions-dotbig-v1.txt`
+for the eyes, brows and stripes; `avatar-tarn-battle-09-expressions-dotface-v1.txt` for the mouths), cut as usual,
+then combined with `python Tools/Faces/swap_mouths.py <dotbig atlas> <dotface atlas> <out.png>`. It is decided for
+Tarn; for the next battle ruler, start from this design and confirm with Jelmer before making it the rule for all.
+
+**Talking (decided 2026-12-17, Jelmer: "I'm only interested in the facial talking, but different mouths";
+then "the lego movie does it a bit better").** Characters talk with the face only: the body and rig do not move.
+The face plays like an animated film's printed faces:
+
+- **Eyes and mouth are separate layers.** The brows and eyes act while the mouth speaks: every line has a mood
+  (neutral, happy, smug, angry, surprised, worried, sad) that sets the eyes and brows, stressed words (capitalised,
+  or in a sentence ending in "!") pop the brows, and the character blinks mid-line. Between lines the mood holds on
+  the normal expression face.
+- **A mouth per sound, chosen by the mood,** from 32 mouths in the character's mouth style: 16 speech mouths
+  (rest, M/B/P, small open, ah, big ah, E, EE, O, OO, F/V, L/TH, S, R/W, U, open smile, closed smile) and 16
+  expressive ones (yell, grin, side-talk left and right, angry talk, gritted, smirk, smirk talk, worried talk,
+  sad talk, big O, tiny o, laugh, stretched E, grimace, pout). Happy lines grin, angry lines show teeth, smug lines
+  talk out of one corner; about one word in four of a neutral line is spoken out of the side of the mouth.
+- **Graphic, not smooth.** The mouth slides a little sideways per word, stretches on stressed vowels and squashes on
+  M/B/P, and the face changes on twos (12 times a second).
+
+Tarn's mouths: prompts `avatar-tarn-battle-11-talk-mouths-v1.txt` and `-expressive-v1.txt` (attach the
+character's expression sheet and the template; mouths only, on the mouth line), `ruler-tarn` `g071` and `g074`.
+The expressive sheet comes out about 1.7 times bigger and with stray eye arcs in some cells; the layer script
+scales it and drops them. Layers: `g075` (made with `Tools/Faces/make_layer_atlases.py`).
+
+What the lineups settled:
+
+- **Vary the face design, not the rendering.** All faces stay in the 3D look of prompt 9. Other art styles (flat
+  cel shading, ink outlines, clay, hand-painted, flat bean eyes and the like) were made and dropped (Jelmer:
+  "I didn't want to try different art styles but how the face actually looked like in that 3d style").
+- **No glasses** on battle faces (Jelmer, round 2).
+- **Liked on the way, as options for other rulers:** the simpler flat mouth (`g037`), thin arched brows
+  (`g044`) and bushy brows (`g045`). Not picked: round, almond, heavy-lid, dark and small eyes, a wide grin,
+  huge glossy eyes, big dark irises, small irises, long lashes, blush circles, the sleepy and soft-minimal
+  faces and the magenta "candy" eyes.
+- **Compare faces on the model, not on the sheet.** A new face goes on the existing model as a face variant and
+  into a lineup scene, where every Tarn plays the same expression at the same time (*Character Pipeline*,
+  "Comparing face sheets in Unity").
+
 #### Avatar prompt templates
 
 **Template version v11 (2026-12-15):** every turnaround and 3D view (2a, 2b, 2c, 4, 5, 6) now asks for
@@ -751,8 +825,9 @@ Fill every `[bracket]`. `[DESCRIPTION]` is the avatar description block. `[2D AV
 `[3D AVATAR STYLE]` are the **battle or world** avatar style blocks above, for the version you are
 making. `[PROPORTIONS]` is that version's line:
 
-- **Battle:** "slim youthful anime-figure proportions, about six heads tall, a slightly large head,
-  long slender limbs, small neat hands and feet, not realistic and not a chibi"
+- **Battle:** "chunky stylised toy-figure proportions, about four heads tall, a big head about a quarter of the
+  height, a short neck, legs about a third of the height, small neat hands and feet, not realistic and not a chibi"
+  (changed 2026-12-16 from "about six heads", which did not match the approved rulers)
 - **World:** "chibi proportions, about two and a half heads tall, the head almost half of the
   height, short stubby limbs and big hands, simplified detail"
 
@@ -971,6 +1046,19 @@ Key points to get right: exactly one [PROP], [VIEW] view only, matching the atta
 
 #### Avatar prompt 8: faceless 3D front (edit pass)
 
+**Sculpted nose on every battle ruler (2026-12-16, Jelmer):** every battle ruler gets the small sculpted button
+nose of Queen Elara (`ruler-elara` `g023`, `g024`), modelled on the 3D model instead of printed on the face sheet,
+so the expression sheet has no nose and no nostril dots (prompt 9 with the nose sentence replaced by "No nose at all ... leave the green between the eyes and the mouth empty": `avatar-tarn-battle-09-expressions-nonose-v5.txt`, `ruler-tarn/g032`). Add it with one edit pass per view on the faceless front
+and on the side, attaching a close-up of Elara's nose as the second image (front and side crops:
+`UnityCliGeneratedAssets/Generations/rulers/elara-nose-ref-front.png`, `elara-nose-ref-side.png`); prompts
+`avatar-base-battle-04-3d-front-nose-v6.txt` and `avatar-tarn-battle-08-3d-side-faceless-nose-v1.txt` (the side
+pass also removes the printed face and beard). The back view needs no change. **Check the model's face:** Tripo
+can turn the shadow under the nose into a pit that reads as a nostril (`ruler-base/g023`). The fix is free:
+`Tools/Models/rebuild_nose.py` (Blender, background) fits a smooth surface around the nose and rebuilds a soft
+button nose there (`ruler-base/g024`). Tarn's came out clean without it (`ruler-tarn/g030`). For a ruler with a
+one-sided cloak or prop (Tarn's wolf head), send only the front, back and right views to Tripo Multi-View: a
+mirrored left view would add the prop to the other shoulder.
+
 **Prompt version v4 (2026-12-15):** v3 still left a faint nose and eye-socket shape in the shading of the
 matte world head (`ruler-elara-world` `g017`, `g018`, rejected: "still see nose and eye socket
 definition"). v4 asks for a face as smooth as a ping-pong ball, lit like a simple ball, and attaches an
@@ -1062,6 +1150,24 @@ behind the features even when told not to (`ruler-tarn-world` `g010` drew an oli
 a faint yellow-green tint). Repeat "no skin colour anywhere: only the features on pure #00FF00" in the Key
 points, and check the green around each face with a colour picker before review.
 
+**Face-design variants (2026-12-17):** keep prompt 9 as it is and change only the face paragraph. What the
+lineup rounds taught:
+
+- Put the design change in one sentence **at the very start** of the prompt as well ("The design of this face,
+  to show in all sixteen faces: ..."). Without it the model drifts back to the attached render's face (bushy
+  brows came back normal, `g045` needed v3).
+- Variant faces paint skin shading or a whole olive face disc around the features much more often. Add at the
+  end: "paint nothing between or around the features: no skin, no skin-coloured or brown shading, no shadow and
+  no face shape; every pixel that is not part of an eye, brow, mouth, tear or cheek stripe is flat pure #00FF00.
+  The skin of the attached render must not appear on the sheet." If it still happens, lead with "Draw no face,
+  no skin, no head shape and no colour around the eyes and mouth in any cell ...".
+- The model will not change something that is strongly visible in the attached render: one cheek stripe
+  instead of two failed three times. Leave such features to an edit of the render, or keep them.
+- Green eyeshadow or a green tint left after the cut: `python Tools/Faces/reskin_green.py` turns greenish
+  pixels into the skin tone. A yellow-olive disc is not green enough for it: regenerate.
+- Mixing two sheets (the eyes of one, the mouths of another) is free and exact with
+  `Tools/Faces/swap_mouths.py`; do not ask the model to combine them.
+
 **After it:** cut the sheet locally (key out the green, cut the 16 cells, save the transparent sheet as
 `avatar-[name]-09-expressions-cut.png`) and check every cell against the template before review.
 
@@ -1111,12 +1217,50 @@ the same cut-out with a margin around it built in one piece (`g019`).
 **Check** in the 3D viewer: exactly one prop, no hand or character part on it; turn it round and compare the
 side with the picked #7 side view; the shaft is straight and in one piece.
 
+#### Avatar prompt 11: talk mouth sheets (two per version, 3D stage)
+
+**Prompt version v1 (2026-12-17), use this one.** The mouths for talking (see *Battle face design*, "Talking"):
+two sheets of sixteen mouths each, mouths only, which the layer script places on the face's Idle mouth. First run:
+`ruler-tarn` `g071` (speech) and `g074` (expressive). Cut both with `cut_face_sheet.py --border 10` (no
+`--eye-pull`), then build the layers with `make_layer_atlases.py` (*Character Pipeline*, "Talking layers").
+
+**Attach:** the picked, cut expression sheet (#9 atlas) and `images/templates/expression-sheet-template.png`.
+
+**11a, speech mouths** (the cell order is the code order in `TalkPerformer`, do not change it):
+
+```
+Mouth sheet for a 3D game character's talking animation, square 1:1: sixteen different mouth shapes of the character in the first attached face sheet, laid out exactly on the second attached layout guide: a 4 by 4 grid of equal square cells, one mouth per cell, each mouth centred horizontally in its cell on the guide's mouth line, at the same scale in every cell. Draw only the mouth: no eyes, no eyebrows, [no other painted face marks, e.g. no cheek stripes], no nose, no face. Copy the mouth style of the attached face sheet exactly: [the mouth style of the picked #9, e.g. small, simple, dark brown-black mouths without lip outlines], rendered in the same glossy, softly shaded 3D toy look and soft front-left light; open mouths have a dark brown interior, a rounded pink tongue where it shows, and smooth white teeth bands where teeth show. Every mouth about as wide as the mouths on the attached sheet; the widest open shapes at most a little wider.
+
+The sixteen mouths, left to right, top row first, as for speech sounds: row 1: rest, a small calm closed line with a slight smile; M B P, lips pressed together, a short straight line, slightly pursed; small open, a narrow gap; AH, a medium open rounded shape. Row 2: big AH, wide open, a large rounded shape with the top teeth band and the tongue; E, a wide flat open shape with the top teeth showing; EE, a wide smile showing both teeth bands with a thin dark gap; O, a round open mouth. Row 3: OO, a small round puckered opening; F V, the top teeth band resting on the lower lip, a small flat shape; L TH, open with the tongue tip touching behind the top teeth; S, teeth together showing, mouth corners slightly back. Row 4: R W, a small rounded mouth pushed forward; U, a half-open rounded mouth; happy talk, an open smile with the top teeth and the tongue; smile, a closed upward curve.
+
+The background of the whole sheet is one flat pure green, #00FF00, edge to edge, directly around every mouth; paint nothing else: no skin, no shading or shadow around the mouths, no face shape, and do not draw the guide's grid lines, cell borders, circles, cross marks, labels or text.
+
+Key points to get right: exactly sixteen mouths in the 4 by 4 grid, each on the guide's mouth line at the same scale; only the mouths, in the style of the attached sheet's mouths; flat #00FF00 green everywhere else; no labels or text.
+```
+
+**11b, expressive mouths:**
+
+```
+Mouth sheet for a 3D game character's talking animation, square 1:1: sixteen different mouth shapes of the character in the first attached face sheet, laid out exactly on the second attached layout guide: a 4 by 4 grid of equal square cells, one mouth per cell, each mouth on the guide's mouth line, centred horizontally unless it is described as pushed to one side, at the same scale in every cell. Draw only the mouth: no eyes, no eyebrows, [no other painted face marks, e.g. no cheek stripes], no nose, no face. Copy the mouth style of the attached face sheet exactly: [the mouth style of the picked #9, e.g. small, simple, dark brown-black mouths without lip outlines], rendered in the same glossy, softly shaded 3D toy look and soft front-left light; open mouths have a dark brown interior, a rounded pink tongue where it shows, and smooth white teeth bands where teeth show. Most mouths about as wide as the mouths on the attached sheet; the yell, grin, laugh, stretched E and grimace may be up to twice as wide.
+
+The sixteen mouths, left to right, top row first, bold and expressive like a cartoon character acting a line, with a strong, stretchy, slightly lopsided graphic shape: row 1: yell, a huge open mouth with the top and bottom teeth bands and the tongue; grin talk, a wide open smile showing the top teeth band; side talk left, a half-open mouth pushed toward the left side of the cell, one corner higher; side talk right, the same pushed toward the right side. Row 2: angry talk, a square open mouth with both teeth bands, corners pulled down; gritted, a wide closed mouth showing clenched teeth, corners down; smirk, a closed mouth with only one corner turned up; smirk talk, a half-open mouth with one corner up. Row 3: worried talk, a small wobbly open mouth with corners down; sad talk, a small downturned open mouth; big O, a large round open mouth; tiny o, a very small round opening. Row 4: laugh, a big open smile with the tongue, corners high; stretched E, a very wide flat open mouth with the top teeth band; grimace, teeth showing with the corners pulled far back, uneven; pout, a small mouth pushed forward, slightly to one side.
+
+The background of the whole sheet is one flat pure green, #00FF00, edge to edge, directly around every mouth; paint nothing else: no skin, no shading or shadow around the mouths, no face shape, and do not draw the guide's grid lines, cell borders, circles, cross marks, labels or text.
+
+Key points to get right: exactly sixteen mouths in the 4 by 4 grid, each on the guide's mouth line at the same scale, the side-talk and pout mouths off-centre as described; only the mouths, in the style of the attached sheet's mouths; flat #00FF00 green everywhere else; no labels or text.
+```
+
+**Check:** sixteen mouths per sheet, nothing else drawn (no eyes or brows; stray eye arcs high in a cell are
+dropped by the layer script), side-talk left and right and the pout off-centre. The expressive sheet tends to come
+out about 1.7 times wider than the speech one: that is fixed in the layer step (`--width 1:1.6`), not by a regeneration.
+Check the result on the model: `Build Tarn Talk Scene` renders all 32 mouths on the face (`mouth-00..31.png`).
+
 #### Avatar checks before picking
 
 On top of the checks in section 6:
 
-- **Proportions, per version:** count the heads. Battle: about six (5.5 to 6.5), slim anime-figure
-  proportions, not realistic and not a chibi. World: about two and a half, the head almost half of the height, short stubby limbs,
+- **Proportions, per version:** count the heads. Battle: about four (3.6 to 4.5), the legs about a third of
+  the height, a chunky toy figure, not realistic and not a chibi (measured on the approved rulers, 2026-12-16). World: about two and a half, the head almost half of the height, short stubby limbs,
   big hands. A take outside its version's range is rejected.
 - **Same person in both versions:** put the battle and world concepts side by side: the face design,
   hair silhouette and colour, crown, signature colour, main costume shapes, the exaggerated trait and

@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a28072-ab7b-7fdb-9ad3-fbdd031256eb","path":"UnityCliGeneratedAssets/Generations/rulers/base-multiview/base-battle-mv-v5-front.png"}
+{"event":"quoted","pointsCost":41,"worstCase":113,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":41,"jobIds":["01a28072-af6d-7bee-adea-b95619788cbe"],"outputTypes":[null]}
+{"event":"status","jobId":"01a28072-af6d-7bee-adea-b95619788cbe","state":"Waiting"}
+{"event":"status","jobId":"01a28072-af6d-7bee-adea-b95619788cbe","state":"Done"}
+{"event":"done","jobId":"01a28072-af6d-7bee-adea-b95619788cbe","assetId":"01a28074-59bd-75a1-8542-9d0a68887943","pointsCost":66,"bytes":8844528,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-10-model-mv-v5.glb","format":"glb","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-10-model-mv-v5.glb.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":66,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":41,"worstCase":113,"pointsPreAuthorized":41,"org":"3574387090378","orgName":null,"pointsAvailable":305325,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"b2078a2224af4adc887ce4a451a50674","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

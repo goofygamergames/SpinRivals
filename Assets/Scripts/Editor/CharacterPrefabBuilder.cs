@@ -22,11 +22,42 @@ namespace SpinRivals.EditorTools
             public string Folder;    // folder with <Name>.fbx, <Name>_Albedo.png, <Name>_Faces.png
             public float Smoothness;
             public string AnimationSet; // folder name under Assets/Art/Characters/Animations, e.g. "RulerBattle"
+            public string RigDonor;  // optional: a character built earlier in this list whose Mixamo rig this plain model borrows
+            public string FaceVariantOf; // optional: a character built earlier in this list whose prefab this one copies with only its own <Name>_Faces.png
         }
 
         public static readonly Spec[] Characters =
         {
             new Spec { Name = "Tarn_Battle", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle" },
+            // Tarn with the sculpted nose (ruler-tarn/g031) and the chosen dot face (g068, Jelmer 2026-12-17): a plain model that borrows
+            // Tarn_Battle's Mixamo rig, avatar and cloak-fixed weights (CharacterRigTransfer).
+            new Spec { Name = "Tarn_Battle_Nose", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle" },
+            // The nose Tarn with a simpler, flat mouth on the face atlas (ruler-tarn sheet simplemouth-v1): same mesh,
+            // rig and animations as Tarn_Battle_Nose, only the face atlas differs.
+            new Spec { Name = "Tarn_Battle_SimpleMouth", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            // Face-design variants for the face lineup (TarnFaceLineupBuilder): same model and 3D look, one atlas each.
+            new Spec { Name = "Tarn_Battle_FaceThinBrows", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceBushyBrows", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceGlossyRound", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotFace", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceBlushTiny", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceSleepy", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceSmallIris", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceBigIris", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceLashes", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceSoftMinimal", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceCandyEyes", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            // Dot-face variations (TarnDotFaceLineup).
+            new Spec { Name = "Tarn_Battle_FaceDotBig", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotThinBrows", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotBushy", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotTinyMouth", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotBlush", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotBrown", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotLid", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotWide", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotRound", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotCombo", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
         };
 
         const string PrefabFolder = "Assets/Prefabs/Characters";
@@ -82,6 +113,7 @@ namespace SpinRivals.EditorTools
 
         public static GameObject Build(Spec s)
         {
+            if (!string.IsNullOrEmpty(s.FaceVariantOf)) return BuildFaceVariant(s);
             string fbx = $"{s.Folder}/{s.Name}.fbx";
             string albedoPath = $"{s.Folder}/{s.Name}_Albedo.png";
             string facesPath = $"{s.Folder}/{s.Name}_Faces.png";
@@ -102,6 +134,8 @@ namespace SpinRivals.EditorTools
             string oldFace = $"{s.Folder}/{s.Name}_Face.mat";
             if (AssetDatabase.LoadAssetAtPath<Material>(oldFace) != null) AssetDatabase.DeleteAsset(oldFace);
             AssetDatabase.SaveAssets();
+
+            if (!string.IsNullOrEmpty(s.RigDonor)) return BuildWithDonorRig(s, fbx, mat);
 
             // The FBX is the rigged file exactly as Mixamo exported it; CharacterFacePostprocessor adds the face UVs.
             var importer = (ModelImporter)AssetImporter.GetAtPath(fbx);
@@ -132,6 +166,7 @@ namespace SpinRivals.EditorTools
             var so = new SerializedObject(face);
             so.FindProperty("faceRenderer").objectReferenceValue = renderer;
             so.FindProperty("faceMaterialIndex").intValue = faceIndex;
+            AssignTalkAtlas(so, s);
             so.ApplyModifiedPropertiesWithoutUndo();
 
             Directory.CreateDirectory(PrefabFolder);
@@ -139,6 +174,141 @@ namespace SpinRivals.EditorTools
             var prefab = PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
             Object.DestroyImmediate(inst);
             Debug.Log($"[CharacterPrefabBuilder] built {prefabPath}");
+            return prefab;
+        }
+
+        // A plain model (no rig) that borrows another character's Mixamo rig: the donor FBX stays untouched, its
+        // skeleton, avatar and skin weights are reused, and the new mesh gets the weights in CharacterRigTransfer.
+        static GameObject BuildWithDonorRig(Spec s, string fbx, Material mat)
+        {
+            var donor = System.Array.Find(Characters, c => c.Name == s.RigDonor);
+            if (string.IsNullOrEmpty(donor.Name)) throw new System.Exception($"{s.Name}: rig donor {s.RigDonor} is not in the list");
+            string donorFbx = $"{donor.Folder}/{donor.Name}.fbx";
+
+            var importer = (ModelImporter)AssetImporter.GetAtPath(fbx);
+            importer.importAnimation = false;
+            importer.importCameras = false;
+            importer.importLights = false;
+            importer.importNormals = ModelImporterNormals.Import;
+            importer.materialImportMode = ModelImporterMaterialImportMode.None;
+            importer.animationType = ModelImporterAnimationType.None;
+            importer.isReadable = true;
+            importer.bakeAxisConversion = false;
+            importer.SaveAndReimport();
+
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
+            var donorModel = AssetDatabase.LoadAssetAtPath<GameObject>(donorFbx);
+            var mesh = CharacterRigTransfer.Transfer(model, donorModel, $"{s.Folder}/{s.Name}_Skinned.asset");
+            Avatar avatar = null;
+            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(donorFbx)) if (o is Avatar a) avatar = a;
+            Debug.Log($"[CharacterPrefabBuilder] {s.Name}: rig from {donor.Name}, avatar valid={(avatar != null && avatar.isValid)} human={(avatar != null && avatar.isHuman)}");
+
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(donorModel);
+            PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            inst.name = s.Name;
+            var renderer = inst.GetComponentInChildren<SkinnedMeshRenderer>();
+            renderer.sharedMesh = mesh;
+            // localBounds stay the donor's: they are measured from the root bone, and the body is the same size.
+            renderer.name = $"{s.Name}_Body";
+            var mats = new Material[mesh.subMeshCount];
+            for (int m = 0; m < mats.Length; m++) mats[m] = mat;
+            renderer.sharedMaterials = mats;
+
+            // The donor's skin fixes came along with its weights, but where this model's cloth hangs lower than the
+            // donor's, the extra hem took leg weight from the nearest donor vertices: its own _Skin.json fixes that.
+            string skinJson = $"{s.Folder}/{s.Name}_Skin.json";
+            var hipsBone = renderer.bones.FirstOrDefault(t => t && t.name.EndsWith("Hips"));
+            if (File.Exists(skinJson) && hipsBone != null)
+            {
+                var toRoot = inst.transform.worldToLocalMatrix * renderer.transform.localToWorldMatrix;
+                CharacterSkinPostprocessor.ApplyRules(skinJson, $"{s.Folder}/{s.Name}_Albedo.png", mesh, renderer.bones, toRoot,
+                    inst.transform.InverseTransformPoint(hipsBone.position), s.Name);
+                EditorUtility.SetDirty(mesh);
+                AssetDatabase.SaveAssets();
+            }
+
+            if (!inst.TryGetComponent(out Animator animator)) animator = inst.AddComponent<Animator>();
+            animator.avatar = avatar;
+            animator.applyRootMotion = false;
+            if (!string.IsNullOrEmpty(s.AnimationSet))
+                animator.runtimeAnimatorController = BuildAnimationSet(s.AnimationSet, donorFbx);
+            var face = inst.GetComponent<FaceController>() ?? inst.AddComponent<FaceController>();
+            var so = new SerializedObject(face);
+            so.FindProperty("faceRenderer").objectReferenceValue = renderer;
+            so.FindProperty("faceMaterialIndex").intValue = 0;
+            AssignTalkAtlas(so, s);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            Directory.CreateDirectory(PrefabFolder);
+            string prefabPath = $"{PrefabFolder}/{s.Name}.prefab";
+            var prefab = PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
+            Object.DestroyImmediate(inst);
+            Debug.Log($"[CharacterPrefabBuilder] built {prefabPath} (rig from {donor.Name})");
+            return prefab;
+        }
+
+        // A copy of another character's prefab with its own face atlas: the base's albedo, mesh, rig, animations
+        // and FaceController, and a material <Name>_Body.mat whose _FaceAtlas is <Name>_Faces.png.
+        // Talking layers next to the model (Tools/Faces/make_layer_atlases.py), if there are any: <Name>_Eyes.png
+        // (the faces without mouths) and <Name>_Mouths.png, <Name>_Mouths2.png ... (mouth-only atlases) become the
+        // FaceController's talking layers; otherwise the fields are cleared.
+        static void AssignTalkAtlas(SerializedObject faceSo, Spec s)
+        {
+            Texture2D Load(string path)
+            {
+                if (!File.Exists(path)) return null;
+                SetupTexture(path, true);
+                return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            }
+            var eyes = Load($"{s.Folder}/{s.Name}_Eyes.png");
+            var mouths = new List<Texture2D>();
+            for (int k = 1; eyes != null; k++)
+            {
+                var m = Load($"{s.Folder}/{s.Name}_Mouths{(k == 1 ? "" : k.ToString())}.png");
+                if (m == null) break;
+                mouths.Add(m);
+            }
+            faceSo.FindProperty("eyesAtlas").objectReferenceValue = mouths.Count > 0 ? eyes : null;
+            var arr = faceSo.FindProperty("mouthAtlases");
+            arr.arraySize = mouths.Count;
+            for (int k = 0; k < mouths.Count; k++) arr.GetArrayElementAtIndex(k).objectReferenceValue = mouths[k];
+        }
+
+        static GameObject BuildFaceVariant(Spec s)
+        {
+            var baseSpec = System.Array.Find(Characters, c => c.Name == s.FaceVariantOf);
+            if (string.IsNullOrEmpty(baseSpec.Name)) throw new System.Exception($"{s.Name}: face variant base {s.FaceVariantOf} is not in the list");
+            var basePrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabFolder}/{baseSpec.Name}.prefab");
+            if (basePrefab == null) throw new System.Exception($"{s.Name}: build {baseSpec.Name} first");
+
+            string facesPath = $"{s.Folder}/{s.Name}_Faces.png";
+            SetupTexture(facesPath, true);
+            var baseMat = AssetDatabase.LoadAssetAtPath<Material>($"{baseSpec.Folder}/{baseSpec.Name}_Body.mat");
+            var mat = GetOrCreateMaterial($"{s.Folder}/{s.Name}_Body.mat", CharacterShader);
+            mat.CopyPropertiesFromMaterial(baseMat);
+            mat.SetTexture("_FaceAtlas", AssetDatabase.LoadAssetAtPath<Texture2D>(facesPath));
+            mat.SetFloat("_Smoothness", s.Smoothness);
+            EditorUtility.SetDirty(mat);
+            AssetDatabase.SaveAssets();
+
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(basePrefab);
+            PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            inst.name = s.Name;
+            var variantFace = new SerializedObject(inst.GetComponent<FaceController>());
+            AssignTalkAtlas(variantFace, s);
+            variantFace.ApplyModifiedPropertiesWithoutUndo();
+            foreach (var r in inst.GetComponentsInChildren<Renderer>())
+            {
+                var mats = r.sharedMaterials;
+                for (int m = 0; m < mats.Length; m++) if (mats[m] == baseMat) mats[m] = mat;
+                r.sharedMaterials = mats;
+            }
+
+            Directory.CreateDirectory(PrefabFolder);
+            string prefabPath = $"{PrefabFolder}/{s.Name}.prefab";
+            var prefab = PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
+            Object.DestroyImmediate(inst);
+            Debug.Log($"[CharacterPrefabBuilder] built {prefabPath} (face variant of {baseSpec.Name}, atlas {facesPath})");
             return prefab;
         }
 

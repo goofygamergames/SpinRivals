@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a28071-c972-7fb5-adcb-87564622df6f","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-05-3d-side-v5.png"}
+{"event":"quoted","pointsCost":3,"worstCase":9,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":3,"jobIds":["01a28071-ccff-73f1-84bc-aa60686dd22d"],"outputTypes":[null]}
+{"event":"status","jobId":"01a28071-ccff-73f1-84bc-aa60686dd22d","state":"Waiting"}
+{"event":"status","jobId":"01a28071-ccff-73f1-84bc-aa60686dd22d","state":"Done"}
+{"event":"done","jobId":"01a28071-ccff-73f1-84bc-aa60686dd22d","assetId":"01a28072-1dc2-7f50-822f-ed62b0fb9ef5","pointsCost":3,"bytes":1338175,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-05-3d-side-v5-cutout.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-base-battle-05-3d-side-v5-cutout.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":3,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":3,"worstCase":9,"pointsPreAuthorized":3,"org":"3574387090378","orgName":null,"pointsAvailable":305334,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"5c29ff03c1f7870f65cefe57ec3548d9","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
