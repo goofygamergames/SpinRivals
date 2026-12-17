@@ -144,6 +144,17 @@ description changed; a change the image model resists goes first in the prompt. 
 around the features, which keys as green-brown patches: add *paint nothing between or around the features ... the skin of the
 attached render must not appear*. A single cheek stripe instead of two failed three times (`ruler-tarn` g039-g047). Green eyeshadow or tint left in a cut atlas: `python Tools/Faces/reskin_green.py <atlas> <out>` turns greenish pixels into the skin tone at the same brightness (round 2, g048-g057; the lineup now takes any number of Tarns, front row first).
 
+**Talk mouths (2026-12-17).** Generate the 16-mouth sheet (*Character Style*, "Talking"), cut it with
+`cut_face_sheet.py --border 10` (no `--eye-pull`), then `python Tools/Faces/make_talk_atlas.py <face atlas> <mouth atlas>
+<out.png>`: it takes cell 0 (Idle) of the face atlas, removes its mouth (`swap_mouths.py`'s blob finder), scales every
+mouth so the rest mouth matches the idle mouth's width and puts each on the idle mouth's centre with the top edges
+aligned. Save it next to the model as `<Name>_TalkFaces.png`; the prefab builder assigns it to the FaceController's
+talk atlas. `TalkPerformer` (runtime) plays lines of text: a mouth per sound (pairs th, ee, oo, sh/ch, ou first),
+pauses on punctuation, subtitles typing on; `FaceController.SetTalkMouth(cell)` swaps the atlas through the property
+block. **Spin Rivals ▸ Characters ▸ Build Tarn Talk Scene** (`TarnTalkSceneBuilder`; batch `BuildBatch`, or
+`BuildSceneBatch` without the prefabs) builds `Assets/Scenes/Dev/TarnTalk.unity` and renders the script and the 16
+mouths to `Logs/CharacterChecks/TarnTalk`.
+
 ### 4. Unity set-up (Editor builder)
 
 Add the character to `CharacterPrefabBuilder.Characters` (`Assets/Scripts/Editor/`), then run

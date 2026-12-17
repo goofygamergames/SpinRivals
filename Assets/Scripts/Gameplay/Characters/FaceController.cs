@@ -11,6 +11,7 @@ namespace SpinRivals.Characters
     public class FaceController : MonoBehaviour
     {
         static readonly int FaceCellId = Shader.PropertyToID("_FaceCell");
+        static readonly int FaceAtlasId = Shader.PropertyToID("_FaceAtlas");
 
         [Tooltip("The renderer with the face material (the skinned body mesh).")]
         [SerializeField] Renderer faceRenderer;
@@ -30,6 +31,11 @@ namespace SpinRivals.Characters
         [Tooltip("Mouth changes per second while talking.")]
         [SerializeField] float talkRate = 8f;
 
+        [Header("Talk mouths")]
+        [Tooltip("Optional: an atlas of the idle face with sixteen different mouths (Tools/Faces/make_talk_atlas.py). " +
+                 "SetTalkMouth shows one of its cells; TalkPerformer picks them per letter.")]
+        [SerializeField] Texture talkAtlas;
+
         [Header("Editor preview")]
         [SerializeField] FaceExpression previewExpression = FaceExpression.Idle;
 
@@ -41,6 +47,8 @@ namespace SpinRivals.Characters
         float talkTimer;
         bool mouthOpen;
         int shownCell = -1;
+        int talkCell = -1;
+        Texture shownAtlas;
 
         public FaceExpression Current => current;
         public FaceExpression Default => defaultExpression;
@@ -56,6 +64,22 @@ namespace SpinRivals.Characters
         }
 
         public void ResetToDefault() => SetExpression(defaultExpression);
+
+        public bool HasTalkAtlas => talkAtlas != null;
+
+        /// <summary>Show cell 0-15 of the talk atlas (the idle face with one of sixteen mouths) until ClearTalkMouth.</summary>
+        public void SetTalkMouth(int cell)
+        {
+            talkCell = talkAtlas != null ? Mathf.Clamp(cell, 0, 15) : -1;
+            blinkEnd = -1f;
+            Refresh();
+        }
+
+        public void ClearTalkMouth()
+        {
+            talkCell = -1;
+            Refresh();
+        }
 
         /// <summary>For animation events: the expression's name or cell number.</summary>
         public void SetExpressionByName(string expression)
@@ -103,7 +127,7 @@ namespace SpinRivals.Characters
 
             if (autoBlink && t >= nextBlink)
             {
-                if (CanBlinkOver(current) && !mouthOpen) blinkEnd = t + blinkDuration;
+                if (CanBlinkOver(current) && !mouthOpen && talkCell < 0) blinkEnd = t + blinkDuration;
                 ScheduleBlink();
             }
 
@@ -120,26 +144,36 @@ namespace SpinRivals.Characters
 
         void Refresh()
         {
+            if (talkCell >= 0) { Apply(talkCell, talkAtlas); return; }
             var shown = current;
             if (mouthOpen) shown = FaceExpression.Talk;
             else if (Time.time < blinkEnd) shown = FaceExpression.Blink;
             Apply((int)shown);
         }
 
-        void Apply(int cell)
+        void Apply(int cell, Texture atlas = null)
         {
-            if (faceRenderer == null || cell == shownCell) return;
+            if (faceRenderer == null) return;
+            if (atlas == null)
+            {
+                var mats = faceRenderer.sharedMaterials;
+                if (faceMaterialIndex < mats.Length && mats[faceMaterialIndex] != null) atlas = mats[faceMaterialIndex].GetTexture(FaceAtlasId);
+            }
+            if (cell == shownCell && atlas == shownAtlas) return;
             block ??= new MaterialPropertyBlock();
             faceRenderer.GetPropertyBlock(block, faceMaterialIndex);
             block.SetFloat(FaceCellId, cell);
+            if (atlas != null) block.SetTexture(FaceAtlasId, atlas);
             faceRenderer.SetPropertyBlock(block, faceMaterialIndex);
             shownCell = cell;
+            shownAtlas = atlas;
         }
 
         void OnValidate()
         {
             if (Application.isPlaying || faceRenderer == null) return;
             shownCell = -1;
+            shownAtlas = null;
             Apply((int)previewExpression);
         }
     }

@@ -52,20 +52,25 @@ def grow(pts, im, x0, y0, n, r=3):
                     s.add((nx, ny))
     return s
 
-base = Image.open(sys.argv[1]).convert("RGBA")
-mouth = Image.open(sys.argv[2]).convert("RGBA")
-n = base.width // 4
-bp, mp = base.load(), mouth.load()
-for c in range(16):
-    x0, y0 = (c % 4) * n, (c // 4) * n
-    old = mouth_blobs(base, x0, y0, n)
-    new = mouth_blobs(mouth, x0, y0, n)
-    for pts in old:
-        for p in grow(pts, base, x0, y0, n):
-            bp[p] = (bp[p][0], bp[p][1], bp[p][2], 0)
-    for pts in new:
-        for p in grow(pts, mouth, x0, y0, n):
-            if mp[p][3] > 0:
-                bp[p] = mp[p]
-    print(c, "cleared", len(old), "mouth blob(s), pasted", len(new))
-base.save(sys.argv[3])
+def main():
+    base = Image.open(sys.argv[1]).convert("RGBA")
+    mouth = Image.open(sys.argv[2]).convert("RGBA")
+    n = base.width // 4
+    bp, mp = base.load(), mouth.load()
+    for c in range(16):
+        x0, y0 = (c % 4) * n, (c // 4) * n
+        old = mouth_blobs(base, x0, y0, n)
+        new = mouth_blobs(mouth, x0, y0, n)
+        for pts in old:
+            for p in grow(pts, base, x0, y0, n):
+                bp[p] = (bp[p][0], bp[p][1], bp[p][2], 0)
+        for pts in new:
+            for p in grow(pts, mouth, x0, y0, n):
+                if mp[p][3] > 0:
+                    bp[p] = mp[p]
+        print(c, "cleared", len(old), "mouth blob(s), pasted", len(new))
+    base.save(sys.argv[3])
+
+
+if __name__ == "__main__":
+    main()

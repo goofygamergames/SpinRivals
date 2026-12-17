@@ -166,6 +166,7 @@ namespace SpinRivals.EditorTools
             var so = new SerializedObject(face);
             so.FindProperty("faceRenderer").objectReferenceValue = renderer;
             so.FindProperty("faceMaterialIndex").intValue = faceIndex;
+            AssignTalkAtlas(so, s);
             so.ApplyModifiedPropertiesWithoutUndo();
 
             Directory.CreateDirectory(PrefabFolder);
@@ -235,6 +236,7 @@ namespace SpinRivals.EditorTools
             var so = new SerializedObject(face);
             so.FindProperty("faceRenderer").objectReferenceValue = renderer;
             so.FindProperty("faceMaterialIndex").intValue = 0;
+            AssignTalkAtlas(so, s);
             so.ApplyModifiedPropertiesWithoutUndo();
 
             Directory.CreateDirectory(PrefabFolder);
@@ -247,6 +249,20 @@ namespace SpinRivals.EditorTools
 
         // A copy of another character's prefab with its own face atlas: the base's albedo, mesh, rig, animations
         // and FaceController, and a material <Name>_Body.mat whose _FaceAtlas is <Name>_Faces.png.
+        // <Name>_TalkFaces.png next to the model (Tools/Faces/make_talk_atlas.py), if there is one, becomes the
+        // FaceController's talk atlas; otherwise the field is cleared.
+        static void AssignTalkAtlas(SerializedObject faceSo, Spec s)
+        {
+            string path = $"{s.Folder}/{s.Name}_TalkFaces.png";
+            Texture2D tex = null;
+            if (File.Exists(path))
+            {
+                SetupTexture(path, true);
+                tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            }
+            faceSo.FindProperty("talkAtlas").objectReferenceValue = tex;
+        }
+
         static GameObject BuildFaceVariant(Spec s)
         {
             var baseSpec = System.Array.Find(Characters, c => c.Name == s.FaceVariantOf);
@@ -267,6 +283,9 @@ namespace SpinRivals.EditorTools
             var inst = (GameObject)PrefabUtility.InstantiatePrefab(basePrefab);
             PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             inst.name = s.Name;
+            var variantFace = new SerializedObject(inst.GetComponent<FaceController>());
+            AssignTalkAtlas(variantFace, s);
+            variantFace.ApplyModifiedPropertiesWithoutUndo();
             foreach (var r in inst.GetComponentsInChildren<Renderer>())
             {
                 var mats = r.sharedMaterials;

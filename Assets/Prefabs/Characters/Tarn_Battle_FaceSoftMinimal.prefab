@@ -1806,6 +1806,7 @@ MonoBehaviour:
   blinkDuration: 0.12
   blinkOver: 00000000i
   talkRate: 8
+  talkAtlas: {fileID: 0}
   previewExpression: 0
 --- !u!1 &7683049256146320315
 GameObject:

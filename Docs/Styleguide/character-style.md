@@ -762,6 +762,16 @@ for the eyes, brows and stripes; `avatar-tarn-battle-09-expressions-dotface-v1.t
 then combined with `python Tools/Faces/swap_mouths.py <dotbig atlas> <dotface atlas> <out.png>`. It is decided for
 Tarn; for the next battle ruler, start from this design and confirm with Jelmer before making it the rule for all.
 
+**Talking (decided 2026-12-17, Jelmer: "I'm only interested in the facial talking, but different mouths").**
+Characters talk with the face only: the body and rig do not move. While a line plays, the face shows the idle
+eyes, brows and paint with a different mouth for each sound, from a second atlas of the same layout, the **talk
+atlas**: 16 speech mouths in the character's mouth style, in this order: rest, M/B/P, small open, ah, big ah,
+E, EE, O, OO, F/V, L/TH, S, R/W, U, happy talk (open smile), smile (closed). Tarn's mouths: prompt
+`avatar-tarn-battle-11-talk-mouths-v1.txt` (attach the character's expression sheet and the template; mouths
+only, on the mouth line), `ruler-tarn` `g071`; atlas `g072`, made with
+`python Tools/Faces/make_talk_atlas.py <face atlas> <mouth atlas> <out.png>`. Between lines the normal
+expression faces and blinks play as before.
+
 What the lineups settled:
 
 - **Vary the face design, not the rendering.** All faces stay in the 3D look of prompt 9. Other art styles (flat
