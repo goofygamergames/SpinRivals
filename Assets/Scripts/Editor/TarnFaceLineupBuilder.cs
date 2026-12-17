@@ -51,6 +51,7 @@ namespace SpinRivals.EditorTools
             ("Tarn_Battle_FaceDotLid", "8 Lash stroke"),
             ("Tarn_Battle_FaceDotWide", "9 Wide mouth"),
             ("Tarn_Battle_FaceDotRound", "10 Round dots, bean brows"),
+            ("Tarn_Battle_FaceDotCombo", "11 Big dots + mouth of 1"),
         };
 
         [MenuItem("Spin Rivals/Characters/Build Tarn Face Lineup Scene")]

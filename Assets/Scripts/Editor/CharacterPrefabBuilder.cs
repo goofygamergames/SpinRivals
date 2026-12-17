@@ -57,6 +57,7 @@ namespace SpinRivals.EditorTools
             new Spec { Name = "Tarn_Battle_FaceDotLid", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
             new Spec { Name = "Tarn_Battle_FaceDotWide", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
             new Spec { Name = "Tarn_Battle_FaceDotRound", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            new Spec { Name = "Tarn_Battle_FaceDotCombo", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
         };
 
         const string PrefabFolder = "Assets/Prefabs/Characters";
