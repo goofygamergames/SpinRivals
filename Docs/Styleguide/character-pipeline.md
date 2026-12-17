@@ -144,16 +144,24 @@ description changed; a change the image model resists goes first in the prompt. 
 around the features, which keys as green-brown patches: add *paint nothing between or around the features ... the skin of the
 attached render must not appear*. A single cheek stripe instead of two failed three times (`ruler-tarn` g039-g047). Green eyeshadow or tint left in a cut atlas: `python Tools/Faces/reskin_green.py <atlas> <out>` turns greenish pixels into the skin tone at the same brightness (round 2, g048-g057; the lineup now takes any number of Tarns, front row first).
 
-**Talk mouths (2026-12-17).** Generate the 16-mouth sheet (*Character Style*, "Talking"), cut it with
-`cut_face_sheet.py --border 10` (no `--eye-pull`), then `python Tools/Faces/make_talk_atlas.py <face atlas> <mouth atlas>
-<out.png>`: it takes cell 0 (Idle) of the face atlas, removes its mouth (`swap_mouths.py`'s blob finder), scales every
-mouth so the rest mouth matches the idle mouth's width and puts each on the idle mouth's centre with the top edges
-aligned. Save it next to the model as `<Name>_TalkFaces.png`; the prefab builder assigns it to the FaceController's
-talk atlas. `TalkPerformer` (runtime) plays lines of text: a mouth per sound (pairs th, ee, oo, sh/ch, ou first),
-pauses on punctuation, subtitles typing on; `FaceController.SetTalkMouth(cell)` swaps the atlas through the property
-block. **Spin Rivals ▸ Characters ▸ Build Tarn Talk Scene** (`TarnTalkSceneBuilder`; batch `BuildBatch`, or
-`BuildSceneBatch` without the prefabs) builds `Assets/Scenes/Dev/TarnTalk.unity` and renders the script and the 16
-mouths to `Logs/CharacterChecks/TarnTalk`.
+**Talking layers (2026-12-17).** Generate the two mouth sheets (*Character Style*, "Talking"), cut them with
+`cut_face_sheet.py --border 10` (no `--eye-pull`), then:
+
+```
+python Tools/Faces/make_layer_atlases.py <face atlas> <Name>_Eyes.png --mouths <speech mouths> <Name>_Mouths.png --width 0:1.0 --keep-x 0 --mouths <expressive mouths> <Name>_Mouths2.png --width 1:1.6 --keep-x 1
+```
+
+It removes every mouth from the face atlas (the eyes layer) and places each mouth of a sheet on the face's Idle
+mouth: top edges aligned, scaled so the given cell is the given multiple of the Idle mouth's width, centred or
+(`--keep-x 1`) keeping its own sideways offset; blobs above 42 % of a cell (stray eye arcs) are dropped. Save the
+three files next to the model; the prefab builder gives them to the FaceController. The shader draws the eyes cell
+and one mouth cell over it (`_MouthAtlas`, `_MouthCell`, `_MouthXform` offset and stretch around `_MouthPivot`, the
+mouth's top centre); `FaceController.SetTalkFace(eyes, atlas, cell, offset, scale)` sets them through the property
+block. `TalkPerformer` (runtime) plays lines of text with a mood each. **Spin Rivals ▸ Characters ▸ Build Tarn Talk
+Scene** (`TarnTalkSceneBuilder`; batch `BuildBatch`, or `BuildSceneBatch` without the prefabs) builds
+`Assets/Scenes/Dev/TarnTalk.unity` and renders the script and all 32 mouths to `Logs/CharacterChecks/TarnTalk`.
+(The first version, one talk atlas of the idle face with 16 mouths, `g072`, was replaced the same day: the eyes
+could not act while talking.)
 
 ### 4. Unity set-up (Editor builder)
 

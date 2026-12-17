@@ -4,6 +4,9 @@
 // The chosen cell of the 4x4 face atlas is laid over the albedo where the mask is on, before lighting, so the
 // face and the skin around it are lit by exactly the same code: there is no material boundary and no seam.
 // The cell is picked per renderer with a MaterialPropertyBlock (_FaceCell), see FaceController.
+// Talking adds a mouth layer: one cell of a mouth atlas (same 4x4 layout, mouths only) drawn over the face cell,
+// moved and stretched around _MouthPivot (the top centre of the face's mouth, in cell UV) by _MouthXform
+// (offset x, offset y, scale x, scale y). _MouthCell < 0 turns the layer off.
 Shader "SpinRivals/Character"
 {
     Properties
@@ -14,6 +17,10 @@ Shader "SpinRivals/Character"
         _FaceCell("Face Cell", Range(0, 15)) = 0
         _FaceGrid("Atlas Grid (columns, rows)", Vector) = (4, 4, 0, 0)
         _FaceInset("Cell Inset", Range(0, 0.02)) = 0.004
+        [NoScaleOffset] _MouthAtlas("Mouth Atlas", 2D) = "black" {}
+        _MouthCell("Mouth Cell (-1 off)", Float) = -1
+        _MouthXform("Mouth Offset XY, Scale ZW", Vector) = (0, 0, 1, 1)
+        _MouthPivot("Mouth Pivot (cell UV)", Vector) = (0.5, 0.3, 0, 0)
         _Smoothness("Smoothness", Range(0, 1)) = 0.25
         _Metallic("Metallic", Range(0, 1)) = 0
     }
@@ -27,6 +34,7 @@ Shader "SpinRivals/Character"
 
         TEXTURE2D(_BaseMap);   SAMPLER(sampler_BaseMap);
         TEXTURE2D(_FaceAtlas); SAMPLER(sampler_FaceAtlas);
+        TEXTURE2D(_MouthAtlas); SAMPLER(sampler_MouthAtlas);
 
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
@@ -34,6 +42,9 @@ Shader "SpinRivals/Character"
             float _FaceCell;
             float4 _FaceGrid;
             float _FaceInset;
+            float _MouthCell;
+            float4 _MouthXform;
+            float4 _MouthPivot;
             half _Smoothness;
             half _Metallic;
         CBUFFER_END
@@ -114,6 +125,20 @@ Shader "SpinRivals/Character"
                 float2 dy = ddy(f) / float2(cols, rows);
                 half4 face = SAMPLE_TEXTURE2D_GRAD(_FaceAtlas, sampler_FaceAtlas, atlasUV, dx, dy);
                 albedo = lerp(albedo, face.rgb, face.a * inside * mask);
+
+                // The mouth layer (talking): another atlas cell, moved and stretched around the mouth's top centre.
+                if (_MouthCell >= 0.0)
+                {
+                    float mcell = round(_MouthCell);
+                    float mcol = fmod(mcell, cols);
+                    float mrow = floor(mcell / cols);
+                    float2 scale = max(_MouthXform.zw, 0.05);
+                    float2 fm = _MouthPivot.xy + (f - _MouthPivot.xy - _MouthXform.xy) / scale;
+                    float minside = step(_FaceInset, fm.x) * step(fm.x, 1.0 - _FaceInset) * step(_FaceInset, fm.y) * step(fm.y, 1.0 - _FaceInset);
+                    float2 mUV = float2((mcol + fm.x) / cols, (rows - 1.0 - mrow + fm.y) / rows);
+                    half4 mouth = SAMPLE_TEXTURE2D_GRAD(_MouthAtlas, sampler_MouthAtlas, mUV, dx / scale.x, dy / scale.y);
+                    albedo = lerp(albedo, mouth.rgb, mouth.a * minside * inside * mask);
+                }
 
                 SurfaceData s = (SurfaceData)0;
                 s.albedo = albedo;

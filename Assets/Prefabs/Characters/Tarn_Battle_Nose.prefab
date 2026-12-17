@@ -2268,7 +2268,11 @@ MonoBehaviour:
   blinkDuration: 0.12
   blinkOver: 00000000i
   talkRate: 8
-  talkAtlas: {fileID: 2800000, guid: 927990a1109bbd64a86a698bff76563a, type: 3}
+  eyesAtlas: {fileID: 2800000, guid: fe4b0238252d9f04495ce080ad323b7f, type: 3}
+  mouthAtlases:
+  - {fileID: 2800000, guid: 64656e275283c56479f57003da7384b6, type: 3}
+  - {fileID: 2800000, guid: fdbe245ed1f99e04ab36d0f0b7583473, type: 3}
+  mouthPivot: {x: 0.5, y: 0.305}
   previewExpression: 0
 --- !u!1 &9087306204117668958
 GameObject:

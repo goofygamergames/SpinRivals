@@ -762,15 +762,26 @@ for the eyes, brows and stripes; `avatar-tarn-battle-09-expressions-dotface-v1.t
 then combined with `python Tools/Faces/swap_mouths.py <dotbig atlas> <dotface atlas> <out.png>`. It is decided for
 Tarn; for the next battle ruler, start from this design and confirm with Jelmer before making it the rule for all.
 
-**Talking (decided 2026-12-17, Jelmer: "I'm only interested in the facial talking, but different mouths").**
-Characters talk with the face only: the body and rig do not move. While a line plays, the face shows the idle
-eyes, brows and paint with a different mouth for each sound, from a second atlas of the same layout, the **talk
-atlas**: 16 speech mouths in the character's mouth style, in this order: rest, M/B/P, small open, ah, big ah,
-E, EE, O, OO, F/V, L/TH, S, R/W, U, happy talk (open smile), smile (closed). Tarn's mouths: prompt
-`avatar-tarn-battle-11-talk-mouths-v1.txt` (attach the character's expression sheet and the template; mouths
-only, on the mouth line), `ruler-tarn` `g071`; atlas `g072`, made with
-`python Tools/Faces/make_talk_atlas.py <face atlas> <mouth atlas> <out.png>`. Between lines the normal
-expression faces and blinks play as before.
+**Talking (decided 2026-12-17, Jelmer: "I'm only interested in the facial talking, but different mouths";
+then "the lego movie does it a bit better").** Characters talk with the face only: the body and rig do not move.
+The face plays like an animated film's printed faces:
+
+- **Eyes and mouth are separate layers.** The brows and eyes act while the mouth speaks: every line has a mood
+  (neutral, happy, smug, angry, surprised, worried, sad) that sets the eyes and brows, stressed words (capitalised,
+  or in a sentence ending in "!") pop the brows, and the character blinks mid-line. Between lines the mood holds on
+  the normal expression face.
+- **A mouth per sound, chosen by the mood,** from 32 mouths in the character's mouth style: 16 speech mouths
+  (rest, M/B/P, small open, ah, big ah, E, EE, O, OO, F/V, L/TH, S, R/W, U, open smile, closed smile) and 16
+  expressive ones (yell, grin, side-talk left and right, angry talk, gritted, smirk, smirk talk, worried talk,
+  sad talk, big O, tiny o, laugh, stretched E, grimace, pout). Happy lines grin, angry lines show teeth, smug lines
+  talk out of one corner; about one word in four of a neutral line is spoken out of the side of the mouth.
+- **Graphic, not smooth.** The mouth slides a little sideways per word, stretches on stressed vowels and squashes on
+  M/B/P, and the face changes on twos (12 times a second).
+
+Tarn's mouths: prompts `avatar-tarn-battle-11-talk-mouths-v1.txt` and `-expressive-v1.txt` (attach the
+character's expression sheet and the template; mouths only, on the mouth line), `ruler-tarn` `g071` and `g074`.
+The expressive sheet comes out about 1.7 times bigger and with stray eye arcs in some cells; the layer script
+scales it and drops them. Layers: `g075` (made with `Tools/Faces/make_layer_atlases.py`).
 
 What the lineups settled:
 

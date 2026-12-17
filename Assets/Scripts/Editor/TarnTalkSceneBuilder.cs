@@ -9,8 +9,8 @@ namespace SpinRivals.EditorTools
 {
     /// <summary>
     /// Builds Assets/Scenes/Dev/TarnTalk.unity: a close-up of Tarn (dot face) speaking a short script through a
-    /// TalkPerformer (a mouth shape per sound from the talk atlas, subtitles typing on; the rig does not move), and
-    /// renders the whole script at 12 frames per second, plus each of the sixteen mouths, to Logs/CharacterChecks/TarnTalk.
+    /// TalkPerformer (eyes and mouth as separate layers: a mood per line, brows that pop on stressed words, a mouth per sound, mid-line blinks, subtitles typing on; the rig does not move), and
+    /// renders the whole script at 12 frames per second, plus each of the 32 mouths, to Logs/CharacterChecks/TarnTalk.
     /// Batch: -executeMethod SpinRivals.EditorTools.TarnTalkSceneBuilder.BuildBatch
     /// </summary>
     public static class TarnTalkSceneBuilder
@@ -18,13 +18,14 @@ namespace SpinRivals.EditorTools
         public const string ScenePath = "Assets/Scenes/Dev/TarnTalk.unity";
         const string PrefabPath = "Assets/Prefabs/Characters/Tarn_Battle_Nose.prefab";
 
-        static readonly (string text, bool happy)[] Script =
+        static readonly (string text, TalkPerformer.Mood mood)[] Script =
         {
-            ("Ha! So you're the new rival everyone keeps talking about.", false),
-            ("The wolves of the north bow to no one... but I like your spirit!", true),
-            ("Spin the wheel, if you dare. Fortune favours the bold!", false),
-            ("Wait. Did you just sit on my throne?", false),
-            ("Fine. Keep it warm for me, rival.", true),
+            ("Ha! So you're the NEW rival everyone keeps talking about.", TalkPerformer.Mood.Smug),
+            ("The wolves of the north bow to no one... but I like your spirit!", TalkPerformer.Mood.Happy),
+            ("Spin the wheel, if you dare. Fortune favours the BOLD!", TalkPerformer.Mood.Angry),
+            ("Wait. Did you just sit on my THRONE?", TalkPerformer.Mood.Surprised),
+            ("I... suppose there's room for two.", TalkPerformer.Mood.Worried),
+            ("Fine. Keep it warm for me, rival.", TalkPerformer.Mood.Neutral),
         };
 
         [MenuItem("Spin Rivals/Characters/Build Tarn Talk Scene")]
@@ -89,10 +90,10 @@ namespace SpinRivals.EditorTools
             {
                 var e = arr.GetArrayElementAtIndex(i);
                 e.FindPropertyRelative("text").stringValue = Script[i].text;
-                e.FindPropertyRelative("happy").boolValue = Script[i].happy;
+                e.FindPropertyRelative("mood").enumValueIndex = (int)Script[i].mood;
             }
             so.ApplyModifiedPropertiesWithoutUndo();
-            if (!tarn.GetComponent<FaceController>().HasTalkAtlas) Debug.LogWarning("[TarnTalkSceneBuilder] the prefab has no talk atlas: build the character prefabs first");
+            if (!tarn.GetComponent<FaceController>().HasTalkLayers) Debug.LogWarning("[TarnTalkSceneBuilder] the prefab has no talking layers: build the character prefabs first");
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -131,17 +132,17 @@ namespace SpinRivals.EditorTools
                 renderer.enabled = true;
                 File.WriteAllBytes(Path.Combine(outDir, $"talk-{f:000}.png"), tex.EncodeToPNG());
             }
-            // all sixteen talk mouths on the model
+            // all 32 mouths (speech and expressive) on the model, with the idle eyes
             var fc = tarn.GetComponent<FaceController>();
-            for (int m = 0; m < 16; m++)
+            for (int m = 0; m < 32; m++)
             {
-                fc.SetTalkMouth(m);
+                fc.SetTalkFace(FaceExpression.Idle, m / 16, m % 16, Vector2.zero, Vector2.one);
                 renderer.BakeMesh(baked, true);
                 mf.sharedMesh = baked;
                 renderer.GetPropertyBlock(mpb, 0);
                 mr.SetPropertyBlock(mpb, 0);
                 renderer.enabled = false;
-                sub.text = ((TalkPerformer.Mouth)m).ToString();
+                sub.text = $"mouth {m / 16}:{m % 16}";
                 cam.targetTexture = rt;
                 cam.Render();
                 RenderTexture.active = rt;
@@ -152,7 +153,7 @@ namespace SpinRivals.EditorTools
                 renderer.enabled = true;
                 File.WriteAllBytes(Path.Combine(outDir, $"mouth-{m:00}.png"), tex.EncodeToPNG());
             }
-            fc.ClearTalkMouth();
+            fc.ClearTalk();
             Object.DestroyImmediate(bakedGo);
             Object.DestroyImmediate(tex);
             rt.Release();

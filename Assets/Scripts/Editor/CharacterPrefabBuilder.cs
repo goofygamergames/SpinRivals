@@ -249,18 +249,29 @@ namespace SpinRivals.EditorTools
 
         // A copy of another character's prefab with its own face atlas: the base's albedo, mesh, rig, animations
         // and FaceController, and a material <Name>_Body.mat whose _FaceAtlas is <Name>_Faces.png.
-        // <Name>_TalkFaces.png next to the model (Tools/Faces/make_talk_atlas.py), if there is one, becomes the
-        // FaceController's talk atlas; otherwise the field is cleared.
+        // Talking layers next to the model (Tools/Faces/make_layer_atlases.py), if there are any: <Name>_Eyes.png
+        // (the faces without mouths) and <Name>_Mouths.png, <Name>_Mouths2.png ... (mouth-only atlases) become the
+        // FaceController's talking layers; otherwise the fields are cleared.
         static void AssignTalkAtlas(SerializedObject faceSo, Spec s)
         {
-            string path = $"{s.Folder}/{s.Name}_TalkFaces.png";
-            Texture2D tex = null;
-            if (File.Exists(path))
+            Texture2D Load(string path)
             {
+                if (!File.Exists(path)) return null;
                 SetupTexture(path, true);
-                tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             }
-            faceSo.FindProperty("talkAtlas").objectReferenceValue = tex;
+            var eyes = Load($"{s.Folder}/{s.Name}_Eyes.png");
+            var mouths = new List<Texture2D>();
+            for (int k = 1; eyes != null; k++)
+            {
+                var m = Load($"{s.Folder}/{s.Name}_Mouths{(k == 1 ? "" : k.ToString())}.png");
+                if (m == null) break;
+                mouths.Add(m);
+            }
+            faceSo.FindProperty("eyesAtlas").objectReferenceValue = mouths.Count > 0 ? eyes : null;
+            var arr = faceSo.FindProperty("mouthAtlases");
+            arr.arraySize = mouths.Count;
+            for (int k = 0; k < mouths.Count; k++) arr.GetArrayElementAtIndex(k).objectReferenceValue = mouths[k];
         }
 
         static GameObject BuildFaceVariant(Spec s)
