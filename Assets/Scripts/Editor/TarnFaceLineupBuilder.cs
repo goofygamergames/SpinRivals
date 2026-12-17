@@ -1,0 +1,204 @@
+using System.IO;
+using SpinRivals.Characters;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace SpinRivals.EditorTools
+{
+    /// <summary>
+    /// Builds Assets/Scenes/Dev/TarnFaceLineup.unity: the ten Tarn face-design variants in two staggered rows with a
+    /// numbered label each, and a FaceLineupCycler that steps them all through the sixteen expressions together.
+    /// Batch: -executeMethod SpinRivals.EditorTools.TarnFaceLineupBuilder.BuildBatch (builds the prefabs first).
+    /// </summary>
+    public static class TarnFaceLineupBuilder
+    {
+        public const string ScenePath = "Assets/Scenes/Dev/TarnFaceLineup.unity";
+
+        // Prefab name and the label shown above it, in lineup order.
+        static readonly (string prefab, string label)[] Lineup =
+        {
+            ("Tarn_Battle_Nose", "1 Current"),
+            ("Tarn_Battle_SimpleMouth", "2 Simple mouth"),
+            ("Tarn_Battle_FaceRoundEyes", "3 Round eyes"),
+            ("Tarn_Battle_FaceAlmondEyes", "4 Almond eyes"),
+            ("Tarn_Battle_FaceHeavyLids", "5 Heavy lids"),
+            ("Tarn_Battle_FaceDarkEyes", "6 Dark eyes"),
+            ("Tarn_Battle_FaceSmallEyes", "7 Small eyes"),
+            ("Tarn_Battle_FaceThinBrows", "8 Thin brows"),
+            ("Tarn_Battle_FaceBushyBrows", "9 Bushy brows"),
+            ("Tarn_Battle_FaceWideGrin", "10 Wide grin"),
+        };
+
+        // Layout in units of the Tarn's height H (measured from the prefab): between Tarns in a row, and the back
+        // row stands behind (away from the camera on +Z) on a riser, shifted half a place sideways.
+        const float SpacingH = 0.95f, BackRowZH = -0.8f, BackRowYH = 0.3f;
+
+        [MenuItem("Spin Rivals/Characters/Build Tarn Face Lineup Scene")]
+        public static void Build()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            var lightGo = new GameObject("Sun");
+            var light = lightGo.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.intensity = 1.6f;
+            light.shadows = LightShadows.Soft;
+            lightGo.transform.rotation = Quaternion.Euler(40f, 150f, 0f);
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.75f, 0.78f, 0.85f);
+            RenderSettings.ambientEquatorColor = new Color(0.6f, 0.58f, 0.55f);
+            RenderSettings.ambientGroundColor = new Color(0.35f, 0.32f, 0.3f);
+
+            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            TextMesh Label(string text, Vector3 pos, float size, Transform parent)
+            {
+                var go = new GameObject($"Label {text}");
+                go.transform.SetParent(parent, false);
+                go.transform.position = pos;
+                go.transform.rotation = Quaternion.Euler(0f, 180f, 0f); // read from the camera on +Z
+                var tm = go.AddComponent<TextMesh>();
+                tm.text = text;
+                tm.font = font;
+                tm.fontSize = 64;
+                tm.characterSize = size;
+                tm.anchor = TextAnchor.LowerCenter;
+                tm.alignment = TextAlignment.Center;
+                tm.color = new Color(0.15f, 0.15f, 0.15f);
+                go.GetComponent<MeshRenderer>().sharedMaterial = font.material;
+                return tm;
+            }
+
+            var first = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Characters/{Lineup[0].prefab}.prefab");
+            var probe = (GameObject)PrefabUtility.InstantiatePrefab(first);
+            float H = probe.GetComponentInChildren<SkinnedMeshRenderer>().bounds.size.y;
+            Object.DestroyImmediate(probe);
+            float Spacing = SpacingH * H, BackRowZ = BackRowZH * H, BackRowY = BackRowYH * H;
+            Debug.Log($"[TarnFaceLineupBuilder] Tarn height {H:0.000}");
+
+            var root = new GameObject("Lineup").transform;
+            var riser = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            riser.name = "Riser";
+            riser.transform.SetParent(root, false);
+            riser.transform.localScale = new Vector3(Spacing * 5.5f, BackRowY, 0.7f * H);
+            riser.transform.localPosition = new Vector3(Spacing / 2f, BackRowY / 2f, BackRowZ);
+
+            var faces = new FaceController[Lineup.Length];
+            for (int i = 0; i < Lineup.Length; i++)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Characters/{Lineup[i].prefab}.prefab");
+                if (prefab == null) throw new System.Exception($"Missing prefab {Lineup[i].prefab}: build the character prefabs first");
+                bool front = i < 5;
+                int slot = i % 5;
+                var pos = front
+                    ? new Vector3((2f - slot) * Spacing, 0f, 0f)
+                    : new Vector3((2f - slot) * Spacing + Spacing / 2f, BackRowY, BackRowZ);
+                var ch = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root);
+                ch.transform.position = pos;
+                ch.transform.rotation = Quaternion.identity; // faces +Z, towards the camera
+                if (ch.TryGetComponent(out Animator a)) a.enabled = false;
+                faces[i] = ch.GetComponent<FaceController>();
+                faces[i].SetExpression(FaceExpression.Idle);
+                // back row: label above the head; front row: on the floor in front of the feet, so no label covers a face
+                Label(Lineup[i].label, pos + (front ? new Vector3(0f, -0.16f * H, 0.35f * H) : new Vector3(0f, 1.04f * H, 0f)), 0.012f * H, ch.transform);
+            }
+
+            var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
+            var cam = camGo.AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.81f, 0.81f, 0.81f);
+            cam.fieldOfView = 24f;
+            cam.nearClipPlane = 0.05f;
+            camGo.transform.position = new Vector3(Spacing / 4f, 0.9f * H, 7.6f * H);
+            camGo.transform.LookAt(new Vector3(Spacing / 4f, 0.6f * H, BackRowZ / 2f));
+            camGo.AddComponent<AudioListener>();
+
+            var cyclerGo = new GameObject("Face Cycler");
+            var cycler = cyclerGo.AddComponent<FaceLineupCycler>();
+            var exprLabel = Label("1/16  Idle", new Vector3(Spacing / 4f, 1.5f * H, BackRowZ - 0.3f * H), 0.016f * H, cyclerGo.transform);
+            exprLabel.color = new Color(0.1f, 0.1f, 0.35f);
+            var so = new SerializedObject(cycler);
+            var arr = so.FindProperty("faces");
+            arr.arraySize = faces.Length;
+            for (int i = 0; i < faces.Length; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = faces[i];
+            so.FindProperty("expressionLabel").objectReferenceValue = exprLabel;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            Debug.Log($"[TarnFaceLineupBuilder] saved {ScenePath} with {faces.Length} Tarns");
+
+            // Check images: the camera view at a few expressions.
+            string outDir = Path.GetFullPath("Logs/CharacterChecks/TarnFaceLineup");
+            Directory.CreateDirectory(outDir);
+            foreach (var e in new[] { FaceExpression.Idle, FaceExpression.Cheer, FaceExpression.Fury, FaceExpression.Worried, FaceExpression.Talk, FaceExpression.Blink })
+            {
+                foreach (var f in faces) f.SetExpression(e);
+                exprLabel.text = e.ToString();
+                const int w = 2400, h = 1350;
+                var rt = RenderTexture.GetTemporary(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB, 4);
+                cam.targetTexture = rt;
+                cam.Render();
+                RenderTexture.active = rt;
+                var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+                tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+                tex.Apply();
+                RenderTexture.active = null;
+                cam.targetTexture = null;
+                RenderTexture.ReleaseTemporary(rt);
+                File.WriteAllBytes(Path.Combine(outDir, $"lineup-{(int)e:00}-{e}.png"), tex.EncodeToPNG());
+                Object.DestroyImmediate(tex);
+            }
+            // Head close-ups: every Tarn at every expression, from straight in front of its own head.
+            var camPos = camGo.transform.position; var camRot = camGo.transform.rotation; float fov = cam.fieldOfView;
+            cam.fieldOfView = 20f;
+            string headDir = Path.Combine(outDir, "heads");
+            Directory.CreateDirectory(headDir);
+            for (int i = 0; i < faces.Length; i++)
+            {
+                var head = faces[i].GetComponent<Animator>().GetBoneTransform(HumanBodyBones.Head);
+                var target = new Vector3(faces[i].transform.position.x, head.position.y + 0.09f * H, faces[i].transform.position.z);
+                camGo.transform.position = target + new Vector3(0f, 0.02f * H, 1.3f * H);
+                camGo.transform.LookAt(target);
+                foreach (FaceExpression e in System.Enum.GetValues(typeof(FaceExpression)))
+                {
+                    faces[i].SetExpression(e);
+                    const int size = 320;
+                    var rt = RenderTexture.GetTemporary(size, size, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB, 4);
+                    cam.targetTexture = rt;
+                    cam.Render();
+                    RenderTexture.active = rt;
+                    var tex = new Texture2D(size, size, TextureFormat.RGB24, false);
+                    tex.ReadPixels(new Rect(0, 0, size, size), 0, 0);
+                    tex.Apply();
+                    RenderTexture.active = null;
+                    cam.targetTexture = null;
+                    RenderTexture.ReleaseTemporary(rt);
+                    File.WriteAllBytes(Path.Combine(headDir, $"{i + 1:00}-{(int)e:00}-{e}.png"), tex.EncodeToPNG());
+                    Object.DestroyImmediate(tex);
+                }
+            }
+            camGo.transform.SetPositionAndRotation(camPos, camRot); cam.fieldOfView = fov;
+            foreach (var f in faces) f.SetExpression(FaceExpression.Idle);
+            exprLabel.text = "1/16  Idle";
+            EditorSceneManager.SaveScene(scene, ScenePath);
+        }
+
+        public static void BuildBatch()
+        {
+            int code = 0;
+            try
+            {
+                CharacterPrefabBuilder.BuildAll();
+                Build();
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogException(e);
+                code = 1;
+            }
+            EditorApplication.Exit(code);
+        }
+    }
+}

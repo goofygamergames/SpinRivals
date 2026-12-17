@@ -134,6 +134,16 @@ in every cell, no green edge on a skin-coloured background.
 35 % and 65 %) and a prompt asking for a gap of three quarters of an eye came out *wider* (`g024`): the image
 model keeps its own spacing. `--eye-pull` moves the features exactly and costs nothing (Tarn: 0.035, `g025`). Copy it to the character folder as `<Name>_Faces.png`.
 
+**Comparing face sheets in Unity (2026-12-17).** A `Spec` with `FaceVariantOf = "<built character>"` copies that
+character's prefab (mesh, rig, animations, FaceController) with only its own `<Name>_Faces.png`, so a new sheet needs no
+model. **Spin Rivals ▸ Characters ▸ Build Tarn Face Lineup Scene** (`TarnFaceLineupBuilder`; batch: `...TarnFaceLineupBuilder.BuildBatch`)
+builds `Assets/Scenes/Dev/TarnFaceLineup.unity` with ten Tarn face variants and a `FaceLineupCycler` that steps them all through
+the sixteen expressions together (Walk toggle and Next/Previous on the component), and renders head close-ups to
+`Logs/CharacterChecks/TarnFaceLineup/heads`. Design variants are written as the current sheet's prompt with only the face
+description changed; a change the image model resists goes first in the prompt. Variant sheets tend to paint olive skin shading
+around the features, which keys as green-brown patches: add *paint nothing between or around the features ... the skin of the
+attached render must not appear*. A single cheek stripe instead of two failed three times (`ruler-tarn` g039-g047).
+
 ### 4. Unity set-up (Editor builder)
 
 Add the character to `CharacterPrefabBuilder.Characters` (`Assets/Scripts/Editor/`), then run
