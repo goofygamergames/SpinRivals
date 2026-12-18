@@ -7,7 +7,7 @@ status: draft
 
 ## Character Pipeline
 
-**Updated:** 2026-12-17
+**Updated:** 2026-12-18
 
 How an approved avatar gets from its faceless 3D model and expression sheet to a prefab in Unity: rig,
 face mask, face atlas, import and set-up. Written from the first run on Chief Tarn Wolfmantle's battle
@@ -56,6 +56,30 @@ between the legs on both thighs and stretched into a spike), and `"smoothFur": 4
 fur-coloured points below the hips with their neighbours: where a rule moved one vertex and not the one next to it,
 the cloak tore open at the shins. Starting the cloak rule at the hips' own depth (`behindHips` 0) caught the grey
 boot trim and was worse. To find what stretches, bake the walk frames and list the edges that grow most.
+
+**Fitting a borrowed rig to another body (2026-12-18, Elara first).** A ruler whose body differs from the donor's
+(Elara: narrower shoulders, shorter arms hanging closer to the body, the body 5 cm further forward) cannot take the
+donor's weights as they are: her arms would bend around Tarn's shoulders and elbows. Put `<Name>_Joints.json` next to
+the plain model with where her joints are (Blender space of a model 1 tall: x = the character's left, y = to the back,
+z = up; left side only, the right is mirrored), measured from front and side renders with a 5 cm grid:
+`Hips`, `LeftShoulder`, `LeftArm`, `LeftForeArm`, `LeftHand`, `LeftHandMiddle1` (with `"scaleSubtree": true`, which
+scales the whole hand), `LeftUpLeg`, `LeftLeg`, `LeftFoot`, `LeftToeBase`. `donorCheck` lists two donor joints in the
+same space; the log shows how far off the conversion is (Tarn: under 1 mm). `CharacterJointFit` then, in the prefab
+build:
+
+1. moves a joint whose parent is the spine or hips, and reaches every other joint by **turning its parent bone and
+   lengthening it**, so no bone changes its own direction (the donor's Humanoid T-pose stays valid);
+2. poses the donor mesh onto the fitted skeleton, so the weight copy finds Tarn's arm where Elara's arm is, and
+   writes new bind poses;
+3. builds the ruler's **own Humanoid avatar** (`<Name>_Avatar.asset`): the donor's description with the new bone
+   lengths. Humanoid retargeting writes bone positions from the avatar: with Tarn's avatar her forearms were stretched
+   back to his length and the skin tore at the wrists.
+
+Two traps found on the way: setting an Animator's avatar or controller puts the bones back in the pose it first saw,
+so the fitted pose is restored just before the prefab is saved (the log line *fitted bind pose kept* checks it); and
+a camera rendered by hand shows a skinned mesh unskinned, so judge only the baked check images (walk, Humanoid pose).
+**Check:** in the walk the arm bones point where the donor's do (only the lengths differ), the hands stay on the
+sleeves, nothing stretches between the elbow and the wrist.
 
 Mixamo gives the standard 65-bone skeleton (fingers included) that every Mixamo and Humanoid clip fits.
 (The Uthana auto-rig was tried first and dropped on 2026-12-15 in favour of Mixamo.)
@@ -113,7 +137,12 @@ behind the hips, thighs and shins → Hips, full above 0.40, 10 % kept at the he
 tips at the hem fell under a first value floor of 0.25 and kept swinging as a spike. **Check:** the walk from
 the side and the back: the cloak hangs from the hips, no legs through it. Rule options added for Tarn's nose model: `frontOfHips` (pick
 vertices in front of the hips instead of behind), `maxHalfWidth` and `minAbove` (limit a rule sideways and in height),
-and `smoothFur` / `smoothMaxSaturation` at the top level (see *Borrowing a rig inside Unity* above).
+and `smoothFur` / `smoothMaxSaturation` at the top level (see *Borrowing a rig inside Unity* above). `minHalfWidth` leaves vertices near the centre line alone. **Floor-length gowns (Elara):** one rule moves every colour off all
+leg and foot bones onto the hips (`behindHips` -1 picks front and back, `minAbove` 0 takes the shoes too), keeping 12 %
+of the leg swing at the hem: she glides. Leaving the shoes on the feet made the hem tear into spikes around them in the
+walk. Long hair and a cape that hang behind the arms pick up arm weight in the copy: a second rule moves anything more
+than 4 % of the height behind the hips off the arm bones onto `Spine2`. Smoothing (`smoothFur` 3,
+`smoothMaxSaturation` 1) evens out the gown.
 
 ### 3. Face atlas (local script, free)
 
@@ -243,3 +272,5 @@ walk is sampled straight onto the bones for the same reason. Register a contact 
 | Tarn battle, 7 (nose) | as run 6 | as run 6 | as run 6 | `Tarn_Battle_Nose_Skin.json`: cloak rule, front-flap rule, fur weights smoothed (`g035`) | Jelmer: fix the cloak hem; the spikes between and behind the legs are gone |
 | Tarn battle, 8 (dot face) | as run 6 | as run 6 | dot face picked from the lineups: `dotbig` eyes with `dotface` mouths via `swap_mouths.py` (`g068`) | `Tarn_Battle_Nose_Faces.png` replaced (`g070`) | Jelmer: use #11; Tarn's battle face is the dot face |
 | Tarn battle, 9 (talking) | as run 6 | as run 6 | eyes layer plus 32 mouths from two prompt 11 sheets (`g071`, `g074`), layers `g075` | `TarnTalk.unity`, face-only talking with moods (`g076`) | Jelmer: face only, no rig animation; v2 after "the lego movie does it a bit better": eyes act while the mouth talks |
+| Elara battle, 1 | Tarn's rig fitted to her joints (`Elara_Battle_Joints.json`), her own avatar | 582 polygons; cell 0.24 at 0.792, raised from the faced front's eye line so the open mouths clear her chin | dot-face sheets `g029`-`g034` (`--eye-pull 0.035`), talking layers `g037` | prefab `Elara_Battle` and five face variants, `ElaraFaceLineup.unity` (`g039`), `ElaraTalk.unity` (`g040`), walk `g038` | Jelmer: "do the whole same pipeline we did for Tarn for the queen"; dot face plus a small lineup, rig borrowed in Unity. Gown, cape and shoes on the hips |
+| Elara battle, 2 (picked face) | as run 1 | as run 1 | lashes face `g030` with the dot face's blush via `swap_blush.py` (`g041`); layers rebuilt, mouths at the same size (`--width 0:0.8`, `1:1.24`) | `Elara_Battle_Faces.png` replaced; lineup #7 (`g042`) | Jelmer: "2 but the pink cheeks from 1" |

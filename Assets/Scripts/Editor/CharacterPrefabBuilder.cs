@@ -58,6 +58,17 @@ namespace SpinRivals.EditorTools
             new Spec { Name = "Tarn_Battle_FaceDotWide", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
             new Spec { Name = "Tarn_Battle_FaceDotRound", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
             new Spec { Name = "Tarn_Battle_FaceDotCombo", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
+            // Queen Elara (ruler-elara/g028, sculpted nose): a plain model that borrows Tarn_Battle's rig with the skeleton
+            // fitted to her body (Elara_Battle_Joints.json, CharacterJointFit) and her own avatar. Face: the lashes dot face
+            // with the pink blush of the plain dot face (ruler-elara g041, Jelmer 2026-12-18: "2 but the pink cheeks from 1").
+            new Spec { Name = "Elara_Battle", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle" },
+            new Spec { Name = "Elara_Battle_FaceDotFace", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
+            // Dot-face variants for Elara's lineup (TarnFaceLineupBuilder.BuildElara).
+            new Spec { Name = "Elara_Battle_FaceLashes", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
+            new Spec { Name = "Elara_Battle_FaceThinBrows", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
+            new Spec { Name = "Elara_Battle_FaceRoseLips", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
+            new Spec { Name = "Elara_Battle_FaceEyeshadow", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
+            new Spec { Name = "Elara_Battle_FaceQueen", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
         };
 
         const string PrefabFolder = "Assets/Prefabs/Characters";
@@ -67,6 +78,21 @@ namespace SpinRivals.EditorTools
         public static void BuildAll()
         {
             foreach (var s in Characters) Build(s);
+        }
+
+        /// <summary>Builds and captures only the characters whose name starts with <paramref name="prefix"/> (their rig donor must have its FBX imported).</summary>
+        public static void BuildOnly(string prefix)
+        {
+            foreach (var s in Characters) if (s.Name.StartsWith(prefix)) Build(s);
+            foreach (var s in Characters) if (s.Name.StartsWith(prefix) && string.IsNullOrEmpty(s.FaceVariantOf)) Capture(s);
+        }
+
+        public static void BuildElaraBatch()
+        {
+            int code = 0;
+            try { BuildOnly("Elara_"); }
+            catch (System.Exception e) { Debug.LogException(e); code = 1; }
+            EditorApplication.Exit(code);
         }
 
         [MenuItem("Spin Rivals/Characters/Capture Check Images")]
@@ -198,15 +224,33 @@ namespace SpinRivals.EditorTools
 
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
             var donorModel = AssetDatabase.LoadAssetAtPath<GameObject>(donorFbx);
-            var mesh = CharacterRigTransfer.Transfer(model, donorModel, $"{s.Folder}/{s.Name}_Skinned.asset");
-            Avatar avatar = null;
-            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(donorFbx)) if (o is Avatar a) avatar = a;
-            Debug.Log($"[CharacterPrefabBuilder] {s.Name}: rig from {donor.Name}, avatar valid={(avatar != null && avatar.isValid)} human={(avatar != null && avatar.isHuman)}");
-
             var inst = (GameObject)PrefabUtility.InstantiatePrefab(donorModel);
             PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             inst.name = s.Name;
+            inst.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
             var renderer = inst.GetComponentInChildren<SkinnedMeshRenderer>();
+
+            // The donor's avatar, or (fitted skeleton) the ruler's own one below. Setting an Animator's avatar or controller
+            // puts the bones back in the pose it first saw, so a fitted pose is restored before saving.
+            Avatar avatar = null;
+            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(donorFbx)) if (o is Avatar a) avatar = a;
+            if (!inst.TryGetComponent(out Animator animator)) animator = inst.AddComponent<Animator>();
+            animator.avatar = avatar;
+            animator.applyRootMotion = false;
+
+            // A body unlike the donor's: fit the donor's skeleton to this model's joints first (<Name>_Joints.json).
+            string jointsJson = $"{s.Folder}/{s.Name}_Joints.json";
+            CharacterJointFit.Result fit = null;
+            if (File.Exists(jointsJson))
+                fit = CharacterJointFit.Fit(jointsJson, inst, renderer, CharacterRigTransfer.DonorBounds(donorModel), s.Name);
+
+            var mesh = CharacterRigTransfer.Transfer(model, donorModel, $"{s.Folder}/{s.Name}_Skinned.asset", fit);
+            if (fit != null)
+            {
+                avatar = CharacterJointFit.BuildAvatar(donorFbx, inst, fit, $"{s.Folder}/{s.Name}_Avatar.asset");
+                animator.avatar = avatar;
+            }
+            Debug.Log($"[CharacterPrefabBuilder] {s.Name}: rig from {donor.Name}{(fit != null ? ", fitted to its joints" : "")}, avatar valid={(avatar != null && avatar.isValid)} human={(avatar != null && avatar.isHuman)}");
             renderer.sharedMesh = mesh;
             // localBounds stay the donor's: they are measured from the root bone, and the body is the same size.
             renderer.name = $"{s.Name}_Body";
@@ -227,9 +271,6 @@ namespace SpinRivals.EditorTools
                 AssetDatabase.SaveAssets();
             }
 
-            if (!inst.TryGetComponent(out Animator animator)) animator = inst.AddComponent<Animator>();
-            animator.avatar = avatar;
-            animator.applyRootMotion = false;
             if (!string.IsNullOrEmpty(s.AnimationSet))
                 animator.runtimeAnimatorController = BuildAnimationSet(s.AnimationSet, donorFbx);
             var face = inst.GetComponent<FaceController>() ?? inst.AddComponent<FaceController>();
@@ -241,6 +282,12 @@ namespace SpinRivals.EditorTools
 
             Directory.CreateDirectory(PrefabFolder);
             string prefabPath = $"{PrefabFolder}/{s.Name}.prefab";
+            if (fit != null)
+            {
+                fit.Restore();
+                var arm = renderer.bones.First(b => b && b.name.EndsWith("LeftArm"));
+                Debug.Log($"[CharacterPrefabBuilder] {s.Name}: fitted bind pose kept, LeftArm at {inst.transform.InverseTransformPoint(arm.position):F3}");
+            }
             var prefab = PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
             Object.DestroyImmediate(inst);
             Debug.Log($"[CharacterPrefabBuilder] built {prefabPath} (rig from {donor.Name})");

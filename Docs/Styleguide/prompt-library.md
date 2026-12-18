@@ -7,7 +7,7 @@ status: draft
 
 ## Prompt Library
 
-**Updated:** 2026-12-17
+**Updated:** 2026-12-18
 
 Ready-to-use image-generation prompts for Spin Rivals. Copy a prompt, change only what is specific to
 your asset, and keep the style wording word for word. This page is the source: the prompts and the
@@ -406,6 +406,24 @@ are in character-style.md, *Battle face design: the dot face*.
 | Talking v2 (eyes and mouth layers) | `g075` (layers), `g076` (render) | Moods, brow pops, blinks, side talk, on twos |
 
 Cost: about 13 credits per sheet; about 40 sheets in all.
+
+### Queen Elara: the Tarn pipeline, dot face and talking (2026-12-18)
+
+Jelmer: "now do the whole same pipeline we did for Tarn for the queen"; dot face plus a small lineup, and Tarn's
+rig borrowed in Unity. Prompts in `UnityCliGeneratedAssets/Prompts/avatar-elara-battle-09-expressions-dot*` and
+`avatar-elara-battle-11-*`. Steps in character-pipeline.md (run "Elara battle, 1").
+
+| Step | Battle (`ruler-elara`) | Notes |
+|---|---|---|
+| Dot-face sheets (#9, Tarn's dot-face prompt with the face paragraph changed) | `g029`-`g034` | Dot face, lashes, thin brows, rose lips, eyeshadow, all three. All clean on the first try; blush in place of stripes. Two drew faint cell borders, removed by `--border 10` |
+| Talk mouths, speech and expressive (#11) | `g035`, `g036` | Tarn's prompts unchanged, her dot-face sheet attached. Expressive sheet about three times too big; fixed in the layer step |
+| Talking layers | `g037` | Mouths placed 10 % smaller than Tarn's so they clear her chin |
+| Rig, walk and faces in Unity | `g038` | Tarn's rig fitted to her joints, her own avatar; gown, cape and shoes on the hips |
+| Face lineup | `g039` | Six Elaras |
+| Picked face | `g041`, `g042` | #2 (lashes) with #1's pink blush (`swap_blush.py`) |
+| Talking | `g040` | Six lines with moods; the yell still touches her chin |
+
+Cost: 8 sheets at about 13 credits, about 105 credits.
 
 ## 5. Full screens
 

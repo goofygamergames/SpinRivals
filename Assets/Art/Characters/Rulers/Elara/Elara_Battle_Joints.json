@@ -1,0 +1,104 @@
+{
+ "comment": "Where Elara's joints are, so the borrowed Tarn_Battle skeleton is fitted to her body before the weights are copied (CharacterJointFit). Measured on her model (ruler-elara/g028) from front and side renders with a grid, 2026-12-18. Blender space of a model 1 tall: x = the character's left, y = towards her back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.065,
+    0.4
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.03,
+    -0.062,
+    0.615
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.095,
+    -0.062,
+    0.612
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.145,
+    -0.066,
+    0.53
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.195,
+    -0.068,
+    0.44
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.214,
+    -0.066,
+    0.38
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.05,
+    -0.065,
+    0.375
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.048,
+    -0.065,
+    0.215
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.045,
+    -0.06,
+    0.055
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.045,
+    -0.115,
+    0.006
+   ]
+  }
+ ],
+ "donorCheck": [
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.213,
+    -0.016,
+    0.689
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.125,
+    -0.031,
+    0.055
+   ]
+  }
+ ]
+}

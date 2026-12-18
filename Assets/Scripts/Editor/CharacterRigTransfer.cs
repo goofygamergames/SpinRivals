@@ -17,7 +17,7 @@ namespace SpinRivals.EditorTools
     {
         const int Neighbours = 4;
 
-        public static Mesh Transfer(GameObject model, GameObject donorModel, string meshAssetPath)
+        public static Mesh Transfer(GameObject model, GameObject donorModel, string meshAssetPath, CharacterJointFit.Result fit = null)
         {
             var mf = model.GetComponentInChildren<MeshFilter>();
             var smr = donorModel.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -36,8 +36,19 @@ namespace SpinRivals.EditorTools
             var pD = new Vector3[dv.Length]; var qD = new Vector3[dv.Length];
             for (int i = 0; i < dv.Length; i++) { pD[i] = toRootD.MultiplyPoint3x4(dv[i]); qD[i] = toRootD.MultiplyVector(dn[i]).normalized; }
 
-            // Match by bounds: same height, feet on the same floor, same centre line.
+            // Match by bounds: same height, feet on the same floor, same centre line (the donor as built, before fitting).
             Bounds bN = Bound(pN), bD = Bound(pD);
+            if (fit != null)
+            {
+                // Pose the donor mesh onto the fitted skeleton, so its arms and legs lie where this model's are.
+                for (int i = 0; i < pD.Length; i++)
+                {
+                    var b = dw[i];
+                    var m = Blend(fit.Deform, b);
+                    pD[i] = m.MultiplyPoint3x4(pD[i]);
+                    qD[i] = m.MultiplyVector(qD[i]).normalized;
+                }
+            }
             float k = bD.size.y / bN.size.y;
             var shift = new Vector3(bD.center.x - bN.center.x * k, bD.min.y - bN.min.y * k, bD.center.z - bN.center.z * k);
             for (int i = 0; i < pN.Length; i++) pN[i] = pN[i] * k + shift;
@@ -108,7 +119,7 @@ namespace SpinRivals.EditorTools
             mesh.subMeshCount = src.subMeshCount;
             for (int s = 0; s < src.subMeshCount; s++) mesh.SetTriangles(src.GetTriangles(s), s);
             mesh.boneWeights = weights;
-            mesh.bindposes = donor.bindposes;
+            mesh.bindposes = fit != null ? fit.BindPoses : donor.bindposes;
             mesh.RecalculateTangents();
             mesh.RecalculateBounds();
 
@@ -116,6 +127,24 @@ namespace SpinRivals.EditorTools
             AssetDatabase.CreateAsset(mesh, meshAssetPath);
             AssetDatabase.SaveAssets();
             return mesh;
+        }
+
+        static Matrix4x4 Blend(Matrix4x4[] m, BoneWeight b)
+        {
+            var r = new Matrix4x4();
+            void Acc(int i, float w) { if (w <= 0f) return; for (int k = 0; k < 16; k++) r[k] += m[i][k] * w; }
+            Acc(b.boneIndex0, b.weight0); Acc(b.boneIndex1, b.weight1); Acc(b.boneIndex2, b.weight2); Acc(b.boneIndex3, b.weight3);
+            return r;
+        }
+
+        public static Bounds DonorBounds(GameObject donorModel)
+        {
+            var smr = donorModel.GetComponentInChildren<SkinnedMeshRenderer>();
+            var toRoot = donorModel.transform.worldToLocalMatrix * smr.transform.localToWorldMatrix;
+            var v = smr.sharedMesh.vertices;
+            var p = new Vector3[v.Length];
+            for (int i = 0; i < v.Length; i++) p[i] = toRoot.MultiplyPoint3x4(v[i]);
+            return Bound(p);
         }
 
         static void Add(Dictionary<int, float> acc, int bone, float w)

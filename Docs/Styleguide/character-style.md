@@ -7,7 +7,7 @@ status: draft
 
 ## Characters
 
-**Updated:** 2026-12-17
+**Updated:** 2026-12-18
 
 How units and ruler avatars look, and **the fixed set of prompts every character gets**. Units are
 sections 1–6; **avatars (the rulers) have their own, higher-detail section 7, Avatars**. The look is read
@@ -763,6 +763,16 @@ for the eyes, brows and stripes; `avatar-tarn-battle-09-expressions-dotface-v1.t
 then combined with `python Tools/Faces/swap_mouths.py <dotbig atlas> <dotface atlas> <out.png>`. It is decided for
 Tarn; for the next battle ruler, start from this design and confirm with Jelmer before making it the rule for all.
 
+**Elara (2026-12-18):** the second battle ruler got the same design, drawn for her: big glossy dots, short thick dash
+brows, a very small dark mouth, and her pink blush in place of Tarn's cheek stripes (the character's own mark stays, as
+Tarn's stripes did). Five variations for a small lineup (`Assets/Scenes/Dev/ElaraFaceLineup.unity`, `ruler-elara`
+`g029`-`g034`): lashes, thin arched brows, rose lips, purple eyeshadow, and all three together. All six came out clean
+on the first try with the dot-face prompt and only the face paragraph changed. **Picked (Jelmer: "2 but the pink cheeks
+from 1"):** the lashes face with the plain dot face's pink blush (`g041`), now `Elara_Battle`. The lashes sheet's blush
+had a green-olive fringe from the keying; `python Tools/Faces/swap_blush.py <target atlas> <blush atlas> <out>` puts
+one atlas's blush ovals into another, and `reskin_green.py` cleans what is left. Her face cell is 0.24 of her height at 0.792: her chin sits close under the mouth line, and at
+the faced front's placement the big open talking mouths ran off her chin.
+
 **Talking (decided 2026-12-17, Jelmer: "I'm only interested in the facial talking, but different mouths";
 then "the lego movie does it a bit better").** Characters talk with the face only: the body and rig do not move.
 The face plays like an animated film's printed faces:
@@ -782,7 +792,10 @@ The face plays like an animated film's printed faces:
 Tarn's mouths: prompts `avatar-tarn-battle-11-talk-mouths-v1.txt` and `-expressive-v1.txt` (attach the
 character's expression sheet and the template; mouths only, on the mouth line), `ruler-tarn` `g071` and `g074`.
 The expressive sheet comes out about 1.7 times bigger and with stray eye arcs in some cells; the layer script
-scales it and drops them. Layers: `g075` (made with `Tools/Faces/make_layer_atlases.py`).
+scales it and drops them. Layers: `g075` (made with `Tools/Faces/make_layer_atlases.py`). Elara's mouths (`ruler-elara` `g035`, `g036`)
+used Tarn's prompts unchanged, attaching her dot-face sheet; her expressive sheet came out about three times bigger
+and needed no regeneration either. On a character with little chin below the mouth line, place the mouths smaller
+(Elara: `--width 0:0.9` and `1:1.4`).
 
 What the lineups settled:
 
