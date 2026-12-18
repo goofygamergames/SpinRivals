@@ -1,0 +1,86 @@
+{
+ "comment": "Joints of Aldric_Battle, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.702, hand tip 0.398,0.377): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.108,
+    0.407
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.048,
+    -0.108,
+    0.628
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.159,
+    -0.108,
+    0.618
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.255,
+    -0.109,
+    0.522
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.331,
+    -0.11,
+    0.445
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.364,
+    -0.111,
+    0.411
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.086,
+    -0.108,
+    0.382
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.122,
+    -0.088,
+    0.22
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.143,
+    -0.067,
+    0.055
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.143,
+    -0.131,
+    0.008
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+---
+asset: ruler-gunna-world
+name: Gunna Ironbraid (world version)
+type: ruler
+style_guide: character-style.md#7-avatars
+requested_by: Jelmer
+created: 2026-12-18
+example:
+retired:
+stage_approved:
+---
+# Gunna Ironbraid (world version)
+
+Gunna Ironbraid, world version, made faceless for the shared female face (Docs/GameDesign/ruler-avatars.md).

@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Fenna_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.551, hand tip 0.265,0.301): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.125,
+    0.248
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.125,
+    0.317
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.125,
+    0.387
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.125,
+    0.456
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.125,
+    0.526
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.125,
+    0.566
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.032,
+    -0.125,
+    0.506
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.106,
+    -0.125,
+    0.496
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.169,
+    -0.1,
+    0.418
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.22,
+    -0.079,
+    0.356
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.242,
+    -0.07,
+    0.329
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.038,
+    -0.125,
+    0.223
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.054,
+    -0.104,
+    0.134
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.064,
+    -0.082,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.064,
+    -0.109,
+    0.008
+   ]
+  }
+ ]
+}

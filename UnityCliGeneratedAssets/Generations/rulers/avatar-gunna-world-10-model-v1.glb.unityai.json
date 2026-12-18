@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a28b33-acfb-715c-b4c6-1a8e976dfd10",
+  "assetId": "01a28b35-4e64-7092-af7b-953d85a923b2",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a28b33-aa3a-724d-a48c-8cdc8b9fb538"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "avatar-gunna-world-08-3d-front-faceless-v1-cutout.png",
+      "assetId": "01a28b33-aa3a-724d-a48c-8cdc8b9fb538"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28b33-acfb-715c-b4c6-1a8e976dfd10",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 7035
+    },
+    "faces": {
+      "triangles": 11200,
+      "flipped": 57,
+      "flippedShare": 0.01,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "62e6215ccb43d2e606d9e2a56d94417711a24cbd0cfdb427cd82a9941522970a"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-18T22:11:00.6199099+00:00"
+}

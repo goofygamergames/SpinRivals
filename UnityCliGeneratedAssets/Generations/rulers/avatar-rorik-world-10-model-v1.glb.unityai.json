@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a28b33-af5b-7a39-a179-09a65077a20a",
+  "assetId": "01a28b35-d7b0-7855-b8aa-9a4e3acd1166",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a28b33-ab56-7ec5-b524-dcc5f2b27f0f"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "avatar-rorik-world-08-3d-front-faceless-v1-cutout.png",
+      "assetId": "01a28b33-ab56-7ec5-b524-dcc5f2b27f0f"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28b33-af5b-7a39-a179-09a65077a20a",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 7626
+    },
+    "faces": {
+      "triangles": 10593,
+      "flipped": 10,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "9d6dc8338ff5e2543ed8c2496523fc97f81878a730f390deeb3c8e7f2a9bc59f"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-18T22:11:35.9442867+00:00"
+}

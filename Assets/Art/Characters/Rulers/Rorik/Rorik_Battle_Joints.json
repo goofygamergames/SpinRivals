@@ -1,0 +1,86 @@
+{
+ "comment": "Joints of Rorik_Battle, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.711, hand tip 0.399,0.361): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.192,
+    0.412
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.048,
+    -0.192,
+    0.635
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.16,
+    -0.192,
+    0.625
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.256,
+    -0.159,
+    0.52
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.332,
+    -0.133,
+    0.435
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.366,
+    -0.122,
+    0.398
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.082,
+    -0.192,
+    0.387
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.116,
+    -0.145,
+    0.223
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.137,
+    -0.098,
+    0.055
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.137,
+    -0.166,
+    0.008
+   ]
+  }
+ ]
+}

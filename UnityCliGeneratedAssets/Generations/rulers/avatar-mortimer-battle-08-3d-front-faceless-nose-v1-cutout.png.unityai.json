@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a28b30-3b5c-76c7-8d1e-72e5f412e340",
+  "assetId": "01a28b30-7b0c-7bf4-b01d-e46d2df434ac",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a28b30-37d1-73ee-9831-6dfcd83526db"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "avatar-mortimer-battle-08-3d-front-faceless-nose-v1.png",
+      "assetId": "01a28b30-37d1-73ee-9831-6dfcd83526db"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28b30-3b5c-76c7-8d1e-72e5f412e340",
+    "format": "png",
+    "sha256": "d52eca2e7bd9bc83c4825e3512b591385dbddfb621546d4cea660af1fceef7da"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-18T22:05:41.5792577+00:00"
+}

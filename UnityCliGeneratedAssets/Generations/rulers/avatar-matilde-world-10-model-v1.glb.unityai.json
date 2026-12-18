@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a28b33-ac9e-773f-9697-0f4a048a9f72",
+  "assetId": "01a28b35-3535-77c3-bed1-520a58ffa575",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a28b33-a967-72f7-abb1-d34c1224b27d"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "avatar-matilde-world-08-3d-front-faceless-v1-cutout.png",
+      "assetId": "01a28b33-a967-72f7-abb1-d34c1224b27d"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28b33-ac9e-773f-9697-0f4a048a9f72",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 6940
+    },
+    "faces": {
+      "triangles": 9674,
+      "flipped": 54,
+      "flippedShare": 0.01,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "d235db9535ae7752efb1ae71cdf5cde1355703190630bbbc09a6f059f8debd08"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-18T22:10:56.7960404+00:00"
+}

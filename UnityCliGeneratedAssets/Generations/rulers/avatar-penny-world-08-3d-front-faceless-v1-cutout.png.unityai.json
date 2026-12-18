@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a28b31-a281-7ce5-aec0-f552712828d3",
+  "assetId": "01a28b31-dac0-7a7e-8522-8e1503823080",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a28b31-9faf-70d5-a592-817a3924537d"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "avatar-penny-world-08-3d-front-faceless-v1.png",
+      "assetId": "01a28b31-9faf-70d5-a592-817a3924537d"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28b31-a281-7ce5-aec0-f552712828d3",
+    "format": "png",
+    "sha256": "0d7ba6599a603fbaa3ab120d8fc1139ac558c96a68386644e47bcccd638a91e2"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-18T22:07:11.1579743+00:00"
+}

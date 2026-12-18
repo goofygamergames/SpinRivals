@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a28b31-8e6c-7a4a-a1df-e4bcfe05d3d8",
+  "assetId": "01a28b31-c887-7fbf-8ce9-7986b0562c1c",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a28b31-7244-7114-9de0-93de79474132"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "avatar-mortimer-world-08-3d-front-faceless-v1.png",
+      "assetId": "01a28b31-7244-7114-9de0-93de79474132"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28b31-8e6c-7a4a-a1df-e4bcfe05d3d8",
+    "format": "png",
+    "sha256": "a962bee1bdaf4cdee8fde5a55a0c1b38ca76fdf8b74b92ff1acd4ebdac50e41c"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-18T22:07:06.4992733+00:00"
+}

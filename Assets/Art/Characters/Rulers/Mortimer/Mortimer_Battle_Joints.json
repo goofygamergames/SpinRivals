@@ -1,0 +1,86 @@
+{
+ "comment": "Joints of Mortimer_Battle, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.670, hand tip 0.380,0.335): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.128,
+    0.388
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.046,
+    -0.128,
+    0.599
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.152,
+    -0.128,
+    0.589
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.243,
+    -0.098,
+    0.488
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.316,
+    -0.074,
+    0.406
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.348,
+    -0.063,
+    0.371
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.067,
+    -0.128,
+    0.363
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.095,
+    -0.073,
+    0.21
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.112,
+    -0.019,
+    0.055
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.112,
+    -0.109,
+    0.008
+   ]
+  }
+ ]
+}
