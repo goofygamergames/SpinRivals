@@ -1,0 +1,7 @@
+{"event":"uploaded","assetId":"01a27c8e-d92e-702a-a743-fca49f417ba0","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-08-3d-side-faceless-nose-v1.png"}
+{"event":"quoted","pointsCost":3,"worstCase":9,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":3,"jobIds":["01a27c8e-de5e-7520-be2f-55bf9010aa83"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27c8e-de5e-7520-be2f-55bf9010aa83","state":"Waiting"}
+{"event":"status","jobId":"01a27c8e-de5e-7520-be2f-55bf9010aa83","state":"Done"}
+{"event":"done","jobId":"01a27c8e-de5e-7520-be2f-55bf9010aa83","assetId":"01a27c8f-19c6-7e0a-b625-fe20dd3cb6a6","pointsCost":3,"bytes":2495500,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-08-3d-side-faceless-nose-v1-cutout.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-08-3d-side-faceless-nose-v1-cutout.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":3,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":3,"worstCase":9,"pointsPreAuthorized":3,"org":"3574387090378","orgName":null,"pointsAvailable":303132,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"c94e254022f28106f50863e79075e610","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}

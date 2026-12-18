@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.1.0-alpha.14"
+  },
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a27c8c-cf1c-7a89-9d3e-48bab5ec32fa",
+  "assetId": "01a27c8d-63b5-7d18-bd64-14e4b19fa5ba",
+  "pointsCost": 12,
+  "createdAt": "2026-12-16T01:52:52.4899448+00:00",
+  "prompt": "Edit the attached 3D render, which is a true side view seen exactly from the character's right side. Do not move, turn or rotate the camera or the character: keep the exact same side-on angle, so only the right side of the head and the profile are visible, exactly as in the attached image. Change only the face: remove the printed eye, eyelashes, the purple eyeshadow, the eyebrow, the mouth line and the pink blush, so the side of the head is plain smooth skin from the hairline to the chin. Keep the small sculpted nose in the profile exactly as it is, the same size, shape and position. The rest of the front of the head, from the forehead down to the chin, stays one smooth, round, unbroken curve apart from the nose, with no lips and no dent, like the smooth head of a vinyl toy before its face is printed, evenly shaded with no patches where the features were. Plain skin colour, the same as before. Keep everything else exactly the same, pixel for pixel where possible: the head outline and size, the hair, tiara, collar, gown, cape, ring, shoes, pose, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+  "modelName": "Nano Banana 2.1",
+  "params": {
+    "prompt": "Edit the attached 3D render, which is a true side view seen exactly from the character's right side. Do not move, turn or rotate the camera or the character: keep the exact same side-on angle, so only the right side of the head and the profile are visible, exactly as in the attached image. Change only the face: remove the printed eye, eyelashes, the purple eyeshadow, the eyebrow, the mouth line and the pink blush, so the side of the head is plain smooth skin from the hairline to the chin. Keep the small sculpted nose in the profile exactly as it is, the same size, shape and position. The rest of the front of the head, from the forehead down to the chin, stays one smooth, round, unbroken curve apart from the nose, with no lips and no dent, like the smooth head of a vinyl toy before its face is printed, evenly shaded with no patches where the features were. Plain skin colour, the same as before. Keep everything else exactly the same, pixel for pixel where possible: the head outline and size, the hair, tiara, collar, gown, cape, ring, shoes, pose, materials, lighting, image size, framing and the plain flat #CECECE grey background.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a27c8c-cb78-72ab-82d2-dbf8f917ad8c"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-elara-battle-05-3d-side-v8.png",
+      "assetId": "01a27c8c-cb78-72ab-82d2-dbf8f917ad8c"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a27c8c-cf1c-7a89-9d3e-48bab5ec32fa",
+    "format": "png"
+  }
+}

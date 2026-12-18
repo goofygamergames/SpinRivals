@@ -1,0 +1,8 @@
+{"event":"uploaded","assetId":"01a27c8c-cb66-7acd-87ad-5585b3c0b17e","path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-04-3d-front-v6.png"}
+{"event":"uploaded","assetId":"01a27c8c-ce4a-715d-8e76-43aa65670706","path":"Docs/Styleguide/images/templates/expression-sheet-template.png"}
+{"event":"quoted","pointsCost":9,"worstCase":32,"flatPricing":false,"provider":"Scenario","org":"3574387090378","orgName":null,"billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
+{"event":"submitted","jobs":1,"pointsPreAuthorized":9,"jobIds":["01a27c8c-cf60-7d77-b652-54d1482c18c1"],"outputTypes":[null]}
+{"event":"status","jobId":"01a27c8c-cf60-7d77-b652-54d1482c18c1","state":"Waiting"}
+{"event":"status","jobId":"01a27c8c-cf60-7d77-b652-54d1482c18c1","state":"Done"}
+{"event":"done","jobId":"01a27c8c-cf60-7d77-b652-54d1482c18c1","assetId":"01a27c8e-5dab-7afe-bc97-321fddbe2f1e","pointsCost":13,"bytes":4128319,"path":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-09-expressions-nonose-v5.png","format":"png","sidecar":"UnityCliGeneratedAssets/Generations/rulers/avatar-elara-battle-09-expressions-nonose-v5.png.unityai.json"}
+{"event":"summary","jobs":1,"failed":0,"charged":13,"chargedJobs":1,"billingFailedJobs":0,"blockedJobs":0,"quoted":9,"worstCase":32,"pointsPreAuthorized":9,"org":"3574387090378","orgName":null,"pointsAvailable":303145,"pointsAllocated":329000,"balanceUnavailable":null,"balanceTraceId":"102347a1cf5010af5553db866efaa818","billingOrg":"3574387090378","billingOrgName":null,"billingOrgOverride":false}
