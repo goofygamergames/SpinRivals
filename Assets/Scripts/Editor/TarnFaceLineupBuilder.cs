@@ -54,6 +54,31 @@ namespace SpinRivals.EditorTools
             ("Tarn_Battle_FaceDotCombo", "11 Big dots + mouth of 1"),
         };
 
+        public const string ElaraScenePath = "Assets/Scenes/Dev/ElaraFaceLineup.unity";
+
+        // Elara (2026-12-18): Tarn's dot face drawn for her, and five variations on it.
+        static readonly (string prefab, string label)[] ElaraLineup =
+        {
+            ("Elara_Battle", "1 Dot face"),
+            ("Elara_Battle_FaceLashes", "2 Lashes"),
+            ("Elara_Battle_FaceThinBrows", "3 Thin brows"),
+            ("Elara_Battle_FaceRoseLips", "4 Rose lips"),
+            ("Elara_Battle_FaceEyeshadow", "5 Eyeshadow"),
+            ("Elara_Battle_FaceQueen", "6 Lashes, thin brows, rose lips"),
+        };
+
+        [MenuItem("Spin Rivals/Characters/Build Elara Face Lineup Scene")]
+        public static void BuildElara() => BuildScene(ElaraScenePath, ElaraLineup, "ElaraFaceLineup");
+
+        /// <summary>Batch: Elara's prefabs, then her lineup scene.</summary>
+        public static void BuildElaraBatch()
+        {
+            int code = 0;
+            try { CharacterPrefabBuilder.BuildOnly("Elara_"); BuildElara(); }
+            catch (System.Exception e) { Debug.LogException(e); code = 1; }
+            EditorApplication.Exit(code);
+        }
+
         [MenuItem("Spin Rivals/Characters/Build Tarn Face Lineup Scene")]
         public static void Build() => BuildScene(ScenePath, Lineup, "TarnFaceLineup");
 

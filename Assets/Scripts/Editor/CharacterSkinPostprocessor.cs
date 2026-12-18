@@ -28,6 +28,7 @@ namespace SpinRivals.EditorTools
             public float behindHips = 0.05f;           // fraction of height behind the Hips bone (-Z)
             public float frontOfHips = -1f;            // if 0 or more: pick vertices this far in FRONT of the hips instead
             public float maxHalfWidth = 1f;            // fraction of height from the hips' centre line (sideways)
+            public float minHalfWidth = 0f;            // vertices nearer the centre line than this are left alone
             public float minAbove = 0f;                // fraction of height; vertices below are left alone
             public string[] fromBones;
             public string toBone = "mixamorig:Hips";
@@ -106,6 +107,7 @@ namespace SpinRivals.EditorTools
                     if (rule.frontOfHips >= 0f) { if (p[i].z < hips.z + rule.frontOfHips * h) continue; }
                     else if (p[i].z > hips.z - rule.behindHips * h) continue;
                     if (Mathf.Abs(p[i].x - hips.x) > rule.maxHalfWidth * h) continue;
+                    if (Mathf.Abs(p[i].x - hips.x) < rule.minHalfWidth * h) continue;
                     if ((p[i].y - minY) / h < rule.minAbove) continue;
                     var uv = uv0[i];
                     var c = px[Mathf.Clamp(Mathf.FloorToInt(Mathf.Repeat(uv.y, 1f) * th), 0, th - 1) * tw +

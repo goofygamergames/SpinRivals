@@ -18,6 +18,20 @@ namespace SpinRivals.EditorTools
         public const string ScenePath = "Assets/Scenes/Dev/TarnTalk.unity";
         const string PrefabPath = "Assets/Prefabs/Characters/Tarn_Battle_Nose.prefab";
 
+        public const string ElaraScenePath = "Assets/Scenes/Dev/ElaraTalk.unity";
+        const string ElaraPrefabPath = "Assets/Prefabs/Characters/Elara_Battle.prefab";
+
+        // Queen Elara's lines (2026-12-18): the same six moods as Tarn's script.
+        static readonly (string text, TalkPerformer.Mood mood)[] ElaraScript =
+        {
+            ("Oh, how charming. A NEW challenger at my court.", TalkPerformer.Mood.Smug),
+            ("Welcome, welcome! The palace loves a little drama.", TalkPerformer.Mood.Happy),
+            ("Touch my crown and you will REGRET it!", TalkPerformer.Mood.Angry),
+            ("Wait... you won the spin? Against ME?", TalkPerformer.Mood.Surprised),
+            ("Perhaps I was a teeny bit hasty.", TalkPerformer.Mood.Worried),
+            ("Very well. Shall we play again, darling?", TalkPerformer.Mood.Neutral),
+        };
+
         static readonly (string text, TalkPerformer.Mood mood)[] Script =
         {
             ("Ha! So you're the NEW rival everyone keeps talking about.", TalkPerformer.Mood.Smug),
@@ -29,7 +43,12 @@ namespace SpinRivals.EditorTools
         };
 
         [MenuItem("Spin Rivals/Characters/Build Tarn Talk Scene")]
-        public static void Build()
+        public static void Build() => BuildFor(ScenePath, PrefabPath, Script, "TarnTalk");
+
+        [MenuItem("Spin Rivals/Characters/Build Elara Talk Scene")]
+        public static void BuildElara() => BuildFor(ElaraScenePath, ElaraPrefabPath, ElaraScript, "ElaraTalk");
+
+        static void BuildFor(string ScenePath, string PrefabPath, (string text, TalkPerformer.Mood mood)[] Script, string checkName)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -100,7 +119,7 @@ namespace SpinRivals.EditorTools
             Debug.Log($"[TarnTalkSceneBuilder] saved {ScenePath}, script {perf.Length:0.0} s");
 
             // Frames: pose at each time, bake the skinned mesh (a hand-rendered camera does not re-skin), render.
-            string outDir = Path.GetFullPath("Logs/CharacterChecks/TarnTalk");
+            string outDir = Path.GetFullPath($"Logs/CharacterChecks/{checkName}");
             if (Directory.Exists(outDir)) Directory.Delete(outDir, true);
             Directory.CreateDirectory(outDir);
             const int w = 800, h = 450;
@@ -166,6 +185,15 @@ namespace SpinRivals.EditorTools
         {
             int code = 0;
             try { Build(); }
+            catch (System.Exception e) { Debug.LogException(e); code = 1; }
+            EditorApplication.Exit(code);
+        }
+
+        /// <summary>Batch: Elara's prefabs, then her talk scene and frames.</summary>
+        public static void BuildElaraBatch()
+        {
+            int code = 0;
+            try { CharacterPrefabBuilder.BuildOnly("Elara_"); BuildElara(); }
             catch (System.Exception e) { Debug.LogException(e); code = 1; }
             EditorApplication.Exit(code);
         }

@@ -1,0 +1,51 @@
+{
+ "comment": "Elara's gown, cape and shoes hang from the hips (she glides; the hem keeps a little of the leg swing), her hair and cape from the upper back. Applied after the rig is fitted and the weights copied from Tarn. See Docs/Styleguide/character-pipeline.md, section 2b.",
+ "rules": [
+  {
+   "name": "gown, cape and shoes off the legs",
+   "colourMaxSaturation": 1.0,
+   "colourMinValue": 0.0,
+   "colourMaxValue": 1.0,
+   "behindHips": -1.0,
+   "minAbove": 0.0,
+   "fromBones": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:RightLeg",
+    "mixamorig:LeftFoot",
+    "mixamorig:RightFoot",
+    "mixamorig:LeftToeBase",
+    "mixamorig:RightToeBase"
+   ],
+   "toBone": "mixamorig:Hips",
+   "fullAbove": 0.3,
+   "hemSpan": 0.3,
+   "keepAtHem": 0.12
+  },
+  {
+   "name": "hair and cape off the arms",
+   "colourMaxSaturation": 1.0,
+   "colourMinValue": 0.0,
+   "colourMaxValue": 1.0,
+   "behindHips": 0.04,
+   "minAbove": 0.3,
+   "fromBones": [
+    "mixamorig:LeftShoulder",
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand",
+    "mixamorig:RightShoulder",
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm",
+    "mixamorig:RightHand"
+   ],
+   "toBone": "mixamorig:Spine2",
+   "fullAbove": 0.0,
+   "hemSpan": 0.01,
+   "keepAtHem": 0.0
+  }
+ ],
+ "smoothFur": 3,
+ "smoothMaxSaturation": 1.0
+}
