@@ -24,7 +24,14 @@ namespace SpinRivals.EditorTools
             public string AnimationSet; // folder name under Assets/Art/Characters/Animations, e.g. "RulerBattle"
             public string RigDonor;  // optional: a character built earlier in this list whose Mixamo rig this plain model borrows
             public string FaceVariantOf; // optional: a character built earlier in this list whose prefab this one copies with only its own <Name>_Faces.png
+            public string FaceSet;   // optional: path prefix of a shared face set (<prefix>_Faces/_Eyes/_Mouths*.png) used instead of this character's own, e.g. the male or female face
         }
+
+        public const string MaleFace = "Assets/Art/Characters/Rulers/Tarn/Tarn_Battle_Nose";
+        public const string FemaleFace = "Assets/Art/Characters/Rulers/Elara/Elara_Battle";
+
+        // Where a character's face textures are: its shared face set, or its own files next to the model.
+        static string FacePrefix(Spec s) => string.IsNullOrEmpty(s.FaceSet) ? $"{s.Folder}/{s.Name}" : s.FaceSet;
 
         public static readonly Spec[] Characters =
         {
@@ -69,6 +76,12 @@ namespace SpinRivals.EditorTools
             new Spec { Name = "Elara_Battle_FaceRoseLips", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
             new Spec { Name = "Elara_Battle_FaceEyeshadow", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
             new Spec { Name = "Elara_Battle_FaceQueen", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
+            // World (overworld) rulers: plain models that borrow Tarn_Battle's rig fitted to their chibi bodies (<Name>_Joints.json)
+            // and reuse a shared face set instead of their own sheets (Jelmer 2026-12-18): Tarn's battle face is the male face,
+            // Elara's the female face. No face, eye or mouth textures are copied.
+            new Spec { Name = "Tarn_World", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
+            new Spec { Name = "Elara_World", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = FemaleFace },
+            new Spec { Name = "Base_World", Folder = "Assets/Art/Characters/Rulers/Base", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
         };
 
         const string PrefabFolder = "Assets/Prefabs/Characters";
@@ -85,6 +98,14 @@ namespace SpinRivals.EditorTools
         {
             foreach (var s in Characters) if (s.Name.StartsWith(prefix)) Build(s);
             foreach (var s in Characters) if (s.Name.StartsWith(prefix) && string.IsNullOrEmpty(s.FaceVariantOf)) Capture(s);
+        }
+
+        public static void BuildWorldBatch()
+        {
+            int code = 0;
+            try { foreach (var s in Characters) if (s.Name.EndsWith("_World")) { Build(s); Capture(s); } }
+            catch (System.Exception e) { Debug.LogException(e); code = 1; }
+            EditorApplication.Exit(code);
         }
 
         public static void BuildElaraBatch()
@@ -142,7 +163,7 @@ namespace SpinRivals.EditorTools
             if (!string.IsNullOrEmpty(s.FaceVariantOf)) return BuildFaceVariant(s);
             string fbx = $"{s.Folder}/{s.Name}.fbx";
             string albedoPath = $"{s.Folder}/{s.Name}_Albedo.png";
-            string facesPath = $"{s.Folder}/{s.Name}_Faces.png";
+            string facesPath = $"{FacePrefix(s)}_Faces.png";
 
             SetupTexture(albedoPath, false);
             SetupTexture(facesPath, true);
@@ -307,11 +328,11 @@ namespace SpinRivals.EditorTools
                 SetupTexture(path, true);
                 return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             }
-            var eyes = Load($"{s.Folder}/{s.Name}_Eyes.png");
+            var eyes = Load($"{FacePrefix(s)}_Eyes.png");
             var mouths = new List<Texture2D>();
             for (int k = 1; eyes != null; k++)
             {
-                var m = Load($"{s.Folder}/{s.Name}_Mouths{(k == 1 ? "" : k.ToString())}.png");
+                var m = Load($"{FacePrefix(s)}_Mouths{(k == 1 ? "" : k.ToString())}.png");
                 if (m == null) break;
                 mouths.Add(m);
             }

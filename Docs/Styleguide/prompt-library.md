@@ -425,6 +425,22 @@ rig borrowed in Unity. Prompts in `UnityCliGeneratedAssets/Prompts/avatar-elara-
 
 Cost: 8 sheets at about 13 credits, about 105 credits.
 
+### World rulers with the shared faces (2026-12-18)
+
+Request (Jelmer): reuse the battle faces on the world versions of Tarn and Elara, and make a base ruler world
+version with the male face. No face sheets were generated; Tarn's battle face is now the shared **male face** and
+Elara's the shared **female face** (`character-style.md`, *Shared faces*).
+
+| Take | Prompt | Tool | Result |
+|---|---|---|---|
+| Base ruler world, faceless 3D front (prompt 8) | `UnityCliGeneratedAssets/Prompts/avatar-base-world-04-3d-front-faceless-v1.txt`, 3:4 2K. Attached: the base battle front with nose (`avatar-base-battle-04-3d-front-nose-v6.png`) for the character and Tarn's faceless world front (`avatar-tarn-world-08-3d-front-faceless-v2.png`) for the world proportions, pose and blank face; the prompt says to copy only the style from the second | Nano Banana 2 (gemini-nano-banana-2-1), 13 credits | `ruler-base-world/g001`: kept first time. A clean chibi front in Tarn's world proportions, blank face, A-pose |
+| Cut-out | `g001` | photoroom-bg-removal, 3 credits | `g002` |
+| Faceless world model (prompt 10) | `g002` as `reference_image` | Tripo P2 (model3d-tripo-p2), 203 credits | `g003`: one huge stray triangle showed as a grey fin; removed in Blender, otherwise clean (10,554 polygons) |
+| Unity, all three world rulers | none (shared faces) | batch build | `ruler-tarn-world/g019`, `ruler-elara-world/g024`, `ruler-base-world/g004`: walks and all 16 faces work |
+
+Lesson: naming the second attached render as "another ruler's world version" and listing what not to copy from
+it (character, hair, crown, fur, wolf, costume) made a new world version in one take.
+
 ## 5. Full screens
 
 Not written yet. Full screens are assembled from the shared style blocks and the picked element

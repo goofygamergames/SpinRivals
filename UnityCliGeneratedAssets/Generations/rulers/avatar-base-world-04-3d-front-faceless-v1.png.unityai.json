@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a28afe-cc52-7de2-aae9-22b5e09a1cd9",
+  "assetId": "01a28aff-a720-7014-885c-a8b7108db2f0",
+  "approval": "yes",
+  "prompt": "3D character model render, portrait 3:4: the small chibi world version of the character in the first attached 3D render, made in exactly the same style, proportions, framing and lighting as the second attached render, which is another ruler's world version (copy only its style, proportions, blank face, pose, framing and background; do not copy its character, hair, crown, fur, wolf or costume). Full body from head to feet, centred, filling about 80 percent of the image height, seen straight from the front.\n\nThe character, from the first attached render: a neutral young ruler with short neat brown hair in a few big smooth glossy clumps, a thin plain gold circlet, a fitted royal-blue long-sleeved tunic with a plain brown belt, fitted dark grey trousers and short brown boots. Nothing else: no cape, no cloak, no fur, no jewellery, no prop, no long hair.\n\nProportions and style as the second attached render: a small chibi collectible figure, about two and a half heads tall, a very large round head almost half of the height and wider than the shoulders, a small soft body, short stubby arms and legs, small rounded mitten-like hands, simple chunky shapes with no anatomy detail, smooth vinyl-toy surfaces with soft toon shading, two or three flat tones per colour, no material texture.\n\nPose: a symmetrical A-pose for rigging, both arms held straight down and out at about 40 degrees from the body with a clear gap between the arms and the body, hands open with the palms facing the legs, legs straight with a clear gap between them, feet flat and slightly apart, facing straight ahead.\n\nThe face, most important: the whole front of the head from the hairline down to the chin is one perfectly smooth, featureless, egg-shaped surface of plain skin colour, exactly like the blank head of the second attached render: no eyes, no brows, no mouth, no nose, no nostrils, no blush, no eye sockets and no shading that hints at features, lit like a smooth ball with one soft highlight at the upper left. The ears may show at the sides.\n\nSoft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows. Orthographic camera at the character's chest height, no perspective distortion. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it: no pedestal, no ground, no shadow on the background, no text.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "3D character model render, portrait 3:4: the small chibi world version of the character in the first attached 3D render, made in exactly the same style, proportions, framing and lighting as the second attached render, which is another ruler's world version (copy only its style, proportions, blank face, pose, framing and background; do not copy its character, hair, crown, fur, wolf or costume). Full body from head to feet, centred, filling about 80 percent of the image height, seen straight from the front.\n\nThe character, from the first attached render: a neutral young ruler with short neat brown hair in a few big smooth glossy clumps, a thin plain gold circlet, a fitted royal-blue long-sleeved tunic with a plain brown belt, fitted dark grey trousers and short brown boots. Nothing else: no cape, no cloak, no fur, no jewellery, no prop, no long hair.\n\nProportions and style as the second attached render: a small chibi collectible figure, about two and a half heads tall, a very large round head almost half of the height and wider than the shoulders, a small soft body, short stubby arms and legs, small rounded mitten-like hands, simple chunky shapes with no anatomy detail, smooth vinyl-toy surfaces with soft toon shading, two or three flat tones per colour, no material texture.\n\nPose: a symmetrical A-pose for rigging, both arms held straight down and out at about 40 degrees from the body with a clear gap between the arms and the body, hands open with the palms facing the legs, legs straight with a clear gap between them, feet flat and slightly apart, facing straight ahead.\n\nThe face, most important: the whole front of the head from the hairline down to the chin is one perfectly smooth, featureless, egg-shaped surface of plain skin colour, exactly like the blank head of the second attached render: no eyes, no brows, no mouth, no nose, no nostrils, no blush, no eye sockets and no shading that hints at features, lit like a smooth ball with one soft highlight at the upper left. The ears may show at the sides.\n\nSoft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows. Orthographic camera at the character's chest height, no perspective distortion. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it: no pedestal, no ground, no shadow on the background, no text.\n",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a28afe-b4c6-7156-8ac3-b7f0a2374259",
+      "01a28afe-c8f9-7669-8611-232c76e6b8db"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-base-battle-04-3d-front-nose-v6.png",
+      "assetId": "01a28afe-b4c6-7156-8ac3-b7f0a2374259"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-world-08-3d-front-faceless-v2.png",
+      "assetId": "01a28afe-c8f9-7669-8611-232c76e6b8db"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28afe-cc52-7de2-aae9-22b5e09a1cd9",
+    "format": "png",
+    "sha256": "400379eb41a102858ad6d40daf5ea9f361dbd8cf21046153eedf3f116f53f07e"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-18T21:12:22.3700090+00:00"
+}

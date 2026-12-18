@@ -1,0 +1,21 @@
+{
+ "comment": "The base ruler's tunic skirt follows the hips, with a little of the leg swing at the hem. See Docs/Styleguide/character-pipeline.md, section 2b.",
+ "rules": [
+  {
+   "name": "tunic skirt off the thighs",
+   "colourMaxSaturation": 1.0,
+   "colourMinValue": 0.0,
+   "colourMaxValue": 1.0,
+   "behindHips": -1.0,
+   "minAbove": 0.17,
+   "fullAbove": 0.25,
+   "hemSpan": 0.08,
+   "keepAtHem": 0.3,
+   "fromBones": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightUpLeg"
+   ],
+   "toBone": "mixamorig:Hips"
+  }
+ ]
+}
