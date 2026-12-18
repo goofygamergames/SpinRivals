@@ -1,0 +1,126 @@
+{
+ "comment": "Where the joints are on Tarn's world model (ruler-tarn-world/g018), arms out and down, so the borrowed Tarn_Battle skeleton is fitted before the weights are copied (CharacterJointFit). The chibi world bodies are short under a big head, so the spine chain is moved down too. Measured from front and side renders with a grid, 2026-12-18. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0,
+    -0.065,
+    0.2
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0,
+    -0.065,
+    0.25
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0,
+    -0.065,
+    0.3
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0,
+    -0.065,
+    0.35
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0,
+    -0.065,
+    0.42
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0,
+    -0.065,
+    0.46
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.04,
+    -0.065,
+    0.4
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.13,
+    -0.065,
+    0.39
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.21,
+    -0.066,
+    0.33
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.28,
+    -0.068,
+    0.28
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.33,
+    -0.068,
+    0.26
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.07,
+    -0.06,
+    0.18
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.09,
+    -0.06,
+    0.1
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.1,
+    -0.06,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.1,
+    -0.13,
+    0.008
+   ]
+  }
+ ]
+}

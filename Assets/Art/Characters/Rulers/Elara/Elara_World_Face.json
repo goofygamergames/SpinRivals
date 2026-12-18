@@ -1,0 +1,6 @@
+{
+  "comment": "Shared female face (Elara's battle face) on the world model ruler-elara-world/g023: eye line 0.694 and mouth 0.59 of the height from the faced world front g004; cell 0.38 so the sheet's mouth line lands on the mouth. See Docs/Styleguide/character-pipeline.md.",
+  "centreX": 0.0,
+  "centreY": 0.671,
+  "size": 0.38
+}

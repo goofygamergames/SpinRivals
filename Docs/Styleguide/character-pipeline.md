@@ -221,6 +221,10 @@ It does, for each character:
   place (root rotation and height baked; forward movement dropped, since root motion is off). The builder
   writes `<Set>.controller` with a `Walk` state as the default and puts it on the prefab, so pressing Play shows
   the walk loop.
+- **Shared face set:** a spec with `FaceSet` (the path prefix of a face set, `MaleFace` or `FemaleFace`) takes
+  its `_Faces`, `_Eyes` and `_Mouths*` textures from that set instead of `<Folder>/<Name>_*`. The face mask and
+  `<Name>_Face.json` stay the character's own. Every ruler uses a shared set (`character-style.md`, *Shared
+  faces*); the world rulers are built with `CharacterPrefabBuilder.BuildWorldBatch`.
 - **Prefab** `Assets/Prefabs/Characters/<Name>.prefab` with an `Animator` (no root motion) and a
   `FaceController` (material index 0).
 - **Check images** in `Logs/CharacterChecks/<Name>/`: front, three-quarter, side and back; all sixteen faces;
@@ -274,3 +278,4 @@ walk is sampled straight onto the bones for the same reason. Register a contact 
 | Tarn battle, 9 (talking) | as run 6 | as run 6 | eyes layer plus 32 mouths from two prompt 11 sheets (`g071`, `g074`), layers `g075` | `TarnTalk.unity`, face-only talking with moods (`g076`) | Jelmer: face only, no rig animation; v2 after "the lego movie does it a bit better": eyes act while the mouth talks |
 | Elara battle, 1 | Tarn's rig fitted to her joints (`Elara_Battle_Joints.json`), her own avatar | 582 polygons; cell 0.24 at 0.792, raised from the faced front's eye line so the open mouths clear her chin | dot-face sheets `g029`-`g034` (`--eye-pull 0.035`), talking layers `g037` | prefab `Elara_Battle` and five face variants, `ElaraFaceLineup.unity` (`g039`), `ElaraTalk.unity` (`g040`), walk `g038` | Jelmer: "do the whole same pipeline we did for Tarn for the queen"; dot face plus a small lineup, rig borrowed in Unity. Gown, cape and shoes on the hips |
 | Elara battle, 2 (picked face) | as run 1 | as run 1 | lashes face `g030` with the dot face's blush via `swap_blush.py` (`g041`); layers rebuilt, mouths at the same size (`--width 0:0.8`, `1:1.24`) | `Elara_Battle_Faces.png` replaced; lineup #7 (`g042`) | Jelmer: "2 but the pink cheeks from 1" |
+| World rulers, 1 (Tarn, Elara, base) | Tarn's rig fitted to each chibi body, spine chain moved down under the big head (`<Name>_World_Joints.json`), own avatars | Tarn 623, Elara 664, base 568 polygons; cells 0.34 at 0.611, 0.38 at 0.671, 0.36 at 0.618, from the faced world fronts' eye and mouth lines | none generated: shared male face (Tarn, base) and female face (Elara) | prefabs `Tarn_World`, `Elara_World`, `Base_World` (`ruler-tarn-world/g019`, `ruler-elara-world/g024`, `ruler-base-world/g004`) | Jelmer: "reuse the face for each battle version for the world version"; new base world model `ruler-base-world/g003` (one stray triangle removed in Blender). Cloak, gown and hair on the hips and Spine2; the base ruler gets Tarn's cheek stripes |

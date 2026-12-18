@@ -1,0 +1,6 @@
+{
+  "comment": "Shared male face on the base world model: no faced front, so the eye line (0.64) sits at the same fraction of the face as on Elara's world model; cell 0.36 from the face width. See Docs/Styleguide/character-pipeline.md.",
+  "centreX": 0.0,
+  "centreY": 0.618,
+  "size": 0.36
+}

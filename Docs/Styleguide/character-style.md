@@ -740,8 +740,30 @@ texture sits in a different place on every model.
   a local script keys the green out, cuts the 16 cells on the grid and checks each cell's features
   against the guides. The cutting is free and is what makes every sheet line up; the model alone will
   not hold an exact grid.
-- **Battle and world each get their own sheet** (the world face has bigger, simpler eyes), on the same
-  layout.
+- **One male and one female face, shared by every character** (decided 2026-12-18, Jelmer: "reuse those
+  face sheets for each character, so it's optimized"). See *Shared faces* below. Battle and world versions
+  use the same sheet; no character gets its own sheet any more.
+
+#### Shared faces: the male face and the female face (decided 2026-12-18, Jelmer)
+
+Every ruler, in both its battle and its world version, wears one of two face sets instead of a face of its own.
+This saves generating, cutting and reviewing a new expression sheet, eyes layer and 32 mouths per character, and
+keeps one face texture set in memory for all the men and one for all the women.
+
+| Face | Source | Files (one copy, referenced, never duplicated) | Worn by |
+|---|---|---|---|
+| **Male face** | Tarn's battle dot face (`ruler-tarn/g068`, talking layers `g075`) | `Rulers/Tarn/Tarn_Battle_Nose_Faces.png`, `_Eyes.png`, `_Mouths.png`, `_Mouths2.png` | Tarn battle and world, the base ruler world, every new male ruler |
+| **Female face** | Queen Elara's battle face (lashes dot face with pink blush, `ruler-elara/g041`, layers `g037`) | `Rulers/Elara/Elara_Battle_Faces.png`, `_Eyes.png`, `_Mouths.png`, `_Mouths2.png` | Elara battle and world, every new female ruler |
+
+- **What stays per character:** only the faceless model, its face mask and its face cell (`<Name>_Face.json`,
+  the eye line and size measured on that head). The same sheet fits every head because the features are drawn
+  on transparent and the skin comes from the model.
+- **The marks come along.** The male face carries Tarn's two ochre cheek stripes and the female face Elara's
+  lashes and pink blush, so every man has the stripes and every woman the lashes and blush. A character that
+  must not have them needs its own sheet: ask before making one.
+- **Faces have no nose.** Battle models sculpt the nose; the chibi world models have none.
+- In Unity the spec names the set (`FaceSet = MaleFace` or `FemaleFace` in `CharacterPrefabBuilder`); see
+  `character-pipeline.md`, section 4.
 
 #### Battle face design: the dot face (decided 2026-12-17, Jelmer)
 

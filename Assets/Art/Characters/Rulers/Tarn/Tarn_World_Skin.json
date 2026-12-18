@@ -1,0 +1,46 @@
+{
+ "comment": "Tarn's world wolf-pelt cloak hangs from the hips and upper back, off the legs and arms. See Docs/Styleguide/character-pipeline.md, section 2b.",
+ "rules": [
+  {
+   "name": "wolf-pelt cloak off the legs",
+   "colourMaxSaturation": 0.1,
+   "colourMinValue": 0.12,
+   "colourMaxValue": 0.9,
+   "behindHips": 0.03,
+   "fullAbove": 0.3,
+   "hemSpan": 0.3,
+   "keepAtHem": 0.1,
+   "fromBones": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:RightLeg"
+   ],
+   "toBone": "mixamorig:Hips"
+  },
+  {
+   "name": "wolf-pelt cloak off the arms",
+   "colourMaxSaturation": 0.1,
+   "colourMinValue": 0.12,
+   "colourMaxValue": 0.9,
+   "behindHips": 0.03,
+   "minAbove": 0.05,
+   "fullAbove": 0.0,
+   "hemSpan": 0.01,
+   "keepAtHem": 0.0,
+   "fromBones": [
+    "mixamorig:LeftShoulder",
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand",
+    "mixamorig:RightShoulder",
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm",
+    "mixamorig:RightHand"
+   ],
+   "toBone": "mixamorig:Spine2"
+  }
+ ],
+ "smoothFur": 4,
+ "smoothMaxSaturation": 0.1
+}
