@@ -419,7 +419,8 @@ rig borrowed in Unity. Prompts in `UnityCliGeneratedAssets/Prompts/avatar-elara-
 | Talk mouths, speech and expressive (#11) | `g035`, `g036` | Tarn's prompts unchanged, her dot-face sheet attached. Expressive sheet about three times too big; fixed in the layer step |
 | Talking layers | `g037` | Mouths placed 10 % smaller than Tarn's so they clear her chin |
 | Rig, walk and faces in Unity | `g038` | Tarn's rig fitted to her joints, her own avatar; gown, cape and shoes on the hips |
-| Face lineup | `g039` | Six Elaras, pick pending |
+| Face lineup | `g039` | Six Elaras |
+| Picked face | `g041`, `g042` | #2 (lashes) with #1's pink blush (`swap_blush.py`) |
 | Talking | `g040` | Six lines with moods; the yell still touches her chin |
 
 Cost: 8 sheets at about 13 credits, about 105 credits.

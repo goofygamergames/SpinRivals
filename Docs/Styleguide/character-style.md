@@ -767,8 +767,10 @@ Tarn; for the next battle ruler, start from this design and confirm with Jelmer 
 brows, a very small dark mouth, and her pink blush in place of Tarn's cheek stripes (the character's own mark stays, as
 Tarn's stripes did). Five variations for a small lineup (`Assets/Scenes/Dev/ElaraFaceLineup.unity`, `ruler-elara`
 `g029`-`g034`): lashes, thin arched brows, rose lips, purple eyeshadow, and all three together. All six came out clean
-on the first try with the dot-face prompt and only the face paragraph changed. Her pick is still open: until then
-`Elara_Battle` wears #1. Her face cell is 0.24 of her height at 0.792: her chin sits close under the mouth line, and at
+on the first try with the dot-face prompt and only the face paragraph changed. **Picked (Jelmer: "2 but the pink cheeks
+from 1"):** the lashes face with the plain dot face's pink blush (`g041`), now `Elara_Battle`. The lashes sheet's blush
+had a green-olive fringe from the keying; `python Tools/Faces/swap_blush.py <target atlas> <blush atlas> <out>` puts
+one atlas's blush ovals into another, and `reskin_green.py` cleans what is left. Her face cell is 0.24 of her height at 0.792: her chin sits close under the mouth line, and at
 the faced front's placement the big open talking mouths ran off her chin.
 
 **Talking (decided 2026-12-17, Jelmer: "I'm only interested in the facial talking, but different mouths";

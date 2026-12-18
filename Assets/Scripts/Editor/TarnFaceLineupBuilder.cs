@@ -56,15 +56,16 @@ namespace SpinRivals.EditorTools
 
         public const string ElaraScenePath = "Assets/Scenes/Dev/ElaraFaceLineup.unity";
 
-        // Elara (2026-12-18): Tarn's dot face drawn for her, and five variations on it.
+        // Elara (2026-12-18): Tarn's dot face drawn for her, five variations on it, and the pick (#7: #2 with #1's blush).
         static readonly (string prefab, string label)[] ElaraLineup =
         {
-            ("Elara_Battle", "1 Dot face"),
+            ("Elara_Battle_FaceDotFace", "1 Dot face"),
             ("Elara_Battle_FaceLashes", "2 Lashes"),
             ("Elara_Battle_FaceThinBrows", "3 Thin brows"),
             ("Elara_Battle_FaceRoseLips", "4 Rose lips"),
             ("Elara_Battle_FaceEyeshadow", "5 Eyeshadow"),
             ("Elara_Battle_FaceQueen", "6 Lashes, thin brows, rose lips"),
+            ("Elara_Battle", "7 Picked: lashes + pink blush of 1"),
         };
 
         [MenuItem("Spin Rivals/Characters/Build Elara Face Lineup Scene")]

@@ -59,8 +59,10 @@ namespace SpinRivals.EditorTools
             new Spec { Name = "Tarn_Battle_FaceDotRound", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
             new Spec { Name = "Tarn_Battle_FaceDotCombo", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Tarn_Battle_Nose" },
             // Queen Elara (ruler-elara/g028, sculpted nose): a plain model that borrows Tarn_Battle's rig with the skeleton
-            // fitted to her body (Elara_Battle_Joints.json, CharacterJointFit) and her own avatar; the dot face (2026-12-18).
+            // fitted to her body (Elara_Battle_Joints.json, CharacterJointFit) and her own avatar. Face: the lashes dot face
+            // with the pink blush of the plain dot face (ruler-elara g041, Jelmer 2026-12-18: "2 but the pink cheeks from 1").
             new Spec { Name = "Elara_Battle", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle" },
+            new Spec { Name = "Elara_Battle_FaceDotFace", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
             // Dot-face variants for Elara's lineup (TarnFaceLineupBuilder.BuildElara).
             new Spec { Name = "Elara_Battle_FaceLashes", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
             new Spec { Name = "Elara_Battle_FaceThinBrows", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", FaceVariantOf = "Elara_Battle" },
