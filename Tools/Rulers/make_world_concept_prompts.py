@@ -76,10 +76,31 @@ FIT = {"vasilisa": "Her tall kokoshnik headdress is kept low and compact, no tal
        "morwen": "She is a grown-up queen drawn as a cute toy figure, fully clothed in her long hooded cloak and long dress, the bow simply held upright beside her."}
 FIT["altan"] = ("Unlike the battle design she wears no hat in this version: only the small winged golden crown on her open round face, "
                 "the face as wide as the template's head; her body from chin to boots no taller than her head.")
+# v5 (2026-12-21): heads still 3 to 8% small under tall headwear; keep everything above the head within 300 px of the canvas top margin
+FIT["rajan"] = ("His turban is small, round and snug, sitting close on his head, with only a short peacock feather at the front; "
+                "his round face is big and wide, the face itself as wide as the template's head; his body short and stubby, chin to toes no taller than his head.")
+FIT["xochitl"] = ("Her feather headdress is a short, low band with small feathers fanning out sideways, no taller than a quarter of her head; "
+                  "her round face is big and wide, the face itself as wide as the template's head; her body chin to sandals no taller than her head.")
+FIT["aldebert"] = ("His helmet is a small round cap sitting high on the back of his head with a small curled plume, no taller than a quarter of "
+                   "his head, and his lance is shorter than he is; his round face is big and wide, the face itself as wide as the template's head; "
+                   "his body short and stubby, chin to boots no taller than his head, the boots on the template's feet.")
 FIT["altan_hat"] = ("Her round face is big and wide, filling the whole opening of a small, close-fitting fur hat, the face itself as wide as the "
                 "template's head; her coat and legs are short and stubby so the body from chin to boots is no taller than her head.")
 FIT["aldebert"] = ("His round face is big and wide, the face itself as wide as the template's head, the helmet only a small cap sitting high "
                    "on top with a short curled plume; his body is short and stubby, chin to boots no taller than his head, the boots on the template's feet.")
+# FRONT=1: world avatar prompt 2a, the front view in a pose, drawn from the ruler's approved world concept (2026-12-21)
+FRONT = os.environ.get("FRONT") == "1"
+if FRONT:
+    REWORD = GUIDE_FIRST = True
+    VERSION = os.environ.get("VER") or "v1"
+    HEAD_V4 = (HEAD_V4.replace("seen from the front and slightly above, turned very slightly to the left",
+                               "seen straight from the front at eye level, facing the viewer squarely, head, shoulders, hips and feet square "
+                               "to the camera, not turned to either side")
+               .replace("The second attached image only shows who the character is (hair, colours, crown, costume and props): do not copy "
+                        "its painting style, its level of detail or its proportions.",
+                        "The second attached image is this character's own approved world design, drawn from a slight three-quarter angle: "
+                        "keep exactly the same character, face, hair, colours, crown, costume, props, drawing style and proportions, only "
+                        "turn the whole figure to face straight front."))
 if GUIDE_FIRST:
     HEAD = HEAD_V4 if REWORD else HEAD_GUIDE
     FACE = FACE.replace("second and third attached", "third and fourth attached")
@@ -96,9 +117,9 @@ for k, r in ROSTER.items():
     if only and k not in only: continue
     r = {**r, **OVERRIDE.get(k, {})}
     text = "\n\n".join([HEAD, style.format(FACE=FACE.format(extra=EXTRA[r["sex"]])), world_desc(r) + ((' ' + FIT.get(k, '')) if REWORD and FIT.get(k) else ''), SIZE, TAIL,
-                        KEY.format(lashes=", lash flicks and pink blush" if r["sex"] == "female" else ", no blush",
+                        (KEY.replace("instantly recognisable as the second attached battle design", "the same character as the second attached world design, seen straight from the front") if FRONT else KEY).format(lashes=", lash flicks and pink blush" if r["sex"] == "female" else ", no blush",
                                    details=r["details"], expr=r["expr"])]) + "\n"
-    base = f"{P}/avatar-{k}-world-01-concept-{VERSION}"
+    base = f"{P}/avatar-{k}-world-02-front-{VERSION}" if FRONT else f"{P}/avatar-{k}-world-01-concept-{VERSION}"
     open(base + ".txt", "w", encoding="utf-8").write(text)
     json.dump({"prompt": text, "aspect_ratio": "1:1", "resolution": "2K"},
               open(base + ".params.json", "w"))

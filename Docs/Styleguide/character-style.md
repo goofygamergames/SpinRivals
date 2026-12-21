@@ -992,6 +992,15 @@ No other characters, no scene, no pedestal, no ground, no shadow, no text, no ef
 Key points to get right: exactly one character; a chibi about two and a half heads tall with a very large round head and a tiny body; simple smooth shapes like a cute vinyl toy, drawn as a clean 2D illustration, not a 3D render; a flat graphic face with huge glossy anime eyes, a tiny nose shadow, a small simple mouth and flat blush; no texture and no small ornaments; instantly recognisable as the attached battle design: [IDENTIFYING SHAPES]; [EXPRESSION]; plain flat #CECECE grey background edge to edge.
 ```
 
+#### World avatar prompt 2a: 2D world front view in a pose (2026-12-21)
+
+The world version's front view keeps the World proportion standard. `FRONT=1 python Tools/Rulers/make_world_concept_prompts.py`
+writes `avatar-<key>-world-02-front-v1.txt`: the layout template first, then **the ruler's current world concept** (not the
+battle concept, so a world-only change such as Altan's crown carries over), then the two world anchors. The prompt keeps
+the world concept's character, look and pose and only turns the figure square to the camera, at eye level. Normalise
+with `normalize_world.py` as for the concepts. First run: 19 of 19 on the standard first time (Rajan's short body carries
+over from his world concept); Morwen's was blocked four times.
+
 #### Avatar prompt 2: 2D turnaround, as three separate views (2a front, 2b side, 2c back)
 
 The turnaround is **three separate images**, one per view, never one sheet (reviewer, 2026-12-15).
