@@ -1,0 +1,17 @@
+{
+ "skull_top": 330,
+ "chin": 1097,
+ "head_width": 708,
+ "eye_line": 800,
+ "eye_gap": 330,
+ "crotch": 1665,
+ "feet": 1885,
+ "hand_left": [
+  470,
+  1480
+ ],
+ "hand_right": [
+  1587,
+  1478
+ ]
+}

@@ -151,7 +151,8 @@ HELD = {  # keywords of the details segments that are held props or animals, and
     "xochitl": (["serpent"], "no serpent"), "sundi": (["kora"], "no kora"), "vasilisa": (["firebird"], "no firebird"),
     "amaru": (["staff"], "no staff and no condor"), "rajan": (["rain cloud"], "no rain cloud"), "ragnvald": (["oar", "ravens"], "no oar and no ravens"),
     "fergus": (["claymore", "stag"], "no sword and no stag"), "margaux": (["mirror", "butterflies"], "no mirror and no butterflies"),
-    "rodrigo": (["astrolabe"], "no astrolabe")}
+    "rodrigo": (["astrolabe"], "no astrolabe"),
+    "isolde": (["kraken", "spyglass"], "no kraken and no spyglass"), "kallista": (["horse", "scroll"], "no bronze horse and no scroll")}
 APOSE_TEXT = ("An A-pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, both arms straight with "
               "the elbows unbent, held out to the sides and angled down at about 45 degrees from the body, so there is a wide gap between "
               "each arm and the body, hands open, flat and empty with the palms facing down, a calm, friendly expression with the mouth "

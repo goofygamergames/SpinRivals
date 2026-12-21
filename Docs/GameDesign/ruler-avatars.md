@@ -14,7 +14,7 @@ status: draft
 > on). The ten-ruler roster of version 1 is kept on the branch `archive/rulers-roster-v1`.
 > The data behind this page is `Tools/Rulers/roster.py`; edit it there first and keep this page in step.
 
-Twenty-two rulers players pick from: 10 queens and 12 kings. Elara and Tarn are the two originals; each of
+Twenty-four rulers players pick from: 12 queens and 12 kings. Two are fantasy-only (Isolde, pirates; Kallista, Greeks), added 2026-12-21. Elara and Tarn are the two originals; each of
 the other twenty comes from one historical civilization with **one fantasy element** (a creature, a magic
 prop or a spirit trait). Every ruler has **two versions**, the same character at two sizes: a taller
 **battle version** for matches and a small chibi **world version** for the open world (see
@@ -93,6 +93,8 @@ cultures' own art and myth, no caricature). Changed in a second pass (Jelmer: "c
 | 20 | King Fergus of the High Glens | Scots | Highland warrior-king | Tartan green and blue with silver | Wild | An enormous two-handed claymore taller than he is | The claymore and a ghostly white stag | Raises his sword with a rallying roar, then a warm laugh |
 | 21 | Queen Margaux of the Glass Garden | French | Rose-and-mirror enchantress queen | Pastel mint with white and gold | Crown | A towering curled rose-gold hairdo woven with living pink roses | An enchanted hand mirror and tiny glass butterflies | Admires her mirror, her glass butterflies flutter up, a bright laugh |
 | 22 | King Rodrigo the Navigator | Iberians | Navigator king of the sunlit coast | Wine red with brass | Crown | An enormous wide-brimmed hat with a sweeping white plume | A brass astrolabe that projects a glowing star map | Twirls his moustache, points at the horizon |
+| 23 | Captain-Queen Isolde Saltgale | Pirates (fantasy) | Storm-captain queen of the lantern fleet | Sea green with coral | Wild | An enormous sea-green captain's coat with huge turned-back gold cuffs | A small friendly kraken that rides on her shoulder | Snaps open her spyglass, her kraken waves a tentacle, a bold laugh |
+| 24 | Queen Kallista of the Hundred Isles | Greeks (fantasy) | Inventor queen of the bronze isles | Aegean sky blue with bronze | Crown | An enormous golden laurel crown with long golden leaves | A small friendly winged bronze horse automaton | Taps a scroll of plans, her bronze horse whirs and flies a loop, a clever smile |
 | 18 | Raja Rajan of the Monsoon | Indians | Rain-calling king of the lotus lakes | Saffron with peacock blue | Wild | A tall gold crown of open lotus petals | A small friendly rain cloud that follows his hand | Raises his hand, his little cloud rumbles and rains, he laughs |
 
 ### Open decision: colour
@@ -236,3 +238,16 @@ Queen Margaux of the Glass Garden, a glamorous, playful enchantress queen of a p
 ```
 King Rodrigo the Navigator, a bold, romantic sailor-king of a sunlit coast of castles and orange groves, and a rival ruler whose colour is wine red with brass. A lean, elegant man, an enormous wide-brimmed wine-red hat with a long sweeping white plume as his one exaggerated trait, long expressive hands, standing with one foot forward as if on a ship's bow. A narrow handsome face, warm brown eyes with a strong catchlight, thick arched black eyebrows, a straight nose, a bold romantic smile under a curled black moustache and a small pointed beard, warm olive skin, wavy black hair to his collar. A slim gold crown band with red gems around the hat. A wine-red velvet doublet with slashed sleeves showing gold silk, a big white ruff collar, a short black cape with a gold anchor clasp, a brass-buckled belt with a sea map tucked in, dark breeches and tall black boots. A brass compass on a chain. Props: a brass astrolabe in his hand that projects a small glowing star map into the air above it; the plumed hat.
 ```
+
+**23. Captain-Queen Isolde Saltgale**
+
+```
+Captain-Queen Isolde Saltgale, a bold, laughing storm-captain queen whose lantern-lit fleet sails through sea fog and storms, and a rival ruler whose colour is sea green with coral. A lean, energetic young woman, an enormous sea-green captain's coat with huge turned-back gold cuffs and big brass buttons as her one exaggerated trait, quick capable hands, standing with one boot forward as if on a rolling deck. A heart-shaped face, large bright grey-green eyes with a strong catchlight, straight auburn eyebrows, a small nose with a few freckles, a bold confident grin, fair skin with freckles and rosy cheeks, long wavy auburn hair blown back by the wind with a few coral beads in it. A small coral-red tricorn hat with a gold crown band around it. A cream linen shirt with a loose collar, a coral-red sash at the waist, a wide leather belt with a big brass buckle, dark breeches, tall brown boots with folded tops. Props: a small friendly coral-pink kraken with big round eyes curled on her shoulder, one tentacle waving; a brass spyglass in her hand; the crowned tricorn.
+```
+
+**24. Queen Kallista of the Hundred Isles**
+
+```
+Queen Kallista of the Hundred Isles, a clever, curious inventor queen of white island cities, olive groves and bronze workshops, and a rival ruler whose colour is Aegean sky blue with bronze. A tall, graceful young woman, an enormous golden laurel crown with long golden leaves fanning around her head as her one exaggerated trait, deft inventor's hands, standing straight and calm. An oval face, large warm hazel eyes with a strong catchlight, straight light-brown eyebrows, a straight nose, a clever, curious smile, fair skin with a little blush, long golden-brown hair in soft waves with one thin braid around her head. A long sky-blue gown draped and pinned at both shoulders with round bronze brooches, a wide bronze belt with a key pattern, a short white cape, bronze sandals laced up the ankle, a bronze arm band. Props: a small friendly winged horse made of polished bronze with gears showing at its joints, flying beside her; a rolled scroll of plans in her hand; the laurel crown.
+```
+

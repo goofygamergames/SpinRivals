@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29adc-e6e0-73dc-abb5-86c30883fa8e",
+  "assetId": "01a29add-7a81-70e4-9db7-1a8f62b634e4",
+  "approval": "yes",
+  "prompt": "Edit the attached chibi character into a plain base figure for a mobile game, keeping exactly the same head size and position, the same dot eyes on the same line, the same arm length and A-pose, the same leg length, the same feet on the same line, the same framing and the same drawing style, line weight and shading. Make it a neutral, symmetrical base body: a smooth, bald, perfectly round head with no hair, no hat, no crown, no beard and no moustache, small simple round ears; the game's dot face (two small solid glossy black dot eyes with one white shine, short thick dash eyebrows, a small line mouth, a calm friendly smile); warm medium skin. Dressed only in a plain fitted light-grey short-sleeved tunic that ends at the hips, a simple dark-grey belt at the waist, plain light-grey shorts so the legs and the crotch line are clearly visible, bare arms, bare legs, and plain dark-grey simple shoes. Standing straight and perfectly symmetrical, facing the viewer straight on, both arms straight and angled down at about 45 degrees, hands open and empty, feet a little apart. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Edit the attached chibi character into a plain base figure for a mobile game, keeping exactly the same head size and position, the same dot eyes on the same line, the same arm length and A-pose, the same leg length, the same feet on the same line, the same framing and the same drawing style, line weight and shading. Make it a neutral, symmetrical base body: a smooth, bald, perfectly round head with no hair, no hat, no crown, no beard and no moustache, small simple round ears; the game's dot face (two small solid glossy black dot eyes with one white shine, short thick dash eyebrows, a small line mouth, a calm friendly smile); warm medium skin. Dressed only in a plain fitted light-grey short-sleeved tunic that ends at the hips, a simple dark-grey belt at the waist, plain light-grey shorts so the legs and the crotch line are clearly visible, bare arms, bare legs, and plain dark-grey simple shoes. Standing straight and perfectly symmetrical, facing the viewer straight on, both arms straight and angled down at about 45 degrees, hands open and empty, feet a little apart. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29adc-e3eb-750a-9d3b-f7ba1fbb8c84"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-hyeon-world-02-front-apose-v1-sized.png",
+      "assetId": "01a29adc-e3eb-750a-9d3b-f7ba1fbb8c84"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29adc-e6e0-73dc-abb5-86c30883fa8e",
+    "format": "png",
+    "sha256": "c749cc9d94352dd7c590eedc0f3ebf0889157f03cde62bb1b387c3e1ebff9fdc"
+  },
+  "pointsCost": 12,
+  "createdAt": "2026-12-21T23:08:56.5363204+00:00"
+}
