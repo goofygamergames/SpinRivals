@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a28b2f-45c8-72a9-ad54-81552f9a5f90",
+  "assetId": "01a28b2f-f2ce-7dde-bffe-860fc135b808",
+  "approval": "yes",
+  "prompt": "3D character model render, portrait 3:4: Queen Fenna of the Thornwood, the battle version of a ruler for a cartoon strategy game, made in exactly the same style, proportions, sculpting, materials, framing and lighting as the attached 3D render, which is another ruler (copy only its style, proportions, blank face with the small sculpted nose, pose, framing and background; do not copy its character, hair, crown, costume or colours). Full body from head to feet, centred, filling about 85 percent of the image height, seen straight from the front.\n\nThe character: a lively, wiry druid queen whose colour is emerald green: an enormous cloud of auburn curls in big round clumps with green leaves and small twigs tucked in, very big hands with long fingers, short legs, warm medium-brown skin. A crown of two small branching antlers woven with gold leaves and small berries on top of her curls. A layered emerald-green robe with leaf-shaped hems and a gold vine embroidery band, a short brown fur capelet, rolled sleeves with leather wrist wraps, a leather belt hung with small pouches, soft leather foot wraps, a gold leaf-shaped pendant with a green gem. No prop, no weapon, nothing in her hands.\n\nProportions and style as the attached render: a slim stylised collectible figure about six heads tall, a big round head, chunky simplified shapes, smooth glossy hand-painted toy surfaces with soft shading, no fine texture.\n\nPose: a symmetrical A-pose for rigging, both arms held straight down and out at about 40 degrees from the body with a clear gap between the arms and the body, hands open with the palms facing the legs, empty hands holding nothing, legs straight and slightly apart, feet flat, facing straight ahead. Hair, beard and cape hang behind or beside the arms, never over the hands.\n\nThe face, most important: the whole front of the head from the hairline down to the chin is one perfectly smooth, evenly curved surface of plain skin colour with only a small, soft, rounded sculpted button nose in the same skin colour about two thirds of the way down, exactly like the attached render: no eyes, no brows, no eyelashes, no mouth, no lips, no nostrils, no blush, no face paint, no eye sockets and no shading that hints at features. Nothing covers the face: no hair, fringe, crown, hat brim, spectacles or beard over it (a beard starts below the chin). The ears may show.\n\nSoft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows. Orthographic camera at the character's chest height, no perspective distortion. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it: no pedestal, no ground, no shadow on the background, no text.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "3D character model render, portrait 3:4: Queen Fenna of the Thornwood, the battle version of a ruler for a cartoon strategy game, made in exactly the same style, proportions, sculpting, materials, framing and lighting as the attached 3D render, which is another ruler (copy only its style, proportions, blank face with the small sculpted nose, pose, framing and background; do not copy its character, hair, crown, costume or colours). Full body from head to feet, centred, filling about 85 percent of the image height, seen straight from the front.\n\nThe character: a lively, wiry druid queen whose colour is emerald green: an enormous cloud of auburn curls in big round clumps with green leaves and small twigs tucked in, very big hands with long fingers, short legs, warm medium-brown skin. A crown of two small branching antlers woven with gold leaves and small berries on top of her curls. A layered emerald-green robe with leaf-shaped hems and a gold vine embroidery band, a short brown fur capelet, rolled sleeves with leather wrist wraps, a leather belt hung with small pouches, soft leather foot wraps, a gold leaf-shaped pendant with a green gem. No prop, no weapon, nothing in her hands.\n\nProportions and style as the attached render: a slim stylised collectible figure about six heads tall, a big round head, chunky simplified shapes, smooth glossy hand-painted toy surfaces with soft shading, no fine texture.\n\nPose: a symmetrical A-pose for rigging, both arms held straight down and out at about 40 degrees from the body with a clear gap between the arms and the body, hands open with the palms facing the legs, empty hands holding nothing, legs straight and slightly apart, feet flat, facing straight ahead. Hair, beard and cape hang behind or beside the arms, never over the hands.\n\nThe face, most important: the whole front of the head from the hairline down to the chin is one perfectly smooth, evenly curved surface of plain skin colour with only a small, soft, rounded sculpted button nose in the same skin colour about two thirds of the way down, exactly like the attached render: no eyes, no brows, no eyelashes, no mouth, no lips, no nostrils, no blush, no face paint, no eye sockets and no shading that hints at features. Nothing covers the face: no hair, fringe, crown, hat brim, spectacles or beard over it (a beard starts below the chin). The ears may show.\n\nSoft neutral studio lighting from the front left with a gentle fill light, no strong cast shadows. Orthographic camera at the character's chest height, no perspective distortion. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it: no pedestal, no ground, no shadow on the background, no text.\n",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a28b2f-42c7-7084-bfd3-e2986fd507fa"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-elara-battle-08-3d-front-faceless-nose-v5.png",
+      "assetId": "01a28b2f-42c7-7084-bfd3-e2986fd507fa"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28b2f-45c8-72a9-ad54-81552f9a5f90",
+    "format": "png",
+    "sha256": "3dae08b8b54c5809cd6c98978e2f0be7a9ef684aedc5e7632bda7dd6fb6830ba"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-18T22:05:07.9612825+00:00"
+}

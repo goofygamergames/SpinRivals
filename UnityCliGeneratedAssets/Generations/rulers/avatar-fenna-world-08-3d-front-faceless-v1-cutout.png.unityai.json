@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a28b31-73ac-7213-83c2-c5f819105722",
+  "assetId": "01a28b31-bbf5-7202-ab9d-c849d9e03e81",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a28b31-6f79-7b06-a6af-5273746c3784"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "avatar-fenna-world-08-3d-front-faceless-v1.png",
+      "assetId": "01a28b31-6f79-7b06-a6af-5273746c3784"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28b31-73ac-7213-83c2-c5f819105722",
+    "format": "png",
+    "sha256": "95f5c3984cd84284144d84697fef34ab75b4a3dbf61981937d6ee236970fb450"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-18T22:07:02.8333551+00:00"
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a28b33-bd96-7a8c-aac4-23a23f36b9ff",
+  "assetId": "01a28b36-0e1d-72cb-adf6-37f7b654cc01",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a28b33-aa6f-7eb8-933d-bd27e66a4410"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "avatar-fenna-battle-08-3d-front-faceless-nose-v1-cutout.png",
+      "assetId": "01a28b33-aa6f-7eb8-933d-bd27e66a4410"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28b33-bd96-7a8c-aac4-23a23f36b9ff",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 7647
+    },
+    "faces": {
+      "triangles": 11051,
+      "flipped": 54,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "11d04674d8a34d4ce9373d5d01cfe5c8bb1eb3480eff7273fb23c5725153bd36"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-18T22:11:50.2179977+00:00"
+}

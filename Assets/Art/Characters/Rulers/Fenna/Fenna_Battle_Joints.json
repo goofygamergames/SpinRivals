@@ -1,0 +1,86 @@
+{
+ "comment": "Joints of Fenna_Battle, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.659, hand tip 0.255,0.566): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.141,
+    0.382
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.031,
+    -0.141,
+    0.59
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.102,
+    -0.141,
+    0.58
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.163,
+    -0.137,
+    0.574
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.212,
+    -0.134,
+    0.57
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.233,
+    -0.132,
+    0.568
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.035,
+    -0.141,
+    0.357
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.05,
+    -0.137,
+    0.206
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.058,
+    -0.133,
+    0.055
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.058,
+    -0.147,
+    0.008
+   ]
+  }
+ ]
+}

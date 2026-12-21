@@ -254,6 +254,42 @@ walk is sampled straight onto the bones for the same reason. Register a contact 
   again does not restart the face.
 - The cell is set with a `MaterialPropertyBlock` (`_FaceCell`), so all characters share their materials.
 
+### Making the whole roster in one go (Tools/Rulers)
+
+Used 2026-12-18 for the eight rulers that had no models yet (Jelmer: "generate all the rulers, world and battle,
+don't ask me any approval"). Faster than the per-character route above: no 2D concept or turnaround, one faceless
+front per version, and every measurement taken from the mesh by a script.
+
+1. **Roster:** `Tools/Rulers/roster.py` holds each ruler's look from `Docs/GameDesign/ruler-avatars.md`, reduced to
+   body, hair, crown and costume (no face features, no props) and the ruler's sex, which picks the shared face.
+2. **Prompts:** `Tools/Rulers/make_prompts.py` writes two prompts per ruler into `UnityCliGeneratedAssets/Prompts/`:
+   the faceless battle front with a small sculpted nose (attached: Elara's faceless nose front for women, the base
+   ruler's for men, for style, A-pose and blank face only) and the faceless world front (attached: that battle front
+   for the character, Tarn's faceless world front for the chibi style).
+3. **Generate:** `Tools/Rulers/generate.sh <key> <female|male>` makes both fronts and their cut-outs; with a third
+   argument `models` it also runs Tripo P2 on both cut-outs. Run every ruler in parallel. Look at all the fronts
+   before running `models` (203 credits each).
+4. **Blender:** `Tools/Rulers/prep_model.py` (exec in Blender with `PREP = dict(glb, name, folder, source, version,
+   face)`, each run in its own namespace). It turns the model to face -Y (Tripo P2 GLBs import facing +X), drops
+   loose bits, scales to height 1, sets the matte material and writes the albedo and FBX. Then:
+   - **Face cell:** the face is the largest skin-coloured, forward-facing island on the head's centre line. Size is
+     0.95 × chin-to-hairline for world, 1.07 × for battle, capped by the lower-face width (ears and a bald scalp
+     would make it too big). The centre is 0.46 × the size above the chin. These numbers reproduce the hand-measured
+     Elara, Tarn and base ruler cells within about 1 cm.
+   - **Joints:** hips and shoulders scale with the chin height; the arm runs along the line to the farthest hand
+     tip; the feet come from the soles. World bodies also get the spine chain.
+   - **Check every face by eye:** render the fronts and draw the cell on them. Where the island is wrong (Penny: her
+     cream blouse won over her face, and the headwrap and neck stretched the battle cell), pass `chin` and `top`,
+     or a higher `zmin_head`, and run that model again.
+5. **Masks and skin:** `face_mask_from_uv.py` for each face JSON, then `Tools/Rulers/make_skin.py`. It writes generic
+   skin rules: hair, capes and beards behind the body follow Spine2; long gowns (Matilde, Fenna, Penny, Mortimer)
+   hang from the hips with the feet; tunic hems keep a little of the leg swing; capes come off the legs.
+6. **Unity:** every roster ruler is a spec with `RigDonor = "Tarn_Battle"` and `FaceSet` set to the male or female
+   face. `CharacterPrefabBuilder.BuildRulersBatch` builds and captures them all (set `RULERS_ONLY=Name1,Name2` to rebuild only
+   those), then
+   `AllRulersLineupBuilder` saves `Assets/Scenes/Dev/AllRulersLineup.unity`: the battle versions on a riser and the
+   world versions in front at 0.6 scale, all cycling through the sixteen expressions together.
+
 ### Checks before review
 
 - The rig: Humanoid avatar valid, no `Rig Error` in the log, and the Humanoid default pose looks like the
@@ -279,3 +315,4 @@ walk is sampled straight onto the bones for the same reason. Register a contact 
 | Elara battle, 1 | Tarn's rig fitted to her joints (`Elara_Battle_Joints.json`), her own avatar | 582 polygons; cell 0.24 at 0.792, raised from the faced front's eye line so the open mouths clear her chin | dot-face sheets `g029`-`g034` (`--eye-pull 0.035`), talking layers `g037` | prefab `Elara_Battle` and five face variants, `ElaraFaceLineup.unity` (`g039`), `ElaraTalk.unity` (`g040`), walk `g038` | Jelmer: "do the whole same pipeline we did for Tarn for the queen"; dot face plus a small lineup, rig borrowed in Unity. Gown, cape and shoes on the hips |
 | Elara battle, 2 (picked face) | as run 1 | as run 1 | lashes face `g030` with the dot face's blush via `swap_blush.py` (`g041`); layers rebuilt, mouths at the same size (`--width 0:0.8`, `1:1.24`) | `Elara_Battle_Faces.png` replaced; lineup #7 (`g042`) | Jelmer: "2 but the pink cheeks from 1" |
 | World rulers, 1 (Tarn, Elara, base) | Tarn's rig fitted to each chibi body, spine chain moved down under the big head (`<Name>_World_Joints.json`), own avatars | Tarn 623, Elara 664, base 568 polygons; cells 0.34 at 0.611, 0.38 at 0.671, 0.36 at 0.618, from the faced world fronts' eye and mouth lines | none generated: shared male face (Tarn, base) and female face (Elara) | prefabs `Tarn_World`, `Elara_World`, `Base_World` (`ruler-tarn-world/g019`, `ruler-elara-world/g024`, `ruler-base-world/g004`) | Jelmer: "reuse the face for each battle version for the world version"; new base world model `ruler-base-world/g003` (one stray triangle removed in Blender). Cloak, gown and hair on the hips and Spine2; the base ruler gets Tarn's cheek stripes |
+| Roster, 1 (Gunna, Matilde, Fenna, Penny, Aldric, Rorik, Barnabus, Mortimer; battle and world) | Tarn's rig fitted with joints estimated from each mesh (`Tools/Rulers/prep_model.py`) | face cells from the face island, Penny's set by hand | none generated: shared male and female faces | 16 prefabs, `AllRulersLineup.unity` with all 21 rulers | Jelmer: "generate all the rulers, world and battle, don't ask me any approval". Barnabus's beard dragged with his arms in the walk; a rule now moves beards and braids hanging in front of the chest from the arms to the chest, and a colour rule moves his wide ginger beard; strands of his side hair still trail in the world walk. Light patches on a few coat backs (Tripo) |

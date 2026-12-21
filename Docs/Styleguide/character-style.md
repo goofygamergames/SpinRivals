@@ -752,8 +752,8 @@ keeps one face texture set in memory for all the men and one for all the women.
 
 | Face | Source | Files (one copy, referenced, never duplicated) | Worn by |
 |---|---|---|---|
-| **Male face** | Tarn's battle dot face (`ruler-tarn/g068`, talking layers `g075`) | `Rulers/Tarn/Tarn_Battle_Nose_Faces.png`, `_Eyes.png`, `_Mouths.png`, `_Mouths2.png` | Tarn battle and world, the base ruler world, every new male ruler |
-| **Female face** | Queen Elara's battle face (lashes dot face with pink blush, `ruler-elara/g041`, layers `g037`) | `Rulers/Elara/Elara_Battle_Faces.png`, `_Eyes.png`, `_Mouths.png`, `_Mouths2.png` | Elara battle and world, every new female ruler |
+| **Male face** | Tarn's battle dot face (`ruler-tarn/g068`, talking layers `g075`) | `Rulers/Tarn/Tarn_Battle_Nose_Faces.png`, `_Eyes.png`, `_Mouths.png`, `_Mouths2.png` | Tarn, Aldric, Rorik, Barnabus, Mortimer (battle and world), the base ruler world |
+| **Female face** | Queen Elara's battle face (lashes dot face with pink blush, `ruler-elara/g041`, layers `g037`) | `Rulers/Elara/Elara_Battle_Faces.png`, `_Eyes.png`, `_Mouths.png`, `_Mouths2.png` | Elara, Gunna, Matilde, Fenna, Penny (battle and world) |
 
 - **What stays per character:** only the faceless model, its face mask and its face cell (`<Name>_Face.json`,
   the eye line and size measured on that head). The same sheet fits every head because the features are drawn
@@ -762,6 +762,8 @@ keeps one face texture set in memory for all the men and one for all the women.
   lashes and pink blush, so every man has the stripes and every woman the lashes and blush. A character that
   must not have them needs its own sheet: ask before making one.
 - **Faces have no nose.** Battle models sculpt the nose; the chibi world models have none.
+- **Beards, hat brims and spectacles stay on the model.** Where a beard covers the lower face (Barnabus, Mortimer,
+  Rorik) the mouth shows only where there is skin; Matilde's eyes show behind her spectacles.
 - In Unity the spec names the set (`FaceSet = MaleFace` or `FemaleFace` in `CharacterPrefabBuilder`); see
   `character-pipeline.md`, section 4.
 

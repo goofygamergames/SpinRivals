@@ -82,6 +82,24 @@ namespace SpinRivals.EditorTools
             new Spec { Name = "Tarn_World", Folder = "Assets/Art/Characters/Rulers/Tarn", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
             new Spec { Name = "Elara_World", Folder = "Assets/Art/Characters/Rulers/Elara", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = FemaleFace },
             new Spec { Name = "Base_World", Folder = "Assets/Art/Characters/Rulers/Base", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
+            // The rest of the roster (Docs/GameDesign/ruler-avatars.md), battle and world, made 2026-12-18 with Tools/Rulers/
+            // (generate.sh, prep_model.py): faceless Tripo models, joints estimated from the mesh, shared faces by sex.
+            new Spec { Name = "Gunna_Battle", Folder = "Assets/Art/Characters/Rulers/Gunna", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = FemaleFace },
+            new Spec { Name = "Gunna_World", Folder = "Assets/Art/Characters/Rulers/Gunna", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = FemaleFace },
+            new Spec { Name = "Matilde_Battle", Folder = "Assets/Art/Characters/Rulers/Matilde", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = FemaleFace },
+            new Spec { Name = "Matilde_World", Folder = "Assets/Art/Characters/Rulers/Matilde", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = FemaleFace },
+            new Spec { Name = "Fenna_Battle", Folder = "Assets/Art/Characters/Rulers/Fenna", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = FemaleFace },
+            new Spec { Name = "Fenna_World", Folder = "Assets/Art/Characters/Rulers/Fenna", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = FemaleFace },
+            new Spec { Name = "Penny_Battle", Folder = "Assets/Art/Characters/Rulers/Penny", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = FemaleFace },
+            new Spec { Name = "Penny_World", Folder = "Assets/Art/Characters/Rulers/Penny", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = FemaleFace },
+            new Spec { Name = "Aldric_Battle", Folder = "Assets/Art/Characters/Rulers/Aldric", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
+            new Spec { Name = "Aldric_World", Folder = "Assets/Art/Characters/Rulers/Aldric", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
+            new Spec { Name = "Rorik_Battle", Folder = "Assets/Art/Characters/Rulers/Rorik", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
+            new Spec { Name = "Rorik_World", Folder = "Assets/Art/Characters/Rulers/Rorik", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
+            new Spec { Name = "Barnabus_Battle", Folder = "Assets/Art/Characters/Rulers/Barnabus", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
+            new Spec { Name = "Barnabus_World", Folder = "Assets/Art/Characters/Rulers/Barnabus", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
+            new Spec { Name = "Mortimer_Battle", Folder = "Assets/Art/Characters/Rulers/Mortimer", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
+            new Spec { Name = "Mortimer_World", Folder = "Assets/Art/Characters/Rulers/Mortimer", Smoothness = 0.25f, AnimationSet = "RulerBattle", RigDonor = "Tarn_Battle", FaceSet = MaleFace },
         };
 
         const string PrefabFolder = "Assets/Prefabs/Characters";
@@ -104,6 +122,23 @@ namespace SpinRivals.EditorTools
         {
             int code = 0;
             try { foreach (var s in Characters) if (s.Name.EndsWith("_World")) { Build(s); Capture(s); } }
+            catch (System.Exception e) { Debug.LogException(e); code = 1; }
+            EditorApplication.Exit(code);
+        }
+
+        /// <summary>The roster rulers made with Tools/Rulers (every <c>_Battle</c> and <c>_World</c> spec with a shared face), then the lineup scene.</summary>
+        public static void BuildRulersBatch()
+        {
+            int code = 0;
+            try
+            {
+                // RULERS_ONLY=Name1,Name2 rebuilds just those (the lineup is always rebuilt).
+                var only = System.Environment.GetEnvironmentVariable("RULERS_ONLY");
+                var pick = string.IsNullOrEmpty(only) ? null : new HashSet<string>(only.Split(','));
+                foreach (var s in Characters)
+                    if (!string.IsNullOrEmpty(s.FaceSet) && System.IO.File.Exists($"{s.Folder}/{s.Name}.fbx") && (pick == null || pick.Contains(s.Name))) { Build(s); Capture(s); }
+                AllRulersLineupBuilder.Build();
+            }
             catch (System.Exception e) { Debug.LogException(e); code = 1; }
             EditorApplication.Exit(code);
         }

@@ -1,0 +1,86 @@
+{
+ "comment": "Joints of Matilde_Battle, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.528, hand tip 0.269,0.280): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.105,
+    0.306
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.032,
+    -0.105,
+    0.474
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.108,
+    -0.105,
+    0.464
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.172,
+    -0.082,
+    0.391
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.224,
+    -0.063,
+    0.332
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.246,
+    -0.054,
+    0.306
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.033,
+    -0.105,
+    0.281
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.046,
+    -0.072,
+    0.165
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.054,
+    -0.038,
+    0.055
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.054,
+    -0.053,
+    0.008
+   ]
+  }
+ ]
+}

@@ -441,6 +441,27 @@ Elara's the shared **female face** (`character-style.md`, *Shared faces*).
 Lesson: naming the second attached render as "another ruler's world version" and listing what not to copy from
 it (character, hair, crown, fur, wolf, costume) made a new world version in one take.
 
+### The whole roster, battle and world (2026-12-18)
+
+Request (Jelmer): "generate all the rulers, world and battle, don't ask me any approval, add all the talking/face
+textures and create a scene with all the characters lined up". Eight rulers had no models yet: Gunna, Matilde, Fenna,
+Penny, Aldric, Rorik, Barnabus and Mortimer. The route is in `character-pipeline.md`, *Making the whole roster in one go*.
+
+| Take | Prompt | Tool | Result |
+|---|---|---|---|
+| Faceless battle front with nose (prompt 8), one per ruler | `avatar-<key>-battle-08-3d-front-faceless-nose-v1.txt`, written by `Tools/Rulers/make_prompts.py` from the description block (body, hair, crown, costume; no face features, no props). Attached: Elara's faceless nose front (women) or the base ruler's (men), for style, A-pose and blank face only | Nano Banana 2, 3:4 2K | All eight kept first time (`ruler-<key>/g001`). They came out at about 3-4 heads tall, like the attached references, not the 6 heads the brief asks for |
+| Matilde, first try | the same, with the title "Queen Mother Matilde" | Nano Banana 2 | **Blocked, not charged:** the filter read the name as a real public figure. The prompt now uses only the description (`a tiny ancient grandmother queen, an original cartoon character`); kept |
+| Faceless world front (prompt 8) | `avatar-<key>-world-08-3d-front-faceless-v1.txt`. Attached: the ruler's battle front and Tarn's faceless world front, the recipe of `ruler-base-world/g001` | Nano Banana 2 | All eight kept first time (`ruler-<key>-world/g001`). Penny's, Matilde's and Fenna's world fronts are close to their battle fronts |
+| Models | cut-outs, then Tripo P2 with `reference_image` | photoroom-bg-removal, Tripo P2 | 16 models (`g003`), about 10,000 polygons each. Light patches on a few coat backs (Penny, Barnabus, Mortimer): Tripo invents the unseen back |
+| Unity | shared male and female faces, no face sheets generated | batch build | All 16 walk and talk; lineup `Assets/Scenes/Dev/AllRulersLineup.unity` |
+
+Lessons:
+- Never put a ruler's name in an image prompt when it could belong to a real person (Matilde). The description alone
+  defines the character.
+- The faceless battle fronts follow the attached reference's proportions over the brief's "six heads tall". To get
+  taller battle figures, attach a taller faceless reference.
+- The credit cost was about 3,500: 32 images at about 13, 16 cut-outs at 3, and 16 Tripo P2 models at 203.
+
 ## 5. Full screens
 
 Not written yet. Full screens are assembled from the shared style blocks and the picked element

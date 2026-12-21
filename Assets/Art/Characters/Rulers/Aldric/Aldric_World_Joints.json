@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Aldric_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.459, hand tip 0.405,0.264): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.173,
+    0.207
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.173,
+    0.266
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.173,
+    0.325
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.173,
+    0.384
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.173,
+    0.443
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.173,
+    0.483
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.049,
+    -0.173,
+    0.423
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.162,
+    -0.173,
+    0.413
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.259,
+    -0.126,
+    0.353
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.337,
+    -0.089,
+    0.306
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.371,
+    -0.073,
+    0.285
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.068,
+    -0.173,
+    0.182
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.097,
+    -0.132,
+    0.112
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.114,
+    -0.091,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.114,
+    -0.124,
+    0.008
+   ]
+  }
+ ]
+}

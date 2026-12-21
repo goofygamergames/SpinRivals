@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a28b33-b956-7538-a404-85c961006f2d",
+  "assetId": "01a28b36-0d61-712c-8e95-f24b4bfd8913",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a28b33-aab5-7f87-aae9-7ef6730e8913"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "avatar-aldric-battle-08-3d-front-faceless-nose-v1-cutout.png",
+      "assetId": "01a28b33-aab5-7f87-aae9-7ef6730e8913"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a28b33-b956-7538-a404-85c961006f2d",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 6817
+    },
+    "faces": {
+      "triangles": 10425,
+      "flipped": 3,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "b40f711c114274f6251923b0b92a53e535b5024ebdf8249a944f7e0a50ef50c8"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-18T22:11:50.4531479+00:00"
+}

@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Mortimer_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.539, hand tip 0.360,0.234): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.169,
+    0.242
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.169,
+    0.311
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.169,
+    0.379
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.169,
+    0.447
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.169,
+    0.515
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.169,
+    0.555
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.043,
+    -0.169,
+    0.495
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.144,
+    -0.169,
+    0.485
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.231,
+    -0.111,
+    0.385
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.3,
+    -0.064,
+    0.305
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.33,
+    -0.044,
+    0.27
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.069,
+    -0.169,
+    0.217
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.098,
+    -0.118,
+    0.131
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.115,
+    -0.067,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.115,
+    -0.109,
+    0.008
+   ]
+  }
+ ]
+}
