@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29979-1ea4-7522-b87e-416b62d3ec61",
+  "assetId": "01a29979-b5e2-75aa-a304-23e671724b88",
+  "approval": "yes",
+  "prompt": "Edit the first attached 2D chibi concept art. Redraw only the face in the game's dot-face style shown in the second attached close-up (a 3D render of the same character's in-game face): copy its features exactly as flat 2D drawing in the concept's own clean cartoon style with the same thin dark warm-brown outline and soft toon shading. The eyes: two small solid glossy black dots, vertical ovals, no eye whites, no iris, no colour, each with one round white shine at the top left, set wide apart at mid-face. The eyebrows: short, thick, gently curved black dashes well above the eyes. The mouth: a small simple dark curved line smile, low on the face. Two short curved black lash flicks at the outer top corner of each eye, and two soft flat pink blush ovals on the cheeks below the eyes. No eyeshadow, no lipstick colour: the mouth is a dark line. The nose stays a tiny soft hint. Everything else stays exactly the same: the same character, pose, head shape and size, hair, crown, costume, prop, colours, outlines, lighting, framing, image size and the plain flat #CECECE grey background. Do not copy anything else from the second image.",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Edit the first attached 2D chibi concept art. Redraw only the face in the game's dot-face style shown in the second attached close-up (a 3D render of the same character's in-game face): copy its features exactly as flat 2D drawing in the concept's own clean cartoon style with the same thin dark warm-brown outline and soft toon shading. The eyes: two small solid glossy black dots, vertical ovals, no eye whites, no iris, no colour, each with one round white shine at the top left, set wide apart at mid-face. The eyebrows: short, thick, gently curved black dashes well above the eyes. The mouth: a small simple dark curved line smile, low on the face. Two short curved black lash flicks at the outer top corner of each eye, and two soft flat pink blush ovals on the cheeks below the eyes. No eyeshadow, no lipstick colour: the mouth is a dark line. The nose stays a tiny soft hint. Everything else stays exactly the same: the same character, pose, head shape and size, hair, crown, costume, prop, colours, outlines, lighting, framing, image size and the plain flat #CECECE grey background. Do not copy anything else from the second image.",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29979-1a4a-77b7-960b-edd1f0411558",
+      "01a29979-1d01-73df-968c-639657463f64"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-elara-world-01-concept-v6.png",
+      "assetId": "01a29979-1a4a-77b7-960b-edd1f0411558"
+    },
+    {
+      "param": "reference_images",
+      "file": "dot-face-queen.png",
+      "assetId": "01a29979-1d01-73df-968c-639657463f64"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29979-1ea4-7522-b87e-416b62d3ec61",
+    "format": "png",
+    "sha256": "7e343dc51fbba87241ad058d5403f0e2ada06cfc99e709ca965e37ac86e9ea3b"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T16:40:28.3781210+00:00"
+}

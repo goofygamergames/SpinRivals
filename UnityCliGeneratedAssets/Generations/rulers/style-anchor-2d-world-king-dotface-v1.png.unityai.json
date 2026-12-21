@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29979-1ea5-7b11-9708-a24fd860761a",
+  "assetId": "01a29979-c1bf-76b1-99ed-72081704f35b",
+  "approval": "yes",
+  "prompt": "Edit the first attached 2D chibi concept art. Redraw only the face in the game's dot-face style shown in the second attached close-up (a 3D render of the same character's in-game face): copy its features exactly as flat 2D drawing in the concept's own clean cartoon style with the same thin dark warm-brown outline and soft toon shading. The eyes: two small solid glossy black dots, vertical ovals, no eye whites, no iris, no colour, each with one round white shine at the top left, set wide apart at mid-face. The eyebrows: short, thick, gently curved black dashes well above the eyes. The mouth: a small simple dark curved line smile, low on the face. Two bold ochre-yellow painted stripes on each cheek, as before. No blush. The nose stays a tiny soft hint. Everything else stays exactly the same: the same character, pose, head shape and size, hair, crown, costume, prop, colours, outlines, lighting, framing, image size and the plain flat #CECECE grey background. Do not copy anything else from the second image.",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Edit the first attached 2D chibi concept art. Redraw only the face in the game's dot-face style shown in the second attached close-up (a 3D render of the same character's in-game face): copy its features exactly as flat 2D drawing in the concept's own clean cartoon style with the same thin dark warm-brown outline and soft toon shading. The eyes: two small solid glossy black dots, vertical ovals, no eye whites, no iris, no colour, each with one round white shine at the top left, set wide apart at mid-face. The eyebrows: short, thick, gently curved black dashes well above the eyes. The mouth: a small simple dark curved line smile, low on the face. Two bold ochre-yellow painted stripes on each cheek, as before. No blush. The nose stays a tiny soft hint. Everything else stays exactly the same: the same character, pose, head shape and size, hair, crown, costume, prop, colours, outlines, lighting, framing, image size and the plain flat #CECECE grey background. Do not copy anything else from the second image.",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29979-1a78-778d-9e78-4550b421c1b4",
+      "01a29979-1ce3-7374-86b5-421e6cb84066"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-world-01-concept-v1.png",
+      "assetId": "01a29979-1a78-778d-9e78-4550b421c1b4"
+    },
+    {
+      "param": "reference_images",
+      "file": "dot-face-king.png",
+      "assetId": "01a29979-1ce3-7374-86b5-421e6cb84066"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29979-1ea5-7b11-9708-a24fd860761a",
+    "format": "png",
+    "sha256": "eacf630cc0665097df67bd0f0a5c1cdcdebd56e8e565a3107487750fa35cb340"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T16:40:31.6155222+00:00"
+}

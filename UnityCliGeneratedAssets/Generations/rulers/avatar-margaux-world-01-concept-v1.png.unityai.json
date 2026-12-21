@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a2997a-b40b-7355-b105-b5adc9f39255",
+  "assetId": "01a2997b-c61e-7bdf-b30c-ce658839238e",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1: the ruler character from the first attached design redrawn as one single small chibi figure for the open world of a mobile game, full body from head to feet, seen from the front and slightly above, turned very slightly to the left. The first attached image only shows who the character is (hair, colours, crown, costume and props): do not copy its painting style, its level of detail or its proportions. The second and third attached images show the look to match, other characters: copy their chibi proportions, drawing style, line weight, shading and dot face exactly, not their characters, colours or costumes. Centred, filling about 75 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.\n\nClean 2D cartoon illustration of a small chibi collectible figure for a mobile game, a flat 2D drawing, not a 3D render and not a photo of a toy. About two and a half heads tall, a very large round head, a small soft body, short stubby arms and legs, small rounded mitten-like hands, simple chunky shapes with no anatomy detail, as smooth and simple as a cute vinyl toy. Simple soft shading in two or three tones per colour with one gentle highlight, smooth satin surfaces with no texture, simplified clothing with only the main folds and a few bold trim details; no fine embroidery, no fur, lace or fabric texture, no small ornaments. A flat, graphic face drawn on the round head like a crisp decal, the game's dot face exactly like the second and third attached images: two small solid glossy black dot eyes, vertical ovals with no whites, no iris and no colour, each with one round white shine at the top left, set wide apart; short thick black dash eyebrows; the nose only a tiny soft shadow; a small simple dark line mouth; two short lash flicks at the outer corner of each eye and flat pink blush ovals; no sculpted or shaded facial features. Hair as a few big smooth glossy clumps with one soft shine band and no strand lines. Bright, warm, saturated colours. A clean dark warm-brown outline around the silhouette and the main shapes. Soft warm light from the upper left with a gentle rim light. No pedestal, no ground, no shadow, no glow, no effects, no sparkles. Everything in sharp focus.\n\nQueen Margaux of the Mirror Palace, a mirror-palace queen whose colour is pastel mint with white and gold, as a tiny chibi figure. A towering powdered pompadour with a tiny model sailing ship on top as the one exaggerated trait, kept big. The main shapes, simplified: a towering powdered white pompadour with a tiny model sailing ship and pink ribbons on top and a small pearl crown; an enormously wide pastel-mint gown with white lace ruffles and pink bows; the glowing gold hand mirror; the little pink cake. Leave out jewellery, trim and anything smaller than a hand. Pose, simplified for the chibi: standing with her enormously wide mint skirt spread, holding up an enchanted glowing gold hand mirror in one hand and a little pink frosted cake on a gold plate in the other.\n\nNo other characters, no scene, no pedestal, no ground, no shadow, no text, no effects.\n\nKey points to get right: exactly one character; a chibi about two and a half heads tall with a very large round head and a tiny body; simple smooth shapes like a cute vinyl toy, drawn as a clean 2D illustration, not a 3D render; the dot face of the attached chibi images (solid black dot eyes with one white shine, thick dash brows, a small line mouth, lash flicks and pink blush); no texture and no small ornaments; instantly recognisable as the first attached battle design: a towering powdered white pompadour with a tiny model sailing ship and pink ribbons on top and a small pearl crown; an enormously wide pastel-mint gown with white lace ruffles and pink bows; the glowing gold hand mirror; the little pink cake; a bright, playful smile; plain flat #CECECE grey background edge to edge.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1: the ruler character from the first attached design redrawn as one single small chibi figure for the open world of a mobile game, full body from head to feet, seen from the front and slightly above, turned very slightly to the left. The first attached image only shows who the character is (hair, colours, crown, costume and props): do not copy its painting style, its level of detail or its proportions. The second and third attached images show the look to match, other characters: copy their chibi proportions, drawing style, line weight, shading and dot face exactly, not their characters, colours or costumes. Centred, filling about 75 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.\n\nClean 2D cartoon illustration of a small chibi collectible figure for a mobile game, a flat 2D drawing, not a 3D render and not a photo of a toy. About two and a half heads tall, a very large round head, a small soft body, short stubby arms and legs, small rounded mitten-like hands, simple chunky shapes with no anatomy detail, as smooth and simple as a cute vinyl toy. Simple soft shading in two or three tones per colour with one gentle highlight, smooth satin surfaces with no texture, simplified clothing with only the main folds and a few bold trim details; no fine embroidery, no fur, lace or fabric texture, no small ornaments. A flat, graphic face drawn on the round head like a crisp decal, the game's dot face exactly like the second and third attached images: two small solid glossy black dot eyes, vertical ovals with no whites, no iris and no colour, each with one round white shine at the top left, set wide apart; short thick black dash eyebrows; the nose only a tiny soft shadow; a small simple dark line mouth; two short lash flicks at the outer corner of each eye and flat pink blush ovals; no sculpted or shaded facial features. Hair as a few big smooth glossy clumps with one soft shine band and no strand lines. Bright, warm, saturated colours. A clean dark warm-brown outline around the silhouette and the main shapes. Soft warm light from the upper left with a gentle rim light. No pedestal, no ground, no shadow, no glow, no effects, no sparkles. Everything in sharp focus.\n\nQueen Margaux of the Mirror Palace, a mirror-palace queen whose colour is pastel mint with white and gold, as a tiny chibi figure. A towering powdered pompadour with a tiny model sailing ship on top as the one exaggerated trait, kept big. The main shapes, simplified: a towering powdered white pompadour with a tiny model sailing ship and pink ribbons on top and a small pearl crown; an enormously wide pastel-mint gown with white lace ruffles and pink bows; the glowing gold hand mirror; the little pink cake. Leave out jewellery, trim and anything smaller than a hand. Pose, simplified for the chibi: standing with her enormously wide mint skirt spread, holding up an enchanted glowing gold hand mirror in one hand and a little pink frosted cake on a gold plate in the other.\n\nNo other characters, no scene, no pedestal, no ground, no shadow, no text, no effects.\n\nKey points to get right: exactly one character; a chibi about two and a half heads tall with a very large round head and a tiny body; simple smooth shapes like a cute vinyl toy, drawn as a clean 2D illustration, not a 3D render; the dot face of the attached chibi images (solid black dot eyes with one white shine, thick dash brows, a small line mouth, lash flicks and pink blush); no texture and no small ornaments; instantly recognisable as the first attached battle design: a towering powdered white pompadour with a tiny model sailing ship and pink ribbons on top and a small pearl crown; an enormously wide pastel-mint gown with white lace ruffles and pink bows; the glowing gold hand mirror; the little pink cake; a bright, playful smile; plain flat #CECECE grey background edge to edge.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a2997a-ac88-78c8-a77d-c240c247d445",
+      "01a2997a-af6e-7920-8eb7-e480633f125d",
+      "01a2997a-b222-7bab-b945-df5c67f4213d"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-margaux-battle-01-concept-v2.png",
+      "assetId": "01a2997a-ac88-78c8-a77d-c240c247d445"
+    },
+    {
+      "param": "reference_images",
+      "file": "style-anchor-2d-world-queen.png",
+      "assetId": "01a2997a-af6e-7920-8eb7-e480633f125d"
+    },
+    {
+      "param": "reference_images",
+      "file": "style-anchor-2d-world-king.png",
+      "assetId": "01a2997a-b222-7bab-b945-df5c67f4213d"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a2997a-b40b-7355-b105-b5adc9f39255",
+    "format": "png",
+    "sha256": "77007924dfa99f2283d899320eb3b7da7dd7cdb6262bfb8aa9af21d4d498483f"
+  },
+  "pointsCost": 14,
+  "createdAt": "2026-12-21T16:42:43.8015483+00:00"
+}

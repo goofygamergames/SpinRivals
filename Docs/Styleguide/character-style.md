@@ -940,6 +940,12 @@ short **world description** instead of the full description block, so no small d
 **Attach:** the approved `avatar-[name]-battle-01-concept.png` (only after it is approved in Asset
 Review). It shows who the character is; the prompt tells the model not to copy its painted style.
 
+**2D style lock for the world version (2026-12-21):** attach the approved battle concept first (who), then the two
+world style anchors `images/avatars/style-anchor-2d-world-queen.png` and `style-anchor-2d-world-king.png` (Elara's
+and Tarn's approved world concepts with their in-game dot faces; how). In the style block, the face sentence is the
+dot face, as for the battle concepts (`Tools/Rulers/make_world_concept_prompts.py` writes it). The world description
+is built from the roster's trait, main shapes and pose; jewellery, trim and anything smaller than a hand stay out.
+
 `[WORLD DESCRIPTION]` is a short version of the description block, about half its length: name,
 archetype and colour; the exaggerated trait; eyes, brows, expression and skin in the flat-face terms
 of the world style; the crown; the two or three main costume shapes; the signature prop. Leave out

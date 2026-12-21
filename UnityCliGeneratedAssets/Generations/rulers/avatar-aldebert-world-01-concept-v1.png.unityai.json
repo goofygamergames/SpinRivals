@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a2997a-ace1-730c-814b-540a03d219d2",
+  "assetId": "01a2997c-7c5d-7954-a493-b677a1fd0ee3",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1: the ruler character from the first attached design redrawn as one single small chibi figure for the open world of a mobile game, full body from head to feet, seen from the front and slightly above, turned very slightly to the left. The first attached image only shows who the character is (hair, colours, crown, costume and props): do not copy its painting style, its level of detail or its proportions. The second and third attached images show the look to match, other characters: copy their chibi proportions, drawing style, line weight, shading and dot face exactly, not their characters, colours or costumes. Centred, filling about 75 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.\n\nClean 2D cartoon illustration of a small chibi collectible figure for a mobile game, a flat 2D drawing, not a 3D render and not a photo of a toy. About two and a half heads tall, a very large round head, a small soft body, short stubby arms and legs, small rounded mitten-like hands, simple chunky shapes with no anatomy detail, as smooth and simple as a cute vinyl toy. Simple soft shading in two or three tones per colour with one gentle highlight, smooth satin surfaces with no texture, simplified clothing with only the main folds and a few bold trim details; no fine embroidery, no fur, lace or fabric texture, no small ornaments. A flat, graphic face drawn on the round head like a crisp decal, the game's dot face exactly like the second and third attached images: two small solid glossy black dot eyes, vertical ovals with no whites, no iris and no colour, each with one round white shine at the top left, set wide apart; short thick black dash eyebrows; the nose only a tiny soft shadow; a small simple dark line mouth; no lashes and no blush; no face paint unless the description names it; no sculpted or shaded facial features. Hair as a few big smooth glossy clumps with one soft shine band and no strand lines. Bright, warm, saturated colours. A clean dark warm-brown outline around the silhouette and the main shapes. Soft warm light from the upper left with a gentle rim light. No pedestal, no ground, no shadow, no glow, no effects, no sparkles. Everything in sharp focus.\n\nKing Aldebert the Paladin, a paladin knight-king whose colour is royal blue with gold lilies, as a tiny chibi figure. An enormous plumed great helm worn pushed up like a crown as the one exaggerated trait, kept big. The main shapes, simplified: a round steel helmet pushed up on top of his head with a gold crown rim and a tall white plume; a golden moustache; a royal-blue surcoat with small gold lilies; polished armour with gold edges; the lance with a blue-and-gold pennant and glowing tip. Leave out jewellery, trim and anything smaller than a hand. Pose, simplified for the chibi: chest out, saluting with one gauntleted hand at his brow, the tall lance held upright in the other with its pennant flying.\n\nNo other characters, no scene, no pedestal, no ground, no shadow, no text, no effects.\n\nKey points to get right: exactly one character; a chibi about two and a half heads tall with a very large round head and a tiny body; simple smooth shapes like a cute vinyl toy, drawn as a clean 2D illustration, not a 3D render; the dot face of the attached chibi images (solid black dot eyes with one white shine, thick dash brows, a small line mouth, no blush); no texture and no small ornaments; instantly recognisable as the first attached battle design: a round steel helmet pushed up on top of his head with a gold crown rim and a tall white plume; a golden moustache; a royal-blue surcoat with small gold lilies; polished armour with gold edges; the lance with a blue-and-gold pennant and glowing tip; a wide, hearty, brave grin; plain flat #CECECE grey background edge to edge.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1: the ruler character from the first attached design redrawn as one single small chibi figure for the open world of a mobile game, full body from head to feet, seen from the front and slightly above, turned very slightly to the left. The first attached image only shows who the character is (hair, colours, crown, costume and props): do not copy its painting style, its level of detail or its proportions. The second and third attached images show the look to match, other characters: copy their chibi proportions, drawing style, line weight, shading and dot face exactly, not their characters, colours or costumes. Centred, filling about 75 percent of the image height, with a clear margin all round. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.\n\nClean 2D cartoon illustration of a small chibi collectible figure for a mobile game, a flat 2D drawing, not a 3D render and not a photo of a toy. About two and a half heads tall, a very large round head, a small soft body, short stubby arms and legs, small rounded mitten-like hands, simple chunky shapes with no anatomy detail, as smooth and simple as a cute vinyl toy. Simple soft shading in two or three tones per colour with one gentle highlight, smooth satin surfaces with no texture, simplified clothing with only the main folds and a few bold trim details; no fine embroidery, no fur, lace or fabric texture, no small ornaments. A flat, graphic face drawn on the round head like a crisp decal, the game's dot face exactly like the second and third attached images: two small solid glossy black dot eyes, vertical ovals with no whites, no iris and no colour, each with one round white shine at the top left, set wide apart; short thick black dash eyebrows; the nose only a tiny soft shadow; a small simple dark line mouth; no lashes and no blush; no face paint unless the description names it; no sculpted or shaded facial features. Hair as a few big smooth glossy clumps with one soft shine band and no strand lines. Bright, warm, saturated colours. A clean dark warm-brown outline around the silhouette and the main shapes. Soft warm light from the upper left with a gentle rim light. No pedestal, no ground, no shadow, no glow, no effects, no sparkles. Everything in sharp focus.\n\nKing Aldebert the Paladin, a paladin knight-king whose colour is royal blue with gold lilies, as a tiny chibi figure. An enormous plumed great helm worn pushed up like a crown as the one exaggerated trait, kept big. The main shapes, simplified: a round steel helmet pushed up on top of his head with a gold crown rim and a tall white plume; a golden moustache; a royal-blue surcoat with small gold lilies; polished armour with gold edges; the lance with a blue-and-gold pennant and glowing tip. Leave out jewellery, trim and anything smaller than a hand. Pose, simplified for the chibi: chest out, saluting with one gauntleted hand at his brow, the tall lance held upright in the other with its pennant flying.\n\nNo other characters, no scene, no pedestal, no ground, no shadow, no text, no effects.\n\nKey points to get right: exactly one character; a chibi about two and a half heads tall with a very large round head and a tiny body; simple smooth shapes like a cute vinyl toy, drawn as a clean 2D illustration, not a 3D render; the dot face of the attached chibi images (solid black dot eyes with one white shine, thick dash brows, a small line mouth, no blush); no texture and no small ornaments; instantly recognisable as the first attached battle design: a round steel helmet pushed up on top of his head with a gold crown rim and a tall white plume; a golden moustache; a royal-blue surcoat with small gold lilies; polished armour with gold edges; the lance with a blue-and-gold pennant and glowing tip; a wide, hearty, brave grin; plain flat #CECECE grey background edge to edge.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a2997a-a562-71a9-a3e4-ad777b2de20c",
+      "01a2997a-a857-7600-a4d4-b461951c4990",
+      "01a2997a-aac1-7d4f-abe8-6730342c126b"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-aldebert-battle-01-concept-v2.png",
+      "assetId": "01a2997a-a562-71a9-a3e4-ad777b2de20c"
+    },
+    {
+      "param": "reference_images",
+      "file": "style-anchor-2d-world-queen.png",
+      "assetId": "01a2997a-a857-7600-a4d4-b461951c4990"
+    },
+    {
+      "param": "reference_images",
+      "file": "style-anchor-2d-world-king.png",
+      "assetId": "01a2997a-aac1-7d4f-abe8-6730342c126b"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a2997a-ace1-730c-814b-540a03d219d2",
+    "format": "png",
+    "sha256": "a87182df77e20b20db3ab51862e22142e03fec610653d3d0eac27d493ba3f08a"
+  },
+  "pointsCost": 14,
+  "createdAt": "2026-12-21T16:43:31.1302219+00:00"
+}
