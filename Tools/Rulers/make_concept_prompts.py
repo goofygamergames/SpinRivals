@@ -32,7 +32,7 @@ KEY = ("Key points to get right: exactly one character, full body, three-quarter
        "not realistic and not a chibi{build}; hair, hat and crown together no more than half a head above the top of the head{tall}; {details}; "
        "the dot face of the attached images: solid black dot eyes with one white shine, thick dash brows, a small line mouth{lashes}; "
        "higher detail than a simple cartoon but still chunky; plain flat #CECECE grey background edge to edge.")
-VERSION = {k: "v2" for k in ROSTER}; VERSION["kaveh"] = "v3"  # v2: the dot face
+VERSION = {k: "v2" for k in ROSTER}; VERSION["kaveh"] = "v3"; VERSION["zahra"] = "v3"  # v3: softened after three blocks  # v2: the dot face
 
 import re
 def face_desc(d):
