@@ -876,8 +876,33 @@ shape.
 
 #### Avatar prompt 1: 2D concept (idle-action pose)
 
-**Attach:** the picked avatars in *Reference Images* (until there are some: a crop of the rulers
-from `images/concept/Fantasy_spin_and_battle_game_ada944c6_2K.jpg`).
+**Attach: always the two 2D style anchors, and nothing else** (decided 2026-12-21, Jelmer: "all the 2D 3/4
+designs should match"):
+
+| Anchor | File | Why |
+|---|---|---|
+| Queen | `images/avatars/style-anchor-2d-queen.png` (Elara's approved concept, `ruler-elara/g004`) | slim build, gown, the female face style |
+| King | `images/avatars/style-anchor-2d-king.png` (Tarn's approved concept, `ruler-tarn/g001`) | heavy build, armour and fur, the male face style |
+
+**The 2D style lock.** Every ruler's 2D three-quarter concept must look like it was drawn by the same
+artist on the same day as the two anchors. So:
+
+- **Attach both anchors to every concept**, queen first, for every ruler. Never attach another ruler's
+  concept, a 3D render or the ruler's own earlier take as a style reference: style drifts a little with
+  every hop (the v1 roster's concepts drifted towards flatter, sketchier faces and thinner lines).
+- **Copy the style paragraph word for word** from the anchors' prompt (`avatar-tarn-battle-01-concept-v1.txt`,
+  second paragraph). Change only the pose, the description block and the key points.
+- **Say what to copy:** "The two attached images only show the look to match, other characters: copy their
+  drawing style, line weight, finish, shading and face style exactly, not their characters, colours or
+  costumes."
+- **Same camera and framing for all:** three-quarter view turned slightly to the left, full body, about
+  80 percent of the image height, portrait 3:4, 2K, the flat #CECECE background.
+- **Check before review:** put the new concept next to both anchors at the same height (a contact sheet).
+  Reject a take whose line weight, face style (flat printed eyes, blush ovals, no shaded nose), shading or
+  saturation differs from the anchors, even if the character is right; regenerate it with the same prompt.
+- **Changing the anchors** is a style decision for the whole roster: only when Jelmer picks new ones, and
+  then every concept is checked against them again. A generic style anchor (a plain neutral ruler drawn in
+  the style) is not used: Elara and Tarn are the approved look.
 
 ```
 Game character concept art, portrait 3:4: one single cartoon ruler character for a mobile game, full body from head to feet, in a three-quarter view turned slightly to the left, in an expressive idle-action pose: [POSE AND MOOD: e.g. "leaning forward with both fists on his hips and his chest out, chin up, grinning, as if he has just won a round"]. Centred, filling about 80 percent of the image height, with a clear margin all round. The face is clearly visible and large enough to read every detail. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, 206, 206), even from edge to edge, with nothing else on it.

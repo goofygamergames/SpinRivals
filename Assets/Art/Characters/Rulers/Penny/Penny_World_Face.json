@@ -1,6 +1,0 @@
-{
-  "comment": "Penny_World: face cell from the faceless model's face skin island (chin 0.597, hairline 0.857, lower-face width 0.241): size 0.95 x face height for world, 1.07 x for battle (capped by the lower-face width), centre 0.46 x size above the chin. Wears the shared female face. See Docs/Styleguide/character-pipeline.md.",
-  "centreX": 0.0,
-  "centreY": 0.71,
-  "size": 0.247
-}

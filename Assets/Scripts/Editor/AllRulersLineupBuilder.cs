@@ -18,12 +18,11 @@ namespace SpinRivals.EditorTools
     {
         public const string ScenePath = "Assets/Scenes/Dev/AllRulersLineup.unity";
 
-        // Roster order (Docs/GameDesign/ruler-avatars.md): file prefix and the name shown.
+        // File prefix and the name shown; a ruler whose prefab is missing is left out with a warning.
         static readonly (string key, string label)[] Roster =
         {
-            ("Elara", "Queen Elara"), ("Gunna", "Gunna Ironbraid"), ("Matilde", "Queen Mother Matilde"),
-            ("Fenna", "Queen Fenna"), ("Penny", "Baroness Penny"), ("Aldric", "The Young King"),
-            ("Rorik", "Lord Rorik"), ("Barnabus", "King Barnabus"), ("Mortimer", "Mortimer the Sly"), ("Tarn", "Chief Tarn"),
+            ("Elara", "Queen Elara"), ("Tarn", "Chief Tarn"),
+            // The civilization rulers are added here once their models are made (Docs/GameDesign/ruler-avatars.md).
         };
 
         // The world version stands at this fraction of the battle version's height (about 2.5 against 6 heads, but kept

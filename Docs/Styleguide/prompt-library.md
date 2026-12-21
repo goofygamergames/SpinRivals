@@ -441,6 +441,21 @@ Elara's the shared **female face** (`character-style.md`, *Shared faces*).
 Lesson: naming the second attached render as "another ruler's world version" and listing what not to copy from
 it (character, hair, crown, fur, wolf, costume) made a new world version in one take.
 
+### Roster v2: the civilization rulers, battle concepts (2026-12-21)
+
+Request (Jelmer): drop the v1 roster ("I don't really like these characters", kept on `archive/rulers-roster-v1`),
+keep Elara and Tarn, and make 16 rulers from civilizations mixed with fantasy; all 2D three-quarter designs must
+match. Roster and description blocks: `Docs/GameDesign/ruler-avatars.md` (data in `Tools/Rulers/roster.py`).
+
+| Take | Prompt | Tool | Result |
+|---|---|---|---|
+| Battle concept (avatar prompt 1), 16 rulers | `avatar-<key>-battle-01-concept-v1.txt` from `Tools/Rulers/make_concept_prompts.py`, under the **2D style lock**: both style anchors attached (`style-anchor-2d-queen.png`, `style-anchor-2d-king.png`), Tarn's style paragraph word for word, "copy their drawing style, line weight, finish, shading and face style exactly" | Nano Banana 2.1, 3:4 2K, about 13 credits each | `ruler-<key>/g001`, all 16 in one round and all in the anchors' style (contact sheet `Logs/rulers/civ-battle-concepts-v1.png`) |
+| Kaveh v2 | the robe's "geometric star patterns" came out as six-pointed stars, which can read as a religious symbol; now "vines and garden flowers (no stars)" | same | `ruler-kaveh/g002` |
+
+Lessons: two anchors (one queen, one king) held the style across 16 very different costumes in one round, where the
+v1 roster (one anchor) drifted to thinner lines and sketchier faces. Name patterns concretely: "star patterns" or
+"geometric patterns" can come out as religious symbols.
+
 ### The whole roster, battle and world (2026-12-18)
 
 Request (Jelmer): "generate all the rulers, world and battle, don't ask me any approval, add all the talking/face
