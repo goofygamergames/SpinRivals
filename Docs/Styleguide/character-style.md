@@ -937,14 +937,42 @@ Key points to get right: exactly one character, full body, three-quarter view, t
 **Template v6 (2026-12-15):** square 1:1, seen from slightly above, the 2D world style block v4 and a
 short **world description** instead of the full description block, so no small detail gets back in.
 
-**Attach:** the approved `avatar-[name]-battle-01-concept.png` (only after it is approved in Asset
-Review). It shows who the character is; the prompt tells the model not to copy its painted style.
+**Attach:** the world proportion guide first (see the World proportion standard below), then the approved
+`avatar-[name]-battle-01-concept.png` (only after it is approved in Asset Review). It shows who the character is; the prompt tells the model not to copy its painted style.
 
 **2D style lock for the world version (2026-12-21):** attach the approved battle concept first (who), then the two
 world style anchors `images/avatars/style-anchor-2d-world-queen.png` and `style-anchor-2d-world-king.png` (Elara's
 and Tarn's approved world concepts with their in-game dot faces; how). In the style block, the face sentence is the
 dot face, as for the battle concepts (`Tools/Rulers/make_world_concept_prompts.py` writes it). The world description
 is built from the roster's trait, main shapes and pose; jewellery, trim and anything smaller than a hand stay out.
+
+**World proportion standard (decided 2026-12-21, Jelmer: "each world character has the same head size and body
+size").** Every world concept has the same head (the skull and face only, never the hair, hat, crown or helmet) and
+the same body, measured on the 2048 by 2048 image, taken from the approved world anchors:
+
+| Measure | Standard |
+|---|---|
+| Dot eyes, centre to centre | 330 px apart |
+| Eye line (midpoint of the two eyes) | x 1024 (centred), y 800 |
+| Head (skull and face) | about 700 px wide, top of the skull about y 380, chin about y 1140 |
+| Feet line (soles of both feet) | y 1880, tolerance plus or minus 70 |
+| Whole figure, without the hat | about two heads tall: the body from chin to soles is no taller than the head |
+
+Hats, crowns, hair and props may reach above or beside the head into the margin; they never make the head or body
+smaller. How it is made, in this order:
+
+1. **Draw over the mannequin.** Attach `images/avatars/world-proportion-guide.png` (a plain grey mannequin with the
+   standard head, eyes, body and feet, drawn by `Tools/Rulers/make_world_proportion_guide.py`) as the **first**
+   image, then the approved battle concept (who), then the two world anchors (how). The prompt says to redraw the
+   mannequin as the character, the dot eyes on the mannequin's eyes and the feet on its feet, and that the mannequin
+   must never show. (`make_world_concept_prompts.py` with `GUIDE_FIRST=1` writes it as concept v3.) Asking for pixel
+   sizes or ratios in words alone did not work: with the guide attached last, heads still came out at 230 to 370 px
+   eye spacing; with the guide first they land within a few percent.
+2. **Normalise.** `Tools/Rulers/normalize_world.py in.png out.png` finds the dot eyes (`measure_world.py`), scales the
+   image so they are 330 px apart and moves their midpoint to (1024, 800). The `-sized` file is the one that goes to
+   review.
+3. **Check.** The normaliser flags a concept whose feet land more than 70 px from y 1880 (the body is the wrong size
+   for the head) or whose figure is cut off by the canvas edge. Regenerate those; never stretch a body to fit.
 
 `[WORLD DESCRIPTION]` is a short version of the description block, about half its length: name,
 archetype and colour; the exaggerated trait; eyes, brows, expression and skin in the flat-face terms
