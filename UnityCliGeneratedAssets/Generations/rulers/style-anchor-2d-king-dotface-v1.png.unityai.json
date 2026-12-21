@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29969-dafa-7fa6-9eee-3683f8e58e33",
+  "assetId": "01a2996a-823f-702f-b153-f58b67205e06",
+  "approval": "yes",
+  "prompt": "Edit the first attached 2D concept art. Redraw only the face in the game's dot-face style shown in the second attached close-up (a 3D render of the same character's in-game face): copy its features exactly as flat 2D drawing in the concept's own clean cartoon style with the same thin dark warm-brown outline and soft toon shading. The eyes: two small solid glossy black dots, vertical ovals, no eye whites, no iris, no colour, each with one round white shine at the top left, set wide apart at mid-face. The eyebrows: short, thick, gently curved black dashes well above the eyes. The mouth: a small simple dark curved line smile, low on the face. Two bold ochre-yellow painted stripes on each cheek, as before. No blush. The nose stays a tiny soft hint. Everything else stays exactly the same: the same character, pose, head shape and size, hair, crown, costume, prop, colours, outlines, lighting, framing, image size and the plain flat #CECECE grey background. Do not copy anything else from the second image.",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Edit the first attached 2D concept art. Redraw only the face in the game's dot-face style shown in the second attached close-up (a 3D render of the same character's in-game face): copy its features exactly as flat 2D drawing in the concept's own clean cartoon style with the same thin dark warm-brown outline and soft toon shading. The eyes: two small solid glossy black dots, vertical ovals, no eye whites, no iris, no colour, each with one round white shine at the top left, set wide apart at mid-face. The eyebrows: short, thick, gently curved black dashes well above the eyes. The mouth: a small simple dark curved line smile, low on the face. Two bold ochre-yellow painted stripes on each cheek, as before. No blush. The nose stays a tiny soft hint. Everything else stays exactly the same: the same character, pose, head shape and size, hair, crown, costume, prop, colours, outlines, lighting, framing, image size and the plain flat #CECECE grey background. Do not copy anything else from the second image.",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29969-d6e1-730a-a551-0231bea5d403",
+      "01a29969-d9f5-7503-9fd5-52eba20b41d8"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "style-anchor-2d-king.png",
+      "assetId": "01a29969-d6e1-730a-a551-0231bea5d403"
+    },
+    {
+      "param": "reference_images",
+      "file": "dot-face-king.png",
+      "assetId": "01a29969-d9f5-7503-9fd5-52eba20b41d8"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29969-dafa-7fa6-9eee-3683f8e58e33",
+    "format": "png",
+    "sha256": "67bb131fcd23f15d8f84e1ffaafb83d85e2a23d5229d540b084aff5061c83d11"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T16:23:52.1149926+00:00"
+}

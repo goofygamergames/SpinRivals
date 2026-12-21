@@ -14,8 +14,8 @@ status: draft
 > on). The ten-ruler roster of version 1 is kept on the branch `archive/rulers-roster-v1`.
 > The data behind this page is `Tools/Rulers/roster.py`; edit it there first and keep this page in step.
 
-Eighteen rulers players pick from: nine queens and nine kings. Elara and Tarn are the two originals; each of
-the other sixteen comes from one historical civilization with **one fantasy element** (a creature, a magic
+Twenty-two rulers players pick from: 10 queens and 12 kings. Elara and Tarn are the two originals; each of
+the other twenty comes from one historical civilization with **one fantasy element** (a creature, a magic
 prop or a spirit trait). Every ruler has **two versions**, the same character at two sizes: a taller
 **battle version** for matches and a small chibi **world version** for the open world (see
 [Rulers](rulers.md)). Each has one exaggerated trait, one signature colour and a faction lean (Crown or
@@ -62,6 +62,10 @@ guide's *Default expression* rule). Villains are never picked by civilization st
 | 15 | Mansa Sundi of the Golden River | Malians | Golden river king | Rich gold with deep green | Crown | A towering layered gold headdress | A golden staff topped with a sun | Laughs and tosses gold coins to everyone |
 | 16 | Tsaritsa Vasilisa Frostfire (villain) | Slavs | Winter sorceress-queen | Frost white with ice blue | Crown | A huge halo-shaped jewelled headdress | A firebird of blue cold flame | Arches an eyebrow, a tinkling icy laugh |
 | 17 | Sapa Amaru Condorcrown | Incas | Mountain condor king | Terracotta red with gold | Wild | Huge gold ear disks and a gold sun mask-crown | A great condor perched on his staff | Raises his staff to the sun, a deep chuckle |
+| 19 | Jarl Ragnvald Ironbeard | Vikings | Sea-king of the dragon ships | Bronze with ice blue | Wild | An enormous braided red beard tucked into his belt | A dragon-prow oar and two ravens | Roars with laughter, thumps his chest, his ravens cackle |
+| 20 | King Fergus of the High Glens | Scots | Highland warrior-king | Tartan green and blue with silver | Wild | An enormous two-handed claymore taller than he is | The claymore and a ghostly white stag | Raises his sword with a rallying roar, then a warm laugh |
+| 21 | Queen Margaux of the Mirror Palace | French | Mirror-palace queen | Pastel mint with white and gold | Crown | A towering powdered pompadour with a tiny model sailing ship on top | An enchanted hand mirror and a little cake | Fans herself, a bright tinkling laugh, offers a cake |
+| 22 | King Rodrigo the Navigator | Iberians | Navigator king of the sunlit coast | Wine red with brass | Crown | An enormous wide-brimmed hat with a sweeping white plume | A brass astrolabe that projects a glowing star map | Twirls his moustache, points at the horizon |
 | 18 | Maharaja Rajan of the Lotus Throne | Indians | Jungle palace maharaja | Saffron with peacock blue | Wild | A grand jewelled turban with a peacock-feather plume | A small friendly elephant with a lotus howdah | Bows grandly, his little elephant trumpets |
 
 ### Open decision: colour
@@ -180,4 +184,28 @@ Sapa Amaru Condorcrown, a steady, warm-hearted king of high mountain cities and 
 
 ```
 Maharaja Rajan of the Lotus Throne, a charming, generous young king of jungle palaces and lotus lakes, and a rival ruler whose colour is saffron with peacock blue. A slim, elegant young man, a grand saffron turban with a big jewel and a tall peacock-feather plume as his one exaggerated trait, graceful hands with rings, standing elegantly with one hand on his chest. A handsome oval face, large warm dark eyes with a strong catchlight, thick black eyebrows, a straight nose, a charming grin under a neat black moustache, warm brown skin, black hair under the turban. A gold crown band on the turban with a large peacock-blue gem and a pearl string. A long saffron coat with gold embroidery and a row of small gold buttons, a peacock-blue sash, a long pearl necklace, slim white trousers and gold slippers with curled toes. Props: a small friendly elephant with a tiny lotus-shaped howdah on its back, standing beside him; the jewelled turban.
+```
+
+**19. Jarl Ragnvald Ironbeard**
+
+```
+Jarl Ragnvald Ironbeard, a huge, jolly sea-king who sails dragon-headed longships through icy fjords, and a rival ruler whose colour is bronze with ice blue. A huge, barrel-chested man, an enormous braided red beard so long it is tucked into his belt as his one exaggerated trait, very big hands, short thick legs, standing with his feet wide as if on a rolling deck. A broad ruddy face, small twinkling blue eyes with a strong catchlight, bushy red eyebrows, a big round nose with a little blush, a huge hearty grin, fair ruddy skin, long red hair with a few thin braids. A bronze helmet-crown with a short nose guard pushed up, two curved white tusks at the sides and small ice-blue runes on its band. A thick brown bear-fur cloak over his shoulders, a bronze scale shirt over a long ice-blue wool tunic with a bronze knotwork border, a wide leather belt with a big round bronze buckle, brown trousers wrapped with leather bindings, fur boots. Bronze arm rings. Props: a big ship's oar whose blade is carved like a dragon's head; two friendly black ravens perched on his shoulders; the tusked helmet-crown.
+```
+
+**20. King Fergus of the High Glens**
+
+```
+King Fergus of the High Glens, a fearless, big-hearted highland warrior-king of misty mountains, lochs and thistle moors, and a rival ruler whose colour is tartan green and blue with silver. A tall, rugged, broad-shouldered man, an enormous two-handed claymore taller than he is as his one exaggerated trait, big strong hands, standing with his feet planted on a rock. A strong rugged face, fierce bright blue eyes with a strong catchlight, thick auburn eyebrows, a straight nose, a bold rallying grin, fair weathered skin, long wild auburn hair past his shoulders with two thin braids at the temples, a short auburn beard. A simple iron circlet with a silver thistle at the front. A great kilt of green-and-blue tartan belted at the waist with its end thrown over one shoulder and pinned with a big round silver brooch, a loose cream linen shirt with rolled sleeves, a leather sporran with silver tassels, thick wool hose and laced leather brogues, swirling blue woad paint on his forearms. A small round wooden shield with silver studs on his back. Props: the huge claymore with a silver basket of knotwork at the hilt; a friendly ghostly white stag spirit at his side, glowing softly; the thistle circlet.
+```
+
+**21. Queen Margaux of the Mirror Palace**
+
+```
+Queen Margaux of the Mirror Palace, a glamorous, playful queen of a palace of mirrors, gardens and grand balls, and a rival ruler whose colour is pastel mint with white and gold. A slim, elegant young woman, a towering powdered white pompadour three times the height of her head with a tiny model sailing ship and pink ribbons on top as her one exaggerated trait, dainty gloved hands, standing with her wide skirt spread. A heart-shaped face, large bright eyes with a strong catchlight, thin arched eyebrows, a tiny nose, a bright playful smile, pale skin with rosy cheeks, a tiny beauty mark by her mouth. A small gold crown with pearls and a mint gem tucked into the front of the pompadour. A pastel-mint silk gown with an enormously wide skirt over side hoops, layered white lace ruffles at the elbows and neckline, rows of pink silk bows down the bodice, gold embroidered flowers on the skirt, small gold-heeled slippers. A pearl choker. Props: an enchanted gold hand mirror whose glass shines with a soft glow; a little pink frosted cake on a gold plate; the pompadour.
+```
+
+**22. King Rodrigo the Navigator**
+
+```
+King Rodrigo the Navigator, a bold, romantic sailor-king of a sunlit coast of castles and orange groves, and a rival ruler whose colour is wine red with brass. A lean, elegant man, an enormous wide-brimmed wine-red hat with a long sweeping white plume as his one exaggerated trait, long expressive hands, standing with one foot forward as if on a ship's bow. A narrow handsome face, warm brown eyes with a strong catchlight, thick arched black eyebrows, a straight nose, a bold romantic smile under a curled black moustache and a small pointed beard, warm olive skin, wavy black hair to his collar. A slim gold crown band with red gems around the hat. A wine-red velvet doublet with slashed sleeves showing gold silk, a big white ruff collar, a short black cape with a gold anchor clasp, a brass-buckled belt with a sea map tucked in, dark breeches and tall black boots. A brass compass on a chain. Props: a brass astrolabe in his hand that projects a small glowing star map into the air above it; the plumed hat.
 ```

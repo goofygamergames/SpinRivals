@@ -758,7 +758,8 @@ keeps one face texture set in memory for all the men and one for all the women.
 - **What stays per character:** only the faceless model, its face mask and its face cell (`<Name>_Face.json`,
   the eye line and size measured on that head). The same sheet fits every head because the features are drawn
   on transparent and the skin comes from the model.
-- **The marks come along.** The male face carries Tarn's two ochre cheek stripes and the female face Elara's
+- **The marks come along.** (Open: the 2D concepts draw kings without Tarn's stripes, so the male face sheet needs a
+  stripe-free version before the new kings are built in Unity.) The male face carries Tarn's two ochre cheek stripes and the female face Elara's
   lashes and pink blush, so every man has the stripes and every woman the lashes and blush. A character that
   must not have them needs its own sheet: ask before making one.
 - **Faces have no nose.** Battle models sculpt the nose; the chibi world models have none.
@@ -881,8 +882,23 @@ designs should match"):
 
 | Anchor | File | Why |
 |---|---|---|
-| Queen | `images/avatars/style-anchor-2d-queen.png` (Elara's approved concept, `ruler-elara/g004`) | slim build, gown, the female face style |
-| King | `images/avatars/style-anchor-2d-king.png` (Tarn's approved concept, `ruler-tarn/g001`) | heavy build, armour and fur, the male face style |
+| Queen | `images/avatars/style-anchor-2d-queen.png` (Elara's approved concept with her in-game dot face, `style-anchor-2d-queen-dotface-v1`) | slim build, gown, the female dot face |
+| King | `images/avatars/style-anchor-2d-king.png` (Tarn's approved concept with his in-game dot face, `style-anchor-2d-king-dotface-v1`) | heavy build, armour and fur, the male dot face |
+
+The anchors before the dot face (big flat anime eyes) are kept as `style-anchor-2d-*-v1-animeface.png`; do not attach them.
+
+**The face in 2D is the game's dot face** (decided 2026-12-21, Jelmer: "design them with our face sheet in mind, since this
+will be the design we are going to use"). Every ruler wears one of the two shared face sets in the game, so the 2D concept
+draws that face, never a face of its own:
+
+- **Everyone:** eyes are two small solid glossy black dots (vertical ovals, no whites, no iris, no colour) with one round white
+  shine at the top left, set wide apart at mid-face; brows are short, thick, gently curved black dashes; the mouth is a small
+  dark line (a small dark open shape when laughing); the nose only the faintest hint; no shaded lips or eye sockets.
+- **Queens** (the female face): two short lash flicks at the outer top corner of each eye and two soft pink blush ovals.
+- **Kings** (the male face): no lashes, no blush. Tarn's ochre cheek stripes are his own: other kings are drawn without them.
+- The description blocks still name eye colours and brow shapes (they describe the character); the concept prompt
+  replaces them with the dot face (`Tools/Rulers/make_concept_prompts.py`), and the style paragraph spells it out.
+- References for the face: `images/avatars/dot-face-queen.png` and `dot-face-king.png` (Elara's and Tarn's idle face in Unity).
 
 **The 2D style lock.** Every ruler's 2D three-quarter concept must look like it was drawn by the same
 artist on the same day as the two anchors. So:
@@ -890,15 +906,15 @@ artist on the same day as the two anchors. So:
 - **Attach both anchors to every concept**, queen first, for every ruler. Never attach another ruler's
   concept, a 3D render or the ruler's own earlier take as a style reference: style drifts a little with
   every hop (the v1 roster's concepts drifted towards flatter, sketchier faces and thinner lines).
-- **Copy the style paragraph word for word** from the anchors' prompt (`avatar-tarn-battle-01-concept-v1.txt`,
-  second paragraph). Change only the pose, the description block and the key points.
+- **Copy the style paragraph word for word** from `Tools/Rulers/make_concept_prompts.py` (the anchors' paragraph with the
+  dot face). Change only the pose, the description block and the key points.
 - **Say what to copy:** "The two attached images only show the look to match, other characters: copy their
   drawing style, line weight, finish, shading and face style exactly, not their characters, colours or
   costumes."
 - **Same camera and framing for all:** three-quarter view turned slightly to the left, full body, about
   80 percent of the image height, portrait 3:4, 2K, the flat #CECECE background.
 - **Check before review:** put the new concept next to both anchors at the same height (a contact sheet).
-  Reject a take whose line weight, face style (flat printed eyes, blush ovals, no shaded nose), shading or
+  Reject a take whose line weight, face (the dot face, as above), shading or
   saturation differs from the anchors, even if the character is right; regenerate it with the same prompt.
 - **Changing the anchors** is a style decision for the whole roster: only when Jelmer picks new ones, and
   then every concept is checked against them again. A generic style anchor (a plain neutral ruler drawn in

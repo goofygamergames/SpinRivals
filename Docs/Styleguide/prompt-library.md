@@ -443,6 +443,8 @@ it (character, hair, crown, fur, wolf, costume) made a new world version in one 
 
 ### Roster v2: the civilization rulers, battle concepts (2026-12-21)
 
+Later the same day: four more European rulers (the Venetian, Dutch and Polish picks were swapped by Jelmer for a male Viking, a Scot and a French-inspired queen), and the 2D concepts switched to the game's dot face.
+
 Request (Jelmer): drop the v1 roster ("I don't really like these characters", kept on `archive/rulers-roster-v1`),
 keep Elara and Tarn, and make 16 rulers from civilizations mixed with fantasy; all 2D three-quarter designs must
 match. Roster and description blocks: `Docs/GameDesign/ruler-avatars.md` (data in `Tools/Rulers/roster.py`).
@@ -451,6 +453,9 @@ match. Roster and description blocks: `Docs/GameDesign/ruler-avatars.md` (data i
 |---|---|---|---|
 | Battle concept (avatar prompt 1), 16 rulers | `avatar-<key>-battle-01-concept-v1.txt` from `Tools/Rulers/make_concept_prompts.py`, under the **2D style lock**: both style anchors attached (`style-anchor-2d-queen.png`, `style-anchor-2d-king.png`), Tarn's style paragraph word for word, "copy their drawing style, line weight, finish, shading and face style exactly" | Nano Banana 2.1, 3:4 2K, about 13 credits each | `ruler-<key>/g001`, all 16 in one round and all in the anchors' style (contact sheet `Logs/rulers/civ-battle-concepts-v1.png`) |
 | Kaveh v2 | the robe's "geometric star patterns" came out as six-pointed stars, which can read as a religious symbol; now "vines and garden flowers (no stars)" | same | `ruler-kaveh/g002` |
+
+| Dot-face anchors | `style-anchor-2d-{queen,king}-dotface-v1.txt`: edit each anchor, redraw only the face like the attached Unity close-up of the in-game face (`dot-face-*.png`) | Nano Banana 2.1, edit | Both kept first time (`style-anchors-2d/g001`, `g002`) |
+| Battle concepts v2, dot face, 20 rulers | `avatar-<key>-battle-01-concept-v2.txt` (Kaveh v3): the style paragraph's face sentences replaced by the dot face, the description's eye and brow wording replaced by "the dot-face eyes/brows", dot-face anchors attached | Nano Banana 2.1 | 19 kept (`ruler-<key>` latest take, contact sheet `Logs/rulers/civ-battle-concepts-v2-dotface.png`). Ragnvald got blush though kings have none. **Zahra blocked three times** by the output filter (not charged); she keeps her big-eyed v1 until a changed prompt is approved |
 
 Lessons: two anchors (one queen, one king) held the style across 16 very different costumes in one round, where the
 v1 roster (one anchor) drifted to thinner lines and sketchier faces. Name patterns concretely: "star patterns" or
