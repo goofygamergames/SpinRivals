@@ -44,6 +44,7 @@ KEY = ("Key points to get right: exactly one character; a chibi about two heads 
        "chibi images (solid black dot eyes with one white shine, thick dash brows, a small line mouth{lashes}); no texture and no small "
        "ornaments; instantly recognisable as the first attached battle design: {details}; {expr}; plain flat #CECECE grey background edge to edge.")
 V_BATTLE = {k: ("v3" if k == "kaveh" else "v4" if k == "zahra" else "v2") for k in ROSTER}
+for _k in ("sakuya", "longwei", "zahra", "sundi", "rajan", "margaux"): V_BATTLE[_k] = "v5"   # stereotype redesign, 2026-12-21
 
 # world-only fixes: Morwen's glowing arrow was blocked three times on the output (2026-12-21)
 # Altan: in five takes her face stayed small inside the tall fur hat, so the world version wears a crown (Jelmer, 2026-12-21)
@@ -108,13 +109,63 @@ if FRONT and os.environ.get("VER") == "v2":
                       .replace("Keep the head and torso that size", "Keep the head that size"))
     FIT["morwen"] = ("She is a grown-up queen drawn as a cute toy figure, wearing her long hooded green cloak closed over a long "
                      "checked dress down to her boots, the tall bow held upright at her side, the other hand waving.")
+if FRONT and os.environ.get("APOSE") == "1":
+    HEAD_V4 = HEAD_V4.replace("keep exactly the same character, face, hair, colours, crown, costume, props, drawing style and proportions, only "
+                              "turn the whole figure to face straight front.",
+                              "keep exactly the same character, face, hair, colours, crown, costume, drawing style and proportions, but turn "
+                              "the whole figure to face straight front and redraw it standing in the A-pose described below, hands empty, "
+                              "without the props and animals it holds.")
+    for _k in ("morwen", "aldebert"): FIT.pop(_k, None)   # their FIT lines describe the bow, wave and lance
+# redesigned 2026-12-21 (stereotype review): the old v4/v5 FIT lines describe their old headwear
+for _k in ("rajan",): FIT.pop(_k, None)
+FIT["sundi"] = ("His round head is big, the face itself as wide as the template's head and the eyes on the template's eyes; the lion-mane "
+                "collar sits low around his shoulders; his body is short and stubby, chin to sandals no taller than his head.")
+FIT["margaux"] = ("Her rose-gold hairdo is kept low and compact, no taller than half her head, curls fanning out to the sides rather than up; "
+                  "her round face is big, as wide as the template's head; her skirt is short and round, chin to slippers no taller than her head.")
+# FROM_BATTLE=1 (with FRONT=1 APOSE=1): the world deliverable is only the front A-pose now (2026-12-21), so it is drawn
+# straight from the approved battle concept: that image shows who the character is, the two world anchors show the look.
+FROM_BATTLE = os.environ.get("FROM_BATTLE") == "1"
+if FRONT and FROM_BATTLE:
+    i = HEAD_V4.index("The second attached image is this character's own approved world design")
+    j = HEAD_V4.index("The third and fourth attached images")
+    HEAD_V4 = HEAD_V4[:i] + ("The second attached image is this character's approved battle design, drawn in a different, more detailed "
+              "style: it only shows who the character is (face, hair, skin, colours, crown, costume): do not copy its painting style, its "
+              "level of detail, its proportions or its pose. Draw the character standing in the A-pose described below, hands empty, without "
+              "the props and animals it holds. ") + HEAD_V4[j:]
+    VERSION = os.environ.get("VER") or "v2"
 if GUIDE_FIRST:
     HEAD = HEAD_V4 if REWORD else HEAD_GUIDE
     FACE = FACE.replace("second and third attached", "third and fourth attached")
     KEY = KEY.replace("the first attached battle design", "the second attached battle design").replace("exactly as the size guide", "exactly the first attached template's head and torso" if REWORD else "exactly the first attached mannequin's head and body")
     SIZE = SIZE.replace("the fourth attached size guide", "the first attached layout template" if REWORD else "the first attached mannequin").replace("Never draw the grey mannequin of the size guide.", "Nothing of the grey template shows." if REWORD else "Never show the mannequin.")
 
+# APOSE=1 (with FRONT=1): world avatar prompt 2a as the style guide defines it, an A-pose for 3D modelling with empty hands.
+# Hand-held props and companion animals are left out (they are separate models); worn items stay on.
+APOSE = os.environ.get("APOSE") == "1"
+HELD = {  # keywords of the details segments that are held props or animals, and the sentence naming them
+    "morwen": (["longbow", "arrow"], "no bow and no arrow"), "irenya": (["shield"], "no floating shield"),
+    "aldebert": (["lance"], "no lance"), "sigrun": (["shield", "axe"], "no shield and no axe"),
+    "hyeon": (["turtle"], "no turtle-dragon"), "sakuya": (["foxfire"], "no foxfire"), "longwei": (["compass"], "no compass"),
+    "altan": (["eagle"], "no eagle"), "kaveh": (["lion"], "no lion cub"), "zahra": (["globe"], "no celestial globe"),
+    "konrad": ([], "nothing held; the big golem gauntlet is worn on his right hand and stays on, open and flat"),
+    "xochitl": (["serpent"], "no serpent"), "sundi": (["kora"], "no kora"), "vasilisa": (["firebird"], "no firebird"),
+    "amaru": (["staff"], "no staff and no condor"), "rajan": (["rain cloud"], "no rain cloud"), "ragnvald": (["oar", "ravens"], "no oar and no ravens"),
+    "fergus": (["claymore", "stag"], "no sword and no stag"), "margaux": (["mirror", "butterflies"], "no mirror and no butterflies"),
+    "rodrigo": (["astrolabe"], "no astrolabe")}
+APOSE_TEXT = ("An A-pose for 3D modelling: standing straight and symmetrical, feet about shoulder-width apart, both arms straight with "
+              "the elbows unbent, held out to the sides and angled down at about 45 degrees from the body, so there is a wide gap between "
+              "each arm and the body, hands open, flat and empty with the palms facing down, a calm, friendly expression with the mouth "
+              "closed. Worn items stay on: the crown or headwear, hair, clothes, cape and boots. Hand-held items and animals are left out: {held}.")
+
+def worn_details(k, d):
+    kw = HELD.get(k, ([], ""))[0]
+    return "; ".join(x for x in d.split("; ") if not any(w in x for w in kw))
+
 def world_desc(r):
+    if APOSE:
+        return (f"{r['title']}, a {r['arch'][0].lower() + r['arch'][1:]} whose colour is {r['colour']}, as a tiny chibi figure. "
+                f"The main shapes, simplified: {worn_details(r['key'], r['details'])}. Leave out jewellery, trim and anything smaller than a hand. "
+                + APOSE_TEXT.format(held=HELD[r['key']][1]))
     return (f"{r['title']}, a {r['arch'][0].lower() + r['arch'][1:]} whose colour is {r['colour']}, as a tiny chibi figure. "
             f"{r['trait'][0].upper() + r['trait'][1:]} as the one exaggerated trait, kept big. The main shapes, simplified: {r['details']}. "
             f"Leave out jewellery, trim and anything smaller than a hand. Pose, simplified for the chibi: {r['pose']}.")
@@ -122,11 +173,12 @@ def world_desc(r):
 only = sys.argv[1:]
 for k, r in ROSTER.items():
     if only and k not in only: continue
-    r = {**r, **OVERRIDE.get(k, {})}
+    r = {**r, **OVERRIDE.get(k, {}), "key": k}
     text = "\n\n".join([HEAD, style.format(FACE=FACE.format(extra=EXTRA[r["sex"]])), world_desc(r) + ((' ' + FIT.get(k, '')) if REWORD and FIT.get(k) else ''), SIZE, TAIL,
-                        (KEY.replace("instantly recognisable as the second attached battle design", "the same character as the second attached world design, seen straight from the front") if FRONT else KEY).format(lashes=", lash flicks and pink blush" if r["sex"] == "female" else ", no blush",
-                                   details=r["details"], expr=r["expr"])]) + "\n"
-    base = f"{P}/avatar-{k}-world-02-front-{VERSION}" if FRONT else f"{P}/avatar-{k}-world-01-concept-{VERSION}"
+                        (KEY.replace("instantly recognisable as the second attached battle design", ("the same character as the second attached battle design, redrawn as the chibi" if os.environ.get("FROM_BATTLE") == "1" else "the same character as the second attached world design") + ", seen straight from the front" + (" in the A-pose" if os.environ.get("APOSE") == "1" else "")) if FRONT else KEY).format(lashes=", lash flicks and pink blush" if r["sex"] == "female" else ", no blush",
+                                   details=worn_details(k, r["details"]) if APOSE else r["details"],
+                                   expr="a calm, friendly expression with the mouth closed, in the A-pose with empty hands" if APOSE else r["expr"])]) + "\n"
+    base = f"{P}/avatar-{k}-world-02-front-apose-{VERSION}" if FRONT and APOSE else f"{P}/avatar-{k}-world-02-front-{VERSION}" if FRONT else f"{P}/avatar-{k}-world-01-concept-{VERSION}"
     open(base + ".txt", "w", encoding="utf-8").write(text)
     json.dump({"prompt": text, "aspect_ratio": "1:1", "resolution": "2K"},
               open(base + ".params.json", "w"))

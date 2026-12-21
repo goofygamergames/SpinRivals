@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29a8d-aae4-728b-9c7d-9b38e1d3e16e",
+  "assetId": "01a29a8e-9489-7784-960e-a23e7fb835db",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (same face, hair, crown, clothes, colours, drawing style and dot face) with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Only the proportions change: keep the first character's own design. Her curled rose-gold hair stays low and compact around her head so the head itself can be just as big. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (same face, hair, crown, clothes, colours, drawing style and dot face) with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Only the proportions change: keep the first character's own design. Her curled rose-gold hair stays low and compact around her head so the head itself can be just as big. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29a8d-a5aa-72a0-aea0-44f8391aa88b",
+      "01a29a8d-a832-7422-aad4-77cc67625f60"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-margaux-world-02-front-apose-v2-take2-sized.png",
+      "assetId": "01a29a8d-a5aa-72a0-aea0-44f8391aa88b"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-irenya-world-02-front-apose-v1-sized.png",
+      "assetId": "01a29a8d-a832-7422-aad4-77cc67625f60"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29a8d-aae4-728b-9c7d-9b38e1d3e16e",
+    "format": "png",
+    "sha256": "c479cd35d8e6d01d3bfbb16e6d6d7c21f9508fb2d4459275e92311d1086e04e2"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T21:42:54.4250101+00:00"
+}

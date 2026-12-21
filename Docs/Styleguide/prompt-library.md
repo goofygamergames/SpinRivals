@@ -549,3 +549,14 @@ so nobody tries it again.
   views was replaced by an explicit A-pose (arms straight, about 45 degrees down from the body, palms
   down) so every view, 2D and 3D, uses the same arm angle for rigging. Only the arm wording changes; the
   2026-12-14 entry above dropped the old pipeline for its single sheet and flat style, not its A-pose.
+
+## Roster v2: stereotype review and world front A-poses (2026-12-21)
+
+| Prompt | File | Model | Result and lesson |
+|---|---|---|---|
+| Battle concepts v5 for the six redesigned rulers (Sakuya, Long Wei, Zahra, Sundi, Rajan, Margaux) | `avatar-<key>-battle-01-concept-v5.txt` (`make_concept_prompts.py`), the two battle anchors | Nano Banana 2.1 | All six in one round, no blocks (`ruler-<key>` latest generation). The legend hooks (cloud fleet, sand ships, monsoon, singing kora, glass garden, foxfire) read at a glance; Sundi's kora came out very large |
+| World front A-pose v1, 14 kept rulers | `avatar-<key>-world-02-front-apose-v1.txt` (`FRONT=1 APOSE=1`), layout template + the 3/4 world concept + world anchors | Nano Banana 2.1 | All on the standard first time; the `HELD` table drops each ruler's props and animals. Morwen blocked |
+| World front A-pose v2, six redesigned rulers | `...-apose-v2.txt` (`FRONT=1 APOSE=1 FROM_BATTLE=1`), layout template + the new battle concept + world anchors | Nano Banana 2.1 | Long Wei, Zahra, Rajan, Sakuya on the standard. Sundi (head drawn small) and Margaux (tall hairdo, long gown) were off, and Sundi's fit-line prompt was blocked twice |
+| Proportion-by-example fix (Sundi v4, Margaux v4 and v5) | `...-apose-v4.txt`, `-v5.txt`: the off take plus an on-standard sibling A-pose (Kaveh, Irenya), "redraw with exactly the second character's proportions" | Nano Banana 2.1 | Sundi on the standard both takes; Margaux needed "a short round bell skirt" too. **Lesson:** a sibling at the right size is a stronger proportion reference than the grey template |
+| Morwen A-pose v3 | `avatar-morwen-world-02-front-apose-v3.txt`: short plain prompt, her front view + world anchors, no template | Nano Banana 2.1 | Passed first time, on the standard. All 20 world rulers now have a front A-pose (`Logs/rulers/civ-world-apose-lineup.png`) |
+

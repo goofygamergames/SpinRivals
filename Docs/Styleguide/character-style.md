@@ -467,15 +467,22 @@ taller model for battles. Side by side they must read as **the same person**.
 | Exaggerated trait | drawn at full strength | kept and pushed a little further, so it reads when small |
 | Props | full size and detail | the same props, oversized relative to the body and simplified |
 | Made from | the description block: the **master design**, designed and approved first | the approved battle concept, attached as the reference |
+| 2D design deliverable | a three-quarter concept in an idle-action pose (avatar prompt 1) | **a 2D front view in A-pose only**, at the World proportion standard (world avatar prompt 2a); no three-quarter action pose |
 | Asset Review id | `ruler-<name>` | `ruler-<name>-world` |
-| File names | `avatar-<name>-battle-01-concept.png` … | `avatar-<name>-world-01-concept.png` … |
+| File names | `avatar-<name>-battle-01-concept.png` … | `avatar-<name>-world-02-front-apose.png` … |
 | 3D budget (Technical Spec) | 5,000–10,000 tris | 2,000–4,000 tris |
 
 **What must match between the versions:** the face design (eye shape and colour, brows, nose,
 mouth, skin tone), the hairstyle's silhouette and colour, the crown or headwear, the signature colour
 and where it is worn, the costume's main shapes and colour blocks, the exaggerated trait and the
-signature prop. Order of work: battle concept → approved → world concept from it → both continue
+signature prop. Order of work: battle concept → approved → world front A-pose from it → both continue
 through the rest of the seven steps.
+
+**World rulers get a 2D front view, never a three-quarter action pose (decided 2026-12-21, Jelmer).** The world
+version's 2D design is one front view in A-pose (world avatar prompt 2a), drawn from the approved battle concept
+over the layout template, so every world ruler has the same head, body and pose and they compare side by side.
+World avatar prompt 1 (the three-quarter world concept) is retired for rulers; the 2026-12-21 world concepts stay in
+Asset Review as history only.
 
 *Why (Asset Review 2026-12-14, `ruler-elara/g001`):* the reviewer first asked for chibi rulers, then
 clarified that rulers need two versions like the overworld and battle models of classic
@@ -932,7 +939,10 @@ No other characters, no table, no throne, no scene, no ground, no shadow, no eff
 Key points to get right: exactly one character, full body, three-quarter view, the face detailed, expressive and pleasant: [EXPRESSION, e.g. "a warm confident grin"; a villain: "a sly, self-satisfied half-smile, not cruel or sneering"]; [PROPORTIONS]; hair, hat and crown together no more than half a head above the top of the head; [the 3–5 details that matter most, e.g. "gold crown with a blue gem, white fur epaulettes, a proud puffed-out chest"]; higher detail than a simple cartoon but still chunky; plain flat #CECECE grey background edge to edge.
 ```
 
-#### World avatar prompt 1: 2D world concept (from the battle design)
+#### World avatar prompt 1: 2D world concept (from the battle design) — retired for rulers 2026-12-21
+
+**Retired:** world rulers now get world avatar prompt 2a (front view, A-pose) straight from the battle concept. The
+proportion standard and the normalising steps below still apply to it.
 
 **Template v6 (2026-12-15):** square 1:1, seen from slightly above, the 2D world style block v4 and a
 short **world description** instead of the full description block, so no small detail gets back in.
@@ -992,14 +1002,22 @@ No other characters, no scene, no pedestal, no ground, no shadow, no text, no ef
 Key points to get right: exactly one character; a chibi about two and a half heads tall with a very large round head and a tiny body; simple smooth shapes like a cute vinyl toy, drawn as a clean 2D illustration, not a 3D render; a flat graphic face with huge glossy anime eyes, a tiny nose shadow, a small simple mouth and flat blush; no texture and no small ornaments; instantly recognisable as the attached battle design: [IDENTIFYING SHAPES]; [EXPRESSION]; plain flat #CECECE grey background edge to edge.
 ```
 
-#### World avatar prompt 2a: 2D world front view in a pose (2026-12-21)
+#### World avatar prompt 2a: 2D world front view, A-pose (2026-12-21)
 
-The world version's front view keeps the World proportion standard. `FRONT=1 python Tools/Rulers/make_world_concept_prompts.py`
-writes `avatar-<key>-world-02-front-v1.txt`: the layout template first, then **the ruler's current world concept** (not the
-battle concept, so a world-only change such as Altan's crown carries over), then the two world anchors. The prompt keeps
-the world concept's character, look and pose and only turns the figure square to the camera, at eye level. Normalise
-with `normalize_world.py` as for the concepts. First run: 19 of 19 on the standard first time (Rajan's short body carries
-over from his world concept); Morwen's was blocked four times with v1 and three more with v2 (no body-part wording); a **short plain prompt without the layout template** (her world concept plus the two anchors, "redraw her exactly as she is, turned to face the viewer") passed first time and landed on the standard after normalising. If a ruler keeps getting blocked, try that short form (`avatar-morwen-world-02-front-v3.txt`).
+The world version's front view follows the same rule as every 2a front view: an **A-pose for 3D modelling**, hands
+empty, hand-held props and companion animals left out (they are separate models), worn items on, a calm expression; and
+it keeps the World proportion standard. `FRONT=1 APOSE=1 FROM_BATTLE=1 python Tools/Rulers/make_world_concept_prompts.py` writes
+`avatar-<key>-world-02-front-apose-v2.txt`: the layout template first, then **the approved battle concept** (it only
+shows who the character is; the prompt says not to copy its style, proportions or pose), then the two world anchors.
+A world-only change (Altan's crown instead of the fur hat) goes in the script's `OVERRIDE`. (The first A-pose run,
+`-v1`, was drawn from the retired three-quarter world concepts.) The script's
+`HELD` table names each ruler's held items, which are dropped from the description and named in the "left out" line;
+worn items that look like props stay (Konrad's golem gauntlet). Normalise with `normalize_world.py` as for the concepts.
+
+A first run on 2026-12-21 (`world-02-front-v1`) turned each ruler front **in their signature pose with their props**;
+that was a mistake, not the template. If a ruler keeps getting blocked, a **short plain prompt without the layout
+template** (the world concept plus the two anchors, "redraw her exactly as she is, turned to face the viewer") got
+Morwen through after seven blocks (`avatar-morwen-world-02-front-v3.txt`).
 
 #### Avatar prompt 2: 2D turnaround, as three separate views (2a front, 2b side, 2c back)
 

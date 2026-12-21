@@ -41,6 +41,34 @@ bright and chunky like every other ruler. No gore, skulls, damage, grime or horr
 pleasant and likeable, like every ruler's: sneers and snarls are kept for reaction poses (see the style
 guide's *Default expression* rule). Villains are never picked by civilization stereotype.
 
+### Stereotype review (2026-12-21)
+
+Every ruler was checked against the rules above with one question: does the design lean on a cliché outsiders use for
+that culture, or on a real person? The fix keeps the ruler's ethnicity and cultural roots (skin, face, hair, dress and
+craft traditions) and replaces the cliché with a **legend hook**: a fleet, a craft, a spirit or a piece of elemental magic,
+the way big fantasy films give their human kingdoms and pirate lords a heritage plus a myth of their own. Only humans:
+no dwarves, elves or other folk, which would break the chibi ruler style.
+
+| Ruler | Problem | Change |
+|---|---|---|
+| Long Wei (Chinese) | The long thin moustache curling past the chin is the old "Fu Manchu" caricature; "dragon emperor in yellow" was generic | Admiral-emperor of a cloud-sailing junk fleet: sail-shaped crown, navigator's coat, a short beard and no moustache, a jade compass with a living dragon needle |
+| Zahra (Arabs, was "Saracens") | Lamp with a djinn, coin belt, bangles and curled slippers are the "Arabian Nights" orientalist set; "Saracens" is a medieval European outsider's name | Star-navigator queen who captains sand ships: navigator's coat and boots, a celestial globe (a real tradition of that world's astronomy) |
+| Rajan (Indians) | Maharaja with jewelled turban, peacock plume, elephant, curled slippers and a bow is the "exotic India" postcard | Rain-calling king of the monsoon: lotus-petal crown, clean-shaven, a small friendly rain cloud |
+| Sundi (Malians) | "Fabulously rich", the towering gold headdress and tossing gold coins point at one real historical king and the "rich African king throws gold" trope | Storyteller king whose kingdom keeps its history in songs: a golden lion-mane collar, mudcloth-pattern robe, a kora that plays itself |
+| Margaux (French) | The powdered pompadour with a ship on top and the cake are one real queen's likeness and the joke attached to her | Enchantress of a glass garden: rose-gold hair woven with roses, the mirror, glass butterflies |
+| Sakuya (Japanese) | Hiding a giggle behind a fan with one foot raised is the coy, demure "geisha" trope | Trickster fox-spirit empress playing with blue foxfire, a sly grin |
+
+Checked and kept: Morwen, Irenya, Aldebert, Hyeon, Altan, Kaveh, Konrad, Xochitl, Amaru, Rodrigo (rooted in their
+cultures' own art and myth, no caricature). Kept with a note, for Jelmer to decide:
+
+- **Fergus:** kilt, claymore and blue woad are the "Braveheart" look that was asked for; woad is not really Scottish (it is
+  Pictish/Celtic) and could go.
+- **Sigrun and Ragnvald:** horned and winged helmets are a 19th-century myth, accepted here as fantasy.
+- **Vasilisa:** in Slavic folklore Vasilisa is a heroine, and a cold Slavic villain echoes the "cold evil Russian" trope;
+  a different villain civilization or a different name would avoid it.
+- **Tarn:** face-paint stripes, feathers on the spear and "Chief" lean toward a generic "tribal" look; he is the base
+  design, so unchanged.
+
 ### Roster
 
 | # | Ruler | Civilization | Archetype | Colour | Faction | Trait | Prop | Personality |
@@ -52,21 +80,21 @@ guide's *Default expression* rule). Villains are never picked by civilization st
 | 5 | King Aldebert the Paladin | Franks | Paladin knight-king | Royal blue with gold lilies | Crown | An enormous plumed great helm worn pushed up like a crown | A glowing paladin lance | Salutes, laughs heartily, charges forward |
 | 6 | Jarl Sigrun Stormbraid | Vikings | Storm sea-raider queen | Storm grey with red | Wild | A huge round shield painted with a storm | A rune axe crackling with lightning | Bangs her shield, whoops at the sky |
 | 7 | King Hyeon of the Turtle Fleet | Koreans | Inventor admiral-king | Jade teal with gold | Crown | A wide black brimmed royal hat | A small armoured turtle-dragon that rides on his arm | Thinks, then a sudden clever grin; strokes his beard |
-| 8 | Empress Sakuya of the Moonlit Court | Japanese | Fox-spirit empress | Cherry-blossom pink with white | Wild | Three fluffy white fox tails | A folding fan that scatters blossom petals | Hides a giggle behind her fan, fox ears twitch |
-| 9 | Emperor Long Wei the Jade Dragon | Chinese | Dragon emperor | Imperial yellow with red | Crown | Enormous long sleeves embroidered with dragons | A small coiling jade dragon | Proud chuckle, sleeves billow when he gestures |
+| 8 | Empress Sakuya of the Moonlit Court | Japanese | Fox-spirit empress | Cherry-blossom pink with white | Wild | Three fluffy white fox tails | Blue foxfire flames that dance on her palm | Juggles a ball of blue foxfire, flicks her tails, a sly laugh |
+| 9 | Emperor Long Wei of the Sky Junks | Chinese | Admiral-emperor of the cloud fleets | Imperial yellow with red | Crown | A tall crown shaped like a fanned, ribbed junk sail | A jade compass whose needle is a tiny living dragon | Checks his dragon-compass, points the fleet onward with a proud laugh |
 | 10 | Khatun Altan Skyrider | Mongols | Horse-archer queen | Warm orange with turquoise | Wild | A tall fur-trimmed winged hat | A great golden eagle on her arm | Whistles to her eagle, rides off laughing |
 | 11 | Shah Kaveh the Sunlion | Persians | Sun-lion king | Turquoise with gold | Crown | A huge curled black beard | A friendly winged lion cub | Booming laugh, opens his arms wide in welcome |
-| 12 | Sultana Zahra of the Mirage Sands | Saracens | Star-reading desert queen | Midnight indigo with gold | Crown | A long flowing gold-embroidered veil-cape that floats on the air | A brass lamp with a friendly smoke djinn | Snaps her fingers, her djinn bows |
+| 12 | Sultana Zahra of the Star Dunes | Arabs | Star-navigator queen of the sand ships | Midnight indigo with gold | Crown | A long star-embroidered cape that floats on the air | A brass celestial globe with glowing constellations turning inside | Spins her star-globe, points the way across the dunes |
 | 13 | Grand Master Konrad Ironhelm (villain) | Teutons | Iron knight-lord | Black iron with silver | Crown | Massive square iron armour and a bucket helm with horn-like crests | A living iron golem gauntlet | Stomps, clanks his gauntlets, booming laugh |
 | 14 | Queen Xochitl Sunfeather | Aztecs | Feathered-serpent queen | Vermilion with jade green | Wild | A huge fan crown of long green and red feathers | A small feathered serpent | Dances a few steps, her feathered serpent loops around her |
-| 15 | Mansa Sundi of the Golden River | Malians | Golden river king | Rich gold with deep green | Crown | A towering layered gold headdress | A golden staff topped with a sun | Laughs and tosses gold coins to everyone |
+| 15 | Mansa Sundi of the Singing River | Malians | Storyteller king of the golden river | Rich gold with deep green | Crown | An enormous golden lion-mane collar that fans out like sun rays | A kora harp-lute that plays itself with glowing golden strings | Plucks a note, his kora sings back, he laughs and sings along |
 | 16 | Tsaritsa Vasilisa Frostfire (villain) | Slavs | Winter sorceress-queen | Frost white with ice blue | Crown | A huge halo-shaped jewelled headdress | A firebird of blue cold flame | Arches an eyebrow, a tinkling icy laugh |
 | 17 | Sapa Amaru Condorcrown | Incas | Mountain condor king | Terracotta red with gold | Wild | Huge gold ear disks and a gold sun mask-crown | A great condor perched on his staff | Raises his staff to the sun, a deep chuckle |
 | 19 | Jarl Ragnvald Ironbeard | Vikings | Sea-king of the dragon ships | Bronze with ice blue | Wild | An enormous braided red beard tucked into his belt | A dragon-prow oar and two ravens | Roars with laughter, thumps his chest, his ravens cackle |
 | 20 | King Fergus of the High Glens | Scots | Highland warrior-king | Tartan green and blue with silver | Wild | An enormous two-handed claymore taller than he is | The claymore and a ghostly white stag | Raises his sword with a rallying roar, then a warm laugh |
-| 21 | Queen Margaux of the Mirror Palace | French | Mirror-palace queen | Pastel mint with white and gold | Crown | A towering powdered pompadour with a tiny model sailing ship on top | An enchanted hand mirror and a little cake | Fans herself, a bright tinkling laugh, offers a cake |
+| 21 | Queen Margaux of the Glass Garden | French | Rose-and-mirror enchantress queen | Pastel mint with white and gold | Crown | A towering curled rose-gold hairdo woven with living pink roses | An enchanted hand mirror and tiny glass butterflies | Admires her mirror, her glass butterflies flutter up, a bright laugh |
 | 22 | King Rodrigo the Navigator | Iberians | Navigator king of the sunlit coast | Wine red with brass | Crown | An enormous wide-brimmed hat with a sweeping white plume | A brass astrolabe that projects a glowing star map | Twirls his moustache, points at the horizon |
-| 18 | Maharaja Rajan of the Lotus Throne | Indians | Jungle palace maharaja | Saffron with peacock blue | Wild | A grand jewelled turban with a peacock-feather plume | A small friendly elephant with a lotus howdah | Bows grandly, his little elephant trumpets |
+| 18 | Raja Rajan of the Monsoon | Indians | Rain-calling king of the lotus lakes | Saffron with peacock blue | Wild | A tall gold crown of open lotus petals | A small friendly rain cloud that follows his hand | Raises his hand, his little cloud rumbles and rains, he laughs |
 
 ### Open decision: colour
 
@@ -123,13 +151,13 @@ King Hyeon of the Turtle Fleet, a wise, inventive admiral-king of a land of moun
 **8. Empress Sakuya of the Moonlit Court**
 
 ```
-Empress Sakuya of the Moonlit Court, a playful, mysterious fox-spirit empress of moon gardens and cherry trees, and a rival ruler whose colour is cherry-blossom pink with white. A slim, graceful young woman, three big fluffy white fox tails behind her as her one exaggerated trait, small white fox ears among her hair, slender hands, standing lightly with one foot raised. A soft oval face, large amber eyes with a strong catchlight and a red eye flick at the corners, thin soft eyebrows, a tiny nose, a playful closed smile with pink lips, pale skin with pink blush, long straight black hair with a blunt fringe, tied low with a big white ribbon. A small gold crown shaped like a crescent moon with dangling gold blossoms. A layered robe in pink and white with a cherry-blossom pattern and long swinging sleeves, a wide red sash tied in a big bow at the back, white socks and wooden sandals. Props: a pink-and-gold folding fan from which small pink blossom petals drift; the crescent-moon crown.
+Empress Sakuya of the Moonlit Court, a mischievous, quick-witted fox-spirit empress and trickster of moon gardens and cherry trees, and a rival ruler whose colour is cherry-blossom pink with white. A slim, graceful young woman, three big fluffy white fox tails behind her as her one exaggerated trait, small white fox ears among her hair, slender hands, standing lightly with her feet apart. A soft oval face, large amber eyes with a strong catchlight and a red eye flick at the corners, thin soft eyebrows, a tiny nose, a sly mischievous grin, pale skin with pink blush, long straight black hair with a blunt fringe, tied low with a big white ribbon. A small gold crown shaped like a crescent moon with dangling gold blossoms. A layered robe in pink and white with a cherry-blossom pattern and long swinging sleeves, a wide red sash tied in a big bow at the back, white socks and wooden sandals. Props: a small ball of blue foxfire dancing on her open palm; the crescent-moon crown.
 ```
 
-**9. Emperor Long Wei the Jade Dragon**
+**9. Emperor Long Wei of the Sky Junks**
 
 ```
-Emperor Long Wei the Jade Dragon, a proud, generous emperor of a vast river kingdom, and a rival ruler whose colour is imperial yellow with red. A tall, stately man, enormous wide sleeves embroidered with golden dragons that hang to his knees as his one exaggerated trait, big hands, standing proudly with his arms spread. A broad dignified face, kind dark eyes with a strong catchlight, thick black eyebrows, a broad nose, a proud warm smile under a long thin black moustache that curls down past his chin, warm light skin, black hair in a top-knot. A flat-topped black-and-gold crown with short strings of jade beads hanging at the front and back. A bright imperial-yellow silk robe embroidered with gold dragons and blue waves at the hem, a red jade-studded belt, a red inner collar, black boots. A large round jade pendant. Props: a small friendly jade-green dragon coiling around his arm and shoulder; the bead-fringed crown.
+Emperor Long Wei of the Sky Junks, a proud, generous admiral-emperor whose fleet of junks sails the clouds above a vast river kingdom, and a rival ruler whose colour is imperial yellow with red. A tall, stately man, a tall crown shaped like a fanned, ribbed red-and-gold junk sail as his one exaggerated trait, big hands, standing proudly with his feet apart. A broad dignified face, kind dark eyes with a strong catchlight, thick black eyebrows, a broad nose, a proud warm smile, a short neat black beard along the jaw and no moustache, warm light skin, black hair in a neat top-knot under the crown. The sail crown is framed in gold with red panels and small jade beads at the tips. A long imperial-yellow navigator's coat embroidered with gold swirling clouds, wide red cuffs, a red silk sash with a jade buckle, dark trousers tucked into black boots, a short red cape that flutters like a pennant. Props: a round jade compass held up in one hand whose needle is a tiny living jade-green dragon; the sail crown.
 ```
 
 **10. Khatun Altan Skyrider**
@@ -144,10 +172,10 @@ Khatun Altan Skyrider, a free-spirited horse-archer queen of the endless grass p
 Shah Kaveh the Sunlion, a warm, generous king of gardens, poets and sunlit palaces, and a rival ruler whose colour is turquoise with gold. A big, broad man, a huge black beard in neat tight curls down to his chest as his one exaggerated trait, very big hands with gold rings, standing with his arms open wide. A broad friendly face, warm dark eyes with a strong catchlight, thick black eyebrows, a strong nose, a big welcoming smile, warm medium-brown skin, black hair in curls under the crown. A tall gold crown with stepped battlements and a turquoise sun disc at the front. A long turquoise robe with a gold pattern of vines and garden flowers (no stars), a gold-and-red sash, a short gold-trimmed cape, wide trousers and soft red slippers with curled toes. Gold arm bands with turquoise stones. Props: a friendly winged lion cub with a golden mane and small feathered wings, sitting at his feet or in his arms; the stepped sun crown.
 ```
 
-**12. Sultana Zahra of the Mirage Sands**
+**12. Sultana Zahra of the Star Dunes**
 
 ```
-Sultana Zahra of the Mirage Sands, a brilliant, star-reading queen of desert cities and oases, and a rival ruler whose colour is midnight indigo with gold. A slender, elegant woman, a long star-embroidered indigo cape that floats and curls on the air behind her as her one exaggerated trait, elegant hands, standing upright and poised. A heart-shaped face, large dark-lined amber eyes with a strong catchlight, thick arched black eyebrows, a small nose, a clever confident smile, warm brown skin, long wavy black hair. A delicate gold crown of crescent and star shapes on her hair, a small gold forehead jewel. A fitted midnight-indigo gown with a gold-embroidered bodice, wide flowing trousers under a split skirt, a gold coin belt, gold slippers with curled toes. Gold bangles and drop earrings. Props: a polished brass lamp with a small friendly blue smoke djinn curling out of it; the star crown.
+Sultana Zahra of the Star Dunes, a brilliant, adventurous star-navigator queen who captains sand ships across the desert by the light of the constellations, and a rival ruler whose colour is midnight indigo with gold. A slender, energetic woman, a long star-embroidered indigo cape that floats and curls on the air behind her as her one exaggerated trait, quick, capable hands, standing upright and poised. A heart-shaped face, large amber eyes with a strong catchlight, thick arched black eyebrows, a small nose, a clever confident smile, warm brown skin, long wavy black hair tied back loosely. A gold crown of crescent and star shapes on her hair. A long midnight-indigo navigator's coat with gold trim and a high collar, a wide gold sash, loose dark trousers tucked into tall brown travelling boots, leather gloves. Props: a brass celestial globe held up in one hand, with small glowing constellations turning inside it; the star crown.
 ```
 
 **13. Grand Master Konrad Ironhelm (villain)**
@@ -162,10 +190,10 @@ Grand Master Konrad Ironhelm, a loud, stubborn iron knight-lord who thinks he sh
 Queen Xochitl Sunfeather, a lively, sunny queen of a city of lakes, flowers and stepped temples, and a rival ruler whose colour is vermilion with jade green. A small, energetic woman, a huge fan-shaped crown of long green, red and gold feathers rising behind her head as her one exaggerated trait, quick slender hands, standing mid-dance step. A round face, large bright dark eyes with a strong catchlight, thick dark eyebrows, a small nose, a wide sunny smile, warm brown skin, glossy black hair in two thick coils at the sides with red ribbon. A gold-and-jade headband at the base of the feather crown with a round sun disc at the front. A vermilion tunic dress with a stepped zigzag border in jade and gold, a short jade-green feather cape on the shoulders, a gold belt, sandals with leather straps up the calves. Large jade ear spools, a jade bead necklace. Props: a small friendly feathered serpent with green feathers and a red crest looping in the air around her; the feather crown.
 ```
 
-**15. Mansa Sundi of the Golden River**
+**15. Mansa Sundi of the Singing River**
 
 ```
-Mansa Sundi of the Golden River, a jolly, fabulously rich king of a river land of gold mines and libraries, and a rival ruler whose colour is rich gold with deep green. A big, tall man, a towering layered headdress of gold cloth and gold plates as his one exaggerated trait, very big hands full of gold rings, standing grandly with his chest out. A broad cheerful face, warm dark eyes with a strong catchlight, thick black eyebrows, a broad nose, a big generous grin, deep brown skin, a short neat black beard. A gold crown band with green gems at the base of the headdress. A long flowing robe of gold cloth with a bold green geometric pattern, a wide green sash, a gold collar of many rows, heavy gold bracelets, soft leather sandals. Props: a tall golden staff topped with a radiant sun shape; a small pouch spilling gold coins; the gold headdress.
+Mansa Sundi of the Singing River, a joyful, wise storyteller king whose river kingdom of libraries and golden fields keeps its history in songs, and a rival ruler whose colour is rich gold with deep green. A big, tall man, an enormous golden lion-mane collar that fans out around his shoulders like sun rays as his one exaggerated trait, big gentle hands, standing grandly with his chest out. A broad cheerful face, warm dark eyes with a strong catchlight, thick black eyebrows, a broad nose, a big joyful grin, deep brown skin, close-cropped black hair and a short neat black beard. A small gold crown band set with green gems. A long flowing robe in gold and deep green with a bold mudcloth-style geometric pattern, a wide green sash, soft leather sandals. Props: a tall kora harp-lute with a round gourd body and glowing golden strings that play by themselves; the lion-mane collar.
 ```
 
 **16. Tsaritsa Vasilisa Frostfire (villain)**
@@ -180,10 +208,10 @@ Tsaritsa Vasilisa Frostfire, a vain, theatrical winter sorceress-queen of snowy 
 Sapa Amaru Condorcrown, a steady, warm-hearted king of high mountain cities and terraced fields, and a rival ruler whose colour is terracotta red with gold. A sturdy, broad-chested man, huge round gold ear disks and a wide gold sun crown as his one exaggerated trait, strong hands, standing firmly with his feet apart. A broad calm face, warm dark eyes with a strong catchlight, straight black eyebrows, a strong nose, a calm warm smile, warm copper-brown skin, black hair cut straight at the shoulders with a fringe. A woven multicoloured headband with a wide gold sun disc crown at the front and a few tall feathers. A knee-length terracotta-red tunic covered in small colourful square patterns in a checkered band, a short woven cape in red and gold, a gold sun pectoral on the chest, sandals. Props: a tall gold-topped staff with a great black-and-white condor perched on top; the gold sun crown.
 ```
 
-**18. Maharaja Rajan of the Lotus Throne**
+**18. Raja Rajan of the Monsoon**
 
 ```
-Maharaja Rajan of the Lotus Throne, a charming, generous young king of jungle palaces and lotus lakes, and a rival ruler whose colour is saffron with peacock blue. A slim, elegant young man, a grand saffron turban with a big jewel and a tall peacock-feather plume as his one exaggerated trait, graceful hands with rings, standing elegantly with one hand on his chest. A handsome oval face, large warm dark eyes with a strong catchlight, thick black eyebrows, a straight nose, a charming grin under a neat black moustache, warm brown skin, black hair under the turban. A gold crown band on the turban with a large peacock-blue gem and a pearl string. A long saffron coat with gold embroidery and a row of small gold buttons, a peacock-blue sash, a long pearl necklace, slim white trousers and gold slippers with curled toes. Props: a small friendly elephant with a tiny lotus-shaped howdah on its back, standing beside him; the jewelled turban.
+Raja Rajan of the Monsoon, a charming, generous young rain-calling king of lotus lakes and green river terraces, and a rival ruler whose colour is saffron with peacock blue. A slim, elegant young man, a tall gold crown shaped like open lotus petals as his one exaggerated trait, graceful hands, standing tall and cheerful. A handsome oval face, large warm dark eyes with a strong catchlight, thick black eyebrows, a straight nose, a charming grin, clean-shaven, warm brown skin, short wavy black hair under the crown. The lotus crown is gold with a large peacock-blue gem at the front. A long saffron coat with gold embroidery and a row of small gold buttons, a peacock-blue sash, slim white trousers and soft brown boots. Props: a small friendly grey-blue rain cloud that floats above his raised hand with soft rain falling from it; the lotus crown.
 ```
 
 **19. Jarl Ragnvald Ironbeard**
@@ -198,10 +226,10 @@ Jarl Ragnvald Ironbeard, a huge, jolly sea-king who sails dragon-headed longship
 King Fergus of the High Glens, a fearless, big-hearted highland warrior-king of misty mountains, lochs and thistle moors, and a rival ruler whose colour is tartan green and blue with silver. A tall, rugged, broad-shouldered man, an enormous two-handed claymore taller than he is as his one exaggerated trait, big strong hands, standing with his feet planted on a rock. A strong rugged face, fierce bright blue eyes with a strong catchlight, thick auburn eyebrows, a straight nose, a bold rallying grin, fair weathered skin, long wild auburn hair past his shoulders with two thin braids at the temples, a short auburn beard. A simple iron circlet with a silver thistle at the front. A great kilt of green-and-blue tartan belted at the waist with its end thrown over one shoulder and pinned with a big round silver brooch, a loose cream linen shirt with rolled sleeves, a leather sporran with silver tassels, thick wool hose and laced leather brogues, swirling blue woad paint on his forearms. A small round wooden shield with silver studs on his back. Props: the huge claymore with a silver basket of knotwork at the hilt; a friendly ghostly white stag spirit at his side, glowing softly; the thistle circlet.
 ```
 
-**21. Queen Margaux of the Mirror Palace**
+**21. Queen Margaux of the Glass Garden**
 
 ```
-Queen Margaux of the Mirror Palace, a glamorous, playful queen of a palace of mirrors, gardens and grand balls, and a rival ruler whose colour is pastel mint with white and gold. A slim, elegant young woman, a towering powdered white pompadour three times the height of her head with a tiny model sailing ship and pink ribbons on top as her one exaggerated trait, dainty gloved hands, standing with her wide skirt spread. A heart-shaped face, large bright eyes with a strong catchlight, thin arched eyebrows, a tiny nose, a bright playful smile, pale skin with rosy cheeks, a tiny beauty mark by her mouth. A small gold crown with pearls and a mint gem tucked into the front of the pompadour. A pastel-mint silk gown with an enormously wide skirt over side hoops, layered white lace ruffles at the elbows and neckline, rows of pink silk bows down the bodice, gold embroidered flowers on the skirt, small gold-heeled slippers. A pearl choker. Props: an enchanted gold hand mirror whose glass shines with a soft glow; a little pink frosted cake on a gold plate; the pompadour.
+Queen Margaux of the Glass Garden, a glamorous, playful enchantress queen of a palace of mirrors and a garden of glass roses, and a rival ruler whose colour is pastel mint with white and gold. A slim, elegant young woman, a towering curled rose-gold hairdo woven with living pink roses as her one exaggerated trait, dainty gloved hands, standing with her wide skirt spread. A heart-shaped face, large bright eyes with a strong catchlight, thin arched eyebrows, a tiny nose, a bright playful smile, fair skin with rosy cheeks. A small gold crown with pearls set into the front of the hairdo. A pastel-mint silk gown with an enormously wide skirt, white ruffles at the elbows and neckline, gold roses embroidered on the skirt, small gold slippers. Props: an enchanted gold hand mirror whose glass glows softly; a few tiny glass butterflies fluttering from her open hand; the rose hairdo.
 ```
 
 **22. King Rodrigo the Navigator**

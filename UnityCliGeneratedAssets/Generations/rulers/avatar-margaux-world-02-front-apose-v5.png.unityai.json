@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29a90-c341-73f9-b9ef-591aef38fb27",
+  "assetId": "01a29a91-9b85-7979-8f74-79731050a841",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (same face, hair, crown, clothes, colours, drawing style and dot face) with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Only the proportions change: keep the first character's own design. Her curled rose-gold hair stays low and compact around her head so the head itself can be just as big. Her wide mint gown is a short round bell skirt like a chibi toy, so the whole figure from chin to slippers is no taller than the second character's body and her slippers stand on the same line as its feet. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (same face, hair, crown, clothes, colours, drawing style and dot face) with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Only the proportions change: keep the first character's own design. Her curled rose-gold hair stays low and compact around her head so the head itself can be just as big. Her wide mint gown is a short round bell skirt like a chibi toy, so the whole figure from chin to slippers is no taller than the second character's body and her slippers stand on the same line as its feet. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29a90-bda7-7c93-8919-d8340a8e76d6",
+      "01a29a90-c066-7ae6-a582-f8d91a840a1b"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-margaux-world-02-front-apose-v4-sized.png",
+      "assetId": "01a29a90-bda7-7c93-8919-d8340a8e76d6"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-irenya-world-02-front-apose-v1-sized.png",
+      "assetId": "01a29a90-c066-7ae6-a582-f8d91a840a1b"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29a90-c341-73f9-b9ef-591aef38fb27",
+    "format": "png",
+    "sha256": "d352b3f07845e01eecf99b4937031be924930eed33a94102af5446fc28cd19ed"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T21:46:12.8351933+00:00"
+}

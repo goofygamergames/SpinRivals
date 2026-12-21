@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29a8e-b67e-7833-ab1c-4301641bf999",
+  "assetId": "01a29a8f-7b5d-720b-ac7a-8901885e2f04",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (same face, hair, crown, clothes, colours, drawing style and dot face) with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Only the proportions change: keep the first character's own design. His lion-mane collar sits low around his shoulders. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (same face, hair, crown, clothes, colours, drawing style and dot face) with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Only the proportions change: keep the first character's own design. His lion-mane collar sits low around his shoulders. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29a8e-b1ea-776c-9c91-7328aa0cb06a",
+      "01a29a8e-b4b6-7adb-abcb-d6a59745045c"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-sundi-world-02-front-apose-v2-take2-sized.png",
+      "assetId": "01a29a8e-b1ea-776c-9c91-7328aa0cb06a"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-kaveh-world-02-front-apose-v1-sized.png",
+      "assetId": "01a29a8e-b4b6-7adb-abcb-d6a59745045c"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29a8e-b67e-7833-ab1c-4301641bf999",
+    "format": "png",
+    "sha256": "17e02e101880e9b4e89fdae5b3a9ad673a7d1353fcfb39ac22d2e11ba665cb92"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T21:43:52.3188822+00:00"
+}
