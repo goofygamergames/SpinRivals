@@ -101,6 +101,13 @@ if FRONT:
                         "The second attached image is this character's own approved world design, drawn from a slight three-quarter angle: "
                         "keep exactly the same character, face, hair, colours, crown, costume, props, drawing style and proportions, only "
                         "turn the whole figure to face straight front."))
+# FRONT v2 (Morwen, blocked four times with v1): no body-part wording ("hips", "torso"); she is described by clothes and props
+if FRONT and os.environ.get("VER") == "v2":
+    HEAD_V4 = (HEAD_V4.replace("head, shoulders, hips and feet square to the camera, not turned to either side", "the whole figure turned to face the viewer")
+                      .replace("the torso over the template's torso", "the cloak and dress over the template's middle shape")
+                      .replace("Keep the head and torso that size", "Keep the head that size"))
+    FIT["morwen"] = ("She is a grown-up queen drawn as a cute toy figure, wearing her long hooded green cloak closed over a long "
+                     "checked dress down to her boots, the tall bow held upright at her side, the other hand waving.")
 if GUIDE_FIRST:
     HEAD = HEAD_V4 if REWORD else HEAD_GUIDE
     FACE = FACE.replace("second and third attached", "third and fourth attached")

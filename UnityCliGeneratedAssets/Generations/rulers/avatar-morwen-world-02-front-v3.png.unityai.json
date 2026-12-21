@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29a3c-4668-7d99-b227-60e9a03ffab6",
+  "assetId": "01a29a3d-4f63-7b3d-b010-26d27976a149",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image, a cute chibi queen figure for a mobile game, exactly as she is (same face, hair, circlet, green hooded cloak, checked dress, boots, bow, colours and drawing style), but turned to face the viewer straight on instead of at a slight angle. She stands holding her tall wooden bow upright at her side and gives a friendly wave with the other hand, with a small calm smile. Match the drawing style, line weight, shading and dot face of the second and third attached images. Same size and framing as the first attached image: the big round head near the top, the boots near the bottom edge with a small margin. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image, a cute chibi queen figure for a mobile game, exactly as she is (same face, hair, circlet, green hooded cloak, checked dress, boots, bow, colours and drawing style), but turned to face the viewer straight on instead of at a slight angle. She stands holding her tall wooden bow upright at her side and gives a friendly wave with the other hand, with a small calm smile. Match the drawing style, line weight, shading and dot face of the second and third attached images. Same size and framing as the first attached image: the big round head near the top, the boots near the bottom edge with a small margin. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29a3c-3f62-798d-9a3e-16a9ab4c471c",
+      "01a29a3c-427f-7dba-8dd1-0587c33f77ad",
+      "01a29a3c-441e-7c60-ba00-ab9ec448f0a5"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-morwen-world-01-concept-v4-take3-sized.png",
+      "assetId": "01a29a3c-3f62-798d-9a3e-16a9ab4c471c"
+    },
+    {
+      "param": "reference_images",
+      "file": "style-anchor-2d-world-queen.png",
+      "assetId": "01a29a3c-427f-7dba-8dd1-0587c33f77ad"
+    },
+    {
+      "param": "reference_images",
+      "file": "style-anchor-2d-world-king.png",
+      "assetId": "01a29a3c-441e-7c60-ba00-ab9ec448f0a5"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29a3c-4668-7d99-b227-60e9a03ffab6",
+    "format": "png",
+    "sha256": "76d67b07cea42ff87ad8246ac0867cc16bdbcc36de818c95afbf32ea6fa219f1"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T20:14:07.7507047+00:00"
+}

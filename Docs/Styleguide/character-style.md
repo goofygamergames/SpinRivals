@@ -999,7 +999,7 @@ writes `avatar-<key>-world-02-front-v1.txt`: the layout template first, then **t
 battle concept, so a world-only change such as Altan's crown carries over), then the two world anchors. The prompt keeps
 the world concept's character, look and pose and only turns the figure square to the camera, at eye level. Normalise
 with `normalize_world.py` as for the concepts. First run: 19 of 19 on the standard first time (Rajan's short body carries
-over from his world concept); Morwen's was blocked four times.
+over from his world concept); Morwen's was blocked four times with v1 and three more with v2 (no body-part wording); a **short plain prompt without the layout template** (her world concept plus the two anchors, "redraw her exactly as she is, turned to face the viewer") passed first time and landed on the standard after normalising. If a ruler keeps getting blocked, try that short form (`avatar-morwen-world-02-front-v3.txt`).
 
 #### Avatar prompt 2: 2D turnaround, as three separate views (2a front, 2b side, 2c back)
 
