@@ -14,4 +14,4 @@ order: 70
   - **Battle version:** a taller, fully detailed figure (about six heads tall, slim like an anime figure) for matches: opponents, reactions, victory and defeat screens, and the HUD portrait.
   - Side by side they must read as the same person: same face, hair, colours, crown, costume shapes and signature prop. The battle version is designed first; the world version is made from it.
   - The art rules for both are in the style guide (*Characters → Avatars → Two versions*).
-- Players pick their ruler from a roster of twenty-four (12 queens, 12 kings, two of them theatrical villains): Queen Elara and King Tarn plus twenty-two rulers from historical civilizations (and two fantasy pirate and Greek queens) mixed with fantasy. Each one's look, colour, faction lean and personality: [Ruler Avatars](ruler-avatars.md).
+- Players pick their ruler from a roster of twenty-six (12 queens, 14 kings, two of them theatrical villains): Queen Elara and King Tarn plus twenty-four rulers from historical civilizations (and four fantasy pirate and Greek rulers) mixed with fantasy. Each one's look, colour, faction lean and personality: [Ruler Avatars](ruler-avatars.md).

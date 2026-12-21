@@ -1,17 +1,18 @@
 {
- "skull_top": 330,
- "chin": 1097,
- "head_width": 708,
- "eye_line": 800,
- "eye_gap": 330,
+ "skull_top": 238,
+ "eye_line": 763,
+ "eye_gap": 369,
  "crotch": 1665,
- "feet": 1885,
+ "feet": 1884,
  "hand_left": [
   470,
-  1480
+  1481
  ],
  "hand_right": [
   1587,
   1478
- ]
+ ],
+ "version": 2,
+ "head_scale_vs_v1": 1.12,
+ "chin": 1108
 }

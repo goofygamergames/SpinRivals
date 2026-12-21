@@ -14,7 +14,7 @@ status: draft
 > on). The ten-ruler roster of version 1 is kept on the branch `archive/rulers-roster-v1`.
 > The data behind this page is `Tools/Rulers/roster.py`; edit it there first and keep this page in step.
 
-Twenty-four rulers players pick from: 12 queens and 12 kings. Two are fantasy-only (Isolde, pirates; Kallista, Greeks), added 2026-12-21. Elara and Tarn are the two originals; each of
+Twenty-six rulers players pick from: 12 queens and 14 kings. Four are fantasy-only, all white, added 2026-12-21: pirates (Isolde, Corvin) and Greeks (Kallista, Theron). Elara and Tarn are the two originals; each of
 the other twenty comes from one historical civilization with **one fantasy element** (a creature, a magic
 prop or a spirit trait). Every ruler has **two versions**, the same character at two sizes: a taller
 **battle version** for matches and a small chibi **world version** for the open world (see
@@ -95,6 +95,8 @@ cultures' own art and myth, no caricature). Changed in a second pass (Jelmer: "c
 | 22 | King Rodrigo the Navigator | Iberians | Navigator king of the sunlit coast | Wine red with brass | Crown | An enormous wide-brimmed hat with a sweeping white plume | A brass astrolabe that projects a glowing star map | Twirls his moustache, points at the horizon |
 | 23 | Captain-Queen Isolde Saltgale | Pirates (fantasy) | Storm-captain queen of the lantern fleet | Sea green with coral | Wild | An enormous sea-green captain's coat with huge turned-back gold cuffs | A small friendly kraken that rides on her shoulder | Snaps open her spyglass, her kraken waves a tentacle, a bold laugh |
 | 24 | Queen Kallista of the Hundred Isles | Greeks (fantasy) | Inventor queen of the bronze isles | Aegean sky blue with bronze | Crown | An enormous golden laurel crown with long golden leaves | A small friendly winged bronze horse automaton | Taps a scroll of plans, her bronze horse whirs and flies a loop, a clever smile |
+| 25 | Captain-King Corvin Blackwake | Pirates (fantasy) | Ghost-light pirate king of the drowned reefs | Deep navy with brass | Wild | An enormous ship's anchor he carries over his shoulder like a staff | A brass lantern holding a friendly ghost-light | Swings his anchor onto his shoulder, his ghost-light bobs and giggles, a hearty laugh |
+| 26 | King Theron of the Marble City | Greeks (fantasy) | Griffin-rider king of the marble city | Olive green with bronze | Crown | An enormous crested bronze helmet worn pushed back like a crown, with a tall red horsehair crest | A small friendly griffin | Raises his round shield, his griffin cub screeches happily, a proud laugh |
 | 18 | Raja Rajan of the Monsoon | Indians | Rain-calling king of the lotus lakes | Saffron with peacock blue | Wild | A tall gold crown of open lotus petals | A small friendly rain cloud that follows his hand | Raises his hand, his little cloud rumbles and rains, he laughs |
 
 ### Open decision: colour
@@ -250,4 +252,17 @@ Captain-Queen Isolde Saltgale, a bold, laughing storm-captain queen whose lanter
 ```
 Queen Kallista of the Hundred Isles, a clever, curious inventor queen of white island cities, olive groves and bronze workshops, and a rival ruler whose colour is Aegean sky blue with bronze. A tall, graceful young woman, an enormous golden laurel crown with long golden leaves fanning around her head as her one exaggerated trait, deft inventor's hands, standing straight and calm. An oval face, large warm hazel eyes with a strong catchlight, straight light-brown eyebrows, a straight nose, a clever, curious smile, fair skin with a little blush, long golden-brown hair in soft waves with one thin braid around her head. A long sky-blue gown draped and pinned at both shoulders with round bronze brooches, a wide bronze belt with a key pattern, a short white cape, bronze sandals laced up the ankle, a bronze arm band. Props: a small friendly winged horse made of polished bronze with gears showing at its joints, flying beside her; a rolled scroll of plans in her hand; the laurel crown.
 ```
+
+**25. Captain-King Corvin Blackwake**
+
+```
+Captain-King Corvin Blackwake, a big-hearted, swaggering pirate king whose ships find their way past drowned reefs by the glow of friendly ghost-lights, and a rival ruler whose colour is deep navy with brass. A broad, strong man, an enormous iron ship's anchor carried over one shoulder like a staff as his one exaggerated trait, big rough hands, standing with his feet apart and his chest out. A square, friendly face, bright blue eyes with a strong catchlight, thick sandy-blond eyebrows, a broad nose, a big hearty grin, fair weathered skin with a little sunburn on the nose, a short sandy-blond beard and long sandy-blond hair tied back in a low ponytail. A navy bicorne hat worn side to side with a brass crown band and a small white feather. A long navy coat with brass buttons and brass-trimmed cuffs, a white shirt with a loose open collar, a wide brass-studded belt with a big buckle, a red-and-navy striped sash, grey breeches and tall black boots. A brass ring in one ear. Props: the huge iron anchor over his shoulder; a brass lantern in his other hand holding a small, round, friendly pale-green ghost-light with tiny dot eyes; the crowned bicorne.
+```
+
+**26. King Theron of the Marble City**
+
+```
+King Theron of the Marble City, a brave, proud and good-humoured griffin-rider king of a white marble city on the sea, and a rival ruler whose colour is olive green with bronze. A tall, athletic man, an enormous crested bronze helmet worn pushed back on top of his head like a crown, with a tall curved red horsehair crest, as his one exaggerated trait, strong hands, standing straight and proud. A strong, friendly face, warm brown eyes with a strong catchlight, thick dark-brown eyebrows, a straight nose, a proud confident smile, fair, pale skin with rosy cheeks, short curly dark-brown hair and a short curly dark-brown beard. A thin gold laurel band around the rim of the pushed-back helmet. A short olive-green tunic belted at the waist with a bronze belt, a bronze chest plate with a simple sun pattern, a short olive-green cape pinned at one shoulder with a round bronze brooch, bronze shin guards and leather sandals laced up the calf. Props: a round bronze shield with a winged griffin emblem; a small friendly griffin cub with a golden eagle head and a lion body perched on his shoulder; the crested helmet.
+```
+
 
