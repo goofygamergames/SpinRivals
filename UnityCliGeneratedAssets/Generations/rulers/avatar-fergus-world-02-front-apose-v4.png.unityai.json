@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29aa7-929b-7b4e-bc60-a272572e7d29",
+  "assetId": "01a29aa8-a433-73e9-8adf-3f7420ec5726",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (same face, hair, beard, crown, clothes, colours, drawing style and dot face) with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Only the proportions change: keep the first character's own design, with no paint on his arms. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (same face, hair, beard, crown, clothes, colours, drawing style and dot face) with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Only the proportions change: keep the first character's own design, with no paint on his arms. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29aa7-8de6-74cb-9fad-33d8dc0d5903",
+      "01a29aa7-90da-7fc6-b14a-62f503e35b90"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-fergus-world-02-front-apose-v2-take2-sized.png",
+      "assetId": "01a29aa7-8de6-74cb-9fad-33d8dc0d5903"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-fergus-world-02-front-apose-v1-sized.png",
+      "assetId": "01a29aa7-90da-7fc6-b14a-62f503e35b90"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29aa7-929b-7b4e-bc60-a272572e7d29",
+    "format": "png",
+    "sha256": "1054e21417b7703fd4c9150f7d3029f9516bedd8225334ee81da41da6bf2beb7"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T22:11:21.4287590+00:00"
+}

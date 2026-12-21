@@ -44,7 +44,7 @@ KEY = ("Key points to get right: exactly one character; a chibi about two heads 
        "chibi images (solid black dot eyes with one white shine, thick dash brows, a small line mouth{lashes}); no texture and no small "
        "ornaments; instantly recognisable as the first attached battle design: {details}; {expr}; plain flat #CECECE grey background edge to edge.")
 V_BATTLE = {k: ("v3" if k == "kaveh" else "v4" if k == "zahra" else "v2") for k in ROSTER}
-for _k in ("sakuya", "longwei", "zahra", "sundi", "rajan", "margaux"): V_BATTLE[_k] = "v5"   # stereotype redesign, 2026-12-21
+for _k in ("sakuya", "longwei", "zahra", "sundi", "rajan", "margaux", "fergus", "sigrun", "ragnvald", "vasilisa"): V_BATTLE[_k] = "v5"   # stereotype redesign, 2026-12-21
 
 # world-only fixes: Morwen's glowing arrow was blocked three times on the output (2026-12-21)
 # Altan: in five takes her face stayed small inside the tall fur hat, so the world version wears a crown (Jelmer, 2026-12-21)

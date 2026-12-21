@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29a9d-048a-7e8b-b18e-4c4f4888926d",
+  "assetId": "01a29a9d-bc7f-7550-892b-3cd1945d696c",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (the same face, wild black hair, short beard, bone-and-gold crown, grey wolf-pelt cloak, brown leather clothes, colours, drawing style and dot face), but with plain deep brown cheeks and no face paint at all, with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty, no spear, a calm friendly smile. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (the same face, wild black hair, short beard, bone-and-gold crown, grey wolf-pelt cloak, brown leather clothes, colours, drawing style and dot face), but with plain deep brown cheeks and no face paint at all, with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty, no spear, a calm friendly smile. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29a9c-ffae-7e8f-91a7-eaa2d08dabea",
+      "01a29a9d-02b3-7cac-b86c-777af259e853"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "style-anchor-2d-world-king.png",
+      "assetId": "01a29a9c-ffae-7e8f-91a7-eaa2d08dabea"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-kaveh-world-02-front-apose-v1-sized.png",
+      "assetId": "01a29a9d-02b3-7cac-b86c-777af259e853"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29a9d-048a-7e8b-b18e-4c4f4888926d",
+    "format": "png",
+    "sha256": "ee762e0dd1a37bf1affb7180f47799c13424655e3d80d6739eee924237a3d934"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T21:59:26.7204571+00:00"
+}

@@ -9,7 +9,7 @@ status: draft
 
 *Reference for [Rulers](rulers.md). Version 2, 2026-12-21: the civilization roster.*
 
-> **Status:** draft. Jelmer, 2026-12-21: keep Queen Elara and Chief Tarn, and build the other rulers around
+> **Status:** draft. Jelmer, 2026-12-21: keep Queen Elara and Tarn (now King Tarn), and build the other rulers around
 > them from different civilizations mixed with fantasy (Britons, Byzantines, Franks, Vikings, Koreans and so
 > on). The ten-ruler roster of version 1 is kept on the branch `archive/rulers-roster-v1`.
 > The data behind this page is `Tools/Rulers/roster.py`; edit it there first and keep this page in step.
@@ -34,7 +34,7 @@ versions' prompts in the style guide (it gives no height: the version sets it).
 
 ### Villains
 
-Three rulers (Elara, Konrad, Vasilisa) are the world's bad guys, the rivals players love to beat. Their
+Two rulers (Elara and Konrad) are the world's bad guys, the rivals players love to beat. Their
 villainy is **theatrical, never dark**: it comes from sly, confident expressions (a raised eyebrow, a
 knowing grin), posture, spikier silhouettes and darker accent colours, while the rendering stays warm,
 bright and chunky like every other ruler. No gore, skulls, damage, grime or horror. Their default faces stay
@@ -59,22 +59,21 @@ no dwarves, elves or other folk, which would break the chibi ruler style.
 | Sakuya (Japanese) | Hiding a giggle behind a fan with one foot raised is the coy, demure "geisha" trope | Trickster fox-spirit empress playing with blue foxfire, a sly grin |
 
 Checked and kept: Morwen, Irenya, Aldebert, Hyeon, Altan, Kaveh, Konrad, Xochitl, Amaru, Rodrigo (rooted in their
-cultures' own art and myth, no caricature). Kept with a note, for Jelmer to decide:
+cultures' own art and myth, no caricature). Changed in a second pass (Jelmer: "change all four"):
 
-- **Fergus:** kilt, claymore and blue woad are the "Braveheart" look that was asked for; woad is not really Scottish (it is
-  Pictish/Celtic) and could go.
-- **Sigrun and Ragnvald:** horned and winged helmets are a 19th-century myth, accepted here as fantasy.
-- **Vasilisa:** in Slavic folklore Vasilisa is a heroine, and a cold Slavic villain echoes the "cold evil Russian" trope;
-  a different villain civilization or a different name would avoid it.
-- **Tarn:** face-paint stripes, feathers on the spear and "Chief" lean toward a generic "tribal" look; he is the base
-  design, so unchanged.
+| Ruler | Problem | Change |
+|---|---|---|
+| Fergus (Scots) | Blue woad paint is Pictish, not Scottish, a film cliché | Silver thistle-knot bands on his forearms; the kilt and claymore stay (asked for) |
+| Sigrun and Ragnvald (Vikings) | Winged and horned helmets are a 19th-century stage myth | No helmets: Sigrun a silver circlet with a storm-blue gem and lightning-blue beads; Ragnvald a bronze crown shaped like a longship's dragon prow |
+| Vasilisa (Slavs) | In Slavic folklore Vasilisa is the wise heroine; a cold Slavic villain echoes the "cold evil Russian" trope | Now a hero: Tsaritsa Vasilisa the Wise, a kind winter queen who keeps a firebird of warm golden flame. The villains are Elara and Konrad |
+| Tarn (original) | Ochre face stripes, feathers on the spear and "Chief" read as a generic "tribal" look | King Tarn Wolfmantle, wolf-king of the deep forest: no face paint, a wolf-head and fang charm on the spear. His Unity model and the shared male face sheet still have the stripes until the 3D stage is redone |
 
 ### Roster
 
 | # | Ruler | Civilization | Archetype | Colour | Faction | Trait | Prop | Personality |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Queen Elara (villain) | (original) Sorceress realm | Scheming sorceress-queen | Purple with black | Crown | Very long straight black hair, silver tiara | Raven-feather fan | Sly smile, taps her fan |
-| 2 | Chief Tarn Wolfmantle | (original) Forest tribes | Wild chieftain-king | Chestnut brown | Wild | Massive shoulders, wolf-pelt cloak | Bone spear | Howls, bares teeth |
+| 2 | King Tarn Wolfmantle | (original) Deep forest | Wolf-king of the deep forest | Chestnut brown | Wild | Massive shoulders, wolf-pelt cloak | Bone spear | Howls, bares teeth |
 | 3 | Queen Morwen of the Misty Isles | Britons | Archer-queen of the misty isles | Moss green with silver | Wild | An enormous longbow taller than she is | The fey longbow and a glowing arrow | Calm, then a sudden bright laugh; twirls an arrow |
 | 4 | Empress Irenya of the Golden Dome | Byzantines | Empress of the golden city | Crimson with gold | Crown | A towering jewelled crown with hanging pearl strings | A floating golden mosaic shield | Gracious nod, then a regal wave; never hurries |
 | 5 | King Aldebert the Paladin | Franks | Paladin knight-king | Royal blue with gold lilies | Crown | An enormous plumed great helm worn pushed up like a crown | A glowing paladin lance | Salutes, laughs heartily, charges forward |
@@ -112,10 +111,10 @@ cultures' own art and myth, no caricature). Kept with a note, for Jelmer to deci
 Queen Elara, a scheming sorceress-queen, a theatrical cartoon villain and a rival ruler whose colour is deep royal purple with black accents. A young, slender, graceful woman, very long glossy straight black hair falling to her waist as her one exaggerated trait, slender graceful hands with neat pointed nails, her legs hidden under her gown, standing upright with her chin lifted proudly. A soft heart-shaped face with a small pointed chin, very large bright blue eyes with long dark lashes, a strong catchlight and soft purple eyeshadow, thin elegantly arched black eyebrows with one raised in amusement, a small neat nose, a sly, self-satisfied closed-mouth smile with rosy pink lips, warm pale peach skin with rosy blush on the cheeks, glossy jet-black hair parted in the middle and falling straight past her shoulders and down her back in big smooth clumps with a few strand lines and a soft shine. A slim silver tiara with pointed arches and a large purple amethyst at the centre, sitting on top of her head. A long black velvet gown with a fitted bodice and long black sleeves, a deep royal-purple cape with a high stiff standing collar falling from her shoulders to the floor, purple trim at the waist and cuffs, a thin silver belt, and pointed black slippers under the hem. A silver pendant with a large oval purple amethyst at her chest, small silver rings with purple gems. Props: a large folding fan of glossy black raven feathers on silver ribs with a purple gem at the pivot; the silver tiara.
 ```
 
-**2. Chief Tarn Wolfmantle**
+**2. King Tarn Wolfmantle**
 
 ```
-Chief Tarn Wolfmantle, a fierce, wild chieftain-king of the forest tribes and a rival ruler whose colour is chestnut brown. A massive, muscular man, enormous shoulders under a huge wolf-pelt cloak as his one exaggerated trait, very big hands, short powerful legs, standing in a low crouch as if ready to spring. A broad face with high cheekbones, large fierce yellow-brown eyes with a strong catchlight, thick black eyebrows, a wide flat nose, a wide fierce grin showing big white teeth, deep brown skin with two bold ochre painted stripes on each cheek, a wild black mane of hair in big spiky clumps falling past his shoulders, a short black beard. A crown-torc of bone and gold with small fang shapes standing up around his head. A huge grey wolf-pelt cloak over his shoulders, the wolf's head pushed back behind his head (never over the face), a chestnut-brown leather jerkin with gold-studded straps, a chestnut sash across the chest, leather arm wraps, a wide belt with a bone buckle, fur-wrapped leggings and leather boots. A gold-and-fang necklace, gold arm rings. Props: a big spear with a bone handle, a broad leaf-shaped bronze head and feathers tied below it; the bone-and-gold torc crown.
+King Tarn Wolfmantle, a fierce, big-hearted wolf-king of the deep forest who runs with a wolf pack and a rival ruler whose colour is chestnut brown. A massive, muscular man, enormous shoulders under a huge wolf-pelt cloak as his one exaggerated trait, very big hands, short powerful legs, standing in a low crouch as if ready to spring. A broad face with high cheekbones, large fierce yellow-brown eyes with a strong catchlight, thick black eyebrows, a wide flat nose, a wide fierce grin showing big white teeth, deep brown skin, a wild black mane of hair in big spiky clumps falling past his shoulders, a short black beard. A crown-torc of bone and gold with small fang shapes standing up around his head. A huge grey wolf-pelt cloak over his shoulders, the wolf's head pushed back behind his head (never over the face), a chestnut-brown leather jerkin with gold-studded straps, a chestnut sash across the chest, leather arm wraps, a wide belt with a bone buckle, fur-wrapped leggings and leather boots. A gold-and-fang necklace, gold arm rings. Props: a big spear with a bone handle, a broad leaf-shaped bronze head and a carved wolf-head charm with a wolf fang tied below it; the bone-and-gold torc crown.
 ```
 
 **3. Queen Morwen of the Misty Isles**
@@ -139,7 +138,7 @@ King Aldebert the Paladin, a brave, good-hearted knight-king, and a rival ruler 
 **6. Jarl Sigrun Stormbraid**
 
 ```
-Jarl Sigrun Stormbraid, a bold, cheerful sea-raider queen who sails with the storm, and a rival ruler whose colour is storm grey with red. A tall, strong young woman, a huge round wooden shield painted with a swirling storm as her one exaggerated trait, big strong hands, standing with her feet apart as if on a rolling deck. A strong square-jawed face, bright ice-blue eyes with a strong catchlight, straight pale eyebrows, a straight nose with freckles and a little blush, a wide fearless grin, fair skin with freckles, a mane of white-blonde hair with many thin braids and one thick braid bound with a red cord. A plain iron helmet-crown with a short nose guard pushed up and two small curled metal wings at the sides. A grey wool tunic with a red woven border, a dark grey fur collar, a chain-mail shirt under it, a wide leather belt with a round bronze buckle, grey trousers wrapped with red leg bindings, fur-topped boots. Silver arm rings. Props: a bearded axe with glowing blue runes on the blade and small sparks of lightning; the round storm shield.
+Jarl Sigrun Stormbraid, a bold, cheerful sea-raider queen who sails with the storm, and a rival ruler whose colour is storm grey with red. A tall, strong young woman, a huge round wooden shield painted with a swirling storm as her one exaggerated trait, big strong hands, standing with her feet apart as if on a rolling deck. A strong square-jawed face, bright ice-blue eyes with a strong catchlight, straight pale eyebrows, a straight nose with freckles and a little blush, a wide fearless grin, fair skin with freckles, a mane of white-blonde hair with many thin braids and one thick braid bound with a red cord. No helmet: a silver circlet set with a round storm-blue gem on her brow, and small lightning-blue beads woven into her braids. A grey wool tunic with a red woven border, a dark grey fur collar, a chain-mail shirt under it, a wide leather belt with a round bronze buckle, grey trousers wrapped with red leg bindings, fur-topped boots. Silver arm rings. Props: a bearded axe with glowing blue runes on the blade and small sparks of lightning; the round storm shield.
 ```
 
 **7. King Hyeon of the Turtle Fleet**
@@ -199,7 +198,7 @@ Mansa Sundi of the Singing River, a joyful, wise storyteller king whose river ki
 **16. Tsaritsa Vasilisa Frostfire (villain)**
 
 ```
-Tsaritsa Vasilisa Frostfire, a vain, theatrical winter sorceress-queen of snowy forests and onion-domed palaces, a theatrical cartoon villain and a rival ruler whose colour is frost white with ice blue. A tall, graceful woman, a huge halo-shaped headdress jewelled with pearls and blue gems as her one exaggerated trait, long elegant hands, standing tall with her chin up. A heart-shaped face, large pale-blue eyes with long lashes, a strong catchlight and silvery eyeshadow, thin arched silver-blond eyebrows with one raised, a small nose, a sly, amused closed smile with pale pink lips, pale skin with rosy cheeks, a very long silver-blond braid over her shoulder. The tall halo-shaped headdress, white with pearl strings and ice-blue gems. A long white brocade gown with ice-blue folk-pattern embroidery of snowflakes and flowers, a short white fur cape, long hanging sleeves, small white boots. Pearl drop earrings. Props: a small firebird made of cold blue flame perched on her hand; the halo headdress.
+Tsaritsa Vasilisa the Wise, a wise, kind winter queen of snowy birch forests and painted wooden palaces, who keeps the firebird and its warmth through the long winter, and a rival ruler whose colour is frost white with ice blue. A tall, graceful woman, a huge halo-shaped headdress jewelled with pearls and blue gems as her one exaggerated trait, long elegant hands, standing tall and graceful. A heart-shaped face, large pale-blue eyes with long lashes and a strong catchlight, thin arched silver-blond eyebrows, a small nose, a wise, warm, gentle smile with pale pink lips, pale skin with rosy cheeks, a very long silver-blond braid over her shoulder. The tall halo-shaped headdress, white with pearl strings and ice-blue gems. A long white brocade gown with ice-blue folk-pattern embroidery of snowflakes and flowers, a short white fur cape, long hanging sleeves, small white boots. Props: a small firebird of warm golden-red flame perched on her raised hand; the halo headdress.
 ```
 
 **17. Sapa Amaru Condorcrown**
@@ -217,13 +216,13 @@ Raja Rajan of the Monsoon, a charming, generous young rain-calling king of lotus
 **19. Jarl Ragnvald Ironbeard**
 
 ```
-Jarl Ragnvald Ironbeard, a huge, jolly sea-king who sails dragon-headed longships through icy fjords, and a rival ruler whose colour is bronze with ice blue. A huge, barrel-chested man, an enormous braided red beard so long it is tucked into his belt as his one exaggerated trait, very big hands, short thick legs, standing with his feet wide as if on a rolling deck. A broad ruddy face, small twinkling blue eyes with a strong catchlight, bushy red eyebrows, a big round nose with a little blush, a huge hearty grin, fair ruddy skin, long red hair with a few thin braids. A bronze helmet-crown with a short nose guard pushed up, two curved white tusks at the sides and small ice-blue runes on its band. A thick brown bear-fur cloak over his shoulders, a bronze scale shirt over a long ice-blue wool tunic with a bronze knotwork border, a wide leather belt with a big round bronze buckle, brown trousers wrapped with leather bindings, fur boots. Bronze arm rings. Props: a big ship's oar whose blade is carved like a dragon's head; two friendly black ravens perched on his shoulders; the tusked helmet-crown.
+Jarl Ragnvald Ironbeard, a huge, jolly sea-king who sails dragon-headed longships through icy fjords, and a rival ruler whose colour is bronze with ice blue. A huge, barrel-chested man, an enormous braided red beard so long it is tucked into his belt as his one exaggerated trait, very big hands, short thick legs, standing with his feet wide as if on a rolling deck. A broad ruddy face, small twinkling blue eyes with a strong catchlight, bushy red eyebrows, a big round nose with a little blush, a huge hearty grin, fair ruddy skin, long red hair with a few thin braids. No helmet: a bronze crown shaped like a longship's dragon prow curling up over his brow, with small ice-blue runes on its band. A thick brown bear-fur cloak over his shoulders, a bronze scale shirt over a long ice-blue wool tunic with a bronze knotwork border, a wide leather belt with a big round bronze buckle, brown trousers wrapped with leather bindings, fur boots. Bronze arm rings. Props: a big ship's oar whose blade is carved like a dragon's head; two friendly black ravens perched on his shoulders; the dragon-prow crown.
 ```
 
 **20. King Fergus of the High Glens**
 
 ```
-King Fergus of the High Glens, a fearless, big-hearted highland warrior-king of misty mountains, lochs and thistle moors, and a rival ruler whose colour is tartan green and blue with silver. A tall, rugged, broad-shouldered man, an enormous two-handed claymore taller than he is as his one exaggerated trait, big strong hands, standing with his feet planted on a rock. A strong rugged face, fierce bright blue eyes with a strong catchlight, thick auburn eyebrows, a straight nose, a bold rallying grin, fair weathered skin, long wild auburn hair past his shoulders with two thin braids at the temples, a short auburn beard. A simple iron circlet with a silver thistle at the front. A great kilt of green-and-blue tartan belted at the waist with its end thrown over one shoulder and pinned with a big round silver brooch, a loose cream linen shirt with rolled sleeves, a leather sporran with silver tassels, thick wool hose and laced leather brogues, swirling blue woad paint on his forearms. A small round wooden shield with silver studs on his back. Props: the huge claymore with a silver basket of knotwork at the hilt; a friendly ghostly white stag spirit at his side, glowing softly; the thistle circlet.
+King Fergus of the High Glens, a fearless, big-hearted highland warrior-king of misty mountains, lochs and thistle moors, and a rival ruler whose colour is tartan green and blue with silver. A tall, rugged, broad-shouldered man, an enormous two-handed claymore taller than he is as his one exaggerated trait, big strong hands, standing with his feet planted on a rock. A strong rugged face, fierce bright blue eyes with a strong catchlight, thick auburn eyebrows, a straight nose, a bold rallying grin, fair weathered skin, long wild auburn hair past his shoulders with two thin braids at the temples, a short auburn beard. A simple iron circlet with a silver thistle at the front. A great kilt of green-and-blue tartan belted at the waist with its end thrown over one shoulder and pinned with a big round silver brooch, a loose cream linen shirt with rolled sleeves, a leather sporran with silver tassels, thick wool hose and laced leather brogues, silver thistle-knot bands on his forearms. A small round wooden shield with silver studs on his back. Props: the huge claymore with a silver basket of knotwork at the hilt; a friendly ghostly white stag spirit at his side, glowing softly; the thistle circlet.
 ```
 
 **21. Queen Margaux of the Glass Garden**

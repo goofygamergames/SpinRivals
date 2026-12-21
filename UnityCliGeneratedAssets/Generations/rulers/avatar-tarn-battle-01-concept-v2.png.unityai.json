@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29a97-5c6e-7557-8dd6-e1dd67eac082",
+  "assetId": "01a29a97-f185-70d4-986d-f0ccdc887d12",
+  "approval": "yes",
+  "prompt": "Edit the attached character illustration, keeping everything else exactly the same: the same character, pose, framing, drawing style, colours, dot face, hair, crown, wolf-pelt cloak and clothes. Only these changes: remove the ochre painted stripes from his cheeks completely, so his cheeks are plain deep brown skin like the rest of his face; and on his spear, replace the feathers tied below the bronze head with a small carved wooden wolf-head charm and a single white wolf fang hanging on a leather cord. Keep the plain flat #CECECE grey background.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Edit the attached character illustration, keeping everything else exactly the same: the same character, pose, framing, drawing style, colours, dot face, hair, crown, wolf-pelt cloak and clothes. Only these changes: remove the ochre painted stripes from his cheeks completely, so his cheeks are plain deep brown skin like the rest of his face; and on his spear, replace the feathers tied below the bronze head with a small carved wooden wolf-head charm and a single white wolf fang hanging on a leather cord. Keep the plain flat #CECECE grey background.\n",
+    "aspect_ratio": "3:4",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29a97-5903-7b27-a5d9-3f69684c7cf5"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "style-anchor-2d-king.png",
+      "assetId": "01a29a97-5903-7b27-a5d9-3f69684c7cf5"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29a97-5c6e-7557-8dd6-e1dd67eac082",
+    "format": "png",
+    "sha256": "24e93e4635d563459d1084d56d879786e68103502e4c7380255633b7757f193e"
+  },
+  "pointsCost": 12,
+  "createdAt": "2026-12-21T21:53:08.2994590+00:00"
+}

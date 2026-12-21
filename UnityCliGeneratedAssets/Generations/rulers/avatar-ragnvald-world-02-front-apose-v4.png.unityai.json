@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29aa9-e564-70a7-8561-46a6d857e3a9",
+  "assetId": "01a29aaa-e865-7398-9df2-ee2e16fc69df",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (same face, hair, beard, crown, clothes, colours, drawing style and dot face) with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Only the proportions change: keep the first character's own design, with his bronze dragon-prow crown and no helmet. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the character from the first attached image (same face, hair, beard, crown, clothes, colours, drawing style and dot face) with exactly the proportions, size and placement of the character in the second attached image: the same big round head size in the same place, the two dot eyes on the same line, the same short chibi body height, and the feet on the same line near the bottom edge. Only the proportions change: keep the first character's own design, with his bronze dragon-prow crown and no helmet. Standing in the same A-pose as the second image: facing the viewer straight on, standing straight and symmetrical, arms straight and angled down at about 45 degrees, hands open and empty. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image: no other characters, no scene, no ground, no shadow, no text.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29aa9-e0cd-7cd5-b8e5-d0b0e51d5e73",
+      "01a29aa9-e374-7ac3-8913-79260b859639"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-ragnvald-world-02-front-apose-v2-sized.png",
+      "assetId": "01a29aa9-e0cd-7cd5-b8e5-d0b0e51d5e73"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-ragnvald-world-02-front-apose-v1-sized.png",
+      "assetId": "01a29aa9-e374-7ac3-8913-79260b859639"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29aa9-e564-70a7-8561-46a6d857e3a9",
+    "format": "png",
+    "sha256": "430395cf098569a124759fd64338381694cf9f71f207f3cf9278efc0aa65781b"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T22:13:50.5173501+00:00"
+}
