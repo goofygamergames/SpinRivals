@@ -48,13 +48,37 @@ V_BATTLE = {k: ("v3" if k == "kaveh" else "v4" if k == "zahra" else "v2") for k 
 # world-only fixes: Morwen's glowing arrow was blocked three times on the output (2026-12-21)
 OVERRIDE = {"morwen": dict(pose="standing straight and light on her feet, the tall longbow held upright in one hand, the other hand raised in a friendly wave",
                            details="an enormous carved longbow taller than she is; a long copper-blonde plait with silver rings; a moss-green hooded cloak with silver knotwork; a moonstone circlet")}
-GUIDE_FIRST = os.environ.get("GUIDE_FIRST") == "1"
-VERSION = "v3" if GUIDE_FIRST else "v2"
+REWORD = os.environ.get("REWORD") == "1"   # v4: no "mannequin"/"dress" wording (Morwen and Kaveh were blocked with v3)
+GUIDE_FIRST = os.environ.get("GUIDE_FIRST") == "1" or REWORD
+VERSION = "v4" if REWORD else "v3" if GUIDE_FIRST else "v2"
+HEAD_V4 = ("Game character concept art, square 1:1. The first attached image is a layout template: a simple grey placeholder shape "
+        "that marks where the head, the two eyes, the torso and the feet go. Draw the ruler character from the second attached design "
+        "in exactly that layout: the character's round head the same size and in the same place as the template's round head, the two "
+        "dot eyes exactly on the template's two black dots, the torso over the template's torso and the feet on the template's feet. "
+        "Keep the head and torso that size even when a hat, crown or prop makes the figure taller or wider. Nothing of the grey template "
+        "remains visible in the result. One single small chibi figure for the open world of a mobile game, full length, seen from the "
+        "front and slightly above, turned very slightly to the left. The second attached image only shows who the character is (hair, "
+        "colours, crown, costume and props): do not copy its painting style, its level of detail or its proportions. The third and "
+        "fourth attached images show the look to match, other characters: copy their drawing style, line weight, shading and dot face "
+        "exactly, not their characters, colours or costumes. Plain flat solid grey background in exactly one colour, #CECECE (RGB 206, "
+        "206, 206), even from edge to edge, with nothing else on it.")
+# per-ruler fixes for v4 (flagged in v3, 2026-12-21): tall headwear shrank the head or was cut off; Altan's body came out too tall
+FIT = {"vasilisa": "Her tall kokoshnik headdress is kept low and compact, no taller than half her head, so it fits inside the image with a margin above.",
+       "xochitl": "Her feather headdress is kept low and compact, the feathers fanning out sideways rather than up, no taller than half her head, so it fits inside the image with a margin above.",
+       "aldebert": "The pushed-up helmet and its plume are kept low and compact, the plume curling back rather than straight up, so they fit inside the image with a margin above; his legs are short but reach the template's feet.",
+       "altan": "Her fur hat is kept low and compact; her coat and legs are short and stubby so the whole body from chin to boots is no taller than her head, exactly the template's torso and feet.",
+       "kaveh": "",
+       # v4 round 2: Morwen's output kept getting blocked; say plainly she is a grown-up, fully clothed toy-like figure
+       "morwen": "She is a grown-up queen drawn as a cute toy figure, fully clothed in her long hooded cloak and long dress, the bow simply held upright beside her."}
+FIT["altan"] = ("Her round face is big and wide, filling the whole opening of a small, close-fitting fur hat, the face itself as wide as the "
+                "template's head; her coat and legs are short and stubby so the body from chin to boots is no taller than her head.")
+FIT["aldebert"] = ("His round face is big and wide, the face itself as wide as the template's head, the helmet only a small cap sitting high "
+                   "on top with a short curled plume; his body is short and stubby, chin to boots no taller than his head, the boots on the template's feet.")
 if GUIDE_FIRST:
-    HEAD = HEAD_GUIDE
+    HEAD = HEAD_V4 if REWORD else HEAD_GUIDE
     FACE = FACE.replace("second and third attached", "third and fourth attached")
-    KEY = KEY.replace("the first attached battle design", "the second attached battle design").replace("exactly as the size guide", "exactly the first attached mannequin's head and body")
-    SIZE = SIZE.replace("the fourth attached size guide", "the first attached mannequin").replace("Never draw the grey mannequin of the size guide.", "Never show the mannequin.")
+    KEY = KEY.replace("the first attached battle design", "the second attached battle design").replace("exactly as the size guide", "exactly the first attached template's head and torso" if REWORD else "exactly the first attached mannequin's head and body")
+    SIZE = SIZE.replace("the fourth attached size guide", "the first attached layout template" if REWORD else "the first attached mannequin").replace("Never draw the grey mannequin of the size guide.", "Nothing of the grey template shows." if REWORD else "Never show the mannequin.")
 
 def world_desc(r):
     return (f"{r['title']}, a {r['arch'][0].lower() + r['arch'][1:]} whose colour is {r['colour']}, as a tiny chibi figure. "
@@ -65,7 +89,7 @@ only = sys.argv[1:]
 for k, r in ROSTER.items():
     if only and k not in only: continue
     r = {**r, **OVERRIDE.get(k, {})}
-    text = "\n\n".join([HEAD, style.format(FACE=FACE.format(extra=EXTRA[r["sex"]])), world_desc(r), SIZE, TAIL,
+    text = "\n\n".join([HEAD, style.format(FACE=FACE.format(extra=EXTRA[r["sex"]])), world_desc(r) + ((' ' + FIT.get(k, '')) if REWORD and FIT.get(k) else ''), SIZE, TAIL,
                         KEY.format(lashes=", lash flicks and pink blush" if r["sex"] == "female" else ", no blush",
                                    details=r["details"], expr=r["expr"])]) + "\n"
     base = f"{P}/avatar-{k}-world-01-concept-{VERSION}"

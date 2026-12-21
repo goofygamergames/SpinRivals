@@ -28,7 +28,7 @@ def measure(path, S=512):
     fig = ~bg; ys = np.nonzero(fig.any(1))[0]; top, feet = ys[0], ys[-1]
     dark = (a @ [0.3, 0.59, 0.11]) < 50   # glossy black or very dark brown dot eyes
     # eyes: dark blobs, roughly as tall as wide or taller, not too big, in the upper 65% of the figure
-    cand = [b for b in blobs(dark) if 6 <= b["n"] <= 900 and b["n"] >= 0.55*b["h"]*b["w"] and b["h"] >= 0.8*b["w"] and b["h"] <= 3.2*b["w"] and b["y"] < top + 0.65*(feet-top)]
+    cand = [b for b in blobs(dark) if 6 <= b["n"] <= 900 and b["h"] >= 0.02*S and b["n"] >= 0.45*b["h"]*b["w"] and b["h"] >= 0.8*b["w"] and b["h"] <= 3.2*b["w"] and b["y"] < top + 0.65*(feet-top)]
     best = None
     for i in range(len(cand)):
         for j in range(i+1, len(cand)):
@@ -37,7 +37,9 @@ def measure(path, S=512):
             if abs(p["n"]-q["n"]) > 0.6*max(p["n"], q["n"]): continue
             d = abs(p["x"]-q["x"])
             if not (2.5*max(p["w"], q["w"]) < d < 0.45*S): continue
-            score = -abs(p["n"]-q["n"]) - 3*abs(p["y"]-q["y"]) + 0.2*min(p["n"], q["n"])
+            mx = (p["x"]+q["x"])/2
+            if abs(mx - S/2) > 0.25*S: continue   # the face is drawn near the centre; skips a pet's or a prop's eye
+            score = -abs(p["n"]-q["n"]) - 3*abs(p["y"]-q["y"]) + 0.2*min(p["n"], q["n"]) - 0.5*abs(mx - S/2)
             if best is None or score > best[0]: best = (score, p, q)
     k = W0 / S
     r = dict(file=path, feet=round(feet*k), top=round(top*k))
