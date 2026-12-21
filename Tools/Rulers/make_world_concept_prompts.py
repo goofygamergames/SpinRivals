@@ -46,11 +46,15 @@ KEY = ("Key points to get right: exactly one character; a chibi about two heads 
 V_BATTLE = {k: ("v3" if k == "kaveh" else "v4" if k == "zahra" else "v2") for k in ROSTER}
 
 # world-only fixes: Morwen's glowing arrow was blocked three times on the output (2026-12-21)
-OVERRIDE = {"morwen": dict(pose="standing straight and light on her feet, the tall longbow held upright in one hand, the other hand raised in a friendly wave",
+# Altan: in five takes her face stayed small inside the tall fur hat, so the world version wears a crown (Jelmer, 2026-12-21)
+OVERRIDE_ALTAN = dict(trait="a bright golden crown with two little gilded wings at the sides, sitting on top of her round head, her face fully open",
+    details="a small golden crown with two little gilded wings and a turquoise band, no hat and no fur brim; two long black braids with turquoise beads; "
+            "a warm-orange quilted coat with turquoise trim; tall red boots with upturned toes; the golden eagle on her arm")
+OVERRIDE = {"altan": OVERRIDE_ALTAN, "morwen": dict(pose="standing straight and light on her feet, the tall longbow held upright in one hand, the other hand raised in a friendly wave",
                            details="an enormous carved longbow taller than she is; a long copper-blonde plait with silver rings; a moss-green hooded cloak with silver knotwork; a moonstone circlet")}
 REWORD = os.environ.get("REWORD") == "1"   # v4: no "mannequin"/"dress" wording (Morwen and Kaveh were blocked with v3)
 GUIDE_FIRST = os.environ.get("GUIDE_FIRST") == "1" or REWORD
-VERSION = "v4" if REWORD else "v3" if GUIDE_FIRST else "v2"
+VERSION = os.environ.get("VER") or ("v4" if REWORD else "v3" if GUIDE_FIRST else "v2")
 HEAD_V4 = ("Game character concept art, square 1:1. The first attached image is a layout template: a simple grey placeholder shape "
         "that marks where the head, the two eyes, the torso and the feet go. Draw the ruler character from the second attached design "
         "in exactly that layout: the character's round head the same size and in the same place as the template's round head, the two "
@@ -70,7 +74,9 @@ FIT = {"vasilisa": "Her tall kokoshnik headdress is kept low and compact, no tal
        "kaveh": "",
        # v4 round 2: Morwen's output kept getting blocked; say plainly she is a grown-up, fully clothed toy-like figure
        "morwen": "She is a grown-up queen drawn as a cute toy figure, fully clothed in her long hooded cloak and long dress, the bow simply held upright beside her."}
-FIT["altan"] = ("Her round face is big and wide, filling the whole opening of a small, close-fitting fur hat, the face itself as wide as the "
+FIT["altan"] = ("Unlike the battle design she wears no hat in this version: only the small winged golden crown on her open round face, "
+                "the face as wide as the template's head; her body from chin to boots no taller than her head.")
+FIT["altan_hat"] = ("Her round face is big and wide, filling the whole opening of a small, close-fitting fur hat, the face itself as wide as the "
                 "template's head; her coat and legs are short and stubby so the body from chin to boots is no taller than her head.")
 FIT["aldebert"] = ("His round face is big and wide, the face itself as wide as the template's head, the helmet only a small cap sitting high "
                    "on top with a short curled plume; his body is short and stubby, chin to boots no taller than his head, the boots on the template's feet.")

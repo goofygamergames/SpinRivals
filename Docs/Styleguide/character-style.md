@@ -966,7 +966,7 @@ smaller. How it is made, in this order:
    image, then the approved battle concept (who), then the two world anchors (how). The prompt says to redraw the
    mannequin as the character, the dot eyes on the mannequin's eyes and the feet on its feet, and that the mannequin
    must never show. (`make_world_concept_prompts.py` with `REWORD=1` writes it as concept v4.) Call the guide a **layout template** (a grey placeholder shape marking head, eyes, torso and feet), never a "mannequin" to "dress": that wording got Morwen and Kaveh blocked by the content filter, and the template wording let both through.
-   **Tall headwear** (kokoshnik, feather crown, plumed helmet, tall fur hat) makes the model shrink the face to fit: say in the description that it is "kept low and compact, no taller than half the head" (the `FIT` lines in the script). Asking for pixel
+   **Tall headwear** (kokoshnik, feather crown, plumed helmet, tall fur hat) makes the model shrink the face to fit: say in the description that it is "kept low and compact, no taller than half the head" (the `FIT` lines in the script). If the face still comes out small after that, give the world version a crown instead of the hat (Altan: a small winged crown instead of the tall fur hat); the battle version keeps its hat. Asking for pixel
    sizes or ratios in words alone did not work: with the guide attached last, heads still came out at 230 to 370 px
    eye spacing; with the guide first they land within a few percent.
 2. **Normalise.** `Tools/Rulers/normalize_world.py in.png out.png` finds the dot eyes (`measure_world.py`), scales the
