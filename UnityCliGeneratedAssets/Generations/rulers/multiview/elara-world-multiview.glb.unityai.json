@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e79-d947-77c0-b020-47652b3531c9",
+  "assetId": "01a29e7b-ea26-7646-a5cc-7b2be6c371c3",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e79-c9e2-7e3f-a75f-7ba17d635a0e",
+    "reference_multiview_left": "01a29e79-cb9f-7b51-8e99-b4194172ba29",
+    "reference_multiview_back": "01a29e79-cdba-782c-a16b-62ed9fc7fe4f",
+    "reference_multiview_right": "01a29e79-d123-7ea9-9239-5bfa7cfab157"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "elara-world-faceless-3d-cut.png",
+      "assetId": "01a29e79-c9e2-7e3f-a75f-7ba17d635a0e"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "elara-left-cut.png",
+      "assetId": "01a29e79-cb9f-7b51-8e99-b4194172ba29"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "elara-back-cut.png",
+      "assetId": "01a29e79-cdba-782c-a16b-62ed9fc7fe4f"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "elara-right-cut.png",
+      "assetId": "01a29e79-d123-7ea9-9239-5bfa7cfab157"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e79-d947-77c0-b020-47652b3531c9",
+    "material": {
+      "roughnessMedian": 0.38,
+      "metallicMedian": 0.01,
+      "metalShare": 0.0,
+      "glossyShare": 0.94,
+      "samples": 17498
+    },
+    "faces": {
+      "triangles": 29290,
+      "flipped": 3,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "a7c0fd6cf26409b4f4fec5e10994a521ec9e043f86b8cb36fbd72eed3105fc8c"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:00:53.8877374+00:00"
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e97-5359-7b41-80b4-fd019a884752",
+  "assetId": "01a29e9a-0414-75bc-957c-b363a77b9dc5",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e97-4ba6-7799-8f75-c7a5329ae014",
+    "reference_multiview_left": "01a29e97-4e64-7b6c-b3e9-c4356159062b",
+    "reference_multiview_back": "01a29e97-4f6a-7d76-b5f2-e972d9e23b2e",
+    "reference_multiview_right": "01a29e97-509f-727b-b855-7949d5a820b2"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "zahra-world-faceless-3d-cut.png",
+      "assetId": "01a29e97-4ba6-7799-8f75-c7a5329ae014"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "zahra-left-cut.png",
+      "assetId": "01a29e97-4e64-7b6c-b3e9-c4356159062b"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "zahra-back-cut.png",
+      "assetId": "01a29e97-4f6a-7d76-b5f2-e972d9e23b2e"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "zahra-right-cut.png",
+      "assetId": "01a29e97-509f-727b-b855-7949d5a820b2"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e97-5359-7b41-80b4-fd019a884752",
+    "material": {
+      "roughnessMedian": 0.42,
+      "metallicMedian": 0.01,
+      "metalShare": 0.11,
+      "glossyShare": 0.11,
+      "samples": 17447
+    },
+    "faces": {
+      "triangles": 29314,
+      "flipped": 9,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "84580a0bfb23422056940bde3ed99f72b72390797427ed3aed9abbf33bcdc0e9"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:33:47.0897140+00:00"
+}

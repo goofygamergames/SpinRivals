@@ -7,28 +7,28 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "photoroom-bg-removal",
   "orgId": "3574387090378",
-  "jobId": "01a29b4f-8a2d-701c-85d5-dfaedbf76463",
-  "assetId": "01a29b4f-c34a-7f34-91d8-ccc067f6d393",
+  "jobId": "01a29eaf-5381-7ab1-b019-5cdbc7bc61d3",
+  "assetId": "01a29eaf-b2b9-7814-af51-cf720c99a51b",
   "approval": "yes",
   "modelName": "Photoroom Background Removal",
   "modality": "Image",
   "params": {
-    "asset_id": "01a29b4f-8744-7cd2-804c-af23fb703916"
+    "asset_id": "01a29eaf-4f74-715d-b002-a59273a24215"
   },
   "inputs": [
     {
       "param": "asset_id",
       "file": "hyeon-world-faceless-3d.png",
-      "assetId": "01a29b4f-8744-7cd2-804c-af23fb703916"
+      "assetId": "01a29eaf-4f74-715d-b002-a59273a24215"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b4f-8a2d-701c-85d5-dfaedbf76463",
+    "generationId": "01a29eaf-5381-7ab1-b019-5cdbc7bc61d3",
     "format": "png",
-    "sha256": "bfbb74937ca2e21f7d7a35cc9fd8b3df631886ac1f14f18459d836de32f6558e"
+    "sha256": "d9216924726b0fd513e052bb98ef8a8885a963e8f7d894cdf7913d74033a6f0d"
   },
-  "pointsCost": 3,
-  "createdAt": "2026-12-22T01:13:46.9052612+00:00"
+  "pointsCost": 4,
+  "createdAt": "2026-12-22T16:57:26.9285765+00:00"
 }

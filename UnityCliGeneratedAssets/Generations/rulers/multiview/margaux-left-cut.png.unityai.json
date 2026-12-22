@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29e83-6f91-7155-9dbf-fcd5c29e0994",
+  "assetId": "01a29e83-a8b3-7088-b566-cf15b720cb20",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29e83-6c5d-75f7-ada5-00f2d41706b8"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "margaux-left.png",
+      "assetId": "01a29e83-6c5d-75f7-ada5-00f2d41706b8"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e83-6f91-7155-9dbf-fcd5c29e0994",
+    "format": "png",
+    "sha256": "6fe8e2aa215d480e00b4301d9806598c71cb18fc4f60885f9e2c5d4836fe96de"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-22T16:09:20.4934244+00:00"
+}

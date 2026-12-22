@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29e7d-9250-71c0-9429-34337f7eadc9",
+  "assetId": "01a29e7d-d373-7c7b-ba7a-5d16ba0b305f",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29e7d-8f5b-7037-840b-e6b86755a856"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "kallista-left.png",
+      "assetId": "01a29e7d-8f5b-7037-840b-e6b86755a856"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e7d-9250-71c0-9429-34337f7eadc9",
+    "format": "png",
+    "sha256": "321a06215c047c0d57c5b7853964b9525b4ef107d5e4756836205ce1a5d859d0"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-22T16:02:58.7227741+00:00"
+}

@@ -7,28 +7,28 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "photoroom-bg-removal",
   "orgId": "3574387090378",
-  "jobId": "01a29b4c-38a0-74c4-86fd-247fa8901941",
-  "assetId": "01a29b4c-6f80-73e9-8a41-12b2c1ff6dba",
+  "jobId": "01a29ea8-91b8-7784-8b89-46ae98a39b79",
+  "assetId": "01a29ea8-da5b-7c0b-be28-4c3ff54b723e",
   "approval": "yes",
   "modelName": "Photoroom Background Removal",
   "modality": "Image",
   "params": {
-    "asset_id": "01a29b4c-30ce-79ad-8fee-85bf91012535"
+    "asset_id": "01a29ea8-8dfc-7527-bcd8-262d5bf1ee89"
   },
   "inputs": [
     {
       "param": "asset_id",
       "file": "fergus-world-faceless-3d.png",
-      "assetId": "01a29b4c-30ce-79ad-8fee-85bf91012535"
+      "assetId": "01a29ea8-8dfc-7527-bcd8-262d5bf1ee89"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b4c-38a0-74c4-86fd-247fa8901941",
+    "generationId": "01a29ea8-91b8-7784-8b89-46ae98a39b79",
     "format": "png",
-    "sha256": "2606caac51b2baac6da6487d4d9e5dab323d66fdc98390a383be87e2d010cafa"
+    "sha256": "6f8a33d37916131ea7f32d065917e007237553a0cbc19f866d3d38ee10fb4c19"
   },
-  "pointsCost": 3,
-  "createdAt": "2026-12-22T01:10:09.0448060+00:00"
+  "pointsCost": 4,
+  "createdAt": "2026-12-22T16:49:57.9087867+00:00"
 }

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e74-f501-79ab-8ba0-d3e6c00c88fd",
+  "assetId": "01a29e77-1a0c-7126-b773-7ba1dcecb1a7",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e74-ee72-7063-8d92-4b40c2666bc5",
+    "reference_multiview_left": "01a29e74-f10f-7aa9-871c-0a73659265cc",
+    "reference_multiview_back": "01a29e74-f268-7b9d-82b1-3a31d23fe028",
+    "reference_multiview_right": "01a29e74-f3af-7373-a1cb-991ae1469b4e"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "corvin-world-faceless-3d-cut.png",
+      "assetId": "01a29e74-ee72-7063-8d92-4b40c2666bc5"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "corvin-left-cut.png",
+      "assetId": "01a29e74-f10f-7aa9-871c-0a73659265cc"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "corvin-back-cut.png",
+      "assetId": "01a29e74-f268-7b9d-82b1-3a31d23fe028"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "corvin-right-cut.png",
+      "assetId": "01a29e74-f3af-7373-a1cb-991ae1469b4e"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e74-f501-79ab-8ba0-d3e6c00c88fd",
+    "material": {
+      "roughnessMedian": 0.5,
+      "metallicMedian": 0.02,
+      "metalShare": 0.18,
+      "glossyShare": 0.09,
+      "samples": 17240
+    },
+    "faces": {
+      "triangles": 29530,
+      "flipped": 4,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "04b734133ec8cd7be6f9ef5eb60fecc903c28983c9f11b0b93ff76d7dc293449"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T15:55:39.5647428+00:00"
+}

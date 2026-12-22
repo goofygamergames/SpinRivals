@@ -7,28 +7,28 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "photoroom-bg-removal",
   "orgId": "3574387090378",
-  "jobId": "01a29b44-c360-739a-9a3f-f64f428a6692",
-  "assetId": "01a29b45-1f80-76f8-bd37-938c904b58c5",
+  "jobId": "01a29ea8-f728-7c6c-a98e-7ef66f09d451",
+  "assetId": "01a29ea9-5dc7-7491-85d4-e1c8aa132bac",
   "approval": "yes",
   "modelName": "Photoroom Background Removal",
   "modality": "Image",
   "params": {
-    "asset_id": "01a29b44-c07a-7012-b210-f9210ec9b5bd"
+    "asset_id": "01a29ea8-f462-77b9-b590-10f9d0d057bd"
   },
   "inputs": [
     {
       "param": "asset_id",
       "file": "longwei-world-faceless-3d.png",
-      "assetId": "01a29b44-c07a-7012-b210-f9210ec9b5bd"
+      "assetId": "01a29ea8-f462-77b9-b590-10f9d0d057bd"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b44-c360-739a-9a3f-f64f428a6692",
+    "generationId": "01a29ea8-f728-7c6c-a98e-7ef66f09d451",
     "format": "png",
-    "sha256": "326f68515ed1ce9ea1eb35d322e697344796d2159946f5837c72a355d67cf690"
+    "sha256": "22733b6b29bb64baf7ca0aa836d65889f1175737a77373f9e6a21abf5fe0b3cf"
   },
-  "pointsCost": 3,
-  "createdAt": "2026-12-22T01:02:09.7635201+00:00"
+  "pointsCost": 4,
+  "createdAt": "2026-12-22T16:50:31.7861291+00:00"
 }

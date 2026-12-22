@@ -7,28 +7,28 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "photoroom-bg-removal",
   "orgId": "3574387090378",
-  "jobId": "01a29b4c-a108-700f-b49d-985520e08c31",
-  "assetId": "01a29b4c-d85e-7cd8-99e5-6e11e85004af",
+  "jobId": "01a29eb0-11c3-7e06-94d6-7b12eb9233ad",
+  "assetId": "01a29eb0-478b-7b66-9123-7b1e0c1e6d35",
   "approval": "yes",
   "modelName": "Photoroom Background Removal",
   "modality": "Image",
   "params": {
-    "asset_id": "01a29b4c-9d9e-7c1e-9a61-a7abc1074047"
+    "asset_id": "01a29eb0-0ef1-7511-a9ba-9b991ad1e8ea"
   },
   "inputs": [
     {
       "param": "asset_id",
       "file": "ragnvald-world-faceless-3d.png",
-      "assetId": "01a29b4c-9d9e-7c1e-9a61-a7abc1074047"
+      "assetId": "01a29eb0-0ef1-7511-a9ba-9b991ad1e8ea"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b4c-a108-700f-b49d-985520e08c31",
+    "generationId": "01a29eb0-11c3-7e06-94d6-7b12eb9233ad",
     "format": "png",
-    "sha256": "3784c0c992739fbf2cacc48c1cceba4681fe15331755c80eea114f9af9657845"
+    "sha256": "0173dd29457eeecb37481ebadf5d35c1be96fa6a56bbf819ebaf933e05384ecf"
   },
-  "pointsCost": 3,
-  "createdAt": "2026-12-22T01:10:35.7504026+00:00"
+  "pointsCost": 4,
+  "createdAt": "2026-12-22T16:58:04.8778734+00:00"
 }

@@ -7,28 +7,28 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "photoroom-bg-removal",
   "orgId": "3574387090378",
-  "jobId": "01a29b49-3610-7672-9ae4-6134b59fca95",
-  "assetId": "01a29b49-6a91-7575-91cf-be15553e6d4f",
+  "jobId": "01a29ea3-206d-7f50-85ef-0ff1f17587a1",
+  "assetId": "01a29ea3-6038-71c4-a54c-e3c13b1e8ad7",
   "approval": "yes",
   "modelName": "Photoroom Background Removal",
   "modality": "Image",
   "params": {
-    "asset_id": "01a29b49-332f-70a3-a8db-e69081aef5d9"
+    "asset_id": "01a29ea3-1ce7-73c9-8be4-957b0a8e379f"
   },
   "inputs": [
     {
       "param": "asset_id",
       "file": "tarn-world-faceless-3d.png",
-      "assetId": "01a29b49-332f-70a3-a8db-e69081aef5d9"
+      "assetId": "01a29ea3-1ce7-73c9-8be4-957b0a8e379f"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b49-3610-7672-9ae4-6134b59fca95",
+    "generationId": "01a29ea3-206d-7f50-85ef-0ff1f17587a1",
     "format": "png",
-    "sha256": "4f0e87ff9391d0d7e8a5d73aaa4007ef12966ecf5603d449278aae8feec3124c"
+    "sha256": "6267fb2abf2db0b42a351d17577229793204750694b5a00afec47a34310be93e"
   },
-  "pointsCost": 3,
-  "createdAt": "2026-12-22T01:06:51.7820518+00:00"
+  "pointsCost": 4,
+  "createdAt": "2026-12-22T16:43:59.6580591+00:00"
 }

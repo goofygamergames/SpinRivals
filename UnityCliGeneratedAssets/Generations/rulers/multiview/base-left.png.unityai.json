@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29e6c-2b63-7a65-8c4b-b04708ade9bf",
+  "assetId": "01a29e6c-d279-7ab0-8419-db837d516c99",
+  "approval": "yes",
+  "prompt": "The attached image is the front view of a cute chibi 3D game character render, standing in an A-pose with a smooth, blank, featureless face. Render this exact same character and outfit from a different camera angle: an exact side profile, rotated 90 degrees so we see the character's own left side; the character faces the left edge of the image. Keep everything identical to the front view: the same character, proportions, head size, hair, headwear, outfit, colours, materials, accessories, the same A-pose with arms angled down and out, the same soft 3D render style and lighting, full body visible from head to feet, the same scale and framing, centred, on the same plain flat #CECECE grey background. Orthographic-looking, camera at chest height, no perspective tilt. The face stays smooth and blank with no facial features. Only one character, no extra objects, no text.",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "The attached image is the front view of a cute chibi 3D game character render, standing in an A-pose with a smooth, blank, featureless face. Render this exact same character and outfit from a different camera angle: an exact side profile, rotated 90 degrees so we see the character's own left side; the character faces the left edge of the image. Keep everything identical to the front view: the same character, proportions, head size, hair, headwear, outfit, colours, materials, accessories, the same A-pose with arms angled down and out, the same soft 3D render style and lighting, full body visible from head to feet, the same scale and framing, centred, on the same plain flat #CECECE grey background. Orthographic-looking, camera at chest height, no perspective tilt. The face stays smooth and blank with no facial features. Only one character, no extra objects, no text.",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29e6c-281b-7663-9760-9d402b260c39"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "base-world-faceless-3d.png",
+      "assetId": "01a29e6c-281b-7663-9760-9d402b260c39"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e6c-2b63-7a65-8c4b-b04708ade9bf",
+    "format": "png",
+    "sha256": "a70ba5a187c94200d052d3bbce818fa11acf7f1e4359b3694863cbff0aba6151"
+  },
+  "pointsCost": 12,
+  "createdAt": "2026-12-22T15:44:23.8043734+00:00"
+}

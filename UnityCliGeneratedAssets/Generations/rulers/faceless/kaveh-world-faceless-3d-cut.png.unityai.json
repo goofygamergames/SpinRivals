@@ -7,28 +7,28 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "photoroom-bg-removal",
   "orgId": "3574387090378",
-  "jobId": "01a29b4c-60de-79b0-8047-a674447d3fb7",
-  "assetId": "01a29b4c-9b59-7649-ac62-f9de9912bcd1",
+  "jobId": "01a29e9b-e868-7b1c-bfd7-e997777036a8",
+  "assetId": "01a29e9c-339f-75c0-a9a9-a9cba50ab7e0",
   "approval": "yes",
   "modelName": "Photoroom Background Removal",
   "modality": "Image",
   "params": {
-    "asset_id": "01a29b4c-5dc3-7b44-a61e-1f788ea913da"
+    "asset_id": "01a29e9b-e43b-7849-a9f9-3ae5f29d7eab"
   },
   "inputs": [
     {
       "param": "asset_id",
       "file": "kaveh-world-faceless-3d.png",
-      "assetId": "01a29b4c-5dc3-7b44-a61e-1f788ea913da"
+      "assetId": "01a29e9b-e43b-7849-a9f9-3ae5f29d7eab"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b4c-60de-79b0-8047-a674447d3fb7",
+    "generationId": "01a29e9b-e868-7b1c-bfd7-e997777036a8",
     "format": "png",
-    "sha256": "cb19460b952f96294be171c38334bf19c9dbff42435630bbde48d2d8f5bebdd4"
+    "sha256": "fe8bda7951af7cb9d2167f58b71726d886cdfc8275296e1f78be32bec2aad1a9"
   },
   "pointsCost": 3,
-  "createdAt": "2026-12-22T01:10:19.7164735+00:00"
+  "createdAt": "2026-12-22T16:36:08.8436272+00:00"
 }

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a29e69-b611-7a36-bd00-fffbb62d71ac",
+  "assetId": "01a29e6c-5681-7b9a-8fd4-9dd8de0590a3",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a29e69-b1f9-7e87-a6bc-ce8c90d2268c"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "elara-world-faceless-3d-cut.png",
+      "assetId": "01a29e69-b1f9-7e87-a6bc-ce8c90d2268c"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e69-b611-7a36-bd00-fffbb62d71ac",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 6769
+    },
+    "faces": {
+      "triangles": 10434,
+      "flipped": 9,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "2f857380c039a16aa1b07f105c9230090b0650465085cbad5ded9090b87c6f9b"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-22T15:43:54.7866394+00:00"
+}

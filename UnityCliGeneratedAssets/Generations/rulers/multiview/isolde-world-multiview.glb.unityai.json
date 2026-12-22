@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e7f-45e5-7e91-bc13-1d3995d03bb5",
+  "assetId": "01a29e81-83ff-784d-b141-295f5416d375",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e7f-3d98-7410-92aa-57ec40b5d884",
+    "reference_multiview_left": "01a29e7f-40a7-76c3-b6cc-d3da0fdf6d08",
+    "reference_multiview_back": "01a29e7f-42cd-78cc-803f-a9e67896411c",
+    "reference_multiview_right": "01a29e7f-4497-783b-87c0-c4e94ec7ae04"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "isolde-world-faceless-3d-cut.png",
+      "assetId": "01a29e7f-3d98-7410-92aa-57ec40b5d884"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "isolde-left-cut.png",
+      "assetId": "01a29e7f-40a7-76c3-b6cc-d3da0fdf6d08"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "isolde-back-cut.png",
+      "assetId": "01a29e7f-42cd-78cc-803f-a9e67896411c"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "isolde-right-cut.png",
+      "assetId": "01a29e7f-4497-783b-87c0-c4e94ec7ae04"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e7f-45e5-7e91-bc13-1d3995d03bb5",
+    "material": {
+      "roughnessMedian": 0.36,
+      "metallicMedian": 0.01,
+      "metalShare": 0.0,
+      "glossyShare": 1.0,
+      "samples": 17856
+    },
+    "faces": {
+      "triangles": 29794,
+      "flipped": 4,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "6b27abdd8bf34691913811e3da2421058716424e733868bd0145ce6ca7b419ee"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:07:00.9713604+00:00"
+}

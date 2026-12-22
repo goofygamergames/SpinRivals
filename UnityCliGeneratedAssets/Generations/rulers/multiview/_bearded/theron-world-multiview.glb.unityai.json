@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e90-5c3e-7e70-9e96-09fc8091f032",
+  "assetId": "01a29e92-3741-72ba-ae22-cc7355d2dd52",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e90-54bc-7d15-9e35-391148da394b",
+    "reference_multiview_left": "01a29e90-5761-7db7-ad87-baa6767616a0",
+    "reference_multiview_back": "01a29e90-598f-7413-bd86-d213402ba6e8",
+    "reference_multiview_right": "01a29e90-5ab6-7f38-a850-012b64056d56"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "theron-world-faceless-3d-cut.png",
+      "assetId": "01a29e90-54bc-7d15-9e35-391148da394b"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "theron-left-cut.png",
+      "assetId": "01a29e90-5761-7db7-ad87-baa6767616a0"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "theron-back-cut.png",
+      "assetId": "01a29e90-598f-7413-bd86-d213402ba6e8"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "theron-right-cut.png",
+      "assetId": "01a29e90-5ab6-7f38-a850-012b64056d56"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e90-5c3e-7e70-9e96-09fc8091f032",
+    "material": {
+      "roughnessMedian": 0.51,
+      "metallicMedian": 0.09,
+      "metalShare": 0.05,
+      "glossyShare": 0.11,
+      "samples": 17083
+    },
+    "faces": {
+      "triangles": 28678,
+      "flipped": 29,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "14377f718dfab3c9ac97b779a2e4264df3511a9bc0573e452e0d56e3ec63fede"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:25:16.0798734+00:00"
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e8c-4511-7c87-bae8-9e9bc5864eb6",
+  "assetId": "01a29e8e-1fa2-792f-adb5-d038462c8f05",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e8c-3c71-7ca9-820b-972a75814eb3",
+    "reference_multiview_left": "01a29e8c-3ee7-7aea-b2f8-3baca25024b6",
+    "reference_multiview_back": "01a29e8c-4134-777b-aca6-a00d8a37f903",
+    "reference_multiview_right": "01a29e8c-430d-7815-bcba-b8d2f6b44fa0"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "rodrigo-world-faceless-3d-cut.png",
+      "assetId": "01a29e8c-3c71-7ca9-820b-972a75814eb3"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "rodrigo-left-cut.png",
+      "assetId": "01a29e8c-3ee7-7aea-b2f8-3baca25024b6"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "rodrigo-back-cut.png",
+      "assetId": "01a29e8c-4134-777b-aca6-a00d8a37f903"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "rodrigo-right-cut.png",
+      "assetId": "01a29e8c-430d-7815-bcba-b8d2f6b44fa0"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e8c-4511-7c87-bae8-9e9bc5864eb6",
+    "material": {
+      "roughnessMedian": 0.32,
+      "metallicMedian": 0.01,
+      "metalShare": 0.0,
+      "glossyShare": 0.86,
+      "samples": 18259
+    },
+    "faces": {
+      "triangles": 29744,
+      "flipped": 21,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "1bbb5a146e08dec115559dd09ab5187f8f6bc86399ca1cc7f427d475eb9eac52"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:20:48.1726646+00:00"
+}

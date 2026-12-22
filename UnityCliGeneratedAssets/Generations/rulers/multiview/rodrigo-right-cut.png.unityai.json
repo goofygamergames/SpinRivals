@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29e9e-510d-781c-afd5-366b07e577fe",
+  "assetId": "01a29e9e-8661-7492-85f4-e5b6be5669d1",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29e9e-4dcc-7033-b560-d4baa2c085cd"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "rodrigo-right.png",
+      "assetId": "01a29e9e-4dcc-7033-b560-d4baa2c085cd"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e9e-510d-781c-afd5-366b07e577fe",
+    "format": "png",
+    "sha256": "ae18dfd25c37cbb208f78431f760b231496c0afd54006bcaec0861095398640e"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-22T16:38:41.1935539+00:00"
+}

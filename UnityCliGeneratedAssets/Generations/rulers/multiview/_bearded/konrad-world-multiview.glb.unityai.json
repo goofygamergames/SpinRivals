@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e80-a243-70f6-ab50-86df13e2fb4c",
+  "assetId": "01a29e83-6b76-7c67-ae86-ecee4be67edb",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e80-9a19-7e7f-8993-a39833db965b",
+    "reference_multiview_left": "01a29e80-9cfd-70a1-b2ba-3a6c465ff30f",
+    "reference_multiview_back": "01a29e80-9e2d-766e-b479-effced2fc7e1",
+    "reference_multiview_right": "01a29e80-9f82-71f2-86e6-27693b7e026d"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "konrad-world-faceless-3d-cut.png",
+      "assetId": "01a29e80-9a19-7e7f-8993-a39833db965b"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "konrad-left-cut.png",
+      "assetId": "01a29e80-9cfd-70a1-b2ba-3a6c465ff30f"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "konrad-back-cut.png",
+      "assetId": "01a29e80-9e2d-766e-b479-effced2fc7e1"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "konrad-right-cut.png",
+      "assetId": "01a29e80-9f82-71f2-86e6-27693b7e026d"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e80-a243-70f6-ab50-86df13e2fb4c",
+    "material": {
+      "roughnessMedian": 0.39,
+      "metallicMedian": 0.06,
+      "metalShare": 0.25,
+      "glossyShare": 0.55,
+      "samples": 17975
+    },
+    "faces": {
+      "triangles": 29912,
+      "flipped": 19,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "c0c0b2c5f7dc06e51e582b8f78e2fb0c211dc6ab35bfcb06d274b4697c904894"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:09:06.4040460+00:00"
+}

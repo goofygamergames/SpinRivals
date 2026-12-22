@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29ea4-289b-7071-994c-eed1c33de486",
+  "assetId": "01a29ea4-5d24-70f7-a09e-86dab91aebd0",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29ea4-25b7-79e8-a537-5a88647b6b6b"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "corvin-right.png",
+      "assetId": "01a29ea4-25b7-79e8-a537-5a88647b6b6b"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29ea4-289b-7071-994c-eed1c33de486",
+    "format": "png",
+    "sha256": "dbf307b6f82baaa22447128abc19d7b65e7f558e4c86cc190c664728d54c5280"
+  },
+  "pointsCost": 4,
+  "createdAt": "2026-12-22T16:45:03.9876931+00:00"
+}

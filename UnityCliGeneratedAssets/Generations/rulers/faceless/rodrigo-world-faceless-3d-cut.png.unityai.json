@@ -7,28 +7,28 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "photoroom-bg-removal",
   "orgId": "3574387090378",
-  "jobId": "01a29b44-aa18-7287-9ab5-e06979cff3b3",
-  "assetId": "01a29b44-e371-7816-a0aa-83a3e9fb5b31",
+  "jobId": "01a29e9b-ddfd-7886-836b-09ecc043acb7",
+  "assetId": "01a29e9c-1d34-7366-9450-08d489ba9219",
   "approval": "yes",
   "modelName": "Photoroom Background Removal",
   "modality": "Image",
   "params": {
-    "asset_id": "01a29b44-a739-70de-bf8b-5012049e90e8"
+    "asset_id": "01a29e9b-dab3-7acb-a65c-e3592c2d60e3"
   },
   "inputs": [
     {
       "param": "asset_id",
       "file": "rodrigo-world-faceless-3d.png",
-      "assetId": "01a29b44-a739-70de-bf8b-5012049e90e8"
+      "assetId": "01a29e9b-dab3-7acb-a65c-e3592c2d60e3"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b44-aa18-7287-9ab5-e06979cff3b3",
+    "generationId": "01a29e9b-ddfd-7886-836b-09ecc043acb7",
     "format": "png",
-    "sha256": "ce16c98250da4fefb490314b9c1abd6ce3026bf73c703956aa75be222c40610a"
+    "sha256": "48172528a7f249917b1acc50f421bb87512e1545a314f11a0b45c295ca03ee04"
   },
   "pointsCost": 3,
-  "createdAt": "2026-12-22T01:01:54.0445707+00:00"
+  "createdAt": "2026-12-22T16:36:03.7695464+00:00"
 }

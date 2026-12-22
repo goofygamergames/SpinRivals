@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e85-daff-7db2-a8b9-0436c6373c58",
+  "assetId": "01a29e87-b093-757b-a626-ae24cda6abec",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e85-d4b0-7598-881b-f186f9d5360d",
+    "reference_multiview_left": "01a29e85-d742-7eae-83a7-3ec6623539fd",
+    "reference_multiview_back": "01a29e85-d838-7085-a387-cac38dede567",
+    "reference_multiview_right": "01a29e85-d980-7cce-8926-4d32846fe76d"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "margaux-world-faceless-3d-cut.png",
+      "assetId": "01a29e85-d4b0-7598-881b-f186f9d5360d"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "margaux-left-cut.png",
+      "assetId": "01a29e85-d742-7eae-83a7-3ec6623539fd"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "margaux-back-cut.png",
+      "assetId": "01a29e85-d838-7085-a387-cac38dede567"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "margaux-right-cut.png",
+      "assetId": "01a29e85-d980-7cce-8926-4d32846fe76d"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e85-daff-7db2-a8b9-0436c6373c58",
+    "material": {
+      "roughnessMedian": 0.36,
+      "metallicMedian": 0.13,
+      "metalShare": 0.0,
+      "glossyShare": 0.98,
+      "samples": 17318
+    },
+    "faces": {
+      "triangles": 29542,
+      "flipped": 16,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "06eae95d276cfd1eaec72ef7e8d01555fdfac4b57604e98e64f83fb237dcf611"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:13:45.9248425+00:00"
+}

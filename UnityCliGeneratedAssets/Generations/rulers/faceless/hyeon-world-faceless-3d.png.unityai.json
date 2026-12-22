@@ -7,8 +7,8 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "gemini-nano-banana-2-1",
   "orgId": "3574387090378",
-  "jobId": "01a29b4e-8409-710b-bfb3-69df5a89b388",
-  "assetId": "01a29b4f-73fa-7cf8-b340-783a37e82e66",
+  "jobId": "01a29eae-7e66-7b18-8493-49f238aaffd4",
+  "assetId": "01a29eaf-3bd5-71aa-9b9f-fdd0e137a8d3",
   "approval": "yes",
   "prompt": "Turn the first attached flat 2D cartoon drawing into a clean 3D render of the same chibi figure as a smooth vinyl toy, exactly like the second attached image's rendering: soft 3D shading, smooth satin surfaces, no black outlines, no line art, no texture. Keep exactly the same character, colours, head size and shape, blank faceless face (plain smooth skin, no eyes, no eyebrows, no mouth, no nose), hair, headwear, clothes, body, arm length, A-pose with open empty hands, legs, feet, pose, framing and size in the image. Seen straight from the front at eye level, the whole figure facing the viewer squarely. Do not copy the second image's character, only its rendering. Plain flat solid grey background, exactly #CECECE, edge to edge, no shadow, nothing else in the image.\n",
   "modelName": "Nano Banana 2.1",
@@ -18,29 +18,29 @@
     "aspect_ratio": "1:1",
     "resolution": "2K",
     "reference_images": [
-      "01a29b4e-7e75-77b1-b613-858090711635",
-      "01a29b4e-810a-7d78-93f6-e671fea64b44"
+      "01a29eae-78be-7249-a9ff-0cb5bf165ea9",
+      "01a29eae-7b59-7039-af55-1a95b0b57c94"
     ]
   },
   "inputs": [
     {
       "param": "reference_images",
       "file": "hyeon-world-faceless.png",
-      "assetId": "01a29b4e-7e75-77b1-b613-858090711635"
+      "assetId": "01a29eae-78be-7249-a9ff-0cb5bf165ea9"
     },
     {
       "param": "reference_images",
       "file": "avatar-tarn-world-08-3d-front-faceless-v2.png",
-      "assetId": "01a29b4e-810a-7d78-93f6-e671fea64b44"
+      "assetId": "01a29eae-7b59-7039-af55-1a95b0b57c94"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b4e-8409-710b-bfb3-69df5a89b388",
+    "generationId": "01a29eae-7e66-7b18-8493-49f238aaffd4",
     "format": "png",
-    "sha256": "032bbfa33fb0ea16dcbc9f215c12b81d3e8c707396f12c88a16c6f69577d6241"
+    "sha256": "a86a1e03e5a5219a993aedf3a12953a2df00fa1809037b350235c5ea54f17efa"
   },
   "pointsCost": 13,
-  "createdAt": "2026-12-22T01:13:26.3376632+00:00"
+  "createdAt": "2026-12-22T16:56:56.4434024+00:00"
 }

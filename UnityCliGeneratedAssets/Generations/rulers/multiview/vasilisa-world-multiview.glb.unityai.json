@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e92-41bc-7ab6-b680-c33abbff5626",
+  "assetId": "01a29e93-fb02-79fa-b092-2aed3165d83d",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e92-39ef-73b5-afc5-76c10bc42292",
+    "reference_multiview_left": "01a29e92-3ce9-7aa8-b7e4-48fee38d4566",
+    "reference_multiview_back": "01a29e92-3f32-768c-a9ba-c964aa97574a",
+    "reference_multiview_right": "01a29e92-4087-7ecd-82c8-5163e46b5db5"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "vasilisa-world-faceless-3d-cut.png",
+      "assetId": "01a29e92-39ef-73b5-afc5-76c10bc42292"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "vasilisa-left-cut.png",
+      "assetId": "01a29e92-3ce9-7aa8-b7e4-48fee38d4566"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "vasilisa-back-cut.png",
+      "assetId": "01a29e92-3f32-768c-a9ba-c964aa97574a"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "vasilisa-right-cut.png",
+      "assetId": "01a29e92-4087-7ecd-82c8-5163e46b5db5"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e92-41bc-7ab6-b680-c33abbff5626",
+    "material": {
+      "roughnessMedian": 0.3,
+      "metallicMedian": 0.01,
+      "metalShare": 0.0,
+      "glossyShare": 1.0,
+      "samples": 17864
+    },
+    "faces": {
+      "triangles": 29862,
+      "flipped": 21,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "fa46bc6bda2f152f6c9683a778656e1c411b99197d9316953096b8b0a1ded5d8"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:27:11.9173535+00:00"
+}

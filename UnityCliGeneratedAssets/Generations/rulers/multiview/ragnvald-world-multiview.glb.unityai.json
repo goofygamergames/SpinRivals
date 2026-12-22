@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29eb3-cdd5-767a-8dde-dbd2e5483ca1",
+  "assetId": "01a29eb6-595d-7987-8183-9e046c4a760b",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29eb3-c58d-7080-b350-4ee57980325f",
+    "reference_multiview_left": "01a29eb3-c819-738a-b762-9a06681dad0d",
+    "reference_multiview_back": "01a29eb3-cac6-716a-9532-844307c09e18",
+    "reference_multiview_right": "01a29eb3-cc52-712d-bdc5-0b6ce44d8639"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "ragnvald-world-faceless-3d-cut.png",
+      "assetId": "01a29eb3-c58d-7080-b350-4ee57980325f"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "ragnvald-left-cut.png",
+      "assetId": "01a29eb3-c819-738a-b762-9a06681dad0d"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "ragnvald-back-cut.png",
+      "assetId": "01a29eb3-cac6-716a-9532-844307c09e18"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "ragnvald-right-cut.png",
+      "assetId": "01a29eb3-cc52-712d-bdc5-0b6ce44d8639"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29eb3-cdd5-767a-8dde-dbd2e5483ca1",
+    "material": {
+      "roughnessMedian": 0.48,
+      "metallicMedian": 0.01,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 17308
+    },
+    "faces": {
+      "triangles": 29758,
+      "flipped": 10,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "6ce4e3e98768f3880b8b12a179091e7eb365ecfa11f1881e726c5ace97e0f7ff"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T17:04:44.3038795+00:00"
+}

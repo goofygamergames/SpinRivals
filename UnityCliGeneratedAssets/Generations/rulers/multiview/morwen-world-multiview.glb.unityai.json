@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e84-f1ab-741a-a119-802509a93c83",
+  "assetId": "01a29e87-7694-71b9-81fa-13b2ad25e945",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e84-ea2e-79b1-8403-247e417d7575",
+    "reference_multiview_left": "01a29e84-ec96-796d-add4-cccc2893a3e8",
+    "reference_multiview_back": "01a29e84-edd3-7942-8139-432f1d0384bc",
+    "reference_multiview_right": "01a29e84-f044-780d-b11e-855a0a0c0731"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "morwen-world-faceless-3d-cut.png",
+      "assetId": "01a29e84-ea2e-79b1-8403-247e417d7575"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "morwen-left-cut.png",
+      "assetId": "01a29e84-ec96-796d-add4-cccc2893a3e8"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "morwen-back-cut.png",
+      "assetId": "01a29e84-edd3-7942-8139-432f1d0384bc"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "morwen-right-cut.png",
+      "assetId": "01a29e84-f044-780d-b11e-855a0a0c0731"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e84-f1ab-741a-a119-802509a93c83",
+    "material": {
+      "roughnessMedian": 0.37,
+      "metallicMedian": 0.01,
+      "metalShare": 0.05,
+      "glossyShare": 0.51,
+      "samples": 17975
+    },
+    "faces": {
+      "triangles": 29274,
+      "flipped": 27,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "614e17ad230ebaa57931fa391091fc537cf095cc081666c92565ae27ffffb6ae"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:13:30.7484029+00:00"
+}

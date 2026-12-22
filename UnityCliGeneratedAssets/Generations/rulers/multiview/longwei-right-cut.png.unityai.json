@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29eab-5e46-7932-bb58-9b7a777b6b77",
+  "assetId": "01a29eab-a4ab-78cb-8e1c-f406e9c4d032",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29eab-5b3d-7cd8-b8ad-052e587b1a6e"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "longwei-right.png",
+      "assetId": "01a29eab-5b3d-7cd8-b8ad-052e587b1a6e"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29eab-5e46-7932-bb58-9b7a777b6b77",
+    "format": "png",
+    "sha256": "6df7efea670aef1876fbd261eddec614edbd294102189060bfbfafa4311c5339"
+  },
+  "pointsCost": 4,
+  "createdAt": "2026-12-22T16:53:01.1664025+00:00"
+}

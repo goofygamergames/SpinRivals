@@ -7,28 +7,28 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "photoroom-bg-removal",
   "orgId": "3574387090378",
-  "jobId": "01a29b4b-a08c-7f22-a940-b2022af39171",
-  "assetId": "01a29b4b-df2b-7c54-ae14-b2c361eea7d5",
+  "jobId": "01a29ea9-c513-7da1-930a-7850299fc3b3",
+  "assetId": "01a29eaa-0031-719c-b4b0-52ad0e47edd7",
   "approval": "yes",
   "modelName": "Photoroom Background Removal",
   "modality": "Image",
   "params": {
-    "asset_id": "01a29b4b-9da6-72ac-9a05-41fda6a6080f"
+    "asset_id": "01a29ea9-c230-7e3a-ba42-7cb63be01ce9"
   },
   "inputs": [
     {
       "param": "asset_id",
       "file": "theron-world-faceless-3d.png",
-      "assetId": "01a29b4b-9da6-72ac-9a05-41fda6a6080f"
+      "assetId": "01a29ea9-c230-7e3a-ba42-7cb63be01ce9"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b4b-a08c-7f22-a940-b2022af39171",
+    "generationId": "01a29ea9-c513-7da1-930a-7850299fc3b3",
     "format": "png",
-    "sha256": "9633cf8520f0c3af4f04451870a3b143623effeaa177a3b46c421884ecbf4fba"
+    "sha256": "18bf1f0694a33c93d273de5fdf4fbcab93e538317cd663772e2f7e548667866a"
   },
-  "pointsCost": 3,
-  "createdAt": "2026-12-22T01:09:31.2981014+00:00"
+  "pointsCost": 4,
+  "createdAt": "2026-12-22T16:51:13.7314750+00:00"
 }

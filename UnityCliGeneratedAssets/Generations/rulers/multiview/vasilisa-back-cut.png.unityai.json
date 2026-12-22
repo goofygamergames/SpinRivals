@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29e91-e911-79b7-98b7-db5c261e1047",
+  "assetId": "01a29e92-25f9-7b86-a1b5-0cfc893d5e1c",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29e91-e550-7e8d-81e9-8a9de3a38cf7"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "vasilisa-back.png",
+      "assetId": "01a29e91-e550-7e8d-81e9-8a9de3a38cf7"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e91-e911-79b7-98b7-db5c261e1047",
+    "format": "png",
+    "sha256": "490ae2823fc7601dd654f93b1da74d6980b51fb5e931c430150c27988a6b6dd7"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-22T16:25:10.3632172+00:00"
+}

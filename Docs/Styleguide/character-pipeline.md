@@ -321,8 +321,15 @@ same base figure (character-style.md, the base world figure), so one dummy is ri
    `SourceAssets/Characters/WorldBase/Mixamo/worldbase-world-for-mixamo.zip`. Once it comes back as
    `worldbase-world-for-unity.fbx`, it becomes the rig donor for every world ruler (`RigDonor` plus the joints from
    prep, replacing `Static`). Tarn's and Elara's new models are `<Name>_World2` so the older rigged ones stay.
-8. **Known:** beards and moustaches are part of the model, so the projected mouth is partly hidden under them
-   (Aldebert, Kaveh).
+8. **No facial hair (2026-12-22):** beards and moustaches on the model hid the projected mouth (Aldebert, Kaveh), so
+   rulers now have none (character-style.md, *Shared faces*). The 11 bearded kings (Aldebert, Corvin, Fergus, Hyeon, Kaveh,
+   Konrad, Longwei, Ragnvald, Rodrigo, Tarn, Theron) were shaved with `faceless-onbase-shave-v1` on their faceless fronts.
+9. **Multi-view models (2026-12-22):** from the faceless 3D render (front), `faceless-onbase-view-{left,right,back}-v1`
+   draws the other three views, each is cut out, and Tripo 3.1 Multi-View (`model3d-tripo3-1-multiview`, face_limit
+   30000, about 41 credits) builds the model from all four: `Generations/rulers/multiview/<key>-world-multiview.glb`.
+   Scripts: `Tools/Rulers/gen_faceless_render.sh <keys>` (3D render, cut-out, then views and model) and
+   `Tools/Rulers/gen_multiview.sh <keys>` (views and model only); the left view shows the character's own left side.
+   Review sheet: `python Tools/Rulers/multiview_sheet.py` (needs `unity ai preview`).
 
 ### Checks before review
 

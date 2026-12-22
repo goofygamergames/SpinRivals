@@ -7,34 +7,34 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "gemini-nano-banana-2-1",
   "orgId": "3574387090378",
-  "jobId": "01a29b41-9c1f-706b-bb42-2eac0bddf826",
-  "assetId": "01a29b42-1f1d-7988-a628-e4823c37b97e",
+  "jobId": "01a29e8d-91d7-75a6-a264-4ea32be89e23",
+  "assetId": "01a29e8e-1e2e-73f6-9714-a4fe5538d084",
   "approval": "yes",
-  "prompt": "Edit the attached chibi character image: remove all facial features completely and leave the face as plain, smooth, blank skin of the same skin colour: no eyes, no eyebrows, no eyelashes, no mouth, no nose, no blush, no freckles and no face paint. Keep everything else exactly the same: the same head shape and size, hair, beard and moustache, ears, headwear, clothes, body, arms, hands, legs, feet, A-pose, colours, line art, shading, framing and the plain flat #CECECE grey background. Do not move, turn or rescale anything.\n",
+  "prompt": "Edit the attached cute chibi game-character illustration: the character is clean-shaven. Repaint the cheeks, jaw, chin and the area around the blank face oval as smooth bare skin in the character's existing face colour, with no beard, no moustache, no goatee, no stubble and no sideburns. The face itself stays a smooth, blank, featureless oval with no eyes, mouth or nose. Head hair stays on top and at the sides of the head down to the ears only. Keep every other part exactly the same: the head shape and size, hair on the head, ears, headwear, outfit, accessories, A-pose, proportions, colours, line art, shading, framing and the plain flat #CECECE grey background. Do not move, turn or rescale anything.\n",
   "modelName": "Nano Banana 2.1",
   "modality": "Image",
   "params": {
-    "prompt": "Edit the attached chibi character image: remove all facial features completely and leave the face as plain, smooth, blank skin of the same skin colour: no eyes, no eyebrows, no eyelashes, no mouth, no nose, no blush, no freckles and no face paint. Keep everything else exactly the same: the same head shape and size, hair, beard and moustache, ears, headwear, clothes, body, arms, hands, legs, feet, A-pose, colours, line art, shading, framing and the plain flat #CECECE grey background. Do not move, turn or rescale anything.\n",
+    "prompt": "Edit the attached cute chibi game-character illustration: the character is clean-shaven. Repaint the cheeks, jaw, chin and the area around the blank face oval as smooth bare skin in the character's existing face colour, with no beard, no moustache, no goatee, no stubble and no sideburns. The face itself stays a smooth, blank, featureless oval with no eyes, mouth or nose. Head hair stays on top and at the sides of the head down to the ears only. Keep every other part exactly the same: the head shape and size, hair on the head, ears, headwear, outfit, accessories, A-pose, proportions, colours, line art, shading, framing and the plain flat #CECECE grey background. Do not move, turn or rescale anything.\n",
     "aspect_ratio": "1:1",
     "resolution": "2K",
     "reference_images": [
-      "01a29b41-9936-72cd-9a8b-670aa19156db"
+      "01a29e8d-8fc2-7146-b078-5c08f9ed214f"
     ]
   },
   "inputs": [
     {
       "param": "reference_images",
-      "file": "avatar-rodrigo-world-03-onbase-v1-final.png",
-      "assetId": "01a29b41-9936-72cd-9a8b-670aa19156db"
+      "file": "rodrigo-world-faceless.png",
+      "assetId": "01a29e8d-8fc2-7146-b078-5c08f9ed214f"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b41-9c1f-706b-bb42-2eac0bddf826",
+    "generationId": "01a29e8d-91d7-75a6-a264-4ea32be89e23",
     "format": "png",
-    "sha256": "482947f7a47230b723b5a1867caac89dd3da49d94c2d562edacc655f1907dd72"
+    "sha256": "27a9840a8f4753a18e56e8b7edd398be76d9b7254194b473ac6f3d18d55f578e"
   },
   "pointsCost": 12,
-  "createdAt": "2026-12-22T00:58:52.8898597+00:00"
+  "createdAt": "2026-12-22T16:20:46.6107867+00:00"
 }

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29e63-23dc-7c0e-88f3-ffc43908d14e",
+  "assetId": "01a29e63-88ed-7646-b908-053753ca76ce",
+  "approval": "yes",
+  "prompt": "This is a cute chibi game-character illustration for a family-friendly mobile game. Repaint only the face area as one smooth, flat, featureless oval in the character's existing face colour, like a blank toy figurine waiting for a face decal: no eyes, eyebrows, nose, mouth, cheek dots or markings. Keep every other part of the illustration unchanged: hair, headwear, ears, outfit, accessories, pose, proportions, colours, line art, shading, framing and the plain flat #CECECE grey background. Do not move, turn or rescale anything.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "This is a cute chibi game-character illustration for a family-friendly mobile game. Repaint only the face area as one smooth, flat, featureless oval in the character's existing face colour, like a blank toy figurine waiting for a face decal: no eyes, eyebrows, nose, mouth, cheek dots or markings. Keep every other part of the illustration unchanged: hair, headwear, ears, outfit, accessories, pose, proportions, colours, line art, shading, framing and the plain flat #CECECE grey background. Do not move, turn or rescale anything.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29e63-20f5-74af-95b7-f4819ad4f28e"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-elara-world-03-onbase-v1-final.png",
+      "assetId": "01a29e63-20f5-74af-95b7-f4819ad4f28e"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e63-23dc-7c0e-88f3-ffc43908d14e",
+    "format": "png",
+    "sha256": "386424df020f7733378de58ff7793d92a6e8fc4d18f237957e5d34fcf7cbcaec"
+  },
+  "pointsCost": 12,
+  "createdAt": "2026-12-22T15:34:15.3346053+00:00"
+}

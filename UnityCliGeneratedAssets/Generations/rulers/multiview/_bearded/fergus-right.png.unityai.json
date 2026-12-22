@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29e77-f6aa-7603-aba5-4c94a7503ec3",
+  "assetId": "01a29e78-98aa-7c06-865d-5010c5af202a",
+  "approval": "yes",
+  "prompt": "The attached image is the front view of a cute chibi 3D game character render, standing in an A-pose with a smooth, blank, featureless face. Render this exact same character and outfit from a different camera angle: an exact side profile, rotated 90 degrees so we see the character's own right side; the character faces the right edge of the image. Keep everything identical to the front view: the same character, proportions, head size, hair, headwear, outfit, colours, materials, accessories, the same A-pose with arms angled down and out, the same soft 3D render style and lighting, full body visible from head to feet, the same scale and framing, centred, on the same plain flat #CECECE grey background. Orthographic-looking, camera at chest height, no perspective tilt. The face stays smooth and blank with no facial features. Only one character, no extra objects, no text.",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "The attached image is the front view of a cute chibi 3D game character render, standing in an A-pose with a smooth, blank, featureless face. Render this exact same character and outfit from a different camera angle: an exact side profile, rotated 90 degrees so we see the character's own right side; the character faces the right edge of the image. Keep everything identical to the front view: the same character, proportions, head size, hair, headwear, outfit, colours, materials, accessories, the same A-pose with arms angled down and out, the same soft 3D render style and lighting, full body visible from head to feet, the same scale and framing, centred, on the same plain flat #CECECE grey background. Orthographic-looking, camera at chest height, no perspective tilt. The face stays smooth and blank with no facial features. Only one character, no extra objects, no text.",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29e77-f392-7bcd-8d2f-f4bdfc623b1b"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "fergus-world-faceless-3d.png",
+      "assetId": "01a29e77-f392-7bcd-8d2f-f4bdfc623b1b"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e77-f6aa-7603-aba5-4c94a7503ec3",
+    "format": "png",
+    "sha256": "06c700358d0bb0df89c393f4958f3fd28d2c226a50d7bffafa5cf34106a086ca"
+  },
+  "pointsCost": 12,
+  "createdAt": "2026-12-22T15:57:15.5435425+00:00"
+}

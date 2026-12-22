@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29eac-cab5-755f-988f-3160031c211c",
+  "assetId": "01a29eaf-399f-77a8-85aa-7f617b5a0cf0",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29eac-c24c-7a2b-b9d1-5c0c8839452f",
+    "reference_multiview_left": "01a29eac-c532-7209-aeb5-bbf181f0326f",
+    "reference_multiview_back": "01a29eac-c78e-73ed-985c-c9310ade8040",
+    "reference_multiview_right": "01a29eac-c8cc-7376-995f-5eef4a2f03bb"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "longwei-world-faceless-3d-cut.png",
+      "assetId": "01a29eac-c24c-7a2b-b9d1-5c0c8839452f"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "longwei-left-cut.png",
+      "assetId": "01a29eac-c532-7209-aeb5-bbf181f0326f"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "longwei-back-cut.png",
+      "assetId": "01a29eac-c78e-73ed-985c-c9310ade8040"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "longwei-right-cut.png",
+      "assetId": "01a29eac-c8cc-7376-995f-5eef4a2f03bb"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29eac-cab5-755f-988f-3160031c211c",
+    "material": {
+      "roughnessMedian": 0.44,
+      "metallicMedian": 0.01,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 17393
+    },
+    "faces": {
+      "triangles": 29932,
+      "flipped": 5,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "742a5c5ff996c170a6e451e21ce5ac3f1bc28251646acf7c9faacbe782da5331"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:56:57.1239639+00:00"
+}

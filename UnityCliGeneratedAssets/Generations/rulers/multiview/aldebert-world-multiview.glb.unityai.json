@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e9f-55ec-7e0c-b263-ea9c7b11931e",
+  "assetId": "01a29ea1-0599-7404-8505-2a715233cbf5",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e9f-49d3-7d2f-a6c1-39024455285d",
+    "reference_multiview_left": "01a29e9f-4cd9-7b77-8d33-a8bb1070b20b",
+    "reference_multiview_back": "01a29e9f-4fc5-7b4c-ba2a-598e533148f1",
+    "reference_multiview_right": "01a29e9f-518b-7f19-bbf0-aa6fab82fd9e"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "aldebert-world-faceless-3d-cut.png",
+      "assetId": "01a29e9f-49d3-7d2f-a6c1-39024455285d"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "aldebert-left-cut.png",
+      "assetId": "01a29e9f-4cd9-7b77-8d33-a8bb1070b20b"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "aldebert-back-cut.png",
+      "assetId": "01a29e9f-4fc5-7b4c-ba2a-598e533148f1"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "aldebert-right-cut.png",
+      "assetId": "01a29e9f-518b-7f19-bbf0-aa6fab82fd9e"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e9f-55ec-7e0c-b263-ea9c7b11931e",
+    "material": {
+      "roughnessMedian": 0.4,
+      "metallicMedian": 0.67,
+      "metalShare": 0.65,
+      "glossyShare": 0.06,
+      "samples": 17786
+    },
+    "faces": {
+      "triangles": 29598,
+      "flipped": 5,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "a2ee23da91ff19b2371180e38612262249e67a0f179e3e1df2405bd949cc0f6b"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:41:25.8867733+00:00"
+}

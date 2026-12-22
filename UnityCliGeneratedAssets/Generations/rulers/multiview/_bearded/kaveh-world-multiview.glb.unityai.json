@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e7f-7bbc-7e10-b2f3-e2e0d17ae552",
+  "assetId": "01a29e81-a1ad-74cf-b2a2-381df47096c0",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e7f-73cd-7fe3-b50a-3401b7edf822",
+    "reference_multiview_left": "01a29e7f-76a5-7fe6-aca5-8d029ebacf3a",
+    "reference_multiview_back": "01a29e7f-77de-7089-8aeb-0d8acbd8d467",
+    "reference_multiview_right": "01a29e7f-7a57-7a79-ac48-698577e6cd71"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "kaveh-world-faceless-3d-cut.png",
+      "assetId": "01a29e7f-73cd-7fe3-b50a-3401b7edf822"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "kaveh-left-cut.png",
+      "assetId": "01a29e7f-76a5-7fe6-aca5-8d029ebacf3a"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "kaveh-back-cut.png",
+      "assetId": "01a29e7f-77de-7089-8aeb-0d8acbd8d467"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "kaveh-right-cut.png",
+      "assetId": "01a29e7f-7a57-7a79-ac48-698577e6cd71"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e7f-7bbc-7e10-b2f3-e2e0d17ae552",
+    "material": {
+      "roughnessMedian": 0.5,
+      "metallicMedian": 0.03,
+      "metalShare": 0.31,
+      "glossyShare": 0.0,
+      "samples": 17850
+    },
+    "faces": {
+      "triangles": 29814,
+      "flipped": 25,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "3f7327845d5e6c20e9ef110d64013cb53da9110c0c16af0890d09d1d17eb1fcc"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:07:09.2154757+00:00"
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29eb3-3564-7d1c-8916-3af08522f7ad",
+  "assetId": "01a29eb5-c6bf-76db-8924-47ef13deeab5",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29eb3-2de7-7be5-8f9d-8d5f2bd4e2cb",
+    "reference_multiview_left": "01a29eb3-3045-7f58-bd14-8ce9ed77f5f0",
+    "reference_multiview_back": "01a29eb3-318a-71fe-a4aa-943a4eb10446",
+    "reference_multiview_right": "01a29eb3-32a0-7e79-94e9-947a71c79223"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "hyeon-world-faceless-3d-cut.png",
+      "assetId": "01a29eb3-2de7-7be5-8f9d-8d5f2bd4e2cb"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "hyeon-left-cut.png",
+      "assetId": "01a29eb3-3045-7f58-bd14-8ce9ed77f5f0"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "hyeon-back-cut.png",
+      "assetId": "01a29eb3-318a-71fe-a4aa-943a4eb10446"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "hyeon-right-cut.png",
+      "assetId": "01a29eb3-32a0-7e79-94e9-947a71c79223"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29eb3-3564-7d1c-8916-3af08522f7ad",
+    "material": {
+      "roughnessMedian": 0.24,
+      "metallicMedian": 0.01,
+      "metalShare": 0.06,
+      "glossyShare": 0.86,
+      "samples": 17240
+    },
+    "faces": {
+      "triangles": 29236,
+      "flipped": 16,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "91ac97e57a9abf019a57e83fe6d64a465bccf93e10d68ead5b2fd291912bd3d2"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T17:04:06.7135423+00:00"
+}

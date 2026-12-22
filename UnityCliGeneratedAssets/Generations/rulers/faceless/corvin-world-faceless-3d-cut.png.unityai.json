@@ -7,28 +7,28 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "photoroom-bg-removal",
   "orgId": "3574387090378",
-  "jobId": "01a29b4b-aacd-72f2-af26-d5d1cebdb7f6",
-  "assetId": "01a29b4b-e308-7061-8808-7609bb4d67a7",
+  "jobId": "01a29ea1-e384-7ae0-bef1-c5db4ba439ca",
+  "assetId": "01a29ea2-198f-783f-a366-fbdef395b1e9",
   "approval": "yes",
   "modelName": "Photoroom Background Removal",
   "modality": "Image",
   "params": {
-    "asset_id": "01a29b4b-a812-7f35-b881-52af00567417"
+    "asset_id": "01a29ea1-e08f-722f-afac-0319c01629d0"
   },
   "inputs": [
     {
       "param": "asset_id",
       "file": "corvin-world-faceless-3d.png",
-      "assetId": "01a29b4b-a812-7f35-b881-52af00567417"
+      "assetId": "01a29ea1-e08f-722f-afac-0319c01629d0"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b4b-aacd-72f2-af26-d5d1cebdb7f6",
+    "generationId": "01a29ea1-e384-7ae0-bef1-c5db4ba439ca",
     "format": "png",
-    "sha256": "34c6967cf3c578edabba564605edabe4e85acfd5ff896dd59727d64523ee4a6c"
+    "sha256": "9d1fd73e12fe742bc1e1249925034ad9ff768c0b5e24d935691b201bcc9ec598"
   },
-  "pointsCost": 3,
-  "createdAt": "2026-12-22T01:09:32.6262964+00:00"
+  "pointsCost": 4,
+  "createdAt": "2026-12-22T16:42:35.4163255+00:00"
 }

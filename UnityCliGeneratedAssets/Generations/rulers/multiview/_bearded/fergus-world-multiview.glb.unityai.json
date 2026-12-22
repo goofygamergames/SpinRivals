@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e7a-243d-7208-b7dc-a91206dc9ab5",
+  "assetId": "01a29e7c-c49d-7397-8c24-7f36adb207a0",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e7a-1c57-75eb-9f6f-653bc7a9dbd7",
+    "reference_multiview_left": "01a29e7a-1ec2-7e33-b34c-adfad2820984",
+    "reference_multiview_back": "01a29e7a-212d-748e-9c4f-26c7af58bb7c",
+    "reference_multiview_right": "01a29e7a-229a-7889-85d4-899960aa95bd"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "fergus-world-faceless-3d-cut.png",
+      "assetId": "01a29e7a-1c57-75eb-9f6f-653bc7a9dbd7"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "fergus-left-cut.png",
+      "assetId": "01a29e7a-1ec2-7e33-b34c-adfad2820984"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "fergus-back-cut.png",
+      "assetId": "01a29e7a-212d-748e-9c4f-26c7af58bb7c"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "fergus-right-cut.png",
+      "assetId": "01a29e7a-229a-7889-85d4-899960aa95bd"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e7a-243d-7208-b7dc-a91206dc9ab5",
+    "material": {
+      "roughnessMedian": 0.44,
+      "metallicMedian": 0.01,
+      "metalShare": 0.11,
+      "glossyShare": 0.02,
+      "samples": 17890
+    },
+    "faces": {
+      "triangles": 28956,
+      "flipped": 39,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "9002ffbe449d0921673d1d3e0126d1a6e9a0ad95f89d01461dee361afc15a590"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:01:50.6154871+00:00"
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e80-0edc-7cca-a505-1dca1ee98100",
+  "assetId": "01a29e82-850e-72ce-a64e-50abe4979a62",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e80-06de-70a3-81fb-04719410d34b",
+    "reference_multiview_left": "01a29e80-0985-77d1-9f47-71853b05e9c9",
+    "reference_multiview_back": "01a29e80-0aaa-710b-a747-458d821ee5b8",
+    "reference_multiview_right": "01a29e80-0d1d-703a-a84b-5c10889deb5a"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "kallista-world-faceless-3d-cut.png",
+      "assetId": "01a29e80-06de-70a3-81fb-04719410d34b"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "kallista-left-cut.png",
+      "assetId": "01a29e80-0985-77d1-9f47-71853b05e9c9"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "kallista-back-cut.png",
+      "assetId": "01a29e80-0aaa-710b-a747-458d821ee5b8"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "kallista-right-cut.png",
+      "assetId": "01a29e80-0d1d-703a-a84b-5c10889deb5a"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e80-0edc-7cca-a505-1dca1ee98100",
+    "material": {
+      "roughnessMedian": 0.46,
+      "metallicMedian": 0.01,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 17942
+    },
+    "faces": {
+      "triangles": 29502,
+      "flipped": 27,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "5b22fc6f4542cef2362d0cfacf8224b8a861363d1bb8f693e0e453b19dd0bf65"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:08:07.7539685+00:00"
+}

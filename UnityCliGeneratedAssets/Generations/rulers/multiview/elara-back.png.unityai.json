@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29e78-c570-7f1b-b706-089ea1920e0b",
+  "assetId": "01a29e79-5e3b-75f6-bf93-88b5e51b9708",
+  "approval": "yes",
+  "prompt": "The attached image is the front view of a cute chibi 3D game character render, standing in an A-pose with a smooth, blank, featureless face. Render this exact same character and outfit from a different camera angle: directly from behind, rotated 180 degrees, so we see the character's back, the back of the head and hair, and the back of the outfit; no face visible. Keep everything identical to the front view: the same character, proportions, head size, hair, headwear, outfit, colours, materials, accessories, the same A-pose with arms angled down and out, the same soft 3D render style and lighting, full body visible from head to feet, the same scale and framing, centred, on the same plain flat #CECECE grey background. Orthographic-looking, camera at chest height, no perspective tilt. The face stays smooth and blank with no facial features. Only one character, no extra objects, no text.",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "The attached image is the front view of a cute chibi 3D game character render, standing in an A-pose with a smooth, blank, featureless face. Render this exact same character and outfit from a different camera angle: directly from behind, rotated 180 degrees, so we see the character's back, the back of the head and hair, and the back of the outfit; no face visible. Keep everything identical to the front view: the same character, proportions, head size, hair, headwear, outfit, colours, materials, accessories, the same A-pose with arms angled down and out, the same soft 3D render style and lighting, full body visible from head to feet, the same scale and framing, centred, on the same plain flat #CECECE grey background. Orthographic-looking, camera at chest height, no perspective tilt. The face stays smooth and blank with no facial features. Only one character, no extra objects, no text.",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29e78-c228-7fe1-8b0b-02e4c3318ba0"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "elara-world-faceless-3d.png",
+      "assetId": "01a29e78-c228-7fe1-8b0b-02e4c3318ba0"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e78-c570-7f1b-b706-089ea1920e0b",
+    "format": "png",
+    "sha256": "6647b0746b57d1c34562c3f4ae72ecbce0542708f82cb91c011a02814e5dea78"
+  },
+  "pointsCost": 12,
+  "createdAt": "2026-12-22T15:58:06.1644549+00:00"
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29e84-9d76-77c2-8e77-9d67a005b505",
+  "assetId": "01a29e84-d7d5-722f-a8b5-0945f3c29605",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29e84-9a26-72f2-bc1c-165c989254fa"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "morwen-back.png",
+      "assetId": "01a29e84-9a26-72f2-bc1c-165c989254fa"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e84-9d76-77c2-8e77-9d67a005b505",
+    "format": "png",
+    "sha256": "b17d69cdc6815e9bf27d5d90414d9b966a1140f626c3ccce0ad604608a22ecb6"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-22T16:10:37.8557084+00:00"
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29e77-a6b4-722e-acd1-cc3c4124766c",
+  "assetId": "01a29e77-e0de-7cb4-aef1-ff36699223a2",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29e77-a33f-7217-ab6a-13be31bc1e6e"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "fergus-left.png",
+      "assetId": "01a29e77-a33f-7217-ab6a-13be31bc1e6e"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e77-a6b4-722e-acd1-cc3c4124766c",
+    "format": "png",
+    "sha256": "5259b8547a9d98b6eee841c1140f4de767cf1a76eed83958164c6d928272c970"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-22T15:56:28.2433674+00:00"
+}

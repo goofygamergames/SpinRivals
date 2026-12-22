@@ -30,7 +30,7 @@ EXTRA = {  # rulers outside roster.py, and world-only changes
                   details="very long glossy straight black hair falling to her waist; a slim silver tiara with a purple amethyst; a long black gown; a deep royal-purple cape with a high stiff collar; a silver pendant with a purple gem",
                   skin="warm pale peach skin"),
     "tarn": dict(title="King Tarn Wolfmantle", sex="male", colour="chestnut brown",
-                 details="a wild black mane of hair in big spiky clumps and a short black beard; a crown-torc of bone and gold with small fang shapes; a huge grey wolf-pelt cloak over his shoulders with the wolf's head pushed back behind his head; a chestnut-brown leather jerkin with gold-studded straps; fur-wrapped leggings and leather boots",
+                 details="a wild black mane of hair in big spiky clumps  a crown-torc of bone and gold with small fang shapes; a huge grey wolf-pelt cloak over his shoulders with the wolf's head pushed back behind his head; a chestnut-brown leather jerkin with gold-studded straps; fur-wrapped leggings and leather boots",
                  skin="deep brown skin, no face paint"),
 }
 ALTAN_CROWN = ("a small golden crown with two little gilded wings and a turquoise band, no hat and no fur brim; two long black braids with "
@@ -42,12 +42,13 @@ HEAD = ("Game character concept art, square 1:1, a clean flat 2D cartoon illustr
         "length and A-pose with the hands in the same place, the same waist, the same crotch height and leg length, and the same feet on the "
         "same line near the bottom edge; the same framing, drawing style, line weight and shading. Redraw that same figure as the ruler from "
         "the second attached image, which only shows who the character is: do not copy its painting style, its level of detail, its "
-        "proportions or its pose. Give the base figure this ruler's skin colour, hair, facial hair, headwear, clothes and shoes, on top of the "
+        "proportions or its pose. Give the base figure this ruler's skin colour, hair, headwear, clothes and shoes, on top of the "
         "unchanged base body.")
-RULES = ("Hair, hats, crowns, helmets, beards and moustaches sit on and around the head and may reach beyond it, but the head itself keeps the "
+RULES = ("Hair, hats, crowns and helmets sit on and around the head and may reach beyond it, but the head itself keeps the "
          "base figure's shape and size. Long robes, gowns and coats: the waist stays at the base figure's waist, the hem ends just above the "
          "base figure's feet so the shoes show on the same line, and a wide skirt adds width but never length. The arms stay the base "
-         "figure's length even in wide sleeves, the hands bare or gloved and open, flat and empty with the palms facing down.")
+         "figure's length even in wide sleeves, the hands bare or gloved and open, flat and empty with the palms facing down. No facial hair: "
+         "no beard, moustache, goatee, stubble or sideburns; the cheeks, jaw and chin are bare skin, even if the battle design has a beard.")
 FACE = {"female": "The game's dot face exactly as on the base figure: two small solid glossy black dot eyes with one white shine, short thick dash "
                   "eyebrows, a small line mouth with a calm friendly smile, plus two short lash flicks at the outer corner of each eye and flat "
                   "pink blush ovals.",

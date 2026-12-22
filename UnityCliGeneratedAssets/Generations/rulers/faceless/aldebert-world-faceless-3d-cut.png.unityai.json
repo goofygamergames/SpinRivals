@@ -7,28 +7,28 @@
   "digitalSourceType": "trainedAlgorithmicMedia",
   "modelId": "photoroom-bg-removal",
   "orgId": "3574387090378",
-  "jobId": "01a29b44-ac7e-7996-b6f3-da4ef67cbc50",
-  "assetId": "01a29b44-f378-78ef-9087-59e22c5817dd",
+  "jobId": "01a29e9b-ebc1-7c12-a444-c1d13c5e66af",
+  "assetId": "01a29e9c-3397-7fde-a0f0-4c7800dd34e6",
   "approval": "yes",
   "modelName": "Photoroom Background Removal",
   "modality": "Image",
   "params": {
-    "asset_id": "01a29b44-a97f-7802-84a6-3ddab4ebf5ae"
+    "asset_id": "01a29e9b-e5b4-7964-a3bc-c4c5762a79bc"
   },
   "inputs": [
     {
       "param": "asset_id",
       "file": "aldebert-world-faceless-3d.png",
-      "assetId": "01a29b44-a97f-7802-84a6-3ddab4ebf5ae"
+      "assetId": "01a29e9b-e5b4-7964-a3bc-c4c5762a79bc"
     }
   ],
   "output": {
     "index": 1,
     "count": 1,
-    "generationId": "01a29b44-ac7e-7996-b6f3-da4ef67cbc50",
+    "generationId": "01a29e9b-ebc1-7c12-a444-c1d13c5e66af",
     "format": "png",
-    "sha256": "3b9cd0443abdc68aec53b4de10332945db6defe131f395fb63510f3ec971dc40"
+    "sha256": "fcbf90e89c8d4ddcf992bb1dc0ba7707011d89d7dd6de2964c7324fceb1302e2"
   },
   "pointsCost": 3,
-  "createdAt": "2026-12-22T01:01:57.5884792+00:00"
+  "createdAt": "2026-12-22T16:36:08.6637233+00:00"
 }

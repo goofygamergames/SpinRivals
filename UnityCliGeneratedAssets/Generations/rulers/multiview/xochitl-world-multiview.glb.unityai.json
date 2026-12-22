@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e96-70c9-77a1-a820-d0ba9aeb0af8",
+  "assetId": "01a29e98-be58-7209-a8ed-f9b6a32e640a",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e96-6683-7b3b-bb38-167babfdb926",
+    "reference_multiview_left": "01a29e96-6914-73c0-b8f1-6261accee514",
+    "reference_multiview_back": "01a29e96-6b7e-7de4-a739-b6aa41e7fb5a",
+    "reference_multiview_right": "01a29e96-6e60-701b-896d-353be5a5ada2"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "xochitl-world-faceless-3d-cut.png",
+      "assetId": "01a29e96-6683-7b3b-bb38-167babfdb926"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "xochitl-left-cut.png",
+      "assetId": "01a29e96-6914-73c0-b8f1-6261accee514"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "xochitl-back-cut.png",
+      "assetId": "01a29e96-6b7e-7de4-a739-b6aa41e7fb5a"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "xochitl-right-cut.png",
+      "assetId": "01a29e96-6e60-701b-896d-353be5a5ada2"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e96-70c9-77a1-a820-d0ba9aeb0af8",
+    "material": {
+      "roughnessMedian": 0.39,
+      "metallicMedian": 0.01,
+      "metalShare": 0.0,
+      "glossyShare": 0.81,
+      "samples": 18452
+    },
+    "faces": {
+      "triangles": 29056,
+      "flipped": 60,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "2b6f9ac934a72afe9ea29ea626560cc1c0d6ec797ec09302e7aa3269a741831a"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:32:23.4833589+00:00"
+}

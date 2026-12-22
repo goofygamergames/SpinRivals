@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29e73-308c-75b1-bb49-810abe37cb8f",
+  "assetId": "01a29e73-6672-7f18-8613-d962b74afbe0",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29e73-2d75-78f7-88b1-d831fd072927"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "aldebert-right.png",
+      "assetId": "01a29e73-2d75-78f7-88b1-d831fd072927"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e73-308c-75b1-bb49-810abe37cb8f",
+    "format": "png",
+    "sha256": "735375be2f1801285055bdc8b09a352bdeaf40fa6dc55c832ba991f324aa6615"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-22T15:51:35.5713585+00:00"
+}

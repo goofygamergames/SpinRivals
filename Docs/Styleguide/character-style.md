@@ -770,8 +770,12 @@ keeps one face texture set in memory for all the men and one for all the women.
   lashes and pink blush, so every man has the stripes and every woman the lashes and blush. A character that
   must not have them needs its own sheet: ask before making one.
 - **Faces have no nose.** Battle models sculpt the nose; the chibi world models have none.
-- **Beards, hat brims and spectacles stay on the model.** Where a beard covers the lower face (Barnabus, Mortimer,
-  Rorik) the mouth shows only where there is skin; Matilde's eyes show behind her spectacles.
+- **No facial hair on rulers (decided 2026-12-22, Jelmer).** No beard, moustache, goatee, stubble, sideburns or
+  chin hair, on any ruler, battle or world. The face is a texture projected onto the skin, and any facial hair on the
+  model hides the mouth or carries it like a sticker, which breaks talking and expressions. Age and character come
+  from hair, brows, headwear, clothes and silhouette instead. Head hair may frame the face but stops at the ears and
+  never crosses the cheeks, jaw or chin. (Older rulers Barnabus, Mortimer and Rorik broke this and are archived.)
+- **Hat brims and spectacles stay on the model.** Matilde's eyes show behind her spectacles.
 - In Unity the spec names the set (`FaceSet = MaleFace` or `FemaleFace` in `CharacterPrefabBuilder`); see
   `character-pipeline.md`, section 4.
 
@@ -1005,7 +1009,7 @@ Key points to get right: exactly one character; a chibi about two and a half hea
 #### The base world figure: one body for every world ruler (decided 2026-12-21, Jelmer)
 
 Every world ruler has **the same body**: the same head shape and size, the same arm length and hand position, the same
-crotch height and leg length, the same feet line. Only skin, hair, beards, headwear, clothes and shoes differ. The body is
+crotch height and leg length, the same feet line. Only skin, hair, headwear, clothes and shoes differ (no facial hair, see *Shared faces*). The body is
 the approved base figure `images/avatars/base-world-apose.png` (`ruler-base-world/g006`: a bald chibi with the dot face,
 plain grey clothes, A-pose), measured in `Tools/Rulers/base_world_spec.json` on the 2048 canvas:
 
@@ -1025,7 +1029,8 @@ Attach the **base figure first** (the body to keep), then the ruler's approved *
 says not to copy its style, proportions or pose). The prompt tells the model to redraw the base figure as the ruler, with
 the body unchanged. Rules in the prompt:
 
-- Hair, hats, crowns, helmets and beards may reach beyond the head, but the head keeps the base's shape and size.
+- Hair, hats, crowns and helmets may reach beyond the head, but the head keeps the base's shape and size. No beard,
+  moustache, goatee, stubble or sideburns: cheeks, jaw and chin stay bare skin.
 - Long robes and gowns: the waist stays at the base's waist, the hem ends just above the base's feet so the shoes show,
   and a wide skirt adds width but never length. Very wide gowns (Margaux) become a short round bell skirt to the knees.
 - Arms stay the base's length even in wide sleeves; hands open, flat and empty (held props and animals are separate models).
@@ -1345,8 +1350,8 @@ Key points to get right: exactly sixteen faces in the 4 by 4 grid of the guide; 
 **Beards and other face hair:** a short beard, goatee or moustache around the mouth is part of the face, so the
 faceless edit (#8) removes it and the sheet does **not** draw it back: the decal is eyes, brows, mouth and
 face paint only (`ruler-tarn/g015` without the beard was approved; `g016` with the beard drawn in every cell
-was rejected). A big beard that hangs below the chin or along the jaw is part of the head shape: keep it on
-the model, and tell the faceless edit to keep it.
+was rejected). Since 2026-12-22 rulers have no facial hair at all (see *Shared faces*): the faceless edit removes any
+beard, moustache or stubble it finds, and new designs never draw one.
 
 **Dark or tanned skin, and chibi faces:** the model tends to draw a patch of skin colour, or a faint tint,
 behind the features even when told not to (`ruler-tarn-world` `g010` drew an olive skin disc; `g011` still has

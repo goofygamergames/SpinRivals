@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo3-1-multiview",
+  "orgId": "3574387090378",
+  "jobId": "01a29e8a-e434-71d0-b046-392a34a010fd",
+  "assetId": "01a29e8c-d5e4-7854-afe2-ba336b2b4e74",
+  "approval": "yes",
+  "modelName": "Tripo 3.1 (Multi-View)",
+  "modality": "Model3d",
+  "params": {
+    "face_limit": 30000,
+    "reference_multiview_front": "01a29e8a-da67-768a-9cc1-ad31d7b56df6",
+    "reference_multiview_left": "01a29e8a-dd71-74ff-9216-8615bcdd4f70",
+    "reference_multiview_back": "01a29e8a-dee5-7335-94c2-7baab890e6b3",
+    "reference_multiview_right": "01a29e8a-e1d6-75b7-83c4-7acae5cbca5e"
+  },
+  "inputs": [
+    {
+      "param": "reference_multiview_front",
+      "file": "sakuya-world-faceless-3d-cut.png",
+      "assetId": "01a29e8a-da67-768a-9cc1-ad31d7b56df6"
+    },
+    {
+      "param": "reference_multiview_left",
+      "file": "sakuya-left-cut.png",
+      "assetId": "01a29e8a-dd71-74ff-9216-8615bcdd4f70"
+    },
+    {
+      "param": "reference_multiview_back",
+      "file": "sakuya-back-cut.png",
+      "assetId": "01a29e8a-dee5-7335-94c2-7baab890e6b3"
+    },
+    {
+      "param": "reference_multiview_right",
+      "file": "sakuya-right-cut.png",
+      "assetId": "01a29e8a-e1d6-75b7-83c4-7acae5cbca5e"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29e8a-e434-71d0-b046-392a34a010fd",
+    "material": {
+      "roughnessMedian": 0.36,
+      "metallicMedian": 0.01,
+      "metalShare": 0.0,
+      "glossyShare": 0.96,
+      "samples": 18686
+    },
+    "faces": {
+      "triangles": 29934,
+      "flipped": 33,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "892098578405f0760ebc18549d1bc03efeeffa8b89ce6f37b6e662da7ab80179"
+  },
+  "pointsCost": 41,
+  "createdAt": "2026-12-22T16:19:23.8919941+00:00"
+}
