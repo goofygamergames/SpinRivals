@@ -1,115 +1,115 @@
 {
- "comment": "Joints of Irenya_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.461, hand tip 0.355,0.243): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "comment": "Joints of Irenya_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.458, hand tip 0.354,0.233): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
  "joints": [
   {
    "bone": "Hips",
    "p": [
     0.0,
-    -0.145,
-    0.207
+    -0.129,
+    0.206
    ]
   },
   {
    "bone": "Spine",
    "p": [
     0.0,
-    -0.145,
-    0.267
+    -0.129,
+    0.265
    ]
   },
   {
    "bone": "Spine1",
    "p": [
     0.0,
-    -0.145,
-    0.326
+    -0.129,
+    0.324
    ]
   },
   {
    "bone": "Spine2",
    "p": [
     0.0,
-    -0.145,
-    0.385
+    -0.129,
+    0.383
    ]
   },
   {
    "bone": "Neck",
    "p": [
     0.0,
-    -0.145,
-    0.445
+    -0.129,
+    0.442
    ]
   },
   {
    "bone": "Head",
    "p": [
     0.0,
-    -0.145,
-    0.485
+    -0.129,
+    0.482
    ]
   },
   {
    "bone": "LeftShoulder",
    "p": [
     0.043,
-    -0.145,
-    0.425
+    -0.129,
+    0.422
    ]
   },
   {
    "bone": "LeftArm",
    "p": [
     0.142,
-    -0.145,
-    0.415
+    -0.129,
+    0.412
    ]
   },
   {
    "bone": "LeftForeArm",
    "p": [
     0.227,
-    -0.103,
-    0.346
+    -0.082,
+    0.341
    ]
   },
   {
    "bone": "LeftHand",
    "p": [
     0.295,
-    -0.07,
-    0.291
+    -0.044,
+    0.283
    ]
   },
   {
    "bone": "LeftHandMiddle1",
    "p": [
     0.325,
-    -0.055,
-    0.267
+    -0.028,
+    0.258
    ],
    "scaleSubtree": true
   },
   {
    "bone": "LeftUpLeg",
    "p": [
-    0.063,
-    -0.145,
-    0.182
+    0.061,
+    -0.129,
+    0.181
    ]
   },
   {
    "bone": "LeftLeg",
    "p": [
-    0.089,
-    -0.096,
-    0.112
+    0.087,
+    -0.088,
+    0.111
    ]
   },
   {
    "bone": "LeftFoot",
    "p": [
-    0.105,
+    0.102,
     -0.046,
     0.035
    ]
@@ -117,8 +117,8 @@
   {
    "bone": "LeftToeBase",
    "p": [
-    0.105,
-    -0.112,
+    0.102,
+    -0.116,
     0.008
    ]
   }

@@ -27,6 +27,12 @@ for p in sorted(glob.glob(f"{G}/*-world-faceless-3d-cut.png")):
     if k == "base": continue
     h, f, t = height(p)
     out[k] = dict(height=h, feet=f, top=t, cy=round(BASE["centreY"] * hb / h, 3), size=round(BASE["size"] * hb / h, 3))
+    # The skin colour at the face centre of the faceless render: prep_model.py seeds the face mask on it.
+    im = np.array(Image.open(p).convert("RGB"), dtype=np.float32) / 255
+    a = np.array(Image.open(p))[..., 3] > 128
+    xs = np.nonzero(a[f - int(0.5 * hb)])[0]
+    cx, cyp = int((xs[0] + xs[-1]) / 2), int(f - BASE["centreY"] * hb)
+    out[k]["skin"] = [round(float(x), 3) for x in np.median(im[cyp - 12:cyp + 13, cx - 12:cx + 13].reshape(-1, 3), axis=0)]
 json.dump(out, open("Tools/Rulers/world_face_cells.json", "w"), indent=1)
 for k, v in out.items():
     if k not in ("comment",): print(k, v)

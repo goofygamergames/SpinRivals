@@ -1,124 +1,124 @@
 {
- "comment": "Joints of Kaveh_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.528, hand tip 0.345,0.245): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "comment": "Joints of Kaveh_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.457, hand tip 0.349,0.235): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
  "joints": [
   {
    "bone": "Hips",
    "p": [
     0.0,
-    -0.189,
-    0.238
+    -0.153,
+    0.206
    ]
   },
   {
    "bone": "Spine",
    "p": [
     0.0,
-    -0.189,
-    0.305
+    -0.153,
+    0.265
    ]
   },
   {
    "bone": "Spine1",
    "p": [
     0.0,
-    -0.189,
-    0.371
+    -0.153,
+    0.324
    ]
   },
   {
    "bone": "Spine2",
    "p": [
     0.0,
-    -0.189,
-    0.438
+    -0.153,
+    0.382
    ]
   },
   {
    "bone": "Neck",
    "p": [
     0.0,
-    -0.189,
-    0.505
+    -0.153,
+    0.441
    ]
   },
   {
    "bone": "Head",
    "p": [
     0.0,
-    -0.189,
-    0.545
+    -0.153,
+    0.481
    ]
   },
   {
    "bone": "LeftShoulder",
    "p": [
-    0.041,
-    -0.189,
-    0.485
+    0.042,
+    -0.153,
+    0.421
    ]
   },
   {
    "bone": "LeftArm",
    "p": [
-    0.138,
-    -0.189,
-    0.475
+    0.14,
+    -0.153,
+    0.411
    ]
   },
   {
    "bone": "LeftForeArm",
    "p": [
-    0.221,
-    -0.129,
-    0.383
+    0.223,
+    -0.094,
+    0.341
    ]
   },
   {
    "bone": "LeftHand",
    "p": [
-    0.287,
-    -0.081,
-    0.309
+    0.29,
+    -0.046,
+    0.284
    ]
   },
   {
    "bone": "LeftHandMiddle1",
    "p": [
-    0.316,
-    -0.06,
-    0.277
+    0.319,
+    -0.026,
+    0.259
    ],
    "scaleSubtree": true
   },
   {
    "bone": "LeftUpLeg",
    "p": [
-    0.079,
-    -0.189,
-    0.213
+    0.063,
+    -0.153,
+    0.181
    ]
   },
   {
    "bone": "LeftLeg",
    "p": [
-    0.112,
-    -0.14,
-    0.128
+    0.09,
+    -0.091,
+    0.111
    ]
   },
   {
    "bone": "LeftFoot",
    "p": [
-    0.132,
-    -0.091,
+    0.106,
+    -0.029,
     0.035
    ]
   },
   {
    "bone": "LeftToeBase",
    "p": [
-    0.132,
-    -0.124,
+    0.106,
+    -0.096,
     0.008
    ]
   }

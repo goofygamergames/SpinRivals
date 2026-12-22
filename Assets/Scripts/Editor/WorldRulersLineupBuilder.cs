@@ -125,6 +125,7 @@ namespace SpinRivals.EditorTools
                 var target = new Vector3(b.center.x, b.min.y + cell.centreY * b.size.y, b.center.z);
                 camGo.transform.position = target + new Vector3(0f, 0.05f * H, 1.9f * H);
                 camGo.transform.LookAt(target);
+                for (int j = 0; j < faces.Count; j++) faces[j].gameObject.SetActive(j == i); // the back row stands behind the front row
                 foreach (var e in new[] { FaceExpression.Idle, FaceExpression.Cheer, FaceExpression.Talk })
                 {
                     faces[i].SetExpression(e);
@@ -132,6 +133,7 @@ namespace SpinRivals.EditorTools
                 }
                 faces[i].SetExpression(FaceExpression.Idle);
             }
+            foreach (var f in faces) f.gameObject.SetActive(true);
             camGo.transform.SetPositionAndRotation(camPos, camRot); cam.fieldOfView = 24f;
             exprLabel.text = "1/16  Idle";
             EditorSceneManager.SaveScene(scene, ScenePath);

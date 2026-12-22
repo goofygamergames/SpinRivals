@@ -26,9 +26,10 @@ for o in meshes: o.select_set(True)
 bpy.context.view_layer.objects.active = meshes[0]
 if len(meshes) > 1: bpy.ops.object.join()
 ob = bpy.context.view_layer.objects.active
+mw = ob.matrix_world.copy()  # keep the parent node's transform (Tripo 3.1 GLBs turn the mesh in a parent node)
 for o in new:
     if o != ob and o.name in bpy.data.objects: bpy.data.objects.remove(o, do_unlink=True)
-ob.parent = None
+ob.parent = None; ob.matrix_world = mw
 bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 ob.name = name + "_Body"; ob.data.name = name + "_Body"
 me = ob.data
@@ -112,6 +113,8 @@ for z in zs:
         if cur: runs.append(cur)
         cur = [(z, i)] if skinlike(pc[i]) else []
 if cur: runs.append(cur)
+if not runs and "cell" in P:  # no skin run on the centre line (a visor, a hat brim): the cell step below finds the face
+    runs = [[(0.0, int(np.argmin(cen[:, 1])))]]
 run = max(runs, key=len)
 skin = np.median([pc[i] for _, i in run], axis=0)
 # Grow over connected polygons of that colour that face forward.
@@ -151,19 +154,21 @@ width = 2 * float(np.percentile(np.abs(cen[lower, 0]), 97)) + 0.02 if lower else
 S = round(min(0.95 * (top - chin), 1.4 * width) if ver == "world" else min(1.07 * (top - chin), 1.9 * width), 3)
 cy = round(chin + 0.46 * S, 3)
 if "cell" in P:
-    # A known cell (world rulers on the base figure, Tools/Rulers/face_cells.py): the face is the skin around the cell
-    # centre, grown from the front-most polygon there, only inside the cell's circle.
+    # A known cell (world rulers on the base figure, Tools/Rulers/face_cells.py).
     cy, S = [round(float(x), 3) for x in P["cell"]]
-    near = [i for i in range(len(cen)) if abs(cen[i, 0]) < 0.04 and abs(cen[i, 2] - cy) < 0.04 and nrm[i, 1] < -0.3]
-    seed = min(near, key=lambda i: cen[i, 1])
-    skin = pc[seed]
+    # The face is what the front camera sees inside the cell's circle (2026-12-22): every world ruler shares the base's
+    # cell and faces -Y, so a ray test is enough. Growing by skin colour failed on the Tripo 3.1 textures (hat brims,
+    # visors, fringes and lit-vs-albedo colour); a fringe or brim over the face would carry the features either way.
+    from mathutils.bvhtree import BVHTree
+    bvh = BVHTree.FromPolygons([v.co[:] for v in me.vertices], [p.vertices[:] for p in me.polygons])
     inside = lambda i: (cen[i, 0] ** 2 + (cen[i, 2] - cy) ** 2) < (0.5 * S) ** 2
-    face = {seed}; stack = [seed]
-    while stack:
-        i = stack.pop()
-        for j in nb(i):
-            if j not in face and inside(j) and nrm[j, 1] < -0.1 and np.abs(pc[j] - skin).max() < P.get("tol", 0.2):
-                face.add(j); stack.append(j)
+    face = set()
+    for i in range(len(cen)):
+        if not inside(i) or nrm[i, 1] > -0.05: continue
+        hit = bvh.ray_cast(Vector((cen[i, 0], -10.0, cen[i, 2])), Vector((0, 1, 0)))
+        if hit[2] == i: face.add(i)
+    seed = min(face, key=lambda i: math.hypot(cen[i, 0], cen[i, 2] - cy))
+    skin = pc[seed]
     fz = cen[list(face), 2]; chin = float(fz.min()); top = float(fz.max()); width = 0.0
 # Grow 3 rings into the cell so the decal has room.
 inc = lambda i: abs(cen[i, 0]) < S / 2 and abs(cen[i, 2] - cy) < S / 2 and nrm[i, 1] < 0.25
@@ -221,3 +226,4 @@ bpy.ops.export_scene.fbx(filepath=os.path.join(P["folder"], name + ".fbx"), use_
 ob.hide_render = True; ob.hide_set(True)
 P["report"] = dict(name=name, facing=facing, polys=len(me.polygons), face=len(face), chin=round(chin, 3), top=round(top, 3), width=round(width, 3),
                    cell=(cy, S), skin=[round(float(x), 2) for x in skin], tip=[round(float(x), 3) for x in tip], yb=round(yb, 3))
+

@@ -330,6 +330,17 @@ same base figure (character-style.md, the base world figure), so one dummy is ri
    Scripts: `Tools/Rulers/gen_faceless_render.sh <keys>` (3D render, cut-out, then views and model) and
    `Tools/Rulers/gen_multiview.sh <keys>` (views and model only); the left view shows the character's own left side.
    Review sheet: `python Tools/Rulers/multiview_sheet.py` (needs `unity ai preview`).
+10. **Multi-view models in Unity (2026-12-22):** `prep_world_batch.py` now takes the multi-view GLB when there is one
+    (headless: `blender -b -P Tools/Rulers/prep_world_batch.py -- <keys> --force`). Three fixes in `prep_model.py`:
+    - Tripo 3.1 GLBs turn the mesh in a parent node; the prep keeps that transform when it unparents (dropping it left
+      every model sideways with the face projected onto the side of the head). They then face -Y (P2: +X).
+    - The face in a known cell is what a ray from the front hits inside the cell's circle, not skin grown by colour:
+      colour growing missed on hat brims (Isolde), visors (Konrad) and lit-vs-albedo colour, and failed on 7 rulers.
+    - `face_cells.py` also records the skin colour at the face centre of each render (`skin`), for reference.
+    Then `Tools/Faces/face_mask_from_uv.py` per ruler and `CharacterPrefabBuilder.BuildStaticBatch`. The lineup's head
+    shots hide the other characters (the back row's cameras stood inside the front row). The base dummy
+    `WorldBase_World` keeps its P2 model, since that is the one sent to Mixamo. Known: a few tiny white flecks by the
+    mouth on Amaru, Kaveh, Sundi and Theron.
 
 ### Checks before review
 
