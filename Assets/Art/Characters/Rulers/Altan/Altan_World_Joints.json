@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Altan_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.467, hand tip 0.349,0.245): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.059,
+    0.21
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.059,
+    0.27
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.059,
+    0.33
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.059,
+    0.39
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.059,
+    0.45
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.059,
+    0.49
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.042,
+    -0.059,
+    0.43
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.14,
+    -0.059,
+    0.42
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.223,
+    -0.037,
+    0.35
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.29,
+    -0.021,
+    0.294
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.32,
+    -0.013,
+    0.269
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.061,
+    -0.059,
+    0.185
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.087,
+    -0.051,
+    0.113
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.102,
+    -0.043,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.102,
+    -0.109,
+    0.008
+   ]
+  }
+ ]
+}

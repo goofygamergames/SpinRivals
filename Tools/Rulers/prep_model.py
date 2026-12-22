@@ -49,7 +49,7 @@ bmesh.ops.delete(bm, geom=drop, context="FACES"); bm.to_mesh(me); bm.free()
 
 # Height 1, feet at 0, centred on x and y.
 co = np.array([v.co[:] for v in me.vertices])
-lo, hi = co.min(0), co.max(0); s = 1.0 / (hi[2] - lo[2])
+lo, hi = co.min(0), co.max(0); s = P.get("height", 1.0) / (hi[2] - lo[2])  # height: world rulers on the base are scaled so the body matches the base's (face_cells.py)
 for v in me.vertices:
     v.co = Vector(((v.co.x - (lo[0] + hi[0]) / 2) * s, (v.co.y - (lo[1] + hi[1]) / 2) * s, (v.co.z - lo[2]) * s))
 me.update()
@@ -150,6 +150,21 @@ lower = [i for i in face if nrm[i, 1] < -0.6 and chin < cen[i, 2] < chin + 0.3 *
 width = 2 * float(np.percentile(np.abs(cen[lower, 0]), 97)) + 0.02 if lower else top - chin
 S = round(min(0.95 * (top - chin), 1.4 * width) if ver == "world" else min(1.07 * (top - chin), 1.9 * width), 3)
 cy = round(chin + 0.46 * S, 3)
+if "cell" in P:
+    # A known cell (world rulers on the base figure, Tools/Rulers/face_cells.py): the face is the skin around the cell
+    # centre, grown from the front-most polygon there, only inside the cell's circle.
+    cy, S = [round(float(x), 3) for x in P["cell"]]
+    near = [i for i in range(len(cen)) if abs(cen[i, 0]) < 0.04 and abs(cen[i, 2] - cy) < 0.04 and nrm[i, 1] < -0.3]
+    seed = min(near, key=lambda i: cen[i, 1])
+    skin = pc[seed]
+    inside = lambda i: (cen[i, 0] ** 2 + (cen[i, 2] - cy) ** 2) < (0.5 * S) ** 2
+    face = {seed}; stack = [seed]
+    while stack:
+        i = stack.pop()
+        for j in nb(i):
+            if j not in face and inside(j) and nrm[j, 1] < -0.1 and np.abs(pc[j] - skin).max() < P.get("tol", 0.2):
+                face.add(j); stack.append(j)
+    fz = cen[list(face), 2]; chin = float(fz.min()); top = float(fz.max()); width = 0.0
 # Grow 3 rings into the cell so the decal has room.
 inc = lambda i: abs(cen[i, 0]) < S / 2 and abs(cen[i, 2] - cy) < S / 2 and nrm[i, 1] < 0.25
 for _ in range(3):
@@ -161,7 +176,7 @@ slug = name.lower().replace("_", "-")
 json.dump({"mesh": ob.name, "polygons": polys}, open(os.path.join(P["source"], f"{slug}-face-polys-uv0.json"), "w"))
 json.dump({"comment": f"{name}: face cell from the faceless model's face skin island (chin {chin:.3f}, hairline {top:.3f}, lower-face width {width:.3f}): "
            f"size 0.95 x face height for world, 1.07 x for battle (capped by the lower-face width), centre 0.46 x size above the chin. Wears the shared {P['face']} face. See Docs/Styleguide/character-pipeline.md.",
-           "centreX": 0.0, "centreY": cy, "size": S}, open(os.path.join(P["folder"], name + "_Face.json"), "w"), indent=2)
+           "centreX": 0.0, "centreY": round(cy / P.get("height", 1.0), 3), "size": round(S / P.get("height", 1.0), 3)}, open(os.path.join(P["folder"], name + "_Face.json"), "w"), indent=2)
 
 # ---- joints ------------------------------------------------------------------------------------
 V = np.array([v.co[:] for v in me.vertices])

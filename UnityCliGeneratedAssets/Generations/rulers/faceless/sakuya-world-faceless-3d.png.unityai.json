@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29b46-6feb-7af6-9929-514a8374e916",
+  "assetId": "01a29b47-3917-760d-ae6a-614bf68c344f",
+  "approval": "yes",
+  "prompt": "Turn the first attached flat 2D cartoon drawing into a clean 3D render of the same chibi figure as a smooth vinyl toy, exactly like the second attached image's rendering: soft 3D shading, smooth satin surfaces, no black outlines, no line art, no texture. Keep exactly the same character, colours, head size and shape, blank faceless face (plain smooth skin, no eyes, no eyebrows, no mouth, no nose), hair, headwear, clothes, body, arm length, A-pose with open empty hands, legs, feet, pose, framing and size in the image. Seen straight from the front at eye level, the whole figure facing the viewer squarely. Do not copy the second image's character, only its rendering. Plain flat solid grey background, exactly #CECECE, edge to edge, no shadow, nothing else in the image.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Turn the first attached flat 2D cartoon drawing into a clean 3D render of the same chibi figure as a smooth vinyl toy, exactly like the second attached image's rendering: soft 3D shading, smooth satin surfaces, no black outlines, no line art, no texture. Keep exactly the same character, colours, head size and shape, blank faceless face (plain smooth skin, no eyes, no eyebrows, no mouth, no nose), hair, headwear, clothes, body, arm length, A-pose with open empty hands, legs, feet, pose, framing and size in the image. Seen straight from the front at eye level, the whole figure facing the viewer squarely. Do not copy the second image's character, only its rendering. Plain flat solid grey background, exactly #CECECE, edge to edge, no shadow, nothing else in the image.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29b46-6af2-7fca-bf97-7d8122f4424a",
+      "01a29b46-6d6c-728d-8f7f-177475a84ef4"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "sakuya-world-faceless.png",
+      "assetId": "01a29b46-6af2-7fca-bf97-7d8122f4424a"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-world-08-3d-front-faceless-v2.png",
+      "assetId": "01a29b46-6d6c-728d-8f7f-177475a84ef4"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b46-6feb-7af6-9929-514a8374e916",
+    "format": "png",
+    "sha256": "5a4eabfa9f02c63d5c8c4dbce112f1f3a3be8e05aa9c83b49026b29cde95fecf"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-22T01:04:27.6512118+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29b37-b750-7f5f-be2a-6e5d3c232663",
+  "assetId": "01a29b38-3886-7b7f-9d5e-92ab454fa586",
+  "approval": "yes",
+  "prompt": "Edit the attached chibi character image: remove all facial features completely and leave the face as plain, smooth, blank skin of the same skin colour: no eyes, no eyebrows, no eyelashes, no mouth, no nose, no blush, no freckles and no face paint. Keep everything else exactly the same: the same head shape and size, hair, beard and moustache, ears, headwear, clothes, body, arms, hands, legs, feet, A-pose, colours, line art, shading, framing and the plain flat #CECECE grey background. Do not move, turn or rescale anything.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Edit the attached chibi character image: remove all facial features completely and leave the face as plain, smooth, blank skin of the same skin colour: no eyes, no eyebrows, no eyelashes, no mouth, no nose, no blush, no freckles and no face paint. Keep everything else exactly the same: the same head shape and size, hair, beard and moustache, ears, headwear, clothes, body, arms, hands, legs, feet, A-pose, colours, line art, shading, framing and the plain flat #CECECE grey background. Do not move, turn or rescale anything.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29b37-b3d5-70c2-9c0e-923300e7b484"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-aldebert-world-03-onbase-v1-final.png",
+      "assetId": "01a29b37-b3d5-70c2-9c0e-923300e7b484"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b37-b750-7f5f-be2a-6e5d3c232663",
+    "format": "png",
+    "sha256": "a3f9a5323d40822e48588062b48dff6b387b371e2f34425f2f6bf55ae0da1062"
+  },
+  "pointsCost": 12,
+  "createdAt": "2026-12-22T00:48:03.4781534+00:00"
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29b49-d3ef-7af4-80c2-2ebfe6ad4812",
+  "assetId": "01a29b4a-0a65-7253-a911-27104bb67e8a",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29b49-d06e-7a12-8d53-0fbc0d907935"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "morwen-world-faceless-3d.png",
+      "assetId": "01a29b49-d06e-7a12-8d53-0fbc0d907935"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b49-d3ef-7af4-80c2-2ebfe6ad4812",
+    "format": "png",
+    "sha256": "db10b00508fa1cdd7df276d4ae755a49918fbcafccbfb6ad06e5106a98b79411"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-22T01:07:32.3059424+00:00"
+}

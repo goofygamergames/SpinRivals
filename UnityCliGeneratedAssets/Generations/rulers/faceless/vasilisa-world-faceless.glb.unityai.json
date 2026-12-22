@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a29b49-64e1-77d5-9cd4-261145086dc8",
+  "assetId": "01a29b4a-7920-7391-9de7-e57cd93908c5",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a29b49-615f-7f3d-a70c-8dfcc3bd4e47"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "vasilisa-world-faceless-3d-cut.png",
+      "assetId": "01a29b49-615f-7f3d-a70c-8dfcc3bd4e47"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b49-64e1-77d5-9cd4-261145086dc8",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 6689
+    },
+    "faces": {
+      "triangles": 9643,
+      "flipped": 1,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "b640eb856a85f6cf1ab3e9088641b8d6f0a5d2a07d9ed96e1b5e1557cd750dd6"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-22T01:08:02.5641449+00:00"
+}

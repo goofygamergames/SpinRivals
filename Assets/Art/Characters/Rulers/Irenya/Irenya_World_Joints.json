@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Irenya_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.461, hand tip 0.355,0.243): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.145,
+    0.207
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.145,
+    0.267
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.145,
+    0.326
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.145,
+    0.385
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.145,
+    0.445
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.145,
+    0.485
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.043,
+    -0.145,
+    0.425
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.142,
+    -0.145,
+    0.415
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.227,
+    -0.103,
+    0.346
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.295,
+    -0.07,
+    0.291
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.325,
+    -0.055,
+    0.267
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.063,
+    -0.145,
+    0.182
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.089,
+    -0.096,
+    0.112
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.105,
+    -0.046,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.105,
+    -0.112,
+    0.008
+   ]
+  }
+ ]
+}

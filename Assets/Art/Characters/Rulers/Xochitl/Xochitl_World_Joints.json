@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Xochitl_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.458, hand tip 0.375,0.388): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.073,
+    0.206
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.073,
+    0.265
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.073,
+    0.324
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.073,
+    0.384
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.073,
+    0.443
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.073,
+    0.483
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.045,
+    -0.073,
+    0.423
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.15,
+    -0.073,
+    0.413
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.24,
+    -0.001,
+    0.403
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.312,
+    0.057,
+    0.395
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.344,
+    0.082,
+    0.391
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.07,
+    -0.073,
+    0.181
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.099,
+    -0.068,
+    0.111
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.117,
+    -0.064,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.117,
+    -0.112,
+    0.008
+   ]
+  }
+ ]
+}

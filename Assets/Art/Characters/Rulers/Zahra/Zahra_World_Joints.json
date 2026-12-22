@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Zahra_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.471, hand tip 0.340,0.253): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    0.003,
+    0.212
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    0.003,
+    0.273
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    0.003,
+    0.333
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    0.003,
+    0.394
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    0.003,
+    0.454
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    0.003,
+    0.494
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.041,
+    0.003,
+    0.434
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.136,
+    0.003,
+    0.424
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.217,
+    -0.003,
+    0.356
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.283,
+    -0.008,
+    0.301
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.311,
+    -0.01,
+    0.277
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.071,
+    0.003,
+    0.187
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.101,
+    -0.029,
+    0.115
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.118,
+    -0.06,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.118,
+    -0.107,
+    0.008
+   ]
+  }
+ ]
+}

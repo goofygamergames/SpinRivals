@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29b47-2e5b-79f2-a860-ce5eb0aa60a5",
+  "assetId": "01a29b47-7b7f-7fa3-adaa-6099aae434b4",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29b47-2ba9-72f6-aa4b-6e0e9bacd7b7"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "isolde-world-faceless-3d.png",
+      "assetId": "01a29b47-2ba9-72f6-aa4b-6e0e9bacd7b7"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b47-2e5b-79f2-a860-ce5eb0aa60a5",
+    "format": "png",
+    "sha256": "825e71cd6033b14136b827ac5683ef114327dde8645c800a84029e68ce8f1e89"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-22T01:04:44.0930091+00:00"
+}

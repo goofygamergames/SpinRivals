@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29b4e-9ec1-7410-933a-4b34eaffd68b",
+  "assetId": "01a29b4f-50dd-7af2-9363-61b44ec66031",
+  "approval": "yes",
+  "prompt": "Turn the first attached flat 2D cartoon drawing into a clean 3D render of the same chibi figure as a smooth vinyl toy, exactly like the second attached image's rendering: soft 3D shading, smooth satin surfaces, no black outlines, no line art, no texture. Keep exactly the same character, colours, head size and shape, blank faceless face (plain smooth skin, no eyes, no eyebrows, no mouth, no nose), hair, headwear, clothes, body, arm length, A-pose with open empty hands, legs, feet, pose, framing and size in the image. Seen straight from the front at eye level, the whole figure facing the viewer squarely. Do not copy the second image's character, only its rendering. Plain flat solid grey background, exactly #CECECE, edge to edge, no shadow, nothing else in the image.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Turn the first attached flat 2D cartoon drawing into a clean 3D render of the same chibi figure as a smooth vinyl toy, exactly like the second attached image's rendering: soft 3D shading, smooth satin surfaces, no black outlines, no line art, no texture. Keep exactly the same character, colours, head size and shape, blank faceless face (plain smooth skin, no eyes, no eyebrows, no mouth, no nose), hair, headwear, clothes, body, arm length, A-pose with open empty hands, legs, feet, pose, framing and size in the image. Seen straight from the front at eye level, the whole figure facing the viewer squarely. Do not copy the second image's character, only its rendering. Plain flat solid grey background, exactly #CECECE, edge to edge, no shadow, nothing else in the image.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29b4e-9ac8-7e88-8506-328baf5c7424",
+      "01a29b4e-9cc3-7c05-9f9f-03796f700edb"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "konrad-world-faceless.png",
+      "assetId": "01a29b4e-9ac8-7e88-8506-328baf5c7424"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-world-08-3d-front-faceless-v2.png",
+      "assetId": "01a29b4e-9cc3-7c05-9f9f-03796f700edb"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b4e-9ec1-7410-933a-4b34eaffd68b",
+    "format": "png",
+    "sha256": "a817ded76cb08d693fe9f3beff420b830874f5c0ce749d57a7e6f1b4384ba503"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-22T01:13:17.4323267+00:00"
+}

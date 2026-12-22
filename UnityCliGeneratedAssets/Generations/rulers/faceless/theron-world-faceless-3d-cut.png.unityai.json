@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "photoroom-bg-removal",
+  "orgId": "3574387090378",
+  "jobId": "01a29b4b-a08c-7f22-a940-b2022af39171",
+  "assetId": "01a29b4b-df2b-7c54-ae14-b2c361eea7d5",
+  "approval": "yes",
+  "modelName": "Photoroom Background Removal",
+  "modality": "Image",
+  "params": {
+    "asset_id": "01a29b4b-9da6-72ac-9a05-41fda6a6080f"
+  },
+  "inputs": [
+    {
+      "param": "asset_id",
+      "file": "theron-world-faceless-3d.png",
+      "assetId": "01a29b4b-9da6-72ac-9a05-41fda6a6080f"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b4b-a08c-7f22-a940-b2022af39171",
+    "format": "png",
+    "sha256": "9633cf8520f0c3af4f04451870a3b143623effeaa177a3b46c421884ecbf4fba"
+  },
+  "pointsCost": 3,
+  "createdAt": "2026-12-22T01:09:31.2981014+00:00"
+}

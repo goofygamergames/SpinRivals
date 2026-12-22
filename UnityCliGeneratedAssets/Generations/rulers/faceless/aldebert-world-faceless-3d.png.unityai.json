@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29b43-d824-74d2-a746-1768d5c69308",
+  "assetId": "01a29b44-9580-75df-9b08-ce755d10ec02",
+  "approval": "yes",
+  "prompt": "Turn the first attached flat 2D cartoon drawing into a clean 3D render of the same chibi figure as a smooth vinyl toy, exactly like the second attached image's rendering: soft 3D shading, smooth satin surfaces, no black outlines, no line art, no texture. Keep exactly the same character, colours, head size and shape, blank faceless face (plain smooth skin, no eyes, no eyebrows, no mouth, no nose), hair, headwear, clothes, body, arm length, A-pose with open empty hands, legs, feet, pose, framing and size in the image. Seen straight from the front at eye level, the whole figure facing the viewer squarely. Do not copy the second image's character, only its rendering. Plain flat solid grey background, exactly #CECECE, edge to edge, no shadow, nothing else in the image.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Turn the first attached flat 2D cartoon drawing into a clean 3D render of the same chibi figure as a smooth vinyl toy, exactly like the second attached image's rendering: soft 3D shading, smooth satin surfaces, no black outlines, no line art, no texture. Keep exactly the same character, colours, head size and shape, blank faceless face (plain smooth skin, no eyes, no eyebrows, no mouth, no nose), hair, headwear, clothes, body, arm length, A-pose with open empty hands, legs, feet, pose, framing and size in the image. Seen straight from the front at eye level, the whole figure facing the viewer squarely. Do not copy the second image's character, only its rendering. Plain flat solid grey background, exactly #CECECE, edge to edge, no shadow, nothing else in the image.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29b43-d38b-784d-b2d7-75e61b20c4b7",
+      "01a29b43-d64b-7f83-beda-cec3257af1e4"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "aldebert-world-faceless.png",
+      "assetId": "01a29b43-d38b-784d-b2d7-75e61b20c4b7"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-tarn-world-08-3d-front-faceless-v2.png",
+      "assetId": "01a29b43-d64b-7f83-beda-cec3257af1e4"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b43-d824-74d2-a746-1768d5c69308",
+    "format": "png",
+    "sha256": "7f6f5ed3407b5cb3ec9361c97f6897234d02288aece296c64474f29ce78e1aaa"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-22T01:01:34.5740636+00:00"
+}

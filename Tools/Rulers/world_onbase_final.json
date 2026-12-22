@@ -1,0 +1,444 @@
+{
+ "aldebert": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-aldebert-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-aldebert-world-03-onbase-v1-final.png",
+  "skull_top": 86,
+  "eye_line": 764,
+  "eye_gap": 370,
+  "crotch": 1777,
+  "feet": 1884,
+  "hand_left": [
+   449,
+   1491
+  ],
+  "hand_right": [
+   1603,
+   1490
+  ]
+ },
+ "altan": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-altan-world-03-onbase-v2.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-altan-world-03-onbase-v2-final.png",
+  "skull_top": 77,
+  "eye_line": 763,
+  "eye_gap": 375,
+  "crotch": 1688,
+  "feet": 1885,
+  "hand_left": [
+   470,
+   1479
+  ],
+  "hand_right": [
+   1588,
+   1480
+  ]
+ },
+ "amaru": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-amaru-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-amaru-world-03-onbase-v1-final.png",
+  "skull_top": 29,
+  "eye_line": 764,
+  "eye_gap": 370,
+  "crotch": 1751,
+  "feet": 1884,
+  "hand_left": [
+   469,
+   1478
+  ],
+  "hand_right": [
+   1588,
+   1479
+  ]
+ },
+ "corvin": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-corvin-world-03-onbase-v1-take2.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-corvin-world-03-onbase-v1-take2-final.png",
+  "skull_top": 150,
+  "eye_line": 766,
+  "eye_gap": 369,
+  "crotch": 1703,
+  "feet": 1885,
+  "hand_left": [
+   427,
+   500
+  ],
+  "hand_right": [
+   1631,
+   499
+  ]
+ },
+ "elara": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-elara-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-elara-world-03-onbase-v1-final.png",
+  "skull_top": 190,
+  "eye_line": 762,
+  "eye_gap": 374,
+  "crotch": 1816,
+  "feet": 1884,
+  "hand_left": [
+   470,
+   1481
+  ],
+  "hand_right": [
+   1587,
+   1480
+  ]
+ },
+ "fergus": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-fergus-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-fergus-world-03-onbase-v1-final.png",
+  "skull_top": 212,
+  "eye_line": 763,
+  "eye_gap": 369,
+  "crotch": 1779,
+  "feet": 1885,
+  "hand_left": [
+   441,
+   998
+  ],
+  "hand_right": [
+   1618,
+   999
+  ]
+ },
+ "hyeon": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-hyeon-world-03-onbase-v2.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-hyeon-world-03-onbase-v2-final.png",
+  "skull_top": 69,
+  "eye_line": 763,
+  "eye_gap": 370,
+  "crotch": 1810,
+  "feet": 1887,
+  "hand_left": [
+   364,
+   569
+  ],
+  "hand_right": [
+   1690,
+   569
+  ]
+ },
+ "irenya": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-irenya-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-irenya-world-03-onbase-v1-final.png",
+  "skull_top": 136,
+  "eye_line": 764,
+  "eye_gap": 370,
+  "crotch": 1840,
+  "feet": 1885,
+  "hand_left": [
+   470,
+   1480
+  ],
+  "hand_right": [
+   1586,
+   1478
+  ]
+ },
+ "isolde": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-isolde-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-isolde-world-03-onbase-v1-final.png",
+  "skull_top": 135,
+  "eye_line": 761,
+  "eye_gap": 381,
+  "crotch": 1645,
+  "feet": 1884,
+  "hand_left": [
+   469,
+   1482
+  ],
+  "hand_right": [
+   1738,
+   1130
+  ]
+ },
+ "kallista": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-kallista-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-kallista-world-03-onbase-v1-final.png",
+  "skull_top": 107,
+  "eye_line": 761,
+  "eye_gap": 378,
+  "crotch": 1821,
+  "feet": 1885,
+  "hand_left": [
+   470,
+   1478
+  ],
+  "hand_right": [
+   1587,
+   1479
+  ]
+ },
+ "kaveh": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-kaveh-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-kaveh-world-03-onbase-v1-final.png",
+  "skull_top": 8,
+  "eye_line": 764,
+  "eye_gap": 370,
+  "crotch": 1754,
+  "feet": 1885,
+  "hand_left": [
+   470,
+   1481
+  ],
+  "hand_right": [
+   2017,
+   70
+  ]
+ },
+ "konrad": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-konrad-world-03-onbase-v2.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-konrad-world-03-onbase-v2-final.png",
+  "skull_top": 106,
+  "eye_line": 763,
+  "eye_gap": 370,
+  "crotch": 1802,
+  "feet": 1884,
+  "hand_left": [
+   440,
+   1523
+  ],
+  "hand_right": [
+   1608,
+   1515
+  ]
+ },
+ "longwei": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-longwei-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-longwei-world-03-onbase-v1-final.png",
+  "skull_top": 61,
+  "eye_line": 514,
+  "eye_gap": 829,
+  "crotch": 1753,
+  "feet": 1884,
+  "hand_left": [
+   470,
+   1479
+  ],
+  "hand_right": [
+   1588,
+   1478
+  ]
+ },
+ "margaux": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-margaux-world-03-onbase-step2.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-margaux-world-03-onbase-step2-final.png",
+  "skull_top": 159,
+  "eye_line": 761,
+  "eye_gap": 378,
+  "crotch": 1764,
+  "feet": 1885,
+  "hand_left": [
+   470,
+   1486
+  ],
+  "hand_right": [
+   1586,
+   1486
+  ]
+ },
+ "morwen": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-morwen-world-03-onbase-v3.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-morwen-world-03-onbase-v3-final.png",
+  "skull_top": 238,
+  "eye_line": 744,
+  "eye_gap": 353,
+  "crotch": 1756,
+  "feet": 1886,
+  "hand_left": [
+   469,
+   1487
+  ],
+  "hand_right": [
+   1587,
+   1486
+  ]
+ },
+ "ragnvald": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-ragnvald-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-ragnvald-world-03-onbase-v1-final.png",
+  "skull_top": 87,
+  "eye_line": 763,
+  "eye_gap": 370,
+  "crotch": 1808,
+  "feet": 1884,
+  "hand_left": [
+   469,
+   1480
+  ],
+  "hand_right": [
+   1588,
+   1480
+  ]
+ },
+ "rajan": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-rajan-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-rajan-world-03-onbase-v1-final.png",
+  "skull_top": 138,
+  "eye_line": 763,
+  "eye_gap": 369,
+  "crotch": 1710,
+  "feet": 1885,
+  "hand_left": [
+   470,
+   1480
+  ],
+  "hand_right": [
+   1588,
+   1478
+  ]
+ },
+ "rodrigo": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-rodrigo-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-rodrigo-world-03-onbase-v1-final.png",
+  "skull_top": 88,
+  "eye_line": null,
+  "eye_gap": null,
+  "crotch": 1712,
+  "feet": 1884,
+  "hand_left": [
+   281,
+   626
+  ],
+  "hand_right": [
+   1841,
+   347
+  ]
+ },
+ "sakuya": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-sakuya-world-03-onbase-v2.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-sakuya-world-03-onbase-v2-final.png",
+  "skull_top": 130,
+  "eye_line": 760,
+  "eye_gap": 375,
+  "crotch": 1810,
+  "feet": 1944,
+  "hand_left": [
+   270,
+   1273
+  ],
+  "hand_right": [
+   1785,
+   1273
+  ]
+ },
+ "sigrun": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-sigrun-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-sigrun-world-03-onbase-v1-final.png",
+  "skull_top": 220,
+  "eye_line": 760,
+  "eye_gap": 377,
+  "crotch": 1645,
+  "feet": 1884,
+  "hand_left": [
+   452,
+   1002
+  ],
+  "hand_right": [
+   1621,
+   1083
+  ]
+ },
+ "sundi": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-sundi-world-03-onbase-v3-take2.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-sundi-world-03-onbase-v3-take2-final.png",
+  "skull_top": 122,
+  "eye_line": null,
+  "eye_gap": null,
+  "crotch": 1808,
+  "feet": 1889,
+  "hand_left": [
+   396,
+   868
+  ],
+  "hand_right": [
+   1657,
+   869
+  ]
+ },
+ "tarn": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-tarn-world-03-onbase-v1-final.png",
+  "skull_top": 159,
+  "eye_line": 764,
+  "eye_gap": 370,
+  "crotch": 1810,
+  "feet": 1885,
+  "hand_left": [
+   470,
+   1480
+  ],
+  "hand_right": [
+   1588,
+   1481
+  ]
+ },
+ "theron": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-theron-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-theron-world-03-onbase-v1-final.png",
+  "skull_top": 57,
+  "eye_line": 763,
+  "eye_gap": 370,
+  "crotch": 1768,
+  "feet": 1884,
+  "hand_left": [
+   470,
+   1479
+  ],
+  "hand_right": [
+   1587,
+   1480
+  ]
+ },
+ "vasilisa": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-vasilisa-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-vasilisa-world-03-onbase-v1-final.png",
+  "skull_top": 58,
+  "eye_line": 807,
+  "eye_gap": 348,
+  "crotch": 1842,
+  "feet": 1884,
+  "hand_left": [
+   458,
+   1465
+  ],
+  "hand_right": [
+   1597,
+   1465
+  ]
+ },
+ "xochitl": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-xochitl-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-xochitl-world-03-onbase-v1-final.png",
+  "skull_top": 32,
+  "eye_line": 791,
+  "eye_gap": 372,
+  "crotch": 1753,
+  "feet": 1885,
+  "hand_left": [
+   399,
+   524
+  ],
+  "hand_right": [
+   1655,
+   524
+  ]
+ },
+ "zahra": {
+  "src": "UnityCliGeneratedAssets/Generations/rulers/avatar-zahra-world-03-onbase-v1.png",
+  "out": "UnityCliGeneratedAssets/Generations/rulers/avatar-zahra-world-03-onbase-v1-final.png",
+  "skull_top": 170,
+  "eye_line": 761,
+  "eye_gap": 376,
+  "crotch": 1785,
+  "feet": 1885,
+  "hand_left": [
+   470,
+   1479
+  ],
+  "hand_right": [
+   1588,
+   1481
+  ]
+ }
+}

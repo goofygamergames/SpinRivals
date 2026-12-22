@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Rajan_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.482, hand tip 0.357,0.241): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.116,
+    0.217
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.116,
+    0.279
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.116,
+    0.34
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.116,
+    0.402
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.116,
+    0.464
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.116,
+    0.504
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.043,
+    -0.116,
+    0.444
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.143,
+    -0.116,
+    0.434
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.228,
+    -0.078,
+    0.356
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.297,
+    -0.048,
+    0.295
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.327,
+    -0.035,
+    0.268
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.066,
+    -0.116,
+    0.192
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.093,
+    -0.103,
+    0.117
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.11,
+    -0.089,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.11,
+    -0.141,
+    0.008
+   ]
+  }
+ ]
+}

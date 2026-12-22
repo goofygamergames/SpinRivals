@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a29b45-35c0-7946-9107-1c5c364e1b91",
+  "assetId": "01a29b46-23cc-757b-9adf-77d8a2c4b2c1",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a29b45-32f2-7053-b9d8-fc0b51820362"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "longwei-world-faceless-3d-cut.png",
+      "assetId": "01a29b45-32f2-7053-b9d8-fc0b51820362"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b45-35c0-7946-9107-1c5c364e1b91",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 6796
+    },
+    "faces": {
+      "triangles": 10014,
+      "flipped": 6,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "e941db6cc8d30703656f7e196a4de01dbbb1dca5a4cc22aa3885afa4b7836c1d"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-22T01:03:18.1752045+00:00"
+}

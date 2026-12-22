@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a29b4f-1592-76f2-9adf-c09963af4625",
+  "assetId": "01a29b50-3d08-72ca-af3f-1daf67664b0a",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a29b4f-12d3-7a15-b0e3-270ec3a4e925"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "zahra-world-faceless-3d-cut.png",
+      "assetId": "01a29b4f-12d3-7a15-b0e3-270ec3a4e925"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b4f-1592-76f2-9adf-c09963af4625",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 7127
+    },
+    "faces": {
+      "triangles": 10944,
+      "flipped": 14,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "247a6af0ea5109e971fe51c1252f2125870fd86fb31e9a5c204224fcd344c616"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-22T01:14:20.6221902+00:00"
+}

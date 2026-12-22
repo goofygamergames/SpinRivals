@@ -1,0 +1,6 @@
+{
+  "comment": "Vasilisa_World: face cell from the faceless model's face skin island (chin 0.500, hairline 0.902, lower-face width 0.000): size 0.95 x face height for world, 1.07 x for battle (capped by the lower-face width), centre 0.46 x size above the chin. Wears the shared FemaleFace face. See Docs/Styleguide/character-pipeline.md.",
+  "centreX": 0.0,
+  "centreY": 0.599,
+  "size": 0.408
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a29b49-d0ea-7f3d-9762-57584dd21411",
+  "assetId": "01a29b4b-2cd2-7553-b775-d1a6e45ef9cf",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a29b49-ce2d-7561-b028-38f95028d88c"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "amaru-world-faceless-3d-cut.png",
+      "assetId": "01a29b49-ce2d-7561-b028-38f95028d88c"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b49-d0ea-7f3d-9762-57584dd21411",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 7177
+    },
+    "faces": {
+      "triangles": 10698,
+      "flipped": 14,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "f1d3c65b4662ab79a46cbe4e68fb9bc5da1cc03761515a3c56bfd4e749226b9e"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-22T01:08:48.1534144+00:00"
+}

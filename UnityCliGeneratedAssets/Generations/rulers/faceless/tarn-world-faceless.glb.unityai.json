@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a29b49-83e8-78dc-91e9-00f9f0e6c5df",
+  "assetId": "01a29b4a-ad99-785a-a648-8a237054272a",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a29b49-80d7-7ccb-b295-dbb3d464e87c"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "tarn-world-faceless-3d-cut.png",
+      "assetId": "01a29b49-80d7-7ccb-b295-dbb3d464e87c"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b49-83e8-78dc-91e9-00f9f0e6c5df",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 7219
+    },
+    "faces": {
+      "triangles": 10756,
+      "flipped": 29,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "1e4d13be3a45e22c1af09ff1817bb53d8f15746f878fb0f529e89ce94fa6c609"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-22T01:08:15.3579011+00:00"
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a29b47-90cf-703a-8b6c-1b3f5ba23598",
+  "assetId": "01a29b48-d29b-7323-8795-821b24b0c072",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a29b47-8e0a-78a1-b6a9-bed3d35cf3d3"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "isolde-world-faceless-3d-cut.png",
+      "assetId": "01a29b47-8e0a-78a1-b6a9-bed3d35cf3d3"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b47-90cf-703a-8b6c-1b3f5ba23598",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 7219
+    },
+    "faces": {
+      "triangles": 10901,
+      "flipped": 11,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "61c714541cf985867487c5ae4b76f6907bb61083e86946a428f13e157740efd3"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-22T01:06:14.4506831+00:00"
+}

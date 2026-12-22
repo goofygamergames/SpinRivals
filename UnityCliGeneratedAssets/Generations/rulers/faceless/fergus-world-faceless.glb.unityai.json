@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a29b4c-864a-7a9b-bf78-0ccc8ea1e9d3",
+  "assetId": "01a29b4e-600c-7f47-9986-0f413202e9e9",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a29b4c-8399-74ef-942d-5fd91a019384"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "fergus-world-faceless-3d-cut.png",
+      "assetId": "01a29b4c-8399-74ef-942d-5fd91a019384"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b4c-864a-7a9b-bf78-0ccc8ea1e9d3",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 7141
+    },
+    "faces": {
+      "triangles": 10496,
+      "flipped": 16,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "82da0f7188f9c317802af095726579a337cea43dec7ac1ab8aef02f9425ca7e5"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-22T01:12:18.6275356+00:00"
+}

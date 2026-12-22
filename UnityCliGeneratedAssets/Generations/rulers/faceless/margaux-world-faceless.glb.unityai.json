@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a29b47-8c96-7436-a6bc-3606bb1fca51",
+  "assetId": "01a29b48-cc92-7b3c-b031-7d22e1fe73ca",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a29b47-89d7-7091-aa2c-c2acbc26255d"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "margaux-world-faceless-3d-cut.png",
+      "assetId": "01a29b47-89d7-7091-aa2c-c2acbc26255d"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b47-8c96-7436-a6bc-3606bb1fca51",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 6773
+    },
+    "faces": {
+      "triangles": 10448,
+      "flipped": 20,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "94594ce204b7087280cc177ce64452adc61e970d7153d399ebd262cfab3cbaa4"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-22T01:06:13.5207140+00:00"
+}

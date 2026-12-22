@@ -290,6 +290,40 @@ front per version, and every measurement taken from the mesh by a script.
    `AllRulersLineupBuilder` saves `Assets/Scenes/Dev/AllRulersLineup.unity`: the battle versions on a riser and the
    world versions in front at 0.6 scale, all cycling through the sixteen expressions together.
 
+### World rulers on the base figure: faceless models and the Mixamo dummy (2026-12-21)
+
+Jelmer: "create the 3d models without faces, give me the dummy body to rig in Mixamo ... retarget each body using that
+templated one moving forward", and "get the facial texture working without the rig". Every world ruler is drawn on the
+same base figure (character-style.md, the base world figure), so one dummy is rigged once and its rig is fitted to all.
+
+1. **Faceless 2D front:** edit each approved on-base front (`Tools/Rulers/world_onbase_final.json`) with
+   `faceless-onbase-edit-v1` (removes eyes, brows, mouth, nose, blush; keeps beards and moustaches). Corvin passed on a
+   retry; Elara and Sundi were blocked three times and still need a reworded prompt.
+2. **3D render:** `faceless-onbase-3d-render-v1` turns the flat drawing into a vinyl render in the style of Tarn's 3D
+   world front (second attachment). It keeps the framing within a few pixels, so the 2D measurements still hold.
+3. **Model:** photoroom cut-out, then Tripo P2. Sigrun's first two Tripo jobs failed and the third passed (transient).
+4. **Face cell and size from the base, not the face island** (`Tools/Rulers/face_cells.py`): hats, fringes, beards and
+   moustaches made the skin-island measurement miss on half the rulers (Altan, Longwei, Rodrigo, Tarn got cells under
+   0.1). Every ruler instead gets the base's cell and body size: the model is scaled to `its cut-out height / the base's`
+   (a ruler with a tall hat is taller than 1, not a smaller body), and the cell is the base's own (0.691, 0.47 of the
+   base's height). The face mask is grown from the skin at the cell centre, inside the cell's circle.
+   `Tools/Rulers/prep_world_batch.py` runs `prep_model.py` for all of them in Blender with these settings.
+5. **Unity without a rig:** specs with `Static = true` (`CharacterPrefabBuilder.BuildStatic`): the FBX imported with
+   `bakeAxisConversion = false` (with `true` the model faced -Z and the projected face came out mirrored), a MeshRenderer
+   with the shared body material and a `FaceController`. `CharacterFacePostprocessor` only needs `_Face.json` and
+   `_FaceMask.png`, so every expression and the talking layers work with no rig. `BuildStaticBatch` builds and captures
+   them and `WorldRulersLineupBuilder` saves `Assets/Scenes/Dev/WorldRulersLineup.unity`.
+6. **Shared male face without stripes:** `Assets/Art/Characters/Rulers/Faces/MaleFace_*` is Tarn's dot face with the
+   ochre cheek stripes removed (`Tools/Faces/destripe_male_face.py`), since King Tarn and the other kings have none.
+   `CharacterPrefabBuilder.MaleFace` points at it, which also changes the older Tarn_World and Base_World prefabs on
+   their next build.
+7. **The dummy:** `WorldBase_World` (`ruler-base-world/g008`), upload
+   `SourceAssets/Characters/WorldBase/Mixamo/worldbase-world-for-mixamo.zip`. Once it comes back as
+   `worldbase-world-for-unity.fbx`, it becomes the rig donor for every world ruler (`RigDonor` plus the joints from
+   prep, replacing `Static`). Tarn's and Elara's new models are `<Name>_World2` so the older rigged ones stay.
+8. **Known:** beards and moustaches are part of the model, so the projected mouth is partly hidden under them
+   (Aldebert, Kaveh).
+
 ### Checks before review
 
 - The rig: Humanoid avatar valid, no `Rig Error` in the log, and the Humanoid default pose looks like the

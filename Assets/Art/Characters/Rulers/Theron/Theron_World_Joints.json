@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Theron_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.503, hand tip 0.347,0.239): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.133,
+    0.226
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.133,
+    0.29
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.133,
+    0.355
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.133,
+    0.419
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.133,
+    0.483
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.133,
+    0.523
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.042,
+    -0.133,
+    0.463
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.139,
+    -0.133,
+    0.453
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.222,
+    -0.081,
+    0.367
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.289,
+    -0.039,
+    0.299
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.318,
+    -0.021,
+    0.269
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.073,
+    -0.133,
+    0.201
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.104,
+    -0.097,
+    0.122
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.122,
+    -0.06,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.122,
+    -0.107,
+    0.008
+   ]
+  }
+ ]
+}

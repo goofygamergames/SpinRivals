@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Kaveh_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.528, hand tip 0.345,0.245): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.189,
+    0.238
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.189,
+    0.305
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.189,
+    0.371
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.189,
+    0.438
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.189,
+    0.505
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.189,
+    0.545
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.041,
+    -0.189,
+    0.485
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.138,
+    -0.189,
+    0.475
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.221,
+    -0.129,
+    0.383
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.287,
+    -0.081,
+    0.309
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.316,
+    -0.06,
+    0.277
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.079,
+    -0.189,
+    0.213
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.112,
+    -0.14,
+    0.128
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.132,
+    -0.091,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.132,
+    -0.124,
+    0.008
+   ]
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Morwen_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.519, hand tip 0.348,0.228): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.075,
+    0.234
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.075,
+    0.3
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.075,
+    0.366
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.075,
+    0.431
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.075,
+    0.497
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.075,
+    0.537
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.042,
+    -0.075,
+    0.477
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.139,
+    -0.075,
+    0.467
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.222,
+    -0.064,
+    0.372
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.289,
+    -0.055,
+    0.295
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.318,
+    -0.051,
+    0.261
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.054,
+    -0.075,
+    0.209
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.077,
+    -0.083,
+    0.126
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.09,
+    -0.091,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.09,
+    -0.147,
+    0.008
+   ]
+  }
+ ]
+}

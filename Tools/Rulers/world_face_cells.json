@@ -1,0 +1,178 @@
+{
+ "comment": "Face cells for the world rulers on the base figure, from the base instead of each model's face island.",
+ "base": {
+  "height": 1641,
+  "feet": 1883,
+  "top": 242,
+  "cy": 0.691,
+  "size": 0.47
+ },
+ "aldebert": {
+  "height": 1794,
+  "feet": 1882,
+  "top": 88,
+  "cy": 0.632,
+  "size": 0.43
+ },
+ "altan": {
+  "height": 1802,
+  "feet": 1883,
+  "top": 81,
+  "cy": 0.629,
+  "size": 0.428
+ },
+ "amaru": {
+  "height": 1853,
+  "feet": 1883,
+  "top": 30,
+  "cy": 0.612,
+  "size": 0.416
+ },
+ "corvin": {
+  "height": 1730,
+  "feet": 1883,
+  "top": 153,
+  "cy": 0.655,
+  "size": 0.446
+ },
+ "fergus": {
+  "height": 1669,
+  "feet": 1883,
+  "top": 214,
+  "cy": 0.679,
+  "size": 0.462
+ },
+ "hyeon": {
+  "height": 1813,
+  "feet": 1886,
+  "top": 73,
+  "cy": 0.625,
+  "size": 0.425
+ },
+ "irenya": {
+  "height": 1740,
+  "feet": 1883,
+  "top": 143,
+  "cy": 0.652,
+  "size": 0.443
+ },
+ "isolde": {
+  "height": 1747,
+  "feet": 1883,
+  "top": 136,
+  "cy": 0.649,
+  "size": 0.441
+ },
+ "kallista": {
+  "height": 1773,
+  "feet": 1883,
+  "top": 110,
+  "cy": 0.64,
+  "size": 0.435
+ },
+ "kaveh": {
+  "height": 1715,
+  "feet": 1883,
+  "top": 168,
+  "cy": 0.661,
+  "size": 0.45
+ },
+ "konrad": {
+  "height": 1776,
+  "feet": 1882,
+  "top": 106,
+  "cy": 0.638,
+  "size": 0.434
+ },
+ "longwei": {
+  "height": 1820,
+  "feet": 1884,
+  "top": 64,
+  "cy": 0.623,
+  "size": 0.424
+ },
+ "margaux": {
+  "height": 1721,
+  "feet": 1883,
+  "top": 162,
+  "cy": 0.659,
+  "size": 0.448
+ },
+ "morwen": {
+  "height": 1643,
+  "feet": 1884,
+  "top": 241,
+  "cy": 0.69,
+  "size": 0.469
+ },
+ "ragnvald": {
+  "height": 1793,
+  "feet": 1882,
+  "top": 89,
+  "cy": 0.632,
+  "size": 0.43
+ },
+ "rajan": {
+  "height": 1742,
+  "feet": 1883,
+  "top": 141,
+  "cy": 0.651,
+  "size": 0.443
+ },
+ "rodrigo": {
+  "height": 1792,
+  "feet": 1881,
+  "top": 89,
+  "cy": 0.633,
+  "size": 0.43
+ },
+ "sakuya": {
+  "height": 1808,
+  "feet": 1939,
+  "top": 131,
+  "cy": 0.627,
+  "size": 0.427
+ },
+ "sigrun": {
+  "height": 1660,
+  "feet": 1883,
+  "top": 223,
+  "cy": 0.683,
+  "size": 0.465
+ },
+ "tarn": {
+  "height": 1721,
+  "feet": 1883,
+  "top": 162,
+  "cy": 0.659,
+  "size": 0.448
+ },
+ "theron": {
+  "height": 1822,
+  "feet": 1883,
+  "top": 61,
+  "cy": 0.622,
+  "size": 0.423
+ },
+ "vasilisa": {
+  "height": 1892,
+  "feet": 1952,
+  "top": 60,
+  "cy": 0.599,
+  "size": 0.408
+ },
+ "xochitl": {
+  "height": 1851,
+  "feet": 1884,
+  "top": 33,
+  "cy": 0.613,
+  "size": 0.417
+ },
+ "zahra": {
+  "height": 1710,
+  "feet": 1882,
+  "top": 172,
+  "cy": 0.663,
+  "size": 0.451
+ }
+}

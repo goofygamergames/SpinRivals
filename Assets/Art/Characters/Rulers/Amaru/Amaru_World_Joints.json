@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Amaru_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.471, hand tip 0.359,0.238): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.128,
+    0.212
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.128,
+    0.272
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.128,
+    0.333
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.128,
+    0.393
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.128,
+    0.454
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.128,
+    0.494
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.043,
+    -0.128,
+    0.434
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.144,
+    -0.128,
+    0.424
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.23,
+    -0.088,
+    0.349
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.299,
+    -0.056,
+    0.29
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.329,
+    -0.041,
+    0.264
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.077,
+    -0.128,
+    0.187
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.109,
+    -0.086,
+    0.114
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.128,
+    -0.043,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.128,
+    -0.085,
+    0.008
+   ]
+  }
+ ]
+}

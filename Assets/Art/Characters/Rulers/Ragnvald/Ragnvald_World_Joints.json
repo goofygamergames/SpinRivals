@@ -1,0 +1,126 @@
+{
+ "comment": "Joints of Ragnvald_World, estimated from its mesh by Tools/Rulers/prep_model.py (chin 0.579, hand tip 0.359,0.216): hips and shoulders from the chin height, the arm along the line to the hand tip, the feet from the soles. Blender space, height 1: x = the character's left, y = towards the back, z = up. The right side is mirrored.",
+ "joints": [
+  {
+   "bone": "Hips",
+   "p": [
+    0.0,
+    -0.207,
+    0.261
+   ]
+  },
+  {
+   "bone": "Spine",
+   "p": [
+    0.0,
+    -0.207,
+    0.333
+   ]
+  },
+  {
+   "bone": "Spine1",
+   "p": [
+    0.0,
+    -0.207,
+    0.406
+   ]
+  },
+  {
+   "bone": "Spine2",
+   "p": [
+    0.0,
+    -0.207,
+    0.478
+   ]
+  },
+  {
+   "bone": "Neck",
+   "p": [
+    0.0,
+    -0.207,
+    0.551
+   ]
+  },
+  {
+   "bone": "Head",
+   "p": [
+    0.0,
+    -0.207,
+    0.591
+   ]
+  },
+  {
+   "bone": "LeftShoulder",
+   "p": [
+    0.043,
+    -0.207,
+    0.531
+   ]
+  },
+  {
+   "bone": "LeftArm",
+   "p": [
+    0.144,
+    -0.207,
+    0.521
+   ]
+  },
+  {
+   "bone": "LeftForeArm",
+   "p": [
+    0.23,
+    -0.114,
+    0.399
+   ]
+  },
+  {
+   "bone": "LeftHand",
+   "p": [
+    0.299,
+    -0.039,
+    0.302
+   ]
+  },
+  {
+   "bone": "LeftHandMiddle1",
+   "p": [
+    0.329,
+    -0.007,
+    0.259
+   ],
+   "scaleSubtree": true
+  },
+  {
+   "bone": "LeftUpLeg",
+   "p": [
+    0.07,
+    -0.207,
+    0.236
+   ]
+  },
+  {
+   "bone": "LeftLeg",
+   "p": [
+    0.099,
+    -0.133,
+    0.141
+   ]
+  },
+  {
+   "bone": "LeftFoot",
+   "p": [
+    0.117,
+    -0.058,
+    0.035
+   ]
+  },
+  {
+   "bone": "LeftToeBase",
+   "p": [
+    0.117,
+    -0.121,
+    0.008
+   ]
+  }
+ ]
+}

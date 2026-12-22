@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "model3d-tripo-p2",
+  "orgId": "3574387090378",
+  "jobId": "01a29b4a-268e-7a3c-b233-0c9aae6e929f",
+  "assetId": "01a29b4b-9340-791b-8f20-cc7c083bd294",
+  "approval": "yes",
+  "modelName": "Tripo P2",
+  "modality": "Model3d",
+  "params": {
+    "reference_image": "01a29b4a-2382-7693-b5fd-1d162b96c2e3"
+  },
+  "inputs": [
+    {
+      "param": "reference_image",
+      "file": "morwen-world-faceless-3d-cut.png",
+      "assetId": "01a29b4a-2382-7693-b5fd-1d162b96c2e3"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b4a-268e-7a3c-b233-0c9aae6e929f",
+    "material": {
+      "roughnessMedian": 0.9,
+      "metallicMedian": 0.0,
+      "metalShare": 0.0,
+      "glossyShare": 0.0,
+      "samples": 7166
+    },
+    "faces": {
+      "triangles": 10574,
+      "flipped": 1,
+      "flippedShare": 0.0,
+      "unchecked": 0
+    },
+    "format": "glb",
+    "sha256": "2fe6a96c96baa3e138d76b3c9f1838c0021841440cdeeefefb251ba69cdd5506"
+  },
+  "pointsCost": 203,
+  "createdAt": "2026-12-22T01:09:14.8778892+00:00"
+}
