@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29b12-fc0d-77f6-8f90-48bd2d2f79bd",
+  "assetId": "01a29b13-bdc7-7a54-8076-f5a88002d497",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the first attached chibi figure as the character from the second attached image, keeping the first figure's head size and shape, dot eyes, arms, hands, legs, feet, A-pose, framing and drawing style exactly the same. The character: a grown-up queen with long copper-blonde hair in one plait over her shoulder, a thin silver circlet with a round moonstone, a moss-green hooded cloak thrown back over her shoulders and a green-and-grey checked dress to just above her boots, soft brown boots, fair skin with light freckles, lash flicks and pink blush. Hands open and empty, no bow. A calm friendly smile. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the first attached chibi figure as the character from the second attached image, keeping the first figure's head size and shape, dot eyes, arms, hands, legs, feet, A-pose, framing and drawing style exactly the same. The character: a grown-up queen with long copper-blonde hair in one plait over her shoulder, a thin silver circlet with a round moonstone, a moss-green hooded cloak thrown back over her shoulders and a green-and-grey checked dress to just above her boots, soft brown boots, fair skin with light freckles, lash flicks and pink blush. Hands open and empty, no bow. A calm friendly smile. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29b12-f622-7e6e-ae33-953bc27259a5",
+      "01a29b12-f8c9-7b0d-abd7-b9d1af627aa7"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "base-world-apose.png",
+      "assetId": "01a29b12-f622-7e6e-ae33-953bc27259a5"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-morwen-battle-01-concept-v2.png",
+      "assetId": "01a29b12-f8c9-7b0d-abd7-b9d1af627aa7"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b12-fc0d-77f6-8f90-48bd2d2f79bd",
+    "format": "png",
+    "sha256": "d3696dfa7790bd99b5f83e1ac26aa16f4feaab2051cc81990f77eb55ddf564e0"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-22T00:08:13.2188228+00:00"
+}

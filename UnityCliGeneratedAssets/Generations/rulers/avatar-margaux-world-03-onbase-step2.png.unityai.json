@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29b19-b113-7b46-970e-8fb984db73cd",
+  "assetId": "01a29b1a-3c36-73de-8295-60a3ac0a943f",
+  "approval": "yes",
+  "prompt": "Edit the attached chibi figure, keeping its head, face, hair, crown, skin, arms, hands, legs, feet, A-pose, framing and drawing style exactly the same. Only change the clothes: replace the grey shirt, belt, shorts and shoes with a pastel-mint silk gown with white ruffles at the elbows and neckline and small gold roses embroidered on the skirt, the bodice fitted, the waist where the belt was, and a short, round bell skirt flaring out wide and ending just below the knees, so the legs show; small gold slippers on the same feet. White gloves on the same open, empty hands. Plain flat solid grey background, exactly #CECECE, edge to edge.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Edit the attached chibi figure, keeping its head, face, hair, crown, skin, arms, hands, legs, feet, A-pose, framing and drawing style exactly the same. Only change the clothes: replace the grey shirt, belt, shorts and shoes with a pastel-mint silk gown with white ruffles at the elbows and neckline and small gold roses embroidered on the skirt, the bodice fitted, the waist where the belt was, and a short, round bell skirt flaring out wide and ending just below the knees, so the legs show; small gold slippers on the same feet. White gloves on the same open, empty hands. Plain flat solid grey background, exactly #CECECE, edge to edge.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29b19-ae15-7710-8bea-521c265d281a"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "avatar-margaux-world-03-onbase-step1.png",
+      "assetId": "01a29b19-ae15-7710-8bea-521c265d281a"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b19-b113-7b46-970e-8fb984db73cd",
+    "format": "png",
+    "sha256": "4f70a3d253f42523415af450422149a209c8eef7eeffa035ce15be8229895a93"
+  },
+  "pointsCost": 12,
+  "createdAt": "2026-12-22T00:15:18.9869747+00:00"
+}

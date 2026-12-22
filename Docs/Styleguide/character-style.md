@@ -1002,6 +1002,53 @@ No other characters, no scene, no pedestal, no ground, no shadow, no text, no ef
 Key points to get right: exactly one character; a chibi about two and a half heads tall with a very large round head and a tiny body; simple smooth shapes like a cute vinyl toy, drawn as a clean 2D illustration, not a 3D render; a flat graphic face with huge glossy anime eyes, a tiny nose shadow, a small simple mouth and flat blush; no texture and no small ornaments; instantly recognisable as the attached battle design: [IDENTIFYING SHAPES]; [EXPRESSION]; plain flat #CECECE grey background edge to edge.
 ```
 
+#### The base world figure: one body for every world ruler (decided 2026-12-21, Jelmer)
+
+Every world ruler has **the same body**: the same head shape and size, the same arm length and hand position, the same
+crotch height and leg length, the same feet line. Only skin, hair, beards, headwear, clothes and shoes differ. The body is
+the approved base figure `images/avatars/base-world-apose.png` (`ruler-base-world/g006`: a bald chibi with the dot face,
+plain grey clothes, A-pose), measured in `Tools/Rulers/base_world_spec.json` on the 2048 canvas:
+
+| Measure | Value |
+|---|---|
+| Skull top (bald head) | y 238 |
+| Eye line, eye spacing | y 763, eyes 369 px apart, centred on x 1024 |
+| Chin | y about 1108 |
+| Hands (A-pose) | y about 1480, at x 470 and 1587 |
+| Crotch | y 1665 |
+| Feet line | y 1884 |
+
+The guide `images/avatars/base-world-apose-guide.png` shows the lines.
+
+**How a world ruler is made:** `python Tools/Rulers/make_base_prompts.py` writes `avatar-<key>-world-03-onbase-v1.txt`.
+Attach the **base figure first** (the body to keep), then the ruler's approved **battle concept** (who it is: the prompt
+says not to copy its style, proportions or pose). The prompt tells the model to redraw the base figure as the ruler, with
+the body unchanged. Rules in the prompt:
+
+- Hair, hats, crowns, helmets and beards may reach beyond the head, but the head keeps the base's shape and size.
+- Long robes and gowns: the waist stays at the base's waist, the hem ends just above the base's feet so the shoes show,
+  and a wide skirt adds width but never length. Very wide gowns (Margaux) become a short round bell skirt to the knees.
+- Arms stay the base's length even in wide sleeves; hands open, flat and empty (held props and animals are separate models).
+- Queens: dot face plus lash flicks and pink blush; kings: dot face only, no blush and no face paint.
+
+**Check:** `python Tools/Rulers/overlay_base.py sheet.png <images>` draws the base outline in red over each ruler; the face,
+hands, legs and feet must sit on it. `measure_base.py` gives the numbers (eye line and spacing are reliable; the hand
+check is thrown off by wide hats, capes and tails, so judge the hands on the overlay). If a head comes out smaller inside
+the outline, `VER=v2` adds one sentence pinning the face to the base face. A ruler's **battle concept**, not an earlier
+chibi of it, goes second: an earlier chibi makes the model copy that chibi's proportions instead of the base's.
+
+**When a ruler keeps coming out with a small head** (very big hair plus a very wide gown: Margaux), do it in two edits of
+the base: first give the base only the ruler's skin, face extras, hair and crown (`avatar-margaux-world-03-onbase-step1.txt`),
+then a second edit swaps the grey clothes for the costume, keeping everything else (`...-step2.txt`). A one-step prompt,
+an extra size example and a sibling reference all still shrank her head; the two-step edit kept it exactly.
+**If the full prompt is blocked** (Morwen, Sundi), a short plain prompt with the same two attachments got through (`-v3`).
+Finally flatten the background to exactly #CECECE (some takes come back with a slightly different grey patch).
+
+First run, 2026-12-21: all 26 rulers on the base (`Logs/rulers/civ-world-onbase-lineup.png`, overlay
+`civ-world-onbase-overlay.png`): eyes 348 to 381 px apart (base 369) on y 744 to 807 (base 763), feet on y 1884 to 1889.
+
+This replaces the layout-template method (world avatar prompt 2a below) for rulers.
+
 #### World avatar prompt 2a: 2D world front view, A-pose (2026-12-21)
 
 The world version's front view follows the same rule as every 2a front view: an **A-pose for 3D modelling**, hands

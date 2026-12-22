@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29b01-6bad-788c-b578-d1b966d1ef2f",
+  "assetId": "01a29b02-1edc-7aaf-813a-3af03c649a4b",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration of one cute chibi ruler for the open world of a mobile game. The first attached image is the base figure, and its body must stay exactly as it is: the same round head, the same head size and shape in the same place, the two dot eyes on the same line with the same spacing, the same ears, neck and shoulders, the same arm length and A-pose with the hands in the same place, the same waist, the same crotch height and leg length, and the same feet on the same line near the bottom edge; the same framing, drawing style, line weight and shading. Redraw that same figure as the ruler from the second attached image, which only shows who the character is: do not copy its painting style, its level of detail, its proportions or its pose. Give the base figure this ruler's skin colour, hair, facial hair, headwear, clothes and shoes, on top of the unchanged base body.\n\nThe ruler: Queen Kallista of the Hundred Isles, whose colour is Aegean sky blue with bronze. Skin: fair skin with a little blush. Main shapes, simplified for the chibi: an enormous golden laurel crown with long golden leaves; long golden-brown wavy hair with a braid around her head; a sky-blue gown pinned at the shoulders with round bronze brooches; a wide bronze belt with a key pattern; a short white cape. Leave out jewellery, trim and anything smaller than a hand. Hands empty: no bronze horse and no scroll.\n\nHair, hats, crowns, helmets, beards and moustaches sit on and around the head and may reach beyond it, but the head itself keeps the base figure's shape and size. Long robes, gowns and coats: the waist stays at the base figure's waist, the hem ends just above the base figure's feet so the shoes show on the same line, and a wide skirt adds width but never length. The arms stay the base figure's length even in wide sleeves, the hands bare or gloved and open, flat and empty with the palms facing down.\n\nThe game's dot face exactly as on the base figure: two small solid glossy black dot eyes with one white shine, short thick dash eyebrows, a small line mouth with a calm friendly smile, plus two short lash flicks at the outer corner of each eye and flat pink blush ovals.\n\nStanding straight and symmetrical in the base figure's A-pose, facing the viewer straight on. Plain flat solid grey background, exactly #CECECE (RGB 206, 206, 206), edge to edge, with nothing else on it: no other characters, no props, no animals, no ground, no shadow, no text.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration of one cute chibi ruler for the open world of a mobile game. The first attached image is the base figure, and its body must stay exactly as it is: the same round head, the same head size and shape in the same place, the two dot eyes on the same line with the same spacing, the same ears, neck and shoulders, the same arm length and A-pose with the hands in the same place, the same waist, the same crotch height and leg length, and the same feet on the same line near the bottom edge; the same framing, drawing style, line weight and shading. Redraw that same figure as the ruler from the second attached image, which only shows who the character is: do not copy its painting style, its level of detail, its proportions or its pose. Give the base figure this ruler's skin colour, hair, facial hair, headwear, clothes and shoes, on top of the unchanged base body.\n\nThe ruler: Queen Kallista of the Hundred Isles, whose colour is Aegean sky blue with bronze. Skin: fair skin with a little blush. Main shapes, simplified for the chibi: an enormous golden laurel crown with long golden leaves; long golden-brown wavy hair with a braid around her head; a sky-blue gown pinned at the shoulders with round bronze brooches; a wide bronze belt with a key pattern; a short white cape. Leave out jewellery, trim and anything smaller than a hand. Hands empty: no bronze horse and no scroll.\n\nHair, hats, crowns, helmets, beards and moustaches sit on and around the head and may reach beyond it, but the head itself keeps the base figure's shape and size. Long robes, gowns and coats: the waist stays at the base figure's waist, the hem ends just above the base figure's feet so the shoes show on the same line, and a wide skirt adds width but never length. The arms stay the base figure's length even in wide sleeves, the hands bare or gloved and open, flat and empty with the palms facing down.\n\nThe game's dot face exactly as on the base figure: two small solid glossy black dot eyes with one white shine, short thick dash eyebrows, a small line mouth with a calm friendly smile, plus two short lash flicks at the outer corner of each eye and flat pink blush ovals.\n\nStanding straight and symmetrical in the base figure's A-pose, facing the viewer straight on. Plain flat solid grey background, exactly #CECECE (RGB 206, 206, 206), edge to edge, with nothing else on it: no other characters, no props, no animals, no ground, no shadow, no text.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29b01-644d-7afe-ac4a-921b691884a9",
+      "01a29b01-68f2-7fc7-a7a8-f65d1bfb769e"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "base-world-apose.png",
+      "assetId": "01a29b01-644d-7afe-ac4a-921b691884a9"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-kallista-battle-01-concept-v2.png",
+      "assetId": "01a29b01-68f2-7fc7-a7a8-f65d1bfb769e"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b01-6bad-788c-b578-d1b966d1ef2f",
+    "format": "png",
+    "sha256": "829df7197645dcba6540a5d1fbb985abcd8848291796558ade3d55119a22ce7a"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T23:48:58.5615558+00:00"
+}

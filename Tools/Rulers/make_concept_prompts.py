@@ -35,6 +35,7 @@ KEY = ("Key points to get right: exactly one character, full body, three-quarter
 VERSION = {k: "v2" for k in ROSTER}; VERSION["kaveh"] = "v3"; VERSION["zahra"] = "v3"
 for _k in ("sakuya", "longwei", "zahra", "sundi", "rajan", "margaux", "fergus", "sigrun", "ragnvald", "vasilisa"): VERSION[_k] = "v5"   # stereotype redesign, 2026-12-21
 VERSION["theron"] = "v3"   # v3: fair skin (v2 came out tan)
+VERSION["corvin"] = "v3"   # v3: black hair and beard, weathered brown and faded red palette (Jelmer)
 # v3: softened after three blocks  # v2: the dot face
 
 import re

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29af6-95af-7b87-aa1e-96d86d05abb9",
+  "assetId": "01a29af7-4a5b-7e86-a6a3-3f7227a3e8e3",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration of one cute chibi ruler for the open world of a mobile game. The first attached image is the base figure, and its body must stay exactly as it is: the same round head, the same head size and shape in the same place, the two dot eyes on the same line with the same spacing, the same ears, neck and shoulders, the same arm length and A-pose with the hands in the same place, the same waist, the same crotch height and leg length, and the same feet on the same line near the bottom edge; the same framing, drawing style, line weight and shading. Redraw that same figure as the ruler from the second attached image, which only shows who the character is: do not copy its painting style, its level of detail, its proportions or its pose. Give the base figure this ruler's skin colour, hair, facial hair, headwear, clothes and shoes, on top of the unchanged base body.\n\nThe ruler: Emperor Long Wei of the Sky Junks, whose colour is imperial yellow with red. Skin: warm light skin. Main shapes, simplified for the chibi: a tall crown shaped like a fanned red-and-gold junk sail; a short neat black beard along the jaw and no moustache; a long imperial-yellow navigator's coat with gold cloud patterns and red cuffs; a short red cape. Leave out jewellery, trim and anything smaller than a hand. Hands empty: no compass.\n\nHair, hats, crowns, helmets, beards and moustaches sit on and around the head and may reach beyond it, but the head itself keeps the base figure's shape and size. Long robes, gowns and coats: the waist stays at the base figure's waist, the hem ends just above the base figure's feet so the shoes show on the same line, and a wide skirt adds width but never length. The arms stay the base figure's length even in wide sleeves, the hands bare or gloved and open, flat and empty with the palms facing down.\n\nThe game's dot face exactly as on the base figure: two small solid glossy black dot eyes with one white shine, short thick dash eyebrows, a small line mouth with a calm friendly smile; no lashes, no blush and no face paint.\n\nStanding straight and symmetrical in the base figure's A-pose, facing the viewer straight on. Plain flat solid grey background, exactly #CECECE (RGB 206, 206, 206), edge to edge, with nothing else on it: no other characters, no props, no animals, no ground, no shadow, no text.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration of one cute chibi ruler for the open world of a mobile game. The first attached image is the base figure, and its body must stay exactly as it is: the same round head, the same head size and shape in the same place, the two dot eyes on the same line with the same spacing, the same ears, neck and shoulders, the same arm length and A-pose with the hands in the same place, the same waist, the same crotch height and leg length, and the same feet on the same line near the bottom edge; the same framing, drawing style, line weight and shading. Redraw that same figure as the ruler from the second attached image, which only shows who the character is: do not copy its painting style, its level of detail, its proportions or its pose. Give the base figure this ruler's skin colour, hair, facial hair, headwear, clothes and shoes, on top of the unchanged base body.\n\nThe ruler: Emperor Long Wei of the Sky Junks, whose colour is imperial yellow with red. Skin: warm light skin. Main shapes, simplified for the chibi: a tall crown shaped like a fanned red-and-gold junk sail; a short neat black beard along the jaw and no moustache; a long imperial-yellow navigator's coat with gold cloud patterns and red cuffs; a short red cape. Leave out jewellery, trim and anything smaller than a hand. Hands empty: no compass.\n\nHair, hats, crowns, helmets, beards and moustaches sit on and around the head and may reach beyond it, but the head itself keeps the base figure's shape and size. Long robes, gowns and coats: the waist stays at the base figure's waist, the hem ends just above the base figure's feet so the shoes show on the same line, and a wide skirt adds width but never length. The arms stay the base figure's length even in wide sleeves, the hands bare or gloved and open, flat and empty with the palms facing down.\n\nThe game's dot face exactly as on the base figure: two small solid glossy black dot eyes with one white shine, short thick dash eyebrows, a small line mouth with a calm friendly smile; no lashes, no blush and no face paint.\n\nStanding straight and symmetrical in the base figure's A-pose, facing the viewer straight on. Plain flat solid grey background, exactly #CECECE (RGB 206, 206, 206), edge to edge, with nothing else on it: no other characters, no props, no animals, no ground, no shadow, no text.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29af6-8ffb-7241-b1e7-2807e23a972f",
+      "01a29af6-92a7-72ec-8214-511f9b9870ce"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "base-world-apose.png",
+      "assetId": "01a29af6-8ffb-7241-b1e7-2807e23a972f"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-longwei-battle-01-concept-v5.png",
+      "assetId": "01a29af6-92a7-72ec-8214-511f9b9870ce"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29af6-95af-7b87-aa1e-96d86d05abb9",
+    "format": "png",
+    "sha256": "1ae606915e56c9f402280db00fdc4dc94e980307524df256f19e2d8f4d25d512"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-21T23:37:08.1591925+00:00"
+}

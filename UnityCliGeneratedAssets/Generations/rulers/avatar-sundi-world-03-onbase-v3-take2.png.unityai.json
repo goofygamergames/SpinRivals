@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29b14-7ade-7900-ae52-ce38d7276c61",
+  "assetId": "01a29b15-1c80-7220-8a01-43acc8c2c12c",
+  "approval": "yes",
+  "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the first attached chibi figure as the character from the second attached image, keeping the first figure's head size and shape, dot eyes, arms, hands, legs, feet, A-pose, framing and drawing style exactly the same. The character: a king with deep brown skin, close-cropped black hair and a short neat black beard, a small gold crown with green gems, an enormous golden lion-mane collar fanning around his shoulders, a long gold-and-green robe with a bold geometric pattern ending just above his sandals, a wide green sash. Hands open and empty, no harp. A calm friendly smile. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Game character concept art, square 1:1, a clean flat 2D cartoon illustration. Redraw the first attached chibi figure as the character from the second attached image, keeping the first figure's head size and shape, dot eyes, arms, hands, legs, feet, A-pose, framing and drawing style exactly the same. The character: a king with deep brown skin, close-cropped black hair and a short neat black beard, a small gold crown with green gems, an enormous golden lion-mane collar fanning around his shoulders, a long gold-and-green robe with a bold geometric pattern ending just above his sandals, a wide green sash. Hands open and empty, no harp. A calm friendly smile. Plain flat solid grey background, exactly #CECECE, edge to edge, nothing else in the image.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29b14-7549-70ae-9d8f-6d55da9e104f",
+      "01a29b14-77f4-7d85-8642-f3eaca8b83c2"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "base-world-apose.png",
+      "assetId": "01a29b14-7549-70ae-9d8f-6d55da9e104f"
+    },
+    {
+      "param": "reference_images",
+      "file": "avatar-sundi-battle-01-concept-v5.png",
+      "assetId": "01a29b14-77f4-7d85-8642-f3eaca8b83c2"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b14-7ade-7900-ae52-ce38d7276c61",
+    "format": "png",
+    "sha256": "686a31d5d057704a89e193d05f17effbe7d0f79ec53ac2e1a2b73f768f557881"
+  },
+  "pointsCost": 13,
+  "createdAt": "2026-12-22T00:09:42.5057933+00:00"
+}

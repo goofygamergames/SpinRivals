@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "unity-ai",
+    "version": "0.5.0-alpha.2"
+  },
+  "digitalSourceType": "trainedAlgorithmicMedia",
+  "modelId": "gemini-nano-banana-2-1",
+  "orgId": "3574387090378",
+  "jobId": "01a29b18-f51c-712b-b6de-09f45dc587f6",
+  "assetId": "01a29b19-81bb-7dff-abc3-13884c332b76",
+  "approval": "yes",
+  "prompt": "Edit the attached chibi base figure, keeping its head size and shape, dot eyes, eyebrows, mouth, body, arms, hands, legs, feet, A-pose, clothes, framing and drawing style exactly the same. Only these changes: fair skin with rosy pink blush ovals on the cheeks and two short lash flicks at the outer corner of each eye; and give the bald head a curled rose-gold hairdo woven with a few small pink roses, kept low and compact close around the head (no taller than half the head), with a small gold crown with pearls at the front. The head itself stays exactly the same size. Plain flat solid grey background, exactly #CECECE, edge to edge.\n",
+  "modelName": "Nano Banana 2.1",
+  "modality": "Image",
+  "params": {
+    "prompt": "Edit the attached chibi base figure, keeping its head size and shape, dot eyes, eyebrows, mouth, body, arms, hands, legs, feet, A-pose, clothes, framing and drawing style exactly the same. Only these changes: fair skin with rosy pink blush ovals on the cheeks and two short lash flicks at the outer corner of each eye; and give the bald head a curled rose-gold hairdo woven with a few small pink roses, kept low and compact close around the head (no taller than half the head), with a small gold crown with pearls at the front. The head itself stays exactly the same size. Plain flat solid grey background, exactly #CECECE, edge to edge.\n",
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "reference_images": [
+      "01a29b18-f1b8-703b-884e-2aac85a70857"
+    ]
+  },
+  "inputs": [
+    {
+      "param": "reference_images",
+      "file": "base-world-apose.png",
+      "assetId": "01a29b18-f1b8-703b-884e-2aac85a70857"
+    }
+  ],
+  "output": {
+    "index": 1,
+    "count": 1,
+    "generationId": "01a29b18-f51c-712b-b6de-09f45dc587f6",
+    "format": "png",
+    "sha256": "1d0d14be1742668ac2df8da6e52a35bbca61fe6ecd8a235f0dd6e71ad10bcc28"
+  },
+  "pointsCost": 12,
+  "createdAt": "2026-12-22T00:14:31.2585020+00:00"
+}
